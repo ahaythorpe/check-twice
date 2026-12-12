@@ -1,10 +1,20 @@
 "use client";
 // The stamp moment: the seal drops in, squashes on impact and leaves a ring (~400ms).
-import { motion } from "motion/react";
+// People who prefer reduced motion get a simple fade instead.
+import { motion, useReducedMotion } from "motion/react";
 import type { Verdict } from "@/lib/brain";
 import { SEAL, SealFace } from "./Seal";
 
 export function SealStamp({ verdict, size = 96 }: { verdict: Verdict; size?: number }) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    // Reduced motion: a plain fade, no drop, squash or ring.
+    return (
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+        <SealFace verdict={verdict} size={size} />
+      </motion.div>
+    );
+  }
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <motion.span
