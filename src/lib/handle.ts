@@ -8,9 +8,31 @@ import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
 
 export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little while and send it again. If something looks urgent, don't tap anything and call the company using their official app.";
 
+// Sent when anything at all goes wrong, so nobody is left waiting. PRD Update 3, "Error" line.
+export const FOGGED = "My magnifying glass fogged up. Send it again?";
+
 export type Sender = (chatId: string, text: string, idempotencyKey: string) => Promise<{ ok: boolean; status: number }>;
 
-export async function handleInbound(msg: Inbound, send: Sender = sendText) {
+type Check = typeof checkMessage;
+
+// Never throws. If the check or the store fails, the texter still gets one short
+// reply asking them to send it again (no message text is logged).
+export async function handleInbound(msg: Inbound, send: Sender = sendText, check: Check = checkMessage) {
+  try {
+    return await inspect(msg, send, check);
+  } catch {
+    let sent = { ok: false, status: 0 };
+    try {
+      sent = await send(msg.chatId, FOGGED, `fogged-${msg.eventId}`);
+    } catch {
+      // even the fallback could not be sent: logged below
+    }
+    console.log(JSON.stringify({ route: "linq", error: "handler_failed", fallback_sent: sent.ok }));
+    return { failed: true as const, sent };
+  }
+}
+
+async function inspect(msg: Inbound, send: Sender, check: Check) {
   const started = Date.now();
   const who = hashSender(msg.sender); // raw number goes no further than this line
   const limit = await rateLimit(`sender:${who}`, SENDER_LIMIT, HOUR);
@@ -24,7 +46,7 @@ export async function handleInbound(msg: Inbound, send: Sender = sendText) {
 
   const last = await getLast(who);
   const noLinks = await isFirstContact(who); // Linq: no links or domains in a first message
-  const result = await checkMessage(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks });
+  const result = await check(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks });
 
   await addTurn({ at: new Date(started).toISOString(), direction: "in", text: redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
   if (!result.command) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand });
