@@ -171,3 +171,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: after the reasons have written in, the villain sticker ("Classic Bin Chicken trick", for parcel fees and toll fines) slides in from the side at a tilt and springs into place with a red CAUGHT tag, and Bella's gold CAUGHT ONE seal pops onto its corner. About 0.6 seconds. Reduced motion: it is simply there. Screenshots: docs/screens/villain-sliding-375.png and docs/screens/villain-caught-375.png.
 - How to test: tap "Parcel fee" or "Toll fine" and watch below the reasons. "Hi Mum" shows no villain yet (the Dodgy Galah joins in a later release).
 - Which note drove it: Bella: "the villain sticker (the Bin Chicken for parcel and toll) slides in, caught".
+
+## 🎅 Santa's action buttons pop in last
+- What changed: once the villain has landed, four buttons pop in one after another above the Stop it steps: Block it, Report it, Real number and Warn family (about 0.5 seconds for all four). Tapping one scrolls to its step, opens the how-to if it has one, and lights the step up in gold for a moment. They sit two per row so the words always fit. Reduced motion: the buttons are simply there and the jump does not glide. Screenshots: docs/screens/actions-popping-375.png (mid-pop), docs/screens/actions-after-375.png and docs/screens/actions-after-1280.png.
+- How to test: open http://localhost:3000, tap "Parcel fee", wait for the buttons under "Stop it", then tap "Report it": the page moves to the report step and it glows gold.
+- Which note drove it: Bella: "Santa's action buttons pop in last, staggered" (result UI upgrade 5 of 5; finished after the Mac ran out of storage mid-way).
