@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroArt } from "@/components/HeroArt";
 import { ChatPreview } from "@/components/ChatPreview";
 import { Promises } from "@/components/Promises";
 import { StartButton } from "@/components/StartButton";
@@ -11,6 +12,7 @@ export default function Home() {
         <p className="sticker -rotate-2 text-[1.6rem] sm:text-[1.9rem]">Check Twice</p>
         <p className="text-xs font-bold tracking-[0.2em] text-gold uppercase">Santa&apos;s Scam Desk</p>
         <h1 className="display mt-2 text-[2.3rem] leading-[1.05] font-bold sm:text-6xl">Don&apos;t click it. Text it.</h1>
+        <HeroArt />
         <p className="max-w-md text-base text-muted sm:text-lg">
           Forward any weird text. An Elf checks it twice and stamps it in seconds. No app, no login.
         </p>

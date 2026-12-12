@@ -119,6 +119,13 @@ body {
   color: var(--fg);
 }
 
+/* Glow halo behind the hero seal: wax red inside, candle gold outside. */
+.hero-halo {
+  background: radial-gradient(circle, rgb(200 16 46 / 0.55), rgb(242 193 78 / 0.28) 55%, transparent 72%);
+  filter: blur(14px);
+  transform: scale(1.7);
+}
+
 /* Shared pieces */
 @layer components {
   /* Snow paper card: ink text, soft shadow, thin gold inner border, faint grain. */
