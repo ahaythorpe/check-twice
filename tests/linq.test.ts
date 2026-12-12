@@ -115,3 +115,51 @@ describe("inbound flow", () => {
     expect(await lastTurns()).toHaveLength(5);
   });
 });
+
+import { processWebhook } from "../src/lib/webhook";
+
+describe("webhook end to end (no real sending)", () => {
+  beforeEach(() => resetStore());
+
+  it("sends exactly one reply, containing the verdict once, even when Linq retries the same event", async () => {
+    process.env.LINQ_WEBHOOK_SECRET = SECRET;
+    const sent: string[] = [];
+    const send = async (_c: string, text: string) => (sent.push(text), { ok: true, status: 200 });
+    const tasks: Promise<unknown>[] = [];
+    const schedule = (t: () => Promise<unknown>) => void tasks.push(t());
+
+    const body = JSON.stringify(event("AusPost: your parcel is on hold due to an unpaid $1.99 redelivery fee. Pay within 24h: auspost-redeliver.help/pay", "evt_dup"));
+    const now = Math.floor(Date.now() / 1000);
+    const first = await processWebhook(body, headersFor(body, now), schedule, send);
+    // A retry carries the same event_id but new timestamp and signature headers.
+    const retry = await processWebhook(body, headersFor(body, now + 5, SECRET, "msg_retry"), schedule, send);
+    await Promise.all(tasks);
+
+    expect(first).toEqual({ status: 200, body: { received: true } });
+    expect(retry.body).toMatchObject({ duplicate: true });
+    expect(sent).toHaveLength(1);
+    expect(sent[0].match(/NAUGHTY/g)).toHaveLength(1);
+    expect(sent[0].match(/Don't tap the link/g)).toHaveLength(1);
+  });
+
+  it("never sends without LINQ_API_KEY: logs 'would send' and reports not sent", async () => {
+    delete process.env.LINQ_API_KEY;
+    const { sendText } = await import("../src/lib/linq");
+    const calls: unknown[] = [];
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = (async (...a: unknown[]) => (calls.push(a), new Response())) as typeof fetch;
+    try {
+      expect(await sendText("chat_1", "hi", "k")).toEqual({ ok: false, status: 0 });
+      expect(calls).toHaveLength(0);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+
+  it("rejects an unsigned request without replying", async () => {
+    const tasks: unknown[] = [];
+    const r = await processWebhook(JSON.stringify(event("hi", "evt_u")), new Headers(), () => tasks.push(1));
+    expect(r.status).toBe(401);
+    expect(tasks).toHaveLength(0);
+  });
+});

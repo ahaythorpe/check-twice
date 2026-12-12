@@ -70,7 +70,11 @@ export function parseInbound(payload: unknown): Inbound | undefined {
 
 export async function sendText(chatId: string, text: string, idempotencyKey: string): Promise<{ ok: boolean; status: number }> {
   const key = process.env.LINQ_API_KEY;
-  if (!key) return { ok: false, status: 0 };
+  if (!key) {
+    // No key: never send anything, by any route. Just say what would have happened.
+    console.log(JSON.stringify({ route: "linq", would_send: true, chars: text.length }));
+    return { ok: false, status: 0 };
+  }
   const res = await fetch(`${LINQ_API}/chats/${encodeURIComponent(chatId)}/messages`, {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
