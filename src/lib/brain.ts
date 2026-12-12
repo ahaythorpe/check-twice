@@ -246,7 +246,7 @@ export function parseCommand(text: string, ctx: CheckContext = {}): Command | un
   if (word === "REAL") return "REAL";
   if (word === "START" || word === "HELP") return "HELP";
   // Numbers and YES only mean something right after a check.
-  if (/^[123]$/.test(word)) return ctx.last ? (["WARN", "REPORT", "REAL"] as const)[Number(word) - 1] : "HELP";
+  if (/^[123]$/.test(word)) return flagged ? (["WARN", "REPORT", "REAL"] as const)[Number(word) - 1] : "HELP";
   if (flagged && /^(YES|Y|YEP|YEAH|OK|OKAY|PLEASE|YESPLEASE)$/.test(word)) return "WARN";
   return undefined;
 }
