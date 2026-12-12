@@ -34,7 +34,7 @@ export function TryIt() {
   }
 
   return (
-    <section aria-labelledby="try-heading" className="flex w-full max-w-xl flex-col gap-3 text-left">
+    <section aria-labelledby="try-heading" className="card flex w-full max-w-xl flex-col gap-3 text-left">
       <h2 id="try-heading" className="display text-2xl font-semibold">
         Try it here
       </h2>
@@ -48,7 +48,7 @@ export function TryIt() {
               setText(s.text);
               check(s.text);
             }}
-            className="min-h-11 rounded-full border border-line bg-paper px-3.5 text-sm hover:border-evergreen"
+            className="min-h-11 rounded-full border border-line bg-white px-3.5 text-sm hover:border-evergreen"
           >
             {s.label}
           </button>
@@ -71,7 +71,7 @@ export function TryIt() {
           maxLength={2000}
           rows={4}
           placeholder="Paste the weird message here"
-          className="w-full rounded-2xl border border-line bg-paper p-3 text-[16px]"
+          className="w-full rounded-2xl border border-line bg-white p-3 text-[16px]"
         />
         <button type="submit" disabled={busy || !text.trim()} className="btn btn-primary self-start disabled:opacity-50">
           {busy ? "Checking…" : "Check it twice"}

@@ -12,7 +12,7 @@ export const VERDICT_STYLE: Record<Verdict, { word: string; icon: string; fill: 
 export function VerdictCard({ result }: { result: CheckResult }) {
   const s = VERDICT_STYLE[result.verdict];
   return (
-    <article className="card flex flex-col gap-3 text-left" aria-live="polite">
+    <article className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 text-left" aria-live="polite">
       <div className="flex items-center gap-4">
         <SealStamp key={result.reply} verdict={result.verdict} size={72} />
         <div>
@@ -25,7 +25,7 @@ export function VerdictCard({ result }: { result: CheckResult }) {
           <li key={r}>{r}</li>
         ))}
       </ul>
-      <p className="rounded-xl bg-snow p-3 text-[15px]">
+      <p className="rounded-xl bg-snow p-3 ring-1 ring-line text-[15px]">
         <strong>What to do now: </strong>
         {result.next_step}
       </p>
