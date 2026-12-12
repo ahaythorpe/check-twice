@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
-/* Wax Seal theme. Light only: verdict colours are tuned for snow paper. */
+/* Santa's Scam Desk: night at the desk. The page is deep evergreen with snow
+   text; cards are snow paper with ink text. --fg, --muted and --line switch
+   inside a card, so the same classes read well on both. */
 :root {
+  --night: #0b2a20;
   --evergreen: #0f3d2e;
   --snow: #faf7f2;
-  --paper: #ffffff;
-  --muted: #5b6b64; /* 5.3:1 on snow */
-  --line: #e6e0d6;
+  --paper: #faf7f2;
+  --ink: #1b1b1b;
+  --gold: #f2c14e; /* candle gold: glows and highlights */
+  --fg: var(--snow);
+  --muted: #b7c9bf; /* 9.0:1 on night */
+  --line: #2a4a3d;
   /* Verdict fills (with the text colour each is AA-checked against) */
   --naughty: #c8102e; /* white text 5.9:1 */
   --nice: #1e8e5a; /* white text 4.1:1, large/bold text only */
@@ -16,6 +22,10 @@
 }
 
 @theme inline {
+  --color-night: var(--night);
+  --color-ink: var(--ink);
+  --color-gold: var(--gold);
+  --color-fg: var(--fg);
   --color-evergreen: var(--evergreen);
   --color-snow: var(--snow);
   --color-paper: var(--paper);
@@ -32,8 +42,13 @@
 }
 
 body {
-  background: var(--snow);
-  color: var(--evergreen);
+  /* A candle glow behind the hero, fading into the night. */
+  background:
+    radial-gradient(ellipse 90% 520px at 50% 0%, rgb(242 193 78 / 0.16), transparent 70%),
+    radial-gradient(ellipse 70% 380px at 50% 120px, rgb(200 16 46 / 0.1), transparent 70%),
+    var(--night);
+  background-repeat: no-repeat;
+  color: var(--fg);
 }
 
 /* Shared pieces */

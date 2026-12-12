@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Text any weird message to Check Twice and get a plain-English scam check back in seconds. No app, no login.",
 };
 
-export const viewport: Viewport = { themeColor: "#0f3d2e" };
+export const viewport: Viewport = { themeColor: "#0b2a20" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
