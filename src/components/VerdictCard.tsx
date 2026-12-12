@@ -5,6 +5,7 @@
 import type { CheckResult, Verdict } from "@/lib/brain";
 import { highlight } from "@/lib/highlight";
 import { SealStamp } from "./SealStamp";
+import { StopIt } from "./StopIt";
 
 export const VERDICT_STYLE: Record<Verdict, { stamp: string; ink: string; mark: string; headline: string }> = {
   NAUGHTY: { stamp: "REJECT: NAUGHTY", ink: "text-naughty", mark: "bg-naughty/15 decoration-naughty", headline: "This is a scam. Don't click, don't pay." },
@@ -71,10 +72,14 @@ export function VerdictCard({ result, message }: { result: CheckResult; message?
         </p>
       )}
 
-      <p className="rounded-xl bg-snow p-3 text-[15px] ring-1 ring-line">
-        <strong>What to do now: </strong>
-        {result.next_step}
-      </p>
+      {result.verdict === "NICE" ? (
+        <p className="rounded-xl bg-snow p-3 text-[15px] ring-1 ring-line">
+          <strong>What to do now: </strong>
+          {result.next_step}
+        </p>
+      ) : (
+        <StopIt key={result.reply} result={result} />
+      )}
     </article>
   );
 }
