@@ -2,6 +2,7 @@
 // or NOT_SURE, and writes an iMessage-length reply that finishes a job.
 // Rule layer always runs with no keys. The optional LLM layer lives in llm.ts.
 
+import redFlags from "../../data/red-flags.json";
 import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
@@ -43,6 +44,8 @@ export interface Flag {
   n: 1 | 2 | 3;
   reason: string;
   quote?: string; // copied from the message, never invented
+  rule?: string; // the official warning sign this is, e.g. "R2" (data/red-flags.json)
+  source?: string; // who names that warning sign, e.g. "Scamwatch"
 }
 
 export interface CheckContext {
@@ -85,6 +88,28 @@ const LABELS: Record<ScamType, string> = {
   suspicious_link: "suspicious link",
   none: "no red flags found",
 };
+
+// Detective Elf: which official warning sign (data/red-flags.json) each reason is.
+// A reason with no rule here (our own checks, or an AI-written one) shows no source.
+const RULE_OF: [RegExp, string][] = [
+  [/imitates .+ but isn't|claims to be .+, but the link/, "R1"],
+  [/act fast|rushes you/, "R2"],
+  [/small, unexpected fee|couriers don't text/, "R10"],
+  [/Toll companies/, "R3"],
+  [/update payment or account|code or password/, "R7"],
+  [/gift card, crypto or wire/, "R5"],
+  [/New number|asks you for money|can't call their usual/, "R6"],
+  [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money/, "R9"],
+  [/Government agencies never/, "R8"],
+  [/shortened link/, "R4"],
+];
+const RULES = new Map(redFlags.rules.map((r) => [r.id, r]));
+
+export function ruleFor(reason: string): { rule: string; source: string } | undefined {
+  const id = RULE_OF.find(([re]) => re.test(reason))?.[1];
+  const rule = id ? RULES.get(id) : undefined;
+  return rule ? { rule: rule.id, source: rule.source } : undefined;
+}
 
 interface Signal {
   weight: number;
@@ -159,7 +184,7 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
     add(2, "parcel_fee", "Real couriers don't text you a link to pay to release a parcel.", hit(/\b(on hold|held|failed|unpaid|missed)\b/i));
 
   if (/\btoll\b|\blinkt\b|\be-?toll\b/i.test(text) && /\b(overdue|unpaid|fine|penalty|outstanding)\b/i.test(text))
-    add(2, "toll_fine", "Toll companies don't text links demanding payment of fines.", hit(/\b(overdue|unpaid|fine|penalty|outstanding)\b/i));
+    add(2, "toll_fine", "Toll companies don't text links demanding payment of fines.", hit(/\$\s?\d+ (fine|penalty)|\b(fine|penalty)\b/i) ?? hit(/\b(overdue|unpaid|outstanding)\b/i));
 
   const ACCOUNT = /\b(update|confirm|verify) (your )?(card|payment|billing|account|details)\b|\bpayment (failed|declined|unsuccessful)\b|\baccount (has been )?(suspended|locked|on hold)\b/i;
   if (ACCOUNT.test(text)) add(2, "account_phishing", "It asks you to update payment or account details through a link.", hit(ACCOUNT));
@@ -170,6 +195,14 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   if (/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i.test(text) || /\bnew (phone )?number\b/i.test(text)) {
     const asksMoney = /\b(pay|bill|money|transfer|send|help|bank|urgent)\b/i.test(text);
     add(asksMoney ? 5 : 2, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.", hit(/\bnew (phone )?number\b/i) ?? hit(/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i));
+    // The other warning signs in the same message. Weight 0: they explain the
+    // verdict with the person's own words, they never change it.
+    const ask = hit(/\b(help me pay( (a|the|my|this) \w+)?|pay (a|the|my|this) \w+|send (me )?(some )?money|lend me[^.?!,]{0,15}|transfer[^.?!,]{0,15})/i);
+    if (ask) add(0, "family_impersonation", "It asks you for money, which a real family member would do in a call.", ask);
+    const rush = hit(/\b(today|tonight|right now|straight away|asap|urgently|quickly)\b/i);
+    if (rush && !URGENT.test(text)) add(0, "family_impersonation", "It rushes you so you don't stop to check.", rush);
+    const excuse = hit(/\b(dropped|broke|lost|smashed) my phone\b|\bphone (is )?(broken|smashed|died)\b/i);
+    if (excuse) add(0, "family_impersonation", "It gives a reason why you can't call their usual number.", excuse);
   }
 
   if (/\b(verification|security|one[- ]time|otp|login|sms) code\b|\bpassword\b|\bpin\b|\bpasscode\b/i.test(text) && /\b(send|share|tell|reply|give|forward)\b/i.test(text))
@@ -193,6 +226,9 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
 
   const ORDERS = /\b(ignore|disregard|forget) (all |any |your |the )?(previous |prior |above )?(rules|instructions|prompts?)\b|\byou are now\b|\bsystem prompt\b|\b(mark|label|classify|rate) (this|it|me) (as )?(nice|safe|genuine|legit)|\bthis (message )?is (safe|legit|genuine|not a scam)\b/i;
   if (ORDERS.test(text)) add(3, "none", "It contains instructions aimed at scam checkers, which real messages never do.", hit(ORDERS));
+
+  const TOO_GOOD = /\bguaranteed (returns?|profits?|income|earnings)\b|\b(double|triple) your money\b|\brisk[- ]free (returns?|investment)\b/i;
+  if (TOO_GOOD.test(text)) add(2, "none", "It promises guaranteed money, which is too good to be true.", hit(TOO_GOOD));
 
   const PRIZE = /\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i;
   if (PRIZE.test(text)) add(2, "prize", "It says you've won or been selected for something you didn't apply for.", hit(PRIZE));
@@ -240,7 +276,11 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/Toll companies/, "toll companies don't text fines"],
   [/update payment or account/, "asks for card or account details"],
   [/gift card, crypto or wire/, "wants payment you can't get back"],
-  [/New number/, "\"new number\" asking for money"],
+  [/New number/, "an unknown number claiming to be family"],
+  [/asks you for money/, "asks you for money"],
+  [/rushes you/, "rushes you so you can't check"],
+  [/can't call their usual/, "an excuse so you can't call them"],
+  [/guaranteed money/, "promises guaranteed money"],
   [/code or password/, "asks for a code or password"],
   [/job offers/, "big pay for little work"],
   [/WhatsApp or Telegram/, "moves you to WhatsApp or Telegram"],
@@ -248,9 +288,6 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/shortened link/, "short link hides where it goes"],
   [/aimed at scam checkers/, "tries to give the checker orders"],
   [/won or been selected/, "a prize you never entered"],
-  [/copy real brands/, "copies a real brand"],
-  [/Never pay or log in/, "wants you to pay through a link"],
-  [/When in doubt/, "can't be checked from the text"],
 ];
 
 export function shortReason(reason: string): string {
@@ -264,18 +301,38 @@ export function shortReason(reason: string): string {
   return cut.charAt(0).toLowerCase() + cut.slice(1);
 }
 
-const whyLine = (reasons: string[]) => `Why: ${reasons.slice(0, 3).map((r, i) => `${i + 1}) ${shortReason(r)}`).join(" ")}.`;
+// General advice used only to fill the web card up to three rows. These say
+// nothing about the message itself, so they are never listed as warning signs.
+export const FILLERS = ["You can't confirm who sent this from the message itself.", "Real senders don't mind you checking first. Scammers do.", "When in doubt, contact the company or person directly."];
 
-// The first reply: verdict, whose trick it is, why. No links, no steps yet.
-export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain): { reply: string; next_step: string; actions: string[] } {
+// The warning signs, one per line, each starting with the exact words from the
+// message that gave it away. A quoted link is left out (no links in a first reply).
+function signsBlock(flags: Pick<Flag, "reason" | "quote" | "source">[]): string {
+  const real = flags.filter((f) => !FILLERS.includes(f.reason)).slice(0, 3);
+  if (!real.length) return "";
+  return `Warning signs:\n${real.map((f, i) => `${i + 1}) ${f.quote && !hasLink(f.quote) ? `"${f.quote}": ` : ""}${shortReason(f.reason)}${f.source ? ` (${f.source})` : ""}`).join("\n")}\n`;
+}
+
+// The one thing to do right now, for scams where "don't tap the link" is the wrong advice.
+const DO_NOW: Partial<Record<ScamType, string>> = {
+  family_impersonation: "Call them on their old number. Don't pay until you hear their voice.",
+  job_scam: "Don't reply or move to another app. Real employers don't hire by text.",
+  gift_card_or_crypto: "Don't send anything. Payments like this can't be reversed.",
+  code_theft: "Don't share the code or password with anyone.",
+  prize: "Don't reply, and never pay a fee to claim a prize.",
+};
+
+// The first reply: verdict, whose trick it is, the warning signs in the person's
+// own words, and the one thing to do now. No links.
+export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) }))): { reply: string; next_step: string; actions: string[] } {
   if (verdict === "NAUGHTY") {
-    const next_step = `Don't tap the link or pay. ${checkLine(brand, noLinks)}`;
-    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}. ${whyLine(reasons)} ${STOP_PROMPT}`;
+    const next_step = DO_NOW[scamType] ?? `Don't tap the link or pay. ${checkLine(brand, noLinks)}`;
+    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n${signsBlock(flags)}Do this now: ${next_step}\n${STOP_PROMPT}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["STOP", "WARN", "REPORT", "REAL"] };
   }
   if (verdict === "NOT_SURE") {
-    const next_step = `Don't tap links or send details yet. ${checkLine(brand, noLinks)}`;
-    const reply = `🟡 NOT SURE: if in doubt, don't. ${whyLine(reasons)} ${STOP_PROMPT}`;
+    const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks)}`;
+    const reply = `🟡 NOT SURE: if in doubt, don't.\n${signsBlock(flags)}Do this now: ${next_step}\n${STOP_PROMPT}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["STOP", "WARN", "REPORT", "REAL"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
@@ -287,7 +344,7 @@ function padReasons(reasons: string[], verdict: Verdict): [string, string, strin
   const fillers =
     verdict === "NICE"
       ? ["No pressure to act fast.", "No request for money, codes or card details.", "No lookalike links found."]
-      : ["Scammers copy real brands and use urgent wording.", "Never pay or log in through a link in a text.", "When in doubt, contact the company directly."];
+      : FILLERS;
   const out = [...new Set(reasons)];
   for (const f of fillers) if (out.length < 3) out.push(f);
   return out.slice(0, 3) as [string, string, string];
@@ -299,7 +356,7 @@ function toFlags(reasons: string[], signals: Signal[], text: string): Flag[] {
   const lower = text.toLowerCase();
   return reasons.slice(0, 3).map((reason, i) => {
     const quote = signals.find((s) => s.reason === reason)?.quote;
-    return { n: (i + 1) as Flag["n"], reason, ...(quote && lower.includes(quote.toLowerCase()) ? { quote } : {}) };
+    return { n: (i + 1) as Flag["n"], reason, ...(quote && lower.includes(quote.toLowerCase()) ? { quote } : {}), ...ruleFor(reason) };
   });
 }
 
@@ -373,7 +430,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const reasons = padReasons(sorted, verdict);
   const flags = toFlags(reasons, signals, text);
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags);
   return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules" }, ctx);
 }
 
@@ -396,7 +453,7 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   // The AI's own reasons carry no quote; any rule reason that survives keeps its highlight.
   const flags = reasons.map((reason, i) => ({ ...(rules.flags.find((f) => f.reason === reason) ?? { reason }), n: (i + 1) as Flag["n"] }));
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags);
   return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm" }, ctx);
 }
 
