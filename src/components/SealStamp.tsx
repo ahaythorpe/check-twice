@@ -3,7 +3,7 @@
 // People who prefer reduced motion get a simple fade instead.
 import { motion, useReducedMotion } from "motion/react";
 import type { Verdict } from "@/lib/brain";
-import { SEAL, SealFace } from "./Seal";
+import { SEAL, SealImage } from "./Seal";
 
 export function SealStamp({ verdict, size = 96 }: { verdict: Verdict; size?: number }) {
   const reduce = useReducedMotion();
@@ -11,7 +11,7 @@ export function SealStamp({ verdict, size = 96 }: { verdict: Verdict; size?: num
     // Reduced motion: a plain fade, no drop, squash or ring.
     return (
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-        <SealFace verdict={verdict} size={size} />
+        <SealImage verdict={verdict} size={size} />
       </motion.div>
     );
   }
@@ -30,7 +30,7 @@ export function SealStamp({ verdict, size = 96 }: { verdict: Verdict; size?: num
         animate={{ y: 0, scale: [1.6, 0.92, 1.04, 1], scaleY: [1.6, 0.82, 1.04, 1], opacity: 1, rotate: -6 }}
         transition={{ duration: 0.4, times: [0, 0.55, 0.8, 1], ease: "easeOut" }}
       >
-        <SealFace verdict={verdict} size={size} />
+        <SealImage verdict={verdict} size={size} />
       </motion.div>
     </div>
   );

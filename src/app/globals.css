@@ -178,6 +178,44 @@ body {
   }
 }
 
+/* The Elf on the scan box. One sprite sheet, six frames side by side:
+   0 inspect, 1 gasp, 2 raise the stamp, 3 slam, 4 NAUGHTY seal, 5 dust off hands. */
+.elf-desk {
+  aspect-ratio: 200 / 360;
+  background: url("/art/web/elf-stamping-sprite.webp") 0 0 / 600% 100% no-repeat;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.35));
+  transform-origin: 50% 100%;
+}
+.elf-desk[data-state="idle"] {
+  animation: elf-breathe 3.6s ease-in-out infinite;
+}
+.elf-desk[data-state="scanning"] {
+  animation: elf-inspect 1.5s step-end infinite;
+}
+.elf-desk[data-state="naughty"] {
+  background-position-x: 80%;
+  animation: pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+.elf-desk[data-state="done"] {
+  background-position-x: 100%;
+  animation: pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+@keyframes elf-inspect {
+  0% { background-position-x: 0%; }
+  28% { background-position-x: 20%; }
+  52% { background-position-x: 40%; }
+  74% { background-position-x: 60%; }
+}
+@keyframes elf-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .elf-desk[data-state] {
+    animation: none;
+  }
+}
+
 /* Shared pieces */
 @layer components {
   /* Snow paper card: ink text, soft shadow, thin gold inner border, faint grain. */
