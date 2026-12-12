@@ -16,7 +16,7 @@ export default function Learned() {
         <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
           ← Check Twice
         </Link>
-        <h1 className="display text-4xl leading-tight font-extrabold text-balance sm:text-5xl">What we learned</h1>
+        <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">What we learned</h1>
         <p className="text-base text-muted">
           One version a day. Each one ships because of something a real person said, and their words go here.
         </p>
