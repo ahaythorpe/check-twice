@@ -128,7 +128,7 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
           </button>
           <input ref={fileInput} type="file" accept="image/*" className="hidden" onChange={(e) => addScreenshot(e.target.files?.[0])} />
         </div>
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]" role="group" aria-label="Or try a sample scam">
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible" role="group" aria-label="Or try a sample scam">
           {SAMPLE_SCAMS.map((s) => (
             <button
               key={s.label}

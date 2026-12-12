@@ -21,8 +21,8 @@ export function StartButton() {
     <span aria-disabled="true" data-start className="seal-btn seal-btn-off w-full max-w-xl">
       <WaxSeal className="size-9 shrink-0 grayscale" />
       <span className="flex flex-col text-left leading-tight">
-        <span className="text-xs font-semibold opacity-90">Prefer iMessage?</span>
-        <span className="text-[17px] font-bold">Text START to the Elf (number coming soon)</span>
+        <span className="text-xs font-semibold opacity-90">Prefer iMessage? Number coming soon</span>
+        <span className="text-[17px] font-bold">Text START to the Elf</span>
       </span>
     </span>
   );

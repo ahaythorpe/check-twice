@@ -86,3 +86,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: if LINQ_WEBHOOK_SECRET is not set, the webhook now answers 401 with `{"error":"unauthorized"}` instead of 500. Every refusal (no secret, wrong signature, missing headers, old timestamp) gets the same quiet body and one log line with the reason and no message text.
 - How to test: `npm test` (tests/reliability.test.ts, "rule 2"). On the live site: `curl -s -o /dev/null -w "%{http_code}" -X POST https://check-twice.vercel.app/api/linq/webhook -d '{}'` prints 401.
 - Which note drove it: own testing (docs/RELIABILITY.md rule 2, gap 4; a 5xx on the webhook can disqualify the entry).
+
+## 🔍 Scan box first
+- What changed: the home page now leads with the real scan box: "Got a weird message? Let the Elf check it twice." Paste a text, email or link (there is a Paste button), or add a screenshot by button, drag and drop, or pasting an image. Sample chips each have their own colour. A screenshot is shrunk in the browser, the AI copies out the words, then the normal check runs on those words, so the rule layer always has its say. Without an AI key the page says plainly that the Elf can't read screenshots yet. The START button is now a red wax seal button right under the scan box (547px down on a 375 x 812 screen), and the iMessage mockup moved below as decoration.
+- How to test: open http://localhost:3000, tap "Parcel fee" for a NAUGHTY card; paste a link such as netf1ix-billing.com and press Check it twice; tap Screenshot. `npm test` (tests/screenshot.test.ts).
+- Which note drove it: Bella: "the home page leads with the real scan box" (PRD Core flow: Scan it, explain it, stamp it, stop it).
