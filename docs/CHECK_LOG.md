@@ -136,3 +136,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the product is now "Naughty or Nice?" with the tagline "Santa's Scam Desk" (formerly Check Twice). The page title, sticker, /learned and README use the new name, and the README and GitHub description keep "formerly Check Twice". The START welcome is now the PRD line word for word: "🧝 Elf on duty. Forward me any weird text and I'll check it twice. No links, no judgement, just a wax seal." The web address and repo address are unchanged.
 - How to test: open http://localhost:3000: the sticker reads "Naughty or Nice?". `npm test` (tests/followups.test.ts checks the welcome).
 - Which note drove it: Bella: "come up with a better name around naughty or nice", then chose "Naughty or Nice?".
+
+## 🗄 Shared storage that survives restarts
+- What changed: chat memory, duplicate checks, rate limits and the last 5 turns now live in Upstash Redis (free plan, added from the Vercel Marketplace) instead of the server's own memory. Before this, a restart between two texts made the Elf forget the scam when you replied STOP IT, and the turns mirror could empty itself. Only hashed ids and already-redacted text are stored, never a raw phone number (tested). If Redis is slow (over 1.5 s) or down, every function falls back to memory and the reply still goes out.
+- How to test: `npm test` (tests/store.test.ts). Live: text a scam, wait a few minutes, reply STOP IT: it still names the right company. `/api/turns` keeps showing the last turns.
+- Which note drove it: own testing (docs/RELIABILITY.md rules 3 and 9, gap 6; Bella approved Upstash).

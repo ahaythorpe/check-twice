@@ -64,6 +64,6 @@ Linq doesn't allow links or media in the first message of a conversation. The fi
 4. Open `/api/turns`: your last 5 turns appear with phone numbers, emails and names removed.
 5. Vercel → Logs shows lines like `{"route":"linq","who":"u_…","verdict":"NAUGHTY","sent":true}`. If `sent` is false, check `LINQ_API_KEY`. A `rejected: bad_signature` line means `LINQ_WEBHOOK_SECRET` doesn't match the subscription.
 
-## Before judging: shared storage
+## Shared storage
 
-Chat memory (for WARN/REAL), duplicate checks and the turns mirror are held in server memory. On Vercel this resets on cold starts and isn't shared between instances, so `/api/turns` can look empty and REAL can forget the last scam. Fix before judging: add Upstash Redis from the Vercel Marketplace (free tier) and swap `src/lib/store.ts` to use it. Only that file changes.
+Chat memory (for STOP IT and FAMILY), duplicate checks, rate limits and the turns mirror live in Upstash Redis, added from the Vercel Marketplace (free plan, resource `check-twice-store`). Vercel sets `KV_REST_API_URL` and `KV_REST_API_TOKEN` for Production by itself. Locally those are not set, so `npm run dev` and the tests use memory. If Redis is ever down the app falls back to memory and keeps replying.

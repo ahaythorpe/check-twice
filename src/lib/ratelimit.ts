@@ -1,5 +1,8 @@
-// Sliding-window rate limits. In-memory like the rest of the store for now:
-// swap for Redis (Upstash) alongside store.ts before judging.
+// Rate limits. Counted in Redis (shared between server instances) when it is
+// available: one counter per key per window. Otherwise a sliding window in this
+// server's memory. Limits stay on either way.
+import { tryKv } from "./redis";
+
 const g = globalThis as unknown as { __ctRate?: Map<string, number[]> };
 const hits: Map<string, number[]> = (g.__ctRate ??= new Map());
 
@@ -10,6 +13,17 @@ export interface Limit {
 }
 
 export async function rateLimit(key: string, max: number, windowMs: number, now = Date.now()): Promise<Limit> {
+  const windowStart = Math.floor(now / windowMs) * windowMs;
+  const shared = await tryKv(async (r) => {
+    const k = `rl:${key}:${windowStart}`;
+    const count = await r.incr(k);
+    if (count === 1) await r.pexpire(k, windowMs);
+    return count;
+  });
+  if (shared.ok) {
+    const count = shared.value;
+    return count > max ? { ok: false, remaining: 0, retryAfterS: Math.max(1, Math.ceil((windowStart + windowMs - now) / 1000)) } : { ok: true, remaining: max - count, retryAfterS: 0 };
+  }
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= max) {
     hits.set(key, recent);
