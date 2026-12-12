@@ -1,6 +1,7 @@
 import { ChatPreview } from "@/components/ChatPreview";
 import { Promises } from "@/components/Promises";
 import { StartButton } from "@/components/StartButton";
+import { TryIt } from "@/components/TryIt";
 
 export default function Home() {
   return (
@@ -15,6 +16,8 @@ export default function Home() {
       <ChatPreview />
       <StartButton />
       <Promises />
+      <hr className="my-4 w-full max-w-xl border-line" />
+      <TryIt />
     </main>
   );
 }
