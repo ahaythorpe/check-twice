@@ -5,6 +5,7 @@ import { resetStore } from "../src/lib/store";
 import { AI_TIMEOUT_MS, llmCheck } from "../src/lib/llm";
 import { SEND_TIMEOUT_MS, parseInbound, sendText, signWebhook } from "../src/lib/linq";
 import { processWebhook } from "../src/lib/webhook";
+import { safeTurns } from "../src/lib/turns";
 
 // docs/RELIABILITY.md: a broken or missing setting must never leave a texter without a reply.
 const PHONE = "+61412345678";
@@ -187,5 +188,27 @@ describe("replies go back the way the person texted", () => {
     expect(JSON.parse(bodies[0]).message.preferred_service).toBe("iMessage");
     expect(JSON.parse(bodies[1]).message.preferred_service).toBeUndefined();
     expect(JSON.parse(bodies[2]).message.preferred_service).toBeUndefined();
+  });
+});
+
+describe("rule 6: /api/turns never returns 500", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("a broken store gives an empty list and one log line", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const turns = await safeTurns(async () => {
+      throw new Error("redis down");
+    });
+    expect(turns).toEqual([]);
+    expect(log).toHaveBeenCalledTimes(1);
+  });
+
+  it("a store that returns rubbish gives an empty list", async () => {
+    expect(await safeTurns(async () => null as never)).toEqual([]);
+  });
+
+  it("a healthy store passes straight through", async () => {
+    const turn = { at: "2026-12-13T00:00:00.000Z", direction: "in" as const, text: "hello" };
+    expect(await safeTurns(async () => [turn])).toEqual([turn]);
   });
 });
