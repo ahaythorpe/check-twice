@@ -24,6 +24,7 @@ async function toDataUrl(file: File): Promise<string> {
 export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) {
   const [text, setText] = useState("");
   const [result, setResult] = useState<Scan | null>(null);
+  const [scanned, setScanned] = useState(""); // the message the result is about
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -38,6 +39,7 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "My magnifying glass fogged up. Send it again?");
       if (data.scanned_text) setText(data.scanned_text);
+      setScanned(data.scanned_text ?? ("text" in body ? body.text : ""));
       setResult(data);
     } catch (e) {
       setResult(null);
@@ -154,7 +156,7 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
           {error}
         </p>
       )}
-      {result && <VerdictCard result={result} />}
+      {result && <VerdictCard result={result} message={scanned} />}
     </section>
   );
 }

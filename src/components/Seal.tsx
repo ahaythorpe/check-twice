@@ -1,10 +1,11 @@
-// Wax seal with the verdict word and an icon (never colour alone).
+// Wax seal with the stamp word and an icon (never colour alone).
+// The stamp says REJECT, APPROVE or NOT SURE; the verdict is NAUGHTY, NICE or NOT SURE.
 import type { Verdict } from "@/lib/brain";
 
 const SEAL: Record<Verdict, { word: string; icon: string; wax: string; text: string; ring: string }> = {
-  NAUGHTY: { word: "NAUGHTY", icon: "✕", wax: "var(--naughty)", text: "#fff", ring: "var(--naughty)" },
+  NAUGHTY: { word: "REJECT", icon: "✕", wax: "var(--naughty)", text: "#fff", ring: "var(--naughty)" },
   NOT_SURE: { word: "NOT SURE", icon: "?", wax: "var(--unsure)", text: "var(--evergreen)", ring: "var(--unsure-ink)" },
-  NICE: { word: "NICE", icon: "✓", wax: "var(--nice-ink)", text: "#fff", ring: "var(--nice)" },
+  NICE: { word: "APPROVE", icon: "✓", wax: "var(--nice-ink)", text: "#fff", ring: "var(--nice)" },
 };
 
 // Under 56px the word no longer fits on the wax, so small seals show the icon only
@@ -15,7 +16,7 @@ export function SealFace({ verdict, size = 96 }: { verdict: Verdict; size?: numb
   return (
     <div
       role="img"
-      aria-label={`Verdict: ${s.word}`}
+      aria-label={`Seal: ${s.word}`}
       className="relative grid shrink-0 place-items-center rounded-full font-bold"
       style={{
         width: size,
