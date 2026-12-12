@@ -2,6 +2,8 @@
 
 From here you drive with Claude Code inside VS Code. Read `docs/PRD.md` (v2, Santa's Scam Desk) first; it's the source of truth.
 
+Before every PR, follow docs/RELIABILITY.md.
+
 ## Done in v1 "First seal" (tag v1.0.0)
 
 - Companion page: hero, 3-bubble iMessage preview, START button (greyed until the Linq number is set), Try it box with 5 sample scams, verdict card with the wax seal stamp.
