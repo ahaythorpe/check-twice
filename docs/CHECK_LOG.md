@@ -126,3 +126,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the public turns mirror now reads the store through `safeTurns`. If the store throws or returns something odd, the page answers `{"turns":[]}` with status 200 and logs one line, instead of a 500. This matters once the store is Redis and a network call can fail.
 - How to test: `npm test` (tests/reliability.test.ts, "rule 6"); `curl -s localhost:3000/api/turns` still returns the turns.
 - Which note drove it: own testing (docs/RELIABILITY.md rule 6, gap 5).
+
+## 🔎 Elf inspecting: typing bubble at once
+- What changed: the moment an iMessage arrives, the server marks the chat as read and shows the typing bubble, while the check runs. The reply then clears the bubble. Both calls are capped at 2 seconds, run alongside the check (so they add no time), and a failure never costs the reply. SMS chats skip it because SMS has no typing bubble.
+- How to test: `npm test` (tests/reliability.test.ts, "Elf inspecting"). On a real iPhone: send a message and the three dots appear before the answer.
+- Which note drove it: own testing (PRD core flow step 3: "Typing indicator shows at once").
