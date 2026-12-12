@@ -51,3 +51,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the README now says what Check Twice is in plain words, has a "For judges" table mapping the 100 points to links you can click (rows that need the live deploy are marked ⏳, nothing is mocked), plus run steps, routes and privacy. The PRD checklist now names Bella (@arabella) as the only entrant.
 - How to test: open the README on GitHub and click each link in the table; run the curl example against `npm run dev`.
 - Which note drove it: own testing (v1 leftover in HANDOFF; the Ghost Fees judges' table).
+
+## 🎨 Night desk background and snow
+- What changed: the page is now night at Santa's desk: deep evergreen #0B2A20 with a candle glow behind the hero, slow CSS-only snow, snow-paper cards with a gold inner border and paper grain, a sticker-style "Check Twice" title with the "Santa's Scam Desk" tagline, and a motion kit (float, bob, seal-stamp, ink-ring, pop, rise, glow-pulse). Reduced motion hides the snow and turns entrances into a fade. The v1 look is saved in docs/screens for before/after.
+- How to test: open http://localhost:3000 and /learned at 375px and desktop; turn on Reduce Motion and the snow goes away. / and /api/health still return 200.
+- Which note drove it: Bella: "UI too plain, match Ghost Fees" (own review of v1).
