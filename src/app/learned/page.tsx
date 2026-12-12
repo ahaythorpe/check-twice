@@ -13,7 +13,7 @@ export default function Learned() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-5 py-8 sm:py-14">
       <header className="flex flex-col gap-2">
-        <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-evergreen">
+        <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
           ← Check Twice
         </Link>
         <h1 className="display text-4xl leading-tight font-extrabold text-balance sm:text-5xl">What we learned</h1>
@@ -42,7 +42,7 @@ export default function Learned() {
                   <li key={s}>{s}</li>
                 ))}
               </ul>
-              <p className="rounded-xl bg-snow p-3 text-[15px]">
+              <p className="rounded-xl bg-white p-3 text-[15px] ring-1 ring-line">
                 <strong>What drove it ({v.source}): </strong>
                 {v.drivenBy}
               </p>
