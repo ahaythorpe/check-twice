@@ -2,6 +2,7 @@
 // or NOT_SURE, and writes an iMessage-length reply that finishes a job.
 // Rule layer always runs with no keys. The optional LLM layer lives in llm.ts.
 
+import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
 export type Verdict = "NAUGHTY" | "NICE" | "NOT_SURE";
@@ -20,7 +21,7 @@ export type ScamType =
   | "suspicious_link"
   | "none";
 
-export type Command = "WARN" | "REAL" | "REPORT" | "HELP";
+export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "HELP";
 
 export interface CheckResult {
   verdict: Verdict;
@@ -224,20 +225,58 @@ const NO_SAFE = (s: string) => s.replace(/\bsafe(ly)?\b/gi, "fine");
 // Link-free sample for the welcome (the first message can't contain links).
 export const WELCOME_SAMPLE = "Hi Mum, I dropped my phone, this is my new number. Can you help me pay a bill today?";
 
-// Every flagged verdict ends by offering to finish the job.
-export const FOLLOW_UPS = "Want a warning for your family group? Reply 1 (or YES).\n2 Report it · 3 Find the real number";
+// Every flagged verdict ends by offering the steps (docs/PRD.md, "iMessage version of the same flow").
+export const STOP_PROMPT = "Reply STOP IT for the steps.";
+export const FAMILY_PROMPT = "Reply FAMILY and I'll write a warning for your group chat.";
 
-export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false): { reply: string; next_step: string; actions: string[] } {
+// A reason in a few words for a text reply. Never contains a link or domain,
+// so the "Why" line is always allowed in a first message.
+const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
+  [/imitates (.+?) but isn't/, (m) => `the link imitates ${m[1]}`],
+  [/claims to be (.+?), but the link/, (m) => `the link isn't ${m[1].replace(/^the /, "")}'s`],
+  [/small, unexpected fee/, "asks for a small fee"],
+  [/act fast/, "pushes you to act fast"],
+  [/couriers don't text/, "couriers don't text payment links"],
+  [/Toll companies/, "toll companies don't text fines"],
+  [/update payment or account/, "asks for card or account details"],
+  [/gift card, crypto or wire/, "wants payment you can't get back"],
+  [/New number/, "\"new number\" asking for money"],
+  [/code or password/, "asks for a code or password"],
+  [/job offers/, "big pay for little work"],
+  [/WhatsApp or Telegram/, "moves you to WhatsApp or Telegram"],
+  [/Government agencies never/, "government never texts refund links"],
+  [/shortened link/, "short link hides where it goes"],
+  [/aimed at scam checkers/, "tries to give the checker orders"],
+  [/won or been selected/, "a prize you never entered"],
+  [/copy real brands/, "copies a real brand"],
+  [/Never pay or log in/, "wants you to pay through a link"],
+  [/When in doubt/, "can't be checked from the text"],
+];
+
+export function shortReason(reason: string): string {
+  for (const [re, out] of SHORT) {
+    const m = reason.match(re);
+    if (m) return typeof out === "string" ? out : out(m);
+  }
+  // An AI-written reason: trim it and drop anything that looks like a link.
+  const plain = stripLinks(reason).replace(/\.$/, "");
+  const cut = plain.length > 60 ? plain.slice(0, 57).trimEnd() + "..." : plain;
+  return cut.charAt(0).toLowerCase() + cut.slice(1);
+}
+
+const whyLine = (reasons: string[]) => `Why: ${reasons.slice(0, 3).map((r, i) => `${i + 1}) ${shortReason(r)}`).join(" ")}.`;
+
+// The first reply: verdict, whose trick it is, why. No links, no steps yet.
+export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain): { reply: string; next_step: string; actions: string[] } {
   if (verdict === "NAUGHTY") {
     const next_step = `Don't tap the link or pay. ${checkLine(brand, noLinks)}`;
-    const reply = `🔴 NAUGHTY: ${LABELS[scamType]}. ${next_step}\n\n${FOLLOW_UPS}`;
-    return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REPORT", "REAL"] };
+    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}. ${whyLine(reasons)} ${STOP_PROMPT}`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["STOP", "WARN", "REPORT", "REAL"] };
   }
   if (verdict === "NOT_SURE") {
     const next_step = `Don't tap links or send details yet. ${checkLine(brand, noLinks)}`;
-    const why = (reasons[0] ?? "Something looks off").replace(/\.$/, "");
-    const reply = `🟡 NOT SURE: ${noLinks ? stripLinks(why) : why}. ${next_step}\n\n${FOLLOW_UPS}`;
-    return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REPORT", "REAL"] };
+    const reply = `🟡 NOT SURE: if in doubt, don't. ${whyLine(reasons)} ${STOP_PROMPT}`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["STOP", "WARN", "REPORT", "REAL"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
   const reply = `🟢 NICE: no red flags found. That's not a guarantee. ${next_step} Forward anything else weird anytime.`;
@@ -264,18 +303,21 @@ function toFlags(reasons: string[], signals: Signal[], text: string): Flag[] {
   });
 }
 
-// Follow-ups: 1 / YES / WARN, 2 / REPORT, 3 / REAL, and START / HELP.
+// Follow-ups: STOP IT (or YES) for the steps, FAMILY / 1 / WARN, 2 / REPORT,
+// 3 / REAL, and START / HELP. A bare "STOP" is left alone: it is the word people
+// use to opt out, not a request for the checklist.
 export function parseCommand(text: string, ctx: CheckContext = {}): Command | undefined {
   const t = text.trim().toUpperCase();
   const word = t.replace(/[^A-Z0-9]/g, "");
   const flagged = ctx.last && ctx.last.verdict !== "NICE";
-  if (word === "WARN") return "WARN";
+  if (word === "STOPIT") return flagged ? "STOP" : "HELP";
+  if (word === "WARN" || word === "FAMILY") return "WARN";
   if (word === "REPORT") return "REPORT";
   if (word === "REAL") return "REAL";
   if (word === "START" || word === "HELP") return "HELP";
   // Numbers and YES only mean something right after a check.
   if (/^[123]$/.test(word)) return flagged ? (["WARN", "REPORT", "REAL"] as const)[Number(word) - 1] : "HELP";
-  if (flagged && /^(YES|Y|YEP|YEAH|OK|OKAY|PLEASE|YESPLEASE)$/.test(word)) return "WARN";
+  if (flagged && /^(YES|Y|YEP|YEAH|OK|OKAY|PLEASE|YESPLEASE)$/.test(word)) return "STOP";
   return undefined;
 }
 
@@ -287,8 +329,11 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   const brand = last?.brand;
   const label = last && last.scam_type !== "none" ? LABELS[last.scam_type] : "scam texts";
   let reply: string;
-  if (cmd === "WARN") {
-    reply = `Copy and forward this:\n"Heads up: I just got a ${label === "scam texts" ? "scam text" : label}${brand ? ` pretending to be ${BRANDS[brand].name}` : ""}. If you get one, don't tap the link or pay. Check in the official app instead. 🎄"`;
+  if (cmd === "STOP") {
+    const real = brand ? `Check with the real ${BRANDS[brand].name.replace(/^the /, "")}: ${BRANDS[brand].official}.` : "Call the real company on a number you find yourself, never one from the message.";
+    reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) ${real}\n5) Already paid or shared details? Call your bank now. IDCARE: ${IDCARE_PHONE}.\n\n${FAMILY_PROMPT}`;
+  } else if (cmd === "WARN") {
+    reply = `Copy and forward this:\n"${familyWarning({ scam_type: last?.scam_type ?? "none" })}"`;
   } else if (cmd === "REAL") {
     reply = brand
       ? `To check with ${BRANDS[brand].name}, use ${ctx.noLinks ? BRANDS[brand].app : BRANDS[brand].official}. Type it in yourself; don't use links or numbers from the message.`
@@ -298,7 +343,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     reply = `Report it at scamwatch.gov.au (Report a scam). Copy this in:\n"I received ${what}. I did not click the link or pay."\n\nThen forward the text to 7226 and delete it. Lost money or shared details? Call your bank now and report at cyber.gov.au.`;
   } else {
     reply = ctx.last
-      ? "Forward or paste any weird text and I'll check it twice. After a check, reply 1 to warn family, 2 to report it, 3 for the real number."
+      ? "Forward or paste any weird text and I'll check it twice. After a check, reply STOP IT for the steps or FAMILY for a warning to forward."
       : `Hi! I'm Check Twice 🎅 Forward or paste any weird text and I'll check it twice, in seconds. I never open links.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"`;
   }
   return {
@@ -308,7 +353,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     flags: [],
     next_step: reply,
     reply,
-    actions: cmd === "HELP" ? [] : ["WARN", "REAL", "REPORT"].filter((a) => a !== cmd),
+    actions: cmd === "HELP" ? [] : ["STOP", "WARN", "REAL", "REPORT"].filter((a) => a !== cmd),
     brand,
     command: cmd,
     source: "rules",
@@ -328,7 +373,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const reasons = padReasons(sorted, verdict);
   const flags = toFlags(reasons, signals, text);
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain);
   return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules" }, ctx);
 }
 
@@ -351,7 +396,7 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   // The AI's own reasons carry no quote; any rule reason that survives keeps its highlight.
   const flags = reasons.map((reason, i) => ({ ...(rules.flags.find((f) => f.reason === reason) ?? { reason }), n: (i + 1) as Flag["n"] }));
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain);
   return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm" }, ctx);
 }
 
