@@ -11,7 +11,7 @@ const BUBBLES = [
 
 export function ChatPreview() {
   return (
-    <figure aria-label="Example conversation with Check Twice" className="mx-auto flex w-full max-w-sm flex-col gap-2 text-[15px] leading-snug">
+    <figure aria-label="Example conversation with Check Twice" className="mx-auto flex w-full max-w-sm flex-col gap-2 text-left text-[15px] leading-snug">
       {BUBBLES.map((b, i) =>
         b.from === "me" ? (
           <p key={i} className="ml-10 self-end rounded-2xl rounded-br-md bg-[#0a84ff] px-3.5 py-2 text-white">

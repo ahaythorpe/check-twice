@@ -13,7 +13,7 @@ export function StartButton() {
   }
   return (
     <span aria-disabled="true" className="btn w-full max-w-sm cursor-not-allowed bg-line text-lg text-muted">
-      Text START (number coming soon)
+      Text START (coming soon)
     </span>
   );
 }

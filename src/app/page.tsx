@@ -7,7 +7,7 @@ export default function Home() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-6 px-5 py-8 text-center sm:py-14">
       <header className="flex flex-col items-center gap-2">
         <p className="text-sm font-semibold tracking-wide text-muted uppercase">Check Twice</p>
-        <h1 className="display text-4xl leading-tight font-extrabold sm:text-6xl">Don&apos;t click it. Text it.</h1>
+        <h1 className="display text-[2.15rem] leading-tight font-extrabold text-balance sm:text-6xl">Don&apos;t click it. Text it.</h1>
         <p className="max-w-md text-base text-muted sm:text-lg">
           Forward any weird text to Check Twice. Get a plain-English verdict in seconds. No app, no login.
         </p>
