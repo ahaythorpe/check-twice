@@ -3,7 +3,7 @@ import { hashSender, isStableId } from "../src/lib/hash";
 import { FOGGED, handleInbound } from "../src/lib/handle";
 import { resetStore } from "../src/lib/store";
 import { AI_TIMEOUT_MS, llmCheck } from "../src/lib/llm";
-import { SEND_TIMEOUT_MS, sendText, signWebhook } from "../src/lib/linq";
+import { SEND_TIMEOUT_MS, parseInbound, sendText, signWebhook } from "../src/lib/linq";
 import { processWebhook } from "../src/lib/webhook";
 
 // docs/RELIABILITY.md: a broken or missing setting must never leave a texter without a reply.
@@ -146,5 +146,46 @@ describe("rule 2: the webhook refuses quietly, never with a 5xx", () => {
     vi.spyOn(console, "log").mockImplementation(() => undefined);
     const res = await processWebhook(raw, headers(), vi.fn());
     expect(res).toEqual({ status: 401, body: { error: "unauthorized" } });
+  });
+});
+
+describe("replies go back the way the person texted", () => {
+  beforeEach(() => resetStore());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    delete process.env.LINQ_API_KEY;
+  });
+  const payload = (service?: string) => ({
+    event_type: "message.received",
+    event_id: "evt_svc",
+    data: { chat: { id: "chat_s", is_group: false }, direction: "inbound", sender_handle: { handle: PHONE, is_me: false }, parts: [{ type: "text", value: "START" }], ...(service ? { service } : {}) },
+  });
+
+  it("reads the service from the webhook", () => {
+    expect(parseInbound(payload("iMessage"))?.service).toBe("iMessage");
+    expect(parseInbound(payload("SMS"))?.service).toBe("SMS");
+    expect(parseInbound(payload())?.service).toBeUndefined();
+    expect(parseInbound(payload("carrier pigeon"))?.service).toBeUndefined();
+  });
+
+  it("an iMessage gets an iMessage back", async () => {
+    const seen: (string | undefined)[] = [];
+    await handleInbound(parseInbound(payload("iMessage"))!, async (_c, _t, _k, service) => {
+      seen.push(service);
+      return { ok: true, status: 202 };
+    });
+    expect(seen).toEqual(["iMessage"]);
+  });
+
+  it("asks Linq for iMessage in the request, and leaves SMS chats to Linq", async () => {
+    process.env.LINQ_API_KEY = "test-key";
+    const bodies: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_u: unknown, init?: RequestInit) => (bodies.push(String(init?.body)), new Response("{}", { status: 202 }))));
+    await sendText("chat_s", "hi", "k1", "iMessage");
+    await sendText("chat_s", "hi", "k2", "SMS");
+    await sendText("chat_s", "hi", "k3");
+    expect(JSON.parse(bodies[0]).message.preferred_service).toBe("iMessage");
+    expect(JSON.parse(bodies[1]).message.preferred_service).toBeUndefined();
+    expect(JSON.parse(bodies[2]).message.preferred_service).toBeUndefined();
   });
 });
