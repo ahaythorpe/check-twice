@@ -163,3 +163,38 @@ describe("webhook end to end (no real sending)", () => {
     expect(tasks).toHaveLength(0);
   });
 });
+
+import { hasLink } from "../src/lib/brain";
+
+describe("Linq rule: no links in the first message", () => {
+  beforeEach(() => resetStore());
+  const SAMPLES = [
+    "AusPost: your parcel is on hold due to an unpaid $1.99 redelivery fee. Pay within 24h: auspost-redeliver.help/pay",
+    "Hi Mum, I dropped my phone, this is my new number. Can you help me pay a bill today?",
+    "Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info",
+    "Congrats! You've been selected for a remote job paying $450/day. Reply YES on WhatsApp",
+    "Your Netflix payment failed. Update your card here: netf1ix-billing.com",
+    "ATO: you have a tax refund pending, verify at ato-refunds.net",
+    "Check this out bit.ly/abc",
+    "START",
+    "HELP",
+    "REPORT",
+    "REAL",
+  ];
+
+  it.each(SAMPLES)("first reply has no link or domain: %s", async (text) => {
+    const sent: string[] = [];
+    await handleInbound(parseInbound(event(text))!, async (_c, t) => (sent.push(t), { ok: true, status: 200 }));
+    expect(hasLink(sent[0])).toBe(false);
+  });
+
+  it("later replies may include the official website", async () => {
+    const sent: string[] = [];
+    const send = async (_c: string, t: string) => (sent.push(t), { ok: true, status: 200 });
+    await handleInbound(parseInbound(event(SAMPLES[0], "a1"))!, send);
+    await handleInbound(parseInbound(event("REAL", "a2"))!, send);
+    expect(sent[0]).toContain("AusPost app");
+    expect(hasLink(sent[0])).toBe(false);
+    expect(sent[1]).toContain("auspost.com.au");
+  });
+});

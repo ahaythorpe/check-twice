@@ -18,9 +18,11 @@ interface Mem {
   seen: Map<string, number>;
   chats: Map<string, NonNullable<CheckContext["last"]>>;
   turns: Turn[];
+  known: Set<string>;
 }
 const g = globalThis as unknown as { __ct?: Mem };
-const mem: Mem = (g.__ct ??= { seen: new Map(), chats: new Map(), turns: [] });
+const mem: Mem = (g.__ct ??= { seen: new Map(), chats: new Map(), turns: [], known: new Set() });
+mem.known ??= new Set(); // survives a hot reload of an older shape
 
 // Returns true the first time an id is seen, false for duplicates.
 export async function markSeen(id: string): Promise<boolean> {
@@ -28,6 +30,13 @@ export async function markSeen(id: string): Promise<boolean> {
   for (const [k, t] of mem.seen) if (now - t > DEDUPE_TTL_MS) mem.seen.delete(k);
   if (mem.seen.has(id)) return false;
   mem.seen.set(id, now);
+  return true;
+}
+
+// True the first time we hear from a sender (their first reply must have no links).
+export async function isFirstContact(sender: string): Promise<boolean> {
+  if (mem.known.has(sender)) return false;
+  mem.known.add(sender);
   return true;
 }
 
@@ -52,4 +61,5 @@ export function resetStore() {
   mem.seen.clear();
   mem.chats.clear();
   mem.turns.length = 0;
+  mem.known.clear();
 }

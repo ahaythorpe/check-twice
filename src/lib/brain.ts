@@ -32,29 +32,30 @@ export interface CheckResult {
 }
 
 export interface CheckContext {
+  noLinks?: boolean; // first reply in a chat: Linq allows no links or domains
   mode?: Mode;
   last?: Pick<CheckResult, "verdict" | "scam_type" | "brand">; // previous check in this chat
 }
 
 // Common Australian brands and where to check them yourself.
-export const BRANDS: Record<string, { name: string; domains: string[]; official: string }> = {
-  auspost: { name: "Australia Post", domains: ["auspost.com.au"], official: "the AusPost app or auspost.com.au" },
-  linkt: { name: "Linkt", domains: ["linkt.com.au"], official: "the Linkt app or linkt.com.au" },
-  netflix: { name: "Netflix", domains: ["netflix.com"], official: "the Netflix app or netflix.com" },
-  mygov: { name: "myGov", domains: ["my.gov.au", "gov.au"], official: "the myGov app or my.gov.au (type it in yourself)" },
-  ato: { name: "the ATO", domains: ["ato.gov.au", "gov.au"], official: "ato.gov.au or call the ATO on 13 28 61" },
-  medicare: { name: "Medicare", domains: ["servicesaustralia.gov.au", "gov.au"], official: "the Express Plus Medicare app or my.gov.au" },
-  centrelink: { name: "Centrelink", domains: ["servicesaustralia.gov.au", "gov.au"], official: "the Express Plus Centrelink app or my.gov.au" },
-  commbank: { name: "CommBank", domains: ["commbank.com.au"], official: "the CommBank app or 13 22 21" },
-  westpac: { name: "Westpac", domains: ["westpac.com.au"], official: "the Westpac app or 132 032" },
-  anz: { name: "ANZ", domains: ["anz.com.au", "anz.com"], official: "the ANZ app or 13 13 14" },
-  nab: { name: "NAB", domains: ["nab.com.au"], official: "the NAB app or 13 22 65" },
-  telstra: { name: "Telstra", domains: ["telstra.com.au", "telstra.com"], official: "the My Telstra app or telstra.com.au" },
-  optus: { name: "Optus", domains: ["optus.com.au"], official: "the My Optus app or optus.com.au" },
-  paypal: { name: "PayPal", domains: ["paypal.com"], official: "the PayPal app or paypal.com" },
-  amazon: { name: "Amazon", domains: ["amazon.com.au", "amazon.com"], official: "the Amazon app or amazon.com.au" },
-  apple: { name: "Apple", domains: ["apple.com", "icloud.com"], official: "Settings on your iPhone or apple.com" },
-  dhl: { name: "DHL", domains: ["dhl.com", "dhl.com.au"], official: "dhl.com.au" },
+export const BRANDS: Record<string, { name: string; domains: string[]; official: string; app: string }> = {
+  auspost: { name: "Australia Post", domains: ["auspost.com.au"], official: "the AusPost app or auspost.com.au", app: "the AusPost app" },
+  linkt: { name: "Linkt", domains: ["linkt.com.au"], official: "the Linkt app or linkt.com.au", app: "the Linkt app" },
+  netflix: { name: "Netflix", domains: ["netflix.com"], official: "the Netflix app or netflix.com", app: "the Netflix app" },
+  mygov: { name: "myGov", domains: ["my.gov.au", "gov.au"], official: "the myGov app or my.gov.au (type it in yourself)", app: "the myGov app" },
+  ato: { name: "the ATO", domains: ["ato.gov.au", "gov.au"], official: "ato.gov.au or call 13 28 61", app: "the ATO app or call 13 28 61" },
+  medicare: { name: "Medicare", domains: ["servicesaustralia.gov.au", "gov.au"], official: "the Express Plus Medicare app or my.gov.au", app: "the Express Plus Medicare app" },
+  centrelink: { name: "Centrelink", domains: ["servicesaustralia.gov.au", "gov.au"], official: "the Express Plus Centrelink app or my.gov.au", app: "the Express Plus Centrelink app" },
+  commbank: { name: "CommBank", domains: ["commbank.com.au"], official: "the CommBank app or call 13 22 21", app: "the CommBank app or call 13 22 21" },
+  westpac: { name: "Westpac", domains: ["westpac.com.au"], official: "the Westpac app or call 132 032", app: "the Westpac app or call 132 032" },
+  anz: { name: "ANZ", domains: ["anz.com.au", "anz.com"], official: "the ANZ app or call 13 13 14", app: "the ANZ app or call 13 13 14" },
+  nab: { name: "NAB", domains: ["nab.com.au"], official: "the NAB app or call 13 22 65", app: "the NAB app or call 13 22 65" },
+  telstra: { name: "Telstra", domains: ["telstra.com.au", "telstra.com"], official: "the My Telstra app or telstra.com.au", app: "the My Telstra app" },
+  optus: { name: "Optus", domains: ["optus.com.au"], official: "the My Optus app or optus.com.au", app: "the My Optus app" },
+  paypal: { name: "PayPal", domains: ["paypal.com"], official: "the PayPal app or paypal.com", app: "the PayPal app" },
+  amazon: { name: "Amazon", domains: ["amazon.com.au", "amazon.com"], official: "the Amazon app or amazon.com.au", app: "the Amazon app" },
+  apple: { name: "Apple", domains: ["apple.com", "icloud.com"], official: "Settings on your iPhone or apple.com", app: "Settings on your iPhone" },
+  dhl: { name: "DHL", domains: ["dhl.com", "dhl.com.au"], official: "dhl.com.au", app: "the DHL app" },
 };
 
 const LABELS: Record<ScamType, string> = {
@@ -184,22 +185,22 @@ export function verdictFromScore(score: number): Verdict {
   return "NICE";
 }
 
-function checkLine(brand?: string): string {
-  return brand ? `Open ${BRANDS[brand].official} yourself to check.` : "Contact the company or person another way, not using anything in the message.";
+function checkLine(brand?: string, noLinks = false): string {
+  return brand ? `Open ${noLinks ? BRANDS[brand].app : BRANDS[brand].official} yourself to check.` : "Contact the company or person another way, not using anything in the message.";
 }
 
 const NO_SAFE = (s: string) => s.replace(/\bsafe(ly)?\b/gi, "fine");
 
-export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string): { reply: string; next_step: string; actions: string[] } {
+export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false): { reply: string; next_step: string; actions: string[] } {
   if (verdict === "NAUGHTY") {
-    const next_step = `Don't tap the link or pay. ${checkLine(brand)}`;
+    const next_step = `Don't tap the link or pay. ${checkLine(brand, noLinks)}`;
     const reply = `🔴 NAUGHTY: ${LABELS[scamType]}. ${next_step} Reply WARN and I'll write a heads-up you can forward to family, or REAL for the official contact.`;
     return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REAL", "REPORT"] };
   }
   if (verdict === "NOT_SURE") {
-    const next_step = `Don't tap links or send details yet. ${checkLine(brand)}`;
+    const next_step = `Don't tap links or send details yet. ${checkLine(brand, noLinks)}`;
     const why = (reasons[0] ?? "Something looks off").replace(/\.$/, "");
-    const reply = `🟡 NOT SURE: ${why}. ${next_step} Reply REAL for the official contact or REPORT to report it.`;
+    const reply = `🟡 NOT SURE: ${noLinks ? stripLinks(why) : why}. ${next_step} Reply REAL for the official contact or REPORT to report it.`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REAL", "REPORT"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
@@ -232,7 +233,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     reply = `Copy and forward this:\n"Heads up: I just got a ${label === "scam texts" ? "scam text" : label}${brand ? ` pretending to be ${BRANDS[brand].name}` : ""}. If you get one, don't tap the link or pay. Check in the official app instead. 🎄"`;
   } else if (cmd === "REAL") {
     reply = brand
-      ? `To check with ${BRANDS[brand].name}, use ${BRANDS[brand].official}. Type it in yourself; don't use links or numbers from the message.`
+      ? `To check with ${BRANDS[brand].name}, use ${ctx.noLinks ? BRANDS[brand].app : BRANDS[brand].official}. Type it in yourself; don't use links or numbers from the message.`
       : "Search for the company yourself and use their official app or website. Don't use any number or link in the message.";
   } else if (cmd === "REPORT") {
     reply = "Report it at scamwatch.gov.au, and forward the scam text to 7226 (free, in Australia). Then delete it. If you paid or shared details, call your bank now.";
@@ -255,7 +256,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
 // Rule layer only: synchronous, no keys, no network.
 export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckResult {
   const cmd = commandReply(text, ctx);
-  if (cmd) return cmd;
+  if (cmd) return withLinkRule(cmd, ctx);
 
   const { signals, brand } = collectSignals(text);
   const score = signals.reduce((s, x) => s + x.weight, 0);
@@ -263,8 +264,8 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
   const sorted = [...signals].sort((a, b) => b.weight - a.weight).map((s) => s.reason);
   const reasons = padReasons(sorted, verdict);
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand);
-  return { verdict, scam_type, reasons, next_step, reply, actions, brand, source: "rules" };
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks);
+  return withLinkRule({ verdict, scam_type, reasons, next_step, reply, actions, brand, source: "rules" }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
@@ -283,6 +284,25 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const scam_type = verdict === "NICE" ? "none" : llmWins || rules.scam_type === "suspicious_link" ? (llm.scam_type === "none" ? rules.scam_type : llm.scam_type) : rules.scam_type;
   const merged = verdict === rules.verdict ? [...rules.reasons.filter((r) => !llm.reasons.includes(r))] : [];
   const reasons = padReasons([...llm.reasons.map(NO_SAFE), ...merged], verdict);
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand);
-  return { verdict, scam_type, reasons, next_step, reply, actions, brand: rules.brand, source: "rules+llm" };
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks);
+  return withLinkRule({ verdict, scam_type, reasons, next_step, reply, actions, brand: rules.brand, source: "rules+llm" }, ctx);
+}
+
+// Linq go-live rule: no links or domains in the first message of a conversation.
+// Rewrites known sites into plain words and any other domain into "the link".
+export function stripLinks(text: string): string {
+  return text
+    .replace(/\bscamwatch\.gov\.au\b/gi, "the Scamwatch website (search \"Scamwatch report\")")
+    .replace(URL_RE, "the link")
+    .replace(/\(the link\)/g, "")
+    .replace(/  +/g, " ");
+}
+
+export function hasLink(text: string): boolean {
+  return new RegExp(URL_RE.source, "i").test(text);
+}
+
+function withLinkRule(r: CheckResult, ctx: CheckContext): CheckResult {
+  if (!ctx.noLinks) return r;
+  return { ...r, reply: stripLinks(r.reply), next_step: stripLinks(r.next_step) };
 }

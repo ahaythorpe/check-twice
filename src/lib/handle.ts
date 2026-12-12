@@ -2,7 +2,7 @@
 import { checkMessage } from "./brain";
 import { hashSender } from "./hash";
 import { redactForPublic } from "./redact";
-import { addTurn, getLast, setLast } from "./store";
+import { addTurn, getLast, isFirstContact, setLast } from "./store";
 import { sendText, type Inbound } from "./linq";
 
 export type Sender = (chatId: string, text: string, idempotencyKey: string) => Promise<{ ok: boolean; status: number }>;
@@ -11,7 +11,8 @@ export async function handleInbound(msg: Inbound, send: Sender = sendText) {
   const started = Date.now();
   const who = hashSender(msg.sender); // raw number goes no further than this line
   const last = await getLast(who);
-  const result = await checkMessage(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last });
+  const noLinks = await isFirstContact(who); // Linq: no links or domains in a first message
+  const result = await checkMessage(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks });
 
   await addTurn({ at: new Date(started).toISOString(), direction: "in", text: redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
   if (!result.command) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand });
