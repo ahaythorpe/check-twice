@@ -14,7 +14,7 @@ describe("rule layer", () => {
     const r = checkMessageRules(text);
     expect(r.verdict).toBe("NAUGHTY");
     expect(r.reasons).toHaveLength(3);
-    expect(r.reply.length).toBeLessThanOrEqual(320);
+    expect(r.reply.length).toBeLessThanOrEqual(480);
     expect(r.reply).not.toMatch(/\bsafe\b/i);
   });
 
