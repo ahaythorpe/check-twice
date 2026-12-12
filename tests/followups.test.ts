@@ -55,7 +55,7 @@ describe("follow-ups", () => {
 
   it("START welcomes with a link-free sample, and the sample itself is NAUGHTY", () => {
     const r = checkMessageRules("START");
-    expect(r.reply.startsWith("🧝 Elf on duty. Forward me any weird text and I'll check it twice. No links, no judgement, just a wax seal.")).toBe(true);
+    expect(r.reply.startsWith("🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.")).toBe(true);
     expect(r.reply).toContain(WELCOME_SAMPLE);
     expect(hasLink(r.reply)).toBe(false);
     expect(checkMessageRules(WELCOME_SAMPLE).verdict).toBe("NAUGHTY");
