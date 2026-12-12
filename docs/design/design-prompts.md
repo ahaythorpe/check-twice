@@ -1,6 +1,6 @@
 # Check Twice: Santa's Scam Desk design prompts (v2)
 
-Everything for the design in one file: the look, one Claude Design prompt for the companion page, and every ChatGPT image prompt (1 to 41). Make the logo seal (prompt 1) first, then upload it with every later prompt and start with "Use the attached seal exactly." For anything you will turn into 3D (Meshy or Tripo), ask for a transparent PNG, subject centred, 2048x2048.
+Everything for the design in one file: the look, one Claude Design prompt for the companion page, and every ChatGPT image prompt (1 to 54). The Scam Squad (prompts 42 to 51) replaces Krampus as the main villains; Krampus prompts stay for the Nordic theme only. Make the logo seal (prompt 1) first, then upload it with every later prompt and start with "Use the attached seal exactly." For anything you will turn into 3D (Meshy or Tripo), ask for a transparent PNG, subject centred, 2048x2048.
 
 Suggested order: 1, 2, 11, 12, 16, 17, 18, then the rest.
 
@@ -29,22 +29,20 @@ One idea runs through every screen: Santa's list, checked twice, sealed with a v
 Paste into a new Claude Design project. Upload the logo seal (prompt 1) and verdict seals (prompt 2) first if you have them.
 
 ```text
-Design the mobile-first companion page for "Check Twice", a scam second opinion you text in iMessage. Tagline: "Don't click it. Text it." Audience: parents and older adults in Australia. Feel: warm, calm, trustworthy, a little festive. Never techy or scary.
+Design the mobile-first companion page for "Check Twice: Santa's Scam Desk", a scam checker. Core flow, and the page leads with it: paste or upload a suspicious text, email, link or screenshot -> the Detective Elf scans it -> explains WHY (red-flag words highlighted in the original message, numbered, with 3 matching "Why" rows) -> a wax seal stamps REJECT: NAUGHTY (red #C8102E), APPROVE: NICE "No red flags found, still check the official app" (green #1E8E5A) or NOT SURE (amber #E0A100) -> a "Stop it" checklist: don't tap or reply, block the sender, report to Scamwatch and ReportCyber, call the real company's official number, already paid? call your bank, warn my family. Never use the word "safe". Audience: parents and older adults in Australia. Funny but kind: the villain is a cartoon Bin Chicken ("Classic Bin Chicken trick") from the Scam Squad; the helpers are the Elf Crew.
 
-Theme "Wax Seal": page #FAF7F2, header and primary buttons evergreen #0F3D2E, cards white with 16px corners and soft shadows, ink #1B1B1B. Verdict colours: NAUGHTY red #C8102E, NICE green #1E8E5A, NOT SURE amber #E0A100, always with an icon and a word. Headlines Fraunces, body Inter 16px+. A thin red ribbon line under the header and a small holly sprig are the only holiday touches. WCAG AA.
+Theme: Aussie Summer Christmas by default (sand #F4E3C1, ocean #0E7C86, sunset #F26B3A, seal red #C8102E, evergreen #0F3D2E), Fraunces headlines, Inter body 16px+, 20px rounded paper cards, WCAG AA, a theme switcher in the header.
 
-Sections, top to bottom, at 375px:
-1. Header: red wax seal icon + wordmark "Check Twice".
-2. Above the fold: headline "Got a weird text? Check it twice.", a 3-bubble iMessage preview (user forwards a fake AusPost fee text; Check Twice replies with a red NAUGHTY seal and "Delete it. Check the AusPost app."), then a full-width evergreen button "Text START to check a message" with a message icon, and under it two small promises with icons: "Never opens your links" and "Answers in seconds". No login, no phone number field.
-3. Hero seal: a large slowly turning 3D red wax seal beside the headline on desktop, below it on mobile (use a placeholder image).
-4. "Try it here" card: textarea "Paste the message or link", button "Check twice", link "Try a sample scam".
-5. Verdict card state: big seal stamped in at the top (NAUGHTY), "Likely scam: fake parcel fee", 3 short reason rows with icons, a "What to do now" box, and three follow-up chips: "Warn my family", "Report it", "Find the real number".
-6. "Live right now": the last 5 turns as small chat rows, phone numbers hidden, each with a coloured mini seal and time ago, new rows sliding in.
-7. Counters: "128 checks this week" and "41 scams caught".
-8. Links row: What we learned, This week's naughty list, Trust and security.
-9. Footer: "Check Twice gives guidance, not guarantees. Always verify through the official app or phone number."
+Screens at 375px and desktop:
+1. Header: seal + "Check Twice", theme switcher, scoreboard "Elf Crew 41 : 0 Scam Squad".
+2. Hero scan box above the fold: "Got a weird message? Let the Elf check it twice." Big drop zone "Paste a text, email or link, or drop a screenshot", Paste and Upload buttons, sample chips (Parcel fee, Hi Mum, Toll fine, Dream job, Netflix), primary button "Check it twice". Under it a wax-seal button "Prefer iMessage? Text START to the Elf".
+3. Scanning state: Elf with a magnifying glass sweeping over the pasted message, "Elf inspecting...".
+4. Result state: seal stamps in; one-line verdict; the original message with red-flag words highlighted and numbered; 3 Why rows; villain sticker "Classic Bin Chicken trick" with a speech bubble "I only wanted a chip"; "Stop it" checklist with buttons (How to block, Report it, Real number, Warn my family); thumbs up/down "Did the Elf get it right?".
+5. Live Naughty List (last 5 stamped scams, no personal details) and "$1,284 kept out of the Bin Chicken's beak this week".
+6. Who does what: Elf Crew and Scam Squad cards.
+7. Footer: "Check Twice gives guidance, not guarantees."
 
-Animate: the seal drops, squashes and leaves an ink ring when a verdict appears (fade only for reduced motion); counters count up; live rows slide in. Show both the empty state and the verdict state.
+Animate: seal drops, squashes and leaves an ink ring; red-flag highlights draw in one by one; checklist items tick in. Reduced motion: fades only. Show empty, scanning and REJECT result states.
 ```
 
 
@@ -316,4 +314,89 @@ Two images on a transparent background: 1) a single closed advent-calendar door,
 
 ```text
 Use the attached Krampus mascot exactly. Krampus small, bottom-left, looking guilty, with an empty white comic speech bubble above him (text added in code). Plus 3 extra bubble shapes alone: round, spiky (shouting), cloud (thinking). Transparent background, flat vector, 3072x1024.
+```
+
+## Update 4 prompts: the Scam Squad and the Elf Crew
+
+All villains: cute cartoon Aussie animals, cheeky not scary, flat vector with a thin white sticker outline, same style and line weight as the attached Elf detective. Each wears one small Christmas item. Transparent PNG.
+
+**42. Bin Chicken character sheet (lead villain)** (Memorable 20)
+
+```text
+A cartoon Australian white ibis ("bin chicken") as a cheeky scam villain: long curved black beak, scruffy white feathers, a tiny Santa hat, holding a phone showing a fake parcel text, a hot chip sticking out of its beak. Character sheet on a transparent background: front, side and back views standing, plus a face close-up. Cute, greasy-proud, never scary. Flat vector with a thin white sticker outline. 4096x1536. No text. For conversion to a 3D model.
+```
+
+**43. Bin Chicken reactions (6)** (Memorable 20)
+
+```text
+Use the attached Bin Chicken exactly. Six reaction stickers in a 3 by 2 grid on a transparent background: caught with a red NAUGHTY wax seal stuck on its beak, sulking in a bin, running off with a single chip, smugly typing on a phone, shocked feathers puffed up, pretending to be a parcel courier with a tiny cap. 3072x2048, thin white sticker outline, no text except NAUGHTY on the seal.
+```
+
+**44. Dodgy Galah character sheet** (Memorable 20)
+
+```text
+A cartoon Australian galah (pink and grey cockatoo) as a loud con-artist villain: pink chest, grey wings, pale crest, a tinsel scarf, holding a phone with a heart-shaped "Hi Mum" bubble, cheeky wink. Character sheet on a transparent background: front, side, back, face close-up. Funny, not scary. Flat vector with a thin white sticker outline. 4096x1536. No text. For 3D.
+```
+
+**45. Galah reactions (6)** (Memorable 20)
+
+```text
+Use the attached Dodgy Galah exactly. Six reaction stickers, 3 by 2 grid, transparent background: shouting "G'day!" with crest up (no text, just the pose), fluttering eyelashes holding a rose, caught with a NAUGHTY seal on its crest, embarrassed blushing, upside down on a branch, typing two phones at once. 3072x2048, thin white sticker outline, no text except NAUGHTY on the seal.
+```
+
+**46. Drop Bear character sheet** (Memorable 20)
+
+```text
+A cartoon "drop bear" (a mischievous koala-like creature from Aussie folklore) as a scam villain: round grey fluffy body, big nose, tiny fang that's more silly than scary, a reindeer-antler headband, hanging from a gum branch and holding a laptop showing a crypto chart going up. Character sheet on a transparent background: front, side, back, face close-up. Cute, never scary. Flat vector with a thin white sticker outline. 4096x1536. No text. For 3D.
+```
+
+**47. Drop Bear reactions (6)** (Memorable 20)
+
+```text
+Use the attached Drop Bear exactly. Six reaction stickers, 3 by 2 grid, transparent background: dropping down from a branch onto a phone, offering a fake job contract, caught with a NAUGHTY seal on its forehead, asleep on a pile of fake coins, falling off the branch, shrugging with an empty wallet. 3072x2048, thin white sticker outline, no text except NAUGHTY on the seal.
+```
+
+**48. Cane Toad character sheet** (Memorable 20)
+
+```text
+A cartoon cane toad as a pompous "official" scam villain: warty brown-green body, puffed up chest, a tiny fake government badge and a bureaucrat's clipboard, a sprig of holly on its head. Character sheet on a transparent background: front, side, back, face close-up. Funny, not gross or scary. Flat vector with a thin white sticker outline. 4096x1536. No text. For 3D.
+```
+
+**49. Scam Squad line-up** (Memorable 20, Real users 20)
+
+```text
+Use the attached characters exactly: Bin Chicken (centre, lead), Dodgy Galah, Drop Bear and Cane Toad standing in a police-style line-up against a height chart, each holding a small placard left blank for text added in code, all looking guilty and cute. Christmas lights strung across the top. Transparent background, flat vector, 4096x1536.
+```
+
+**50. Elf Crew line-up (5 helpers)** (Memorable 20, Works 20)
+
+```text
+Use the attached Elf detective exactly as the lead. Add four matching Elves in the same style, evergreen #0F3D2E jumpers with red wax seal badges: Messenger Elf with a megaphone and envelope, Report Elf with a clipboard and pen, Phone Book Elf with a giant old phone book, Coach Elf with a whistle and a small chalkboard. Five separate figures in a row on a transparent background, 5120x1024, no text.
+```
+
+**51. Scoreboard: Elf Crew vs Scam Squad** (Real users 20, Memorable 20)
+
+```text
+A festive wooden scoreboard on a transparent background: left side "ELF CREW" with the Detective Elf's face, right side "SCAM SQUAD" with the Bin Chicken's face, a central slot left blank for a live score added in code, gold #F2C14E lettering, holly on the corners, string lights along the top. Flat vector, 1600x600. Spell the team names exactly.
+```
+
+
+## Update 5 prompts: the core scan flow
+
+**52. Result card mockup (REJECT)** (Works 20, Memorable 20)
+
+```text
+iPhone 15 mockup, clean product UI screenshot, Aussie Summer Christmas theme (sand #F4E3C1 page, evergreen #0F3D2E buttons, white paper cards, Fraunces headlines, Inter body). A result card: big red #C8102E wax seal stamped "REJECT: NAUGHTY" at the top; line "This is a scam. Don't click, don't pay."; the original message "AusPost: your parcel is on hold. Pay the $1.99 redelivery fee within 24h: auspost-redeliver.help/pay" with "$1.99 redelivery fee", "24h" and "auspost-redeliver.help" highlighted in red with small numbers 1, 2, 3; three Why rows matching the numbers; a small Bin Chicken sticker saying "Classic Bin Chicken trick"; a "Stop it" checklist with 5 items and buttons "How to block", "Report it", "Real number", "Warn my family". Spell all text exactly.
+```
+
+**53. Scan drop zone and scanning state** (Works 20)
+
+```text
+Two iPhone screens side by side, same theme as above. Left: a big dashed drop zone card "Paste a text, email or link, or drop a screenshot" with Paste and Upload buttons, five sample chips (Parcel fee, Hi Mum, Toll fine, Dream job, Netflix) and an evergreen button "Check it twice". Right: the same card scanning, the pasted message shown with a soft gold scan line sweeping over it and a small Elf detective holding a magnifying glass, caption "Elf inspecting...". Spell all text exactly.
+```
+
+**54. APPROVE and NOT SURE result cards** (Works 20)
+
+```text
+Two result cards side by side in the same theme. Left: green #1E8E5A wax seal "APPROVE: NICE", line "No red flags found. Still check in the official app.", a short Why list with green ticks. Right: amber #E0A100 seal "NOT SURE", line "Can't tell. If in doubt, don't.", a "How to check it yourself" list. A small Elf detective on each card, thumbs up on the left, scratching head on the right. Spell all text exactly.
 ```
