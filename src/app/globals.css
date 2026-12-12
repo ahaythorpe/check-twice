@@ -256,6 +256,11 @@ body {
   right: -5px;
 }
 
+/* A Stop it step lights up briefly when its action button is tapped. */
+.stop-flash {
+  background: rgb(242 193 78 / 0.45);
+}
+
 /* Shared pieces */
 @layer components {
   /* Snow paper card: ink text, soft shadow, thin gold inner border, faint grain. */
