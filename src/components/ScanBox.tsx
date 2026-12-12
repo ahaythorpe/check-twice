@@ -50,7 +50,10 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
   }
 
   const check = (message: string) => {
-    if (message.trim()) scan({ text: message });
+    if (message.trim()) return scan({ text: message });
+    // Nothing to check yet: say what to do rather than showing a dead button.
+    setError("Paste a message first, or tap a sample above.");
+    textarea.current?.focus();
   };
 
   async function addScreenshot(file: File | undefined) {
@@ -101,8 +104,8 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
         }}
         className="flex flex-col gap-2.5"
       >
-        <label htmlFor="msg" className="sr-only">
-          Message to check
+        <label htmlFor="msg" className="display text-lg leading-tight font-semibold">
+          Paste the message here
         </label>
         <textarea
           id="msg"
@@ -117,20 +120,24 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
             }
           }}
           maxLength={2000}
-          rows={3}
-          placeholder="Paste a text, email or link, or drop a screenshot"
-          className="w-full resize-none rounded-2xl border-2 border-dashed border-line bg-white p-3 text-[16px] placeholder:text-muted"
+          rows={2}
+          placeholder={canReadImages ? "A text, an email, a link, or drop a screenshot" : "A text, an email or a link"}
+          className="min-h-[4.75rem] w-full resize-none rounded-2xl border-2 border-dashed border-line bg-white p-3 text-[16px] placeholder:text-muted"
         />
         <div className="flex gap-2">
-          <button type="button" onClick={pasteFromClipboard} className="chip flex-1 justify-center border-line bg-white">
-            <span aria-hidden>📋</span> Paste
+          <button type="button" onClick={pasteFromClipboard} className="chip flex-1 justify-center border-ink bg-white">
+            <span aria-hidden>📋</span> Paste what I copied
           </button>
-          <button type="button" onClick={() => (canReadImages ? fileInput.current?.click() : setError(NO_SCREENSHOTS))} className="chip flex-1 justify-center border-line bg-white">
-            <span aria-hidden>🖼</span> Screenshot
-          </button>
+          {/* Only offered when the server can really read pictures: never a dead button. */}
+          {canReadImages && (
+            <button type="button" onClick={() => fileInput.current?.click()} className="chip flex-1 justify-center border-ink bg-white">
+              <span aria-hidden>🖼</span> Upload a screenshot
+            </button>
+          )}
           <input ref={fileInput} type="file" accept="image/*" className="hidden" onChange={(e) => addScreenshot(e.target.files?.[0])} />
         </div>
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible" role="group" aria-label="Or try a sample scam">
+        <p className="-mb-1 text-[13px] font-semibold text-muted">Nothing to paste? Try a sample (10 seconds):</p>
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible" role="group" aria-label="Sample scams">
           {SAMPLE_SCAMS.map((s) => (
             <button
               key={s.label}
@@ -147,7 +154,7 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
             </button>
           ))}
         </div>
-        <button type="submit" disabled={busy || !text.trim()} className="btn btn-primary w-full text-[17px] disabled:opacity-60">
+        <button type="submit" disabled={busy} className="btn btn-check w-full text-[17px] disabled:opacity-70">
           {busy ? "🔎 Elf inspecting..." : "Check it twice"}
         </button>
       </form>
