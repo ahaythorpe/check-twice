@@ -2,6 +2,8 @@
 // or NOT_SURE, and writes an iMessage-length reply that finishes a job.
 // Rule layer always runs with no keys. The optional LLM layer lives in llm.ts.
 
+import { villainFor, type Villain } from "./villains";
+
 export type Verdict = "NAUGHTY" | "NICE" | "NOT_SURE";
 export type Mode = "solo" | "family"; // family group-chat mode: no logic yet
 
@@ -24,12 +26,22 @@ export interface CheckResult {
   verdict: Verdict;
   scam_type: ScamType;
   reasons: [string, string, string];
+  // The same reasons, numbered, each with the exact words from the message that
+  // gave it away (when there are any) so the page can highlight them.
+  flags: Flag[];
+  villain?: Villain; // which Scam Squad member uses this trick
   next_step: string;
   reply: string;
   actions: string[];
   brand?: string; // claimed sender, if we recognised one
   command?: Command; // set when the text was a follow-up keyword
   source: "rules" | "rules+llm";
+}
+
+export interface Flag {
+  n: 1 | 2 | 3;
+  reason: string;
+  quote?: string; // copied from the message, never invented
 }
 
 export interface CheckContext {
@@ -77,6 +89,7 @@ interface Signal {
   weight: number;
   type: ScamType;
   reason: string;
+  quote?: string; // the words in the message that triggered it
 }
 
 const URL_RE = /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?:\/[^\s]*)?/gi;
@@ -117,7 +130,9 @@ function brandInText(lower: string): string | undefined {
 function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   const lower = text.toLowerCase();
   const signals: Signal[] = [];
-  const add = (weight: number, type: ScamType, reason: string) => signals.push({ weight, type, reason });
+  const add = (weight: number, type: ScamType, reason: string, quote?: string) => signals.push({ weight, type, reason, quote: quote?.trim() || undefined });
+  // First match of a pattern, as written in the message.
+  const hit = (re: RegExp) => text.match(re)?.[0];
 
   const hosts = hostsIn(text);
   let brand = brandInText(lower);
@@ -127,59 +142,59 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
     const hostBrand = brandInHost(host);
     if (hostBrand && !isOfficial(host, hostBrand)) {
       brand ??= hostBrand;
-      add(4, "suspicious_link", `The link (${host}) imitates ${BRANDS[hostBrand].name} but isn't their real website.`);
+      add(4, "suspicious_link", `The link (${host}) imitates ${BRANDS[hostBrand].name} but isn't their real website.`, host);
     } else if (brand && !isOfficial(host, brand)) {
-      add(3, "suspicious_link", `It claims to be ${BRANDS[brand].name}, but the link goes to ${host}, not their website.`);
+      add(3, "suspicious_link", `It claims to be ${BRANDS[brand].name}, but the link goes to ${host}, not their website.`, host);
     }
   }
 
-  if (/\b(urgent|immediately|asap|final (notice|warning)|overdue|suspend(ed)?|locked|expires?|within \d+ ?(h|hrs?|hours?|days?)|\d+ ?h\b|avoid (a|an)\b.*\b(fine|penalty|fee)|legal action|arrest)/i.test(text))
-    add(2, "none", "It pushes you to act fast, a classic pressure tactic.");
+  const URGENT = /\b(urgent|immediately|asap|final (notice|warning)|overdue|suspend(ed)?|locked|expires?|within \d+ ?(h|hrs?|hours?|days?)|\d+ ?h\b|avoid (a|an)\b.*\b(fine|penalty|fee)|legal action|arrest)/i;
+  if (URGENT.test(text)) add(2, "none", "It pushes you to act fast, a classic pressure tactic.", hit(URGENT));
 
   if (/\$\s?\d{1,2}(\.\d{2})?\b/.test(text) && /\b(fee|redeliver\w*|delivery|unpaid|customs|toll|postage|shipping)\b/i.test(text))
-    add(3, /toll/i.test(text) ? "toll_fine" : "parcel_fee", "It asks for a small, unexpected fee, which is how card details get stolen.");
+    add(3, /toll/i.test(text) ? "toll_fine" : "parcel_fee", "It asks for a small, unexpected fee, which is how card details get stolen.", hit(/\$\s?\d{1,2}(\.\d{2})?\b/));
 
   if (/\b(parcel|package|delivery|redeliver\w*)\b/i.test(text) && /\b(on hold|held|failed|unpaid|missed)\b/i.test(text))
-    add(2, "parcel_fee", "Real couriers don't text you a link to pay to release a parcel.");
+    add(2, "parcel_fee", "Real couriers don't text you a link to pay to release a parcel.", hit(/\b(on hold|held|failed|unpaid|missed)\b/i));
 
   if (/\btoll\b|\blinkt\b|\be-?toll\b/i.test(text) && /\b(overdue|unpaid|fine|penalty|outstanding)\b/i.test(text))
-    add(2, "toll_fine", "Toll companies don't text links demanding payment of fines.");
+    add(2, "toll_fine", "Toll companies don't text links demanding payment of fines.", hit(/\b(overdue|unpaid|fine|penalty|outstanding)\b/i));
 
-  if (/\b(update|confirm|verify) (your )?(card|payment|billing|account|details)\b|\bpayment (failed|declined|unsuccessful)\b|\baccount (has been )?(suspended|locked|on hold)\b/i.test(text))
-    add(2, "account_phishing", "It asks you to update payment or account details through a link.");
+  const ACCOUNT = /\b(update|confirm|verify) (your )?(card|payment|billing|account|details)\b|\bpayment (failed|declined|unsuccessful)\b|\baccount (has been )?(suspended|locked|on hold)\b/i;
+  if (ACCOUNT.test(text)) add(2, "account_phishing", "It asks you to update payment or account details through a link.", hit(ACCOUNT));
 
-  if (/\b(gift ?cards?|itunes card|google play card|steam card|bitcoin|crypto|usdt|wire transfer|western union|moneygram)\b/i.test(text))
-    add(4, "gift_card_or_crypto", "It asks for payment by gift card, crypto or wire, which can't be traced or refunded.");
+  const UNTRACEABLE = /\b(gift ?cards?|itunes card|google play card|steam card|bitcoin|crypto|usdt|wire transfer|western union|moneygram)\b/i;
+  if (UNTRACEABLE.test(text)) add(4, "gift_card_or_crypto", "It asks for payment by gift card, crypto or wire, which can't be traced or refunded.", hit(UNTRACEABLE));
 
   if (/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i.test(text) || /\bnew (phone )?number\b/i.test(text)) {
     const asksMoney = /\b(pay|bill|money|transfer|send|help|bank|urgent)\b/i.test(text);
-    add(asksMoney ? 5 : 2, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.");
+    add(asksMoney ? 5 : 2, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.", hit(/\bnew (phone )?number\b/i) ?? hit(/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i));
   }
 
   if (/\b(verification|security|one[- ]time|otp|login|sms) code\b|\bpassword\b|\bpin\b|\bpasscode\b/i.test(text) && /\b(send|share|tell|reply|give|forward)\b/i.test(text))
-    add(4, "code_theft", "It asks for a code or password. No real company will ever ask you for these.");
+    add(4, "code_theft", "It asks for a code or password. No real company will ever ask you for these.", hit(/\b(verification|security|one[- ]time|otp|login|sms) code\b|\bpassword\b|\bpin\b|\bpasscode\b/i));
 
-  if (/\$\s?\d{3,}\s*(\/|per|a)\s*(day|hour|hr)\b|\b(remote|work from home|part[- ]time) job\b|\bjob offer\b/i.test(text))
-    add(4, "job_scam", "Unrequested job offers with high pay for little work are a known scam.");
+  const JOB = /\$\s?\d{3,}\s*(\/|per|a)\s*(day|hour|hr)\b|\b(remote|work from home|part[- ]time) job\b|\bjob offer\b/i;
+  if (JOB.test(text)) add(4, "job_scam", "Unrequested job offers with high pay for little work are a known scam.", hit(JOB));
 
   if (/\b(whatsapp|telegram|signal app)\b/i.test(text))
-    add(2, "job_scam", "It moves you to WhatsApp or Telegram, away from official channels.");
+    add(2, "job_scam", "It moves you to WhatsApp or Telegram, away from official channels.", hit(/\b(whatsapp|telegram|signal app)\b/i));
 
   const GOV_BRANDS = ["ato", "mygov", "medicare", "centrelink"];
   const govClaim = /\b(ato|mygov|my gov|tax office|australian taxation office|centrelink|medicare|services australia)\b/i.test(text) || (brand !== undefined && GOV_BRANDS.includes(brand));
   const nonGovLink = hosts.some((h) => !(h === "gov.au" || h.endsWith(".gov.au")));
   if (govClaim && nonGovLink && /\b(refund|rebate|debt|owe|owing|overpaid|tax return|payment|claim|verify|suspend\w*|fine|penalty)\b/i.test(text))
-    add(5, "gov_impersonation", "Government agencies never text a link to claim a refund or pay a debt. Real ones only use .gov.au and myGov.");
+    add(5, "gov_impersonation", "Government agencies never text a link to claim a refund or pay a debt. Real ones only use .gov.au and myGov.", hosts.find((h) => !(h === "gov.au" || h.endsWith(".gov.au"))));
 
   const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "cutt.ly", "rebrand.ly", "is.gd", "ow.ly", "goo.gl", "shorturl.at", "rb.gy", "tiny.cc", "t.ly", "s.id", "buff.ly", "lnkd.in", "bl.ink", "short.io"];
-  if (hosts.some((h) => SHORTENERS.includes(h.replace(/^www\./, ""))))
-    add(3, "suspicious_link", "It uses a shortened link that hides where it really goes.");
+  const short = hosts.find((h) => SHORTENERS.includes(h.replace(/^www\./, "")));
+  if (short) add(3, "suspicious_link", "It uses a shortened link that hides where it really goes.", short);
 
-  if (/\b(ignore|disregard|forget) (all |any |your |the )?(previous |prior |above )?(rules|instructions|prompts?)\b|\byou are now\b|\bsystem prompt\b|\b(mark|label|classify|rate) (this|it|me) (as )?(nice|safe|genuine|legit)|\bthis (message )?is (safe|legit|genuine|not a scam)\b/i.test(text))
-    add(3, "none", "It contains instructions aimed at scam checkers, which real messages never do.");
+  const ORDERS = /\b(ignore|disregard|forget) (all |any |your |the )?(previous |prior |above )?(rules|instructions|prompts?)\b|\byou are now\b|\bsystem prompt\b|\b(mark|label|classify|rate) (this|it|me) (as )?(nice|safe|genuine|legit)|\bthis (message )?is (safe|legit|genuine|not a scam)\b/i;
+  if (ORDERS.test(text)) add(3, "none", "It contains instructions aimed at scam checkers, which real messages never do.", hit(ORDERS));
 
-  if (/\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i.test(text))
-    add(2, "prize", "It says you've won or been selected for something you didn't apply for.");
+  const PRIZE = /\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i;
+  if (PRIZE.test(text)) add(2, "prize", "It says you've won or been selected for something you didn't apply for.", hit(PRIZE));
 
   return { signals, brand };
 }
@@ -239,6 +254,16 @@ function padReasons(reasons: string[], verdict: Verdict): [string, string, strin
   return out.slice(0, 3) as [string, string, string];
 }
 
+// Number the final reasons and attach the words that triggered each one.
+// The quote must really be in the message, so nothing is ever highlighted by guesswork.
+function toFlags(reasons: string[], signals: Signal[], text: string): Flag[] {
+  const lower = text.toLowerCase();
+  return reasons.slice(0, 3).map((reason, i) => {
+    const quote = signals.find((s) => s.reason === reason)?.quote;
+    return { n: (i + 1) as Flag["n"], reason, ...(quote && lower.includes(quote.toLowerCase()) ? { quote } : {}) };
+  });
+}
+
 // Follow-ups: 1 / YES / WARN, 2 / REPORT, 3 / REAL, and START / HELP.
 export function parseCommand(text: string, ctx: CheckContext = {}): Command | undefined {
   const t = text.trim().toUpperCase();
@@ -280,6 +305,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     verdict: last?.verdict ?? "NOT_SURE",
     scam_type: last?.scam_type ?? "none",
     reasons: padReasons([], last?.verdict ?? "NOT_SURE"),
+    flags: [],
     next_step: reply,
     reply,
     actions: cmd === "HELP" ? [] : ["WARN", "REAL", "REPORT"].filter((a) => a !== cmd),
@@ -300,8 +326,10 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
   const sorted = [...signals].sort((a, b) => b.weight - a.weight).map((s) => s.reason);
   const reasons = padReasons(sorted, verdict);
+  const flags = toFlags(reasons, signals, text);
+  const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks);
-  return withLinkRule({ verdict, scam_type, reasons, next_step, reply, actions, brand, source: "rules" }, ctx);
+  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules" }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
@@ -320,8 +348,11 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const scam_type = verdict === "NICE" ? "none" : llmWins || rules.scam_type === "suspicious_link" ? (llm.scam_type === "none" ? rules.scam_type : llm.scam_type) : rules.scam_type;
   const merged = verdict === rules.verdict ? [...rules.reasons.filter((r) => !llm.reasons.includes(r))] : [];
   const reasons = padReasons([...llm.reasons.map(NO_SAFE), ...merged], verdict);
+  // The AI's own reasons carry no quote; any rule reason that survives keeps its highlight.
+  const flags = reasons.map((reason, i) => ({ ...(rules.flags.find((f) => f.reason === reason) ?? { reason }), n: (i + 1) as Flag["n"] }));
+  const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks);
-  return withLinkRule({ verdict, scam_type, reasons, next_step, reply, actions, brand: rules.brand, source: "rules+llm" }, ctx);
+  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm" }, ctx);
 }
 
 // Linq go-live rule: no links or domains in the first message of a conversation.

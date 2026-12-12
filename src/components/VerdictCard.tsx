@@ -1,35 +1,80 @@
-// The verdict card shown on the web. Each verdict has a word and an icon,
-// never colour alone. NICE never says "safe".
+// The result card: the seal stamps REJECT, APPROVE or NOT SURE, then the message
+// with its red-flag words highlighted and numbered, the three matching "Why"
+// rows, and which Scam Squad villain uses the trick. Each verdict has a word and
+// an icon, never colour alone. NICE never says "safe".
 import type { CheckResult, Verdict } from "@/lib/brain";
+import { highlight } from "@/lib/highlight";
 import { SealStamp } from "./SealStamp";
 
-export const VERDICT_STYLE: Record<Verdict, { word: string; icon: string; fill: string; ink: string; headline: string }> = {
-  NAUGHTY: { word: "NAUGHTY", icon: "✕", fill: "bg-naughty text-white", ink: "text-naughty", headline: "Likely a scam" },
-  NOT_SURE: { word: "NOT SURE", icon: "?", fill: "bg-unsure text-evergreen", ink: "text-unsure-ink", headline: "Something looks off" },
-  NICE: { word: "NICE", icon: "✓", fill: "bg-nice-ink text-white", ink: "text-nice-ink", headline: "No red flags found" },
+export const VERDICT_STYLE: Record<Verdict, { stamp: string; ink: string; mark: string; headline: string }> = {
+  NAUGHTY: { stamp: "REJECT: NAUGHTY", ink: "text-naughty", mark: "bg-naughty/15 decoration-naughty", headline: "This is a scam. Don't click, don't pay." },
+  NOT_SURE: { stamp: "NOT SURE", ink: "text-unsure-ink", mark: "bg-unsure/25 decoration-unsure-ink", headline: "Can't tell. If in doubt, don't. Here's how to check." },
+  NICE: { stamp: "APPROVE: NICE", ink: "text-nice-ink", mark: "bg-nice/15 decoration-nice-ink", headline: "No red flags found. Still check in the official app." },
 };
 
-export function VerdictCard({ result }: { result: CheckResult }) {
+function Badge({ n, className = "" }: { n: number; className?: string }) {
+  return (
+    <span aria-hidden className={`inline-grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-bold text-white ${className}`}>
+      {n}
+    </span>
+  );
+}
+
+export function VerdictCard({ result, message }: { result: CheckResult; message?: string }) {
   const s = VERDICT_STYLE[result.verdict];
+  const flags = result.flags?.length ? result.flags : result.reasons.map((reason, i) => ({ n: (i + 1) as 1 | 2 | 3, reason, quote: undefined }));
+  const pieces = message ? highlight(message, flags) : [];
+  const flagged = pieces.some((p) => p.n);
   return (
     <article className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 text-left" aria-live="polite">
       <div className="flex items-center gap-4">
-        <SealStamp key={result.reply} verdict={result.verdict} size={72} />
+        <SealStamp key={result.reply} verdict={result.verdict} size={76} />
         <div>
-          <p className={`text-sm font-bold tracking-wide ${s.ink}`}>{s.word}</p>
-          <h3 className="display text-xl font-semibold">{s.headline}</h3>
+          <p className={`text-sm font-extrabold tracking-wide ${s.ink}`}>{s.stamp}</p>
+          <h3 className="display text-xl leading-tight font-semibold">{s.headline}</h3>
         </div>
       </div>
-      <ul className="list-disc space-y-1 pl-5 text-[15px]">
-        {result.reasons.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
-      <p className="rounded-xl bg-snow p-3 ring-1 ring-line text-[15px]">
+
+      {flagged && (
+        <blockquote className="animate-rise rounded-xl bg-snow p-3 text-[15px] leading-relaxed ring-1 ring-line [animation-delay:0.35s]">
+          <span className="sr-only">The message, with the red flags marked: </span>
+          {pieces.map((p, i) =>
+            p.n ? (
+              <mark key={i} className={`rounded px-0.5 font-semibold text-ink underline decoration-2 underline-offset-2 ${s.mark}`}>
+                {p.text}
+                <Badge n={p.n} className="ml-1 align-text-top" />
+                <span className="sr-only"> (red flag {p.n})</span>
+              </mark>
+            ) : (
+              <span key={i}>{p.text}</span>
+            ),
+          )}
+        </blockquote>
+      )}
+
+      <div>
+        <h4 className="mb-1.5 text-xs font-bold tracking-wider text-muted uppercase">Why</h4>
+        <ol className="flex flex-col gap-1.5 text-[15px]">
+          {flags.map((f, i) => (
+            <li key={f.reason} className="animate-rise flex items-start gap-2" style={{ animationDelay: `${0.5 + i * 0.18}s` }}>
+              <Badge n={f.n} className="mt-0.5" />
+              <span>{f.reason}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {result.villain && (
+        <p className="animate-pop self-start rounded-xl border-2 border-ink bg-gold px-3 py-1.5 text-sm font-bold text-ink shadow-[3px_3px_0_var(--ink)] [animation-delay:1.1s]">
+          {result.villain.trick}
+          {result.villain.excuse && <span className="block text-xs font-medium italic">{result.villain.name}: “{result.villain.excuse}”</span>}
+        </p>
+      )}
+
+      <p className="rounded-xl bg-snow p-3 text-[15px] ring-1 ring-line">
         <strong>What to do now: </strong>
         {result.next_step}
       </p>
-      {result.verdict === "NICE" && <p className="text-sm text-muted">Still check in the official app.</p>}
     </article>
   );
 }
