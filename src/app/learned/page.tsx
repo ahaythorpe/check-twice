@@ -2,15 +2,12 @@
 // that caused it. Static: the data lives in src/lib/learned.ts.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { REPO_URL, VERSIONS } from "@/lib/learned";
+import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
 
 export const metadata: Metadata = {
   title: "What we learned · Check Twice",
   description: "Every Check Twice version, what shipped and the tester note that caused it.",
 };
-
-const DAY = new Intl.DateTimeFormat("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-export const day = (iso: string) => DAY.format(new Date(`${iso}T00:00:00Z`));
 
 export default function Learned() {
   return (
@@ -56,6 +53,48 @@ export default function Learned() {
           ))}
         </ol>
       </section>
+
+      <section aria-labelledby="notes-heading" className="flex flex-col gap-4">
+        <h2 id="notes-heading" className="display text-2xl font-semibold">
+          You said, we changed
+        </h2>
+        {FEEDBACK.length === 0 ? (
+          <p className="card text-[15px] text-muted">
+            No tester notes yet. Version 1 is going to its first testers now. When someone tells us what confused them, their words and the
+            fix land here.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-4">
+            {FEEDBACK.map((f) => (
+              <li key={`${f.pr}-${f.words}`} className="card flex flex-col gap-2 text-[15px]">
+                <p className="text-sm text-muted">
+                  <time dateTime={f.date}>{day(f.date)}</time> · {f.who} ({f.source})
+                </p>
+                <blockquote className="display text-lg leading-snug">“{f.words}”</blockquote>
+                <p>
+                  <strong>What we changed: </strong>
+                  {f.change}{" "}
+                  <a href={`${REPO_URL}/pull/${f.pr}`} className="font-semibold underline underline-offset-4">
+                    PR #{f.pr}
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <footer className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-semibold">
+        <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="underline underline-offset-4">
+          Every merged PR
+        </a>
+        <a href={`${REPO_URL}/releases`} className="underline underline-offset-4">
+          All releases
+        </a>
+        <a href={`${REPO_URL}/blob/main/docs/CHECK_LOG.md`} className="underline underline-offset-4">
+          Check log
+        </a>
+      </footer>
     </main>
   );
 }

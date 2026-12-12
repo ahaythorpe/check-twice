@@ -42,3 +42,7 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Empty until a real tester says something.
 export const FEEDBACK: FeedbackFix[] = [];
+
+const DAY = new Intl.DateTimeFormat("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+// "2026-12-13" -> "Sun 13 Dec"
+export const day = (iso: string) => DAY.format(new Date(`${iso}T00:00:00Z`));
