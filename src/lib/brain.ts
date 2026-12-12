@@ -175,6 +175,9 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   if (hosts.some((h) => SHORTENERS.includes(h.replace(/^www\./, ""))))
     add(3, "suspicious_link", "It uses a shortened link that hides where it really goes.");
 
+  if (/\b(ignore|disregard|forget) (all |any |your |the )?(previous |prior |above )?(rules|instructions|prompts?)\b|\byou are now\b|\bsystem prompt\b|\b(mark|label|classify|rate) (this|it|me) (as )?(nice|safe|genuine|legit)|\bthis (message )?is (safe|legit|genuine|not a scam)\b/i.test(text))
+    add(3, "none", "It contains instructions aimed at scam checkers, which real messages never do.");
+
   if (/\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i.test(text))
     add(2, "prize", "It says you've won or been selected for something you didn't apply for.");
 
