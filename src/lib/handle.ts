@@ -3,7 +3,7 @@ import { checkMessage } from "./brain";
 import { hashSender } from "./hash";
 import { redactForPublic } from "./redact";
 import { addTurn, getLast, isFirstContact, setLast } from "./store";
-import { sendText, type Inbound } from "./linq";
+import { sendText, type Inbound, type Service } from "./linq";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
 
 export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little while and send it again. If something looks urgent, don't tap anything and call the company using their official app.";
@@ -11,7 +11,7 @@ export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little wh
 // Sent when anything at all goes wrong, so nobody is left waiting. PRD Update 3, "Error" line.
 export const FOGGED = "My magnifying glass fogged up. Send it again?";
 
-export type Sender = (chatId: string, text: string, idempotencyKey: string) => Promise<{ ok: boolean; status: number }>;
+export type Sender = (chatId: string, text: string, idempotencyKey: string, service?: Service) => Promise<{ ok: boolean; status: number }>;
 
 type Check = typeof checkMessage;
 
@@ -23,7 +23,7 @@ export async function handleInbound(msg: Inbound, send: Sender = sendText, check
   } catch {
     let sent = { ok: false, status: 0 };
     try {
-      sent = await send(msg.chatId, FOGGED, `fogged-${msg.eventId}`);
+      sent = await send(msg.chatId, FOGGED, `fogged-${msg.eventId}`, msg.service);
     } catch {
       // even the fallback could not be sent: logged below
     }
@@ -39,7 +39,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check) {
   if (!limit.ok) {
     // Say "slow down" once per window, then stay quiet so we never spam anyone.
     const warned = await rateLimit(`warned:${who}`, 1, limit.retryAfterS * 1000);
-    if (warned.ok) await send(msg.chatId, SLOW_DOWN, `slow-${msg.eventId}`).catch(() => undefined);
+    if (warned.ok) await send(msg.chatId, SLOW_DOWN, `slow-${msg.eventId}`, msg.service).catch(() => undefined);
     console.log(JSON.stringify({ route: "linq", who, rate_limited: true }));
     return { who, limited: true as const };
   }
@@ -53,7 +53,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check) {
 
   let sent = { ok: false, status: 0 };
   try {
-    sent = await send(msg.chatId, result.reply, `reply-${msg.eventId}`);
+    sent = await send(msg.chatId, result.reply, `reply-${msg.eventId}`, msg.service);
   } catch {
     // network error or timeout: logged below, never with the message text
   }
