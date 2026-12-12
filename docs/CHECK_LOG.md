@@ -81,3 +81,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the AI call now gives up after 6 seconds (was 8) and the Linq send after 6 seconds (was 10), so the slowest possible reply is about 12 seconds instead of 18. If the AI is slow the rule layer answers, as before.
 - How to test: `npm test` (tests/reliability.test.ts, "every reply lands under 15 s").
 - Which note drove it: own testing (docs/RELIABILITY.md rule 4, gap 3; judges need each reply in under 15 s).
+
+## 🔐 Missing webhook secret: quiet 401, never 500
+- What changed: if LINQ_WEBHOOK_SECRET is not set, the webhook now answers 401 with `{"error":"unauthorized"}` instead of 500. Every refusal (no secret, wrong signature, missing headers, old timestamp) gets the same quiet body and one log line with the reason and no message text.
+- How to test: `npm test` (tests/reliability.test.ts, "rule 2"). On the live site: `curl -s -o /dev/null -w "%{http_code}" -X POST https://check-twice.vercel.app/api/linq/webhook -d '{}'` prints 401.
+- Which note drove it: own testing (docs/RELIABILITY.md rule 2, gap 4; a 5xx on the webhook can disqualify the entry).
