@@ -203,6 +203,9 @@ function checkLine(brand?: string, noLinks = false): string {
 
 const NO_SAFE = (s: string) => s.replace(/\bsafe(ly)?\b/gi, "fine");
 
+// Link-free sample for the welcome (the first message can't contain links).
+export const WELCOME_SAMPLE = "Hi Mum, I dropped my phone, this is my new number. Can you help me pay a bill today?";
+
 // Every flagged verdict ends by offering to finish the job.
 export const FOLLOW_UPS = "Want a warning for your family group? Reply 1 (or YES).\n2 Report it · 3 Find the real number";
 
@@ -265,7 +268,9 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   } else if (cmd === "REPORT") {
     reply = "Report it at scamwatch.gov.au, and forward the scam text to 7226 (free, in Australia). Then delete it. If you paid or shared details, call your bank now.";
   } else {
-    reply = "Hi! I'm Check Twice 🎅 Forward or paste any weird text and I'll check it twice.";
+    reply = ctx.last
+      ? "Forward or paste any weird text and I'll check it twice. After a check, reply 1 to warn family, 2 to report it, 3 for the real number."
+      : `Hi! I'm Check Twice 🎅 Forward or paste any weird text and I'll check it twice, in seconds. I never open links.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"`;
   }
   return {
     verdict: last?.verdict ?? "NOT_SURE",
