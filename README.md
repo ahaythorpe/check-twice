@@ -74,6 +74,9 @@ Going live with Linq and Vercel: [docs/SETUP.md](docs/SETUP.md). Keys go in `.en
 
 - [docs/PRD.md](docs/PRD.md): the plan, including the core scan flow and the Scam Squad vs Elf Crew
 - [docs/RELIABILITY.md](docs/RELIABILITY.md): rules every PR follows so the server stays up
+- [docs/BUILD_PROMPT.md](docs/BUILD_PROMPT.md): the full build plan and PR order for Claude Code
+- [docs/STORYLINE.md](docs/STORYLINE.md): how the project evolved, and the before/after capture rule
+- [docs/design/claude-design-redesign-prompt.md](docs/design/claude-design-redesign-prompt.md): the Claude Design redesign brief
 - [docs/design/design-prompts.md](docs/design/design-prompts.md): the look and image prompts 1–54
 - [docs/prompts/claude-code-ui-restyle-prompt.md](docs/prompts/claude-code-ui-restyle-prompt.md): the UI restyle brief
 - [public/art/README.md](public/art/README.md): the art made so far and which prompt made each image
