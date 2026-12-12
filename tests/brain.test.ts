@@ -62,3 +62,10 @@ describe("redact", () => {
     );
   });
 });
+
+describe("scam types", () => {
+  it("names the specific scam, not just the link", () => {
+    const types = SCAMS.map((t) => checkMessageRules(t).scam_type);
+    expect(types).toEqual(["parcel_fee", "family_impersonation", "toll_fine", "job_scam", "account_phishing"]);
+  });
+});

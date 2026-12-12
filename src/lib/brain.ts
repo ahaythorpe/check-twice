@@ -169,18 +169,12 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
 }
 
 function pickType(signals: Signal[]): ScamType {
+  // The specific story (parcel fee, toll fine...) beats the generic "suspicious link".
   const totals = new Map<ScamType, number>();
-  for (const s of signals) if (s.type !== "none") totals.set(s.type, (totals.get(s.type) ?? 0) + s.weight);
-  let best: ScamType = signals.length ? "suspicious_link" : "none";
+  for (const s of signals) if (s.type !== "none" && s.type !== "suspicious_link") totals.set(s.type, (totals.get(s.type) ?? 0) + s.weight);
+  let best: ScamType = "suspicious_link";
   let bestScore = 0;
-  for (const [t, w] of totals) {
-    // A specific story beats the generic "suspicious link" on a tie.
-    if (w > bestScore || (w === bestScore && best === "suspicious_link")) {
-      best = t;
-      bestScore = w;
-    }
-  }
-  if (bestScore === 0 && signals.length) return "suspicious_link";
+  for (const [t, w] of totals) if (w > bestScore) [best, bestScore] = [t, w];
   return best;
 }
 
