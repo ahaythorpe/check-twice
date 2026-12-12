@@ -1,5 +1,5 @@
 // Optional LLM layer. Runs only when OPENAI_API_KEY is set on the server.
-// Times out at 8s and the caller falls back to the rule layer.
+// Times out at 6s and the caller falls back to the rule layer.
 import { redact } from "./redact";
 import type { ScamType, Verdict } from "./brain";
 
@@ -14,7 +14,10 @@ export interface LlmVerdict {
   reasons: string[];
 }
 
-export async function llmCheck(text: string, timeoutMs = 8000): Promise<LlmVerdict | undefined> {
+// Reply budget: AI 6 s + Linq send 6 s leaves room under the 15 s judges allow.
+export const AI_TIMEOUT_MS = 6000;
+
+export async function llmCheck(text: string, timeoutMs = AI_TIMEOUT_MS): Promise<LlmVerdict | undefined> {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return undefined;
   try {
