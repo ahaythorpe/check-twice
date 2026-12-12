@@ -31,13 +31,14 @@ describe("rule layer", () => {
   it("labels the AusPost scam and points to the real app", () => {
     const r = checkMessageRules(SCAMS[0]);
     expect(r.scam_type).toBe("parcel_fee");
-    expect(r.reply).toContain("AusPost app");
+    expect(r.reply).toContain("Classic Bin Chicken: fake parcel fee");
+    expect(r.next_step).toContain("AusPost app");
   });
 
   it("answers follow-up keywords using the last check", () => {
     const last = checkMessageRules(SCAMS[0]);
     expect(checkMessageRules("REAL", { last }).reply).toContain("auspost.com.au");
-    expect(checkMessageRules("warn", { last }).reply).toContain("Australia Post");
+    expect(checkMessageRules("warn", { last }).reply).toContain("Family heads-up from the Elf: a fake parcel fee text");
     expect(checkMessageRules("REPORT").reply).toContain("7226");
     expect(checkMessageRules("START").reply).toContain("check it twice");
   });

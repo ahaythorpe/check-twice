@@ -12,8 +12,8 @@ Built for [Merry Shipmas 2026](https://merryshipmas.com), Linq "One Text Away" c
 
 1. Tap **Text START** on the page. iMessage opens with START typed in.
 2. Forward the weird message.
-3. Get a sealed verdict with 3 reasons and one "what to do now" line.
-4. Reply **1** to warn your family, **2** to report it, **3** to find the real number.
+3. Get a sealed verdict and three short reasons why. No links in the first reply.
+4. Reply **STOP IT** for the steps (block, report, call the real number, call your bank if you paid), then **FAMILY** for a warning to forward.
 
 On Android or a laptop, the **Try it here** box on the page gives the same verdict.
 
