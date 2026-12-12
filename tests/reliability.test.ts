@@ -3,7 +3,7 @@ import { hashSender, isStableId } from "../src/lib/hash";
 import { FOGGED, handleInbound } from "../src/lib/handle";
 import { resetStore } from "../src/lib/store";
 import { AI_TIMEOUT_MS, llmCheck } from "../src/lib/llm";
-import { SEND_TIMEOUT_MS, parseInbound, sendText, signWebhook } from "../src/lib/linq";
+import { SEND_TIMEOUT_MS, SIGNAL_TIMEOUT_MS, parseInbound, sendText, showWorking, signWebhook } from "../src/lib/linq";
 import { processWebhook } from "../src/lib/webhook";
 import { safeTurns } from "../src/lib/turns";
 
@@ -210,5 +210,54 @@ describe("rule 6: /api/turns never returns 500", () => {
   it("a healthy store passes straight through", async () => {
     const turn = { at: "2026-12-13T00:00:00.000Z", direction: "in" as const, text: "hello" };
     expect(await safeTurns(async () => [turn])).toEqual([turn]);
+  });
+});
+
+describe("Elf inspecting: read receipt and typing bubble at once", () => {
+  beforeEach(() => resetStore());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    delete process.env.LINQ_API_KEY;
+  });
+
+  it("signals before the reply is sent", async () => {
+    const order: string[] = [];
+    await handleInbound(
+      msg("Running late, see you soon", "evt_t1"),
+      async () => (order.push("reply"), { ok: true, status: 202 }),
+      undefined,
+      async () => void order.push("typing"),
+    );
+    expect(order).toEqual(["typing", "reply"]);
+  });
+
+  it("a failed typing call never costs the reply", async () => {
+    const sent: string[] = [];
+    await handleInbound(
+      msg("Running late, see you soon", "evt_t2"),
+      async (_c, text) => (sent.push(text), { ok: true, status: 202 }),
+      undefined,
+      async () => {
+        throw new Error("typing endpoint down");
+      },
+    );
+    expect(sent).toHaveLength(1);
+    expect(sent[0]).toContain("NICE");
+  });
+
+  it("calls read and typing for iMessage, nothing for SMS, nothing without a key", async () => {
+    const urls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (u: unknown) => (urls.push(String(u)), new Response("{}", { status: 200 }))));
+    await showWorking("chat_1", "iMessage"); // no key yet
+    expect(urls).toEqual([]);
+    process.env.LINQ_API_KEY = "test-key";
+    await showWorking("chat_1", "SMS");
+    expect(urls).toEqual([]);
+    await showWorking("chat_1", "iMessage");
+    expect(urls.map((u) => u.split("/").pop()).sort()).toEqual(["read", "typing"]);
+  });
+
+  it("the whole reply still fits under 15 s with the signal included", () => {
+    expect(SIGNAL_TIMEOUT_MS + SEND_TIMEOUT_MS + 6000).toBeLessThanOrEqual(14_000);
   });
 });
