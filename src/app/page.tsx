@@ -12,7 +12,7 @@ import { canReadScreenshots } from "@/lib/llm";
 // iMessage mockup further down is decoration.
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-3.5 px-4 py-4 sm:py-8">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-3.5 overflow-x-clip px-4 py-4 sm:py-8">
       <div className="grid w-full grid-cols-1 items-start justify-items-center gap-3.5 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-5">
         <header className="animate-rise flex flex-col items-center gap-2 text-center lg:col-start-1 lg:row-start-1 lg:items-start lg:pt-3 lg:text-left">
           <div className="flex items-center gap-2.5">

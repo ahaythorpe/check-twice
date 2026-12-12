@@ -29,7 +29,7 @@ export function VerdictCard({ result, message }: { result: CheckResult; message?
   return (
     <article className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 text-left" aria-live="polite">
       <div className="flex items-center gap-4">
-        <SealStamp key={result.reply} verdict={result.verdict} size={76} />
+        <SealStamp key={result.reply} verdict={result.verdict} size={96} />
         <div>
           <p className={`text-sm font-extrabold tracking-wide ${s.ink}`}>{s.stamp}</p>
           <h3 className="display text-xl leading-tight font-semibold">{s.headline}</h3>

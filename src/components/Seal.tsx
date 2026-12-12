@@ -1,5 +1,6 @@
 // Wax seal with the stamp word and an icon (never colour alone).
 // The stamp says REJECT, APPROVE or NOT SURE; the verdict is NAUGHTY, NICE or NOT SURE.
+import Image from "next/image";
 import type { Verdict } from "@/lib/brain";
 
 const SEAL: Record<Verdict, { word: string; icon: string; wax: string; text: string; ring: string }> = {
@@ -36,6 +37,18 @@ export function SealFace({ verdict, size = 96 }: { verdict: Verdict; size?: numb
       )}
     </div>
   );
+}
+
+// Bella's hand-drawn wax seals, used wherever the seal is big enough to read.
+const SEAL_ART: Record<Verdict, { src: string; label: string }> = {
+  NAUGHTY: { src: "/art/web/seal-naughty.webp", label: "Seal: NAUGHTY, reject" },
+  NOT_SURE: { src: "/art/web/seal-not-sure.webp", label: "Seal: NOT SURE" },
+  NICE: { src: "/art/web/seal-nice.webp", label: "Seal: NICE, approve" },
+};
+
+export function SealImage({ verdict, size = 96 }: { verdict: Verdict; size?: number }) {
+  const a = SEAL_ART[verdict];
+  return <Image src={a.src} alt={a.label} width={size} height={size} className="shrink-0 drop-shadow-[0_6px_10px_rgb(0_0_0/0.3)]" style={{ width: size, height: size }} />;
 }
 
 export { SEAL };

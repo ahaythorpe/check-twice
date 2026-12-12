@@ -34,8 +34,12 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
   async function scan(body: { text: string } | { image: string }) {
     setBusy(true);
     setError(null);
+    setResult(null);
+    // Give the Elf time to inspect and slam the stamp (skipped for reduced motion).
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = new Promise((done) => setTimeout(done, calm ? 0 : 1500));
     try {
-      const res = await fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const [res] = await Promise.all([fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }), show]);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "My magnifying glass fogged up. Send it again?");
       if (data.scanned_text) setText(data.scanned_text);
@@ -97,6 +101,12 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
       <h2 id="scan-heading" className="sr-only">
         Scan a message
       </h2>
+      {/* The Detective Elf stands on the box and acts out the scan. */}
+      <span
+        aria-hidden
+        data-state={busy ? "scanning" : result ? (result.verdict === "NAUGHTY" ? "naughty" : "done") : "idle"}
+        className="elf-desk pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] sm:-top-16 sm:right-5 sm:h-32"
+      />
       <form
         onSubmit={(e) => {
           e.preventDefault();

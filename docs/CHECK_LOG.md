@@ -116,3 +116,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the first real test failed quietly. Bella texted START by iMessage; the server answered in 162 ms and Linq accepted it, but Linq sent the reply as an SMS from a US number, which never reached her Australian phone. The server now reads which service each message arrived on and asks Linq to reply on iMessage when that is how the person wrote.
 - How to test: `npm test` (tests/reliability.test.ts, "replies go back the way the person texted"). On a real iPhone: text START and the welcome arrives in the same blue thread.
 - Which note drove it: Bella, first live test: "start doesn't work" (her START showed Delivered with no reply; Linq listed our reply as service SMS, status sent).
+
+## 🧝 Bella's art, animated
+- What changed: the Detective Elf from Bella's stamping sprite now stands on the scan box. Idle, it reads its phone and breathes; during a scan it inspects, gasps, raises the stamp and slams it (about 1.5 seconds); on a NAUGHTY it holds up the seal, otherwise it dusts off its hands. The verdict is stamped with Bella's real wax seals (NAUGHTY, NICE, NOT SURE) instead of the drawn stand-in, and the Elf detective stands beside the iMessage mockup. The art is served as small WebP copies in public/art/web (the six-frame sprite is 145 KB, each seal about 25 KB); the sprite frames were re-cut onto an even grid so the animation does not jitter. Reduced motion shows a still Elf.
+- How to test: open http://localhost:3000, tap "Parcel fee" and watch the Elf, then the seal. Turn on Reduce Motion: no animation, same result.
+- Which note drove it: Bella: "start animating the assets" and "study Ghost Fees design to make it look better" (its floating mascot).
