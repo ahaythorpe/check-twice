@@ -11,7 +11,15 @@ export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little wh
 // Sent when anything at all goes wrong, so nobody is left waiting. PRD Update 3, "Error" line.
 export const FOGGED = "My magnifying glass fogged up. Send it again?";
 
-export type Sender = (chatId: string, text: string, idempotencyKey: string, service?: Service) => Promise<{ ok: boolean; status: number }>;
+export type Sender = (chatId: string, text: string, idempotencyKey: string, service?: Service, mediaUrl?: string) => Promise<{ ok: boolean; status: number }>;
+
+// Bella's wax seals, sent as a picture with each verdict. Never with the first
+// reply of a chat (Linq allows no links or media there) and never with a
+// follow-up like STOP IT. Needs the live site address to point at.
+const SEAL_FILE = { NAUGHTY: "seal-naughty.png", NICE: "seal-nice.png", NOT_SURE: "seal-not-sure.png" } as const;
+export function sealUrl(verdict: keyof typeof SEAL_FILE, host = process.env.VERCEL_PROJECT_PRODUCTION_URL): string | undefined {
+  return host ? `https://${host}/art/chat/${SEAL_FILE[verdict]}` : undefined;
+}
 
 type Check = typeof checkMessage;
 type Signal = (chatId: string, service?: Service) => Promise<void>;
@@ -57,7 +65,8 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   await working; // capped at 2 s; the reply itself clears the typing bubble
   let sent = { ok: false, status: 0 };
   try {
-    sent = await send(msg.chatId, result.reply, `reply-${msg.eventId}`, msg.service);
+    const art = !noLinks && !result.command ? sealUrl(result.verdict) : undefined;
+    sent = await send(msg.chatId, result.reply, `reply-${msg.eventId}`, msg.service, art);
   } catch {
     // network error or timeout: logged below, never with the message text
   }

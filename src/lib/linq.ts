@@ -91,20 +91,33 @@ export const SEND_TIMEOUT_MS = 6000; // see AI_TIMEOUT_MS in llm.ts: 6 + 6 stays
 // `service` is how the person texted us. Someone who wrote by iMessage gets an
 // iMessage back: left to itself Linq can fall back to SMS, and an SMS from a US
 // number may never reach a phone overseas.
-export async function sendText(chatId: string, text: string, idempotencyKey: string, service?: Service): Promise<{ ok: boolean; status: number }> {
+// `mediaUrl` adds a picture bubble before the words (the verdict seal). It is
+// only ever sent over iMessage, and if Linq refuses the picture the words are
+// sent again on their own, so art can never cost anyone their answer.
+export async function sendText(chatId: string, text: string, idempotencyKey: string, service?: Service, mediaUrl?: string): Promise<{ ok: boolean; status: number }> {
   const key = process.env.LINQ_API_KEY;
   if (!key) {
     // No key: never send anything, by any route. Just say what would have happened.
     console.log(JSON.stringify({ route: "linq", would_send: true, chars: text.length }));
     return { ok: false, status: 0 };
   }
-  const res = await fetch(`${LINQ_API}/chats/${encodeURIComponent(chatId)}/messages`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
-    body: JSON.stringify({
-      message: { parts: [{ type: "text", value: text }], idempotency_key: idempotencyKey, ...(service === "iMessage" ? { preferred_service: "iMessage" } : {}) },
-    }),
-  });
+  const post = (parts: object[], idem: string, timeoutMs: number) =>
+    fetch(`${LINQ_API}/chats/${encodeURIComponent(chatId)}/messages`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+      signal: AbortSignal.timeout(timeoutMs),
+      body: JSON.stringify({ message: { parts, idempotency_key: idem, ...(service === "iMessage" ? { preferred_service: "iMessage" } : {}) } }),
+    });
+  const words = { type: "text", value: text };
+  if (mediaUrl && service === "iMessage") {
+    // Half the time budget for the picture attempt, the rest kept for words alone.
+    const withArt = await post([{ type: "media", url: mediaUrl }, words], idempotencyKey, SEND_TIMEOUT_MS / 2).catch(() => undefined);
+    if (withArt?.ok) return { ok: true, status: withArt.status };
+    // Refused outright: send the words under a new key. No answer at all: reuse
+    // the same key, so if Linq did accept the first try nobody gets it twice.
+    const plain = await post([words], withArt ? `${idempotencyKey}-words` : idempotencyKey, SEND_TIMEOUT_MS / 2);
+    return { ok: plain.ok, status: plain.status };
+  }
+  const res = await post([words], idempotencyKey, SEND_TIMEOUT_MS);
   return { ok: res.ok, status: res.status };
 }

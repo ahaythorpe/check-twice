@@ -344,7 +344,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   } else {
     reply = ctx.last
       ? "Forward or paste any weird text and I'll check it twice. After a check, reply STOP IT for the steps or FAMILY for a warning to forward."
-      : `🧝 Elf on duty. Forward me any weird text and I'll check it twice. No links, no judgement, just a wax seal.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"`;
+      : `🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"`;
   }
   return {
     verdict: last?.verdict ?? "NOT_SURE",
