@@ -12,8 +12,8 @@ Built for [Merry Shipmas 2026](https://merryshipmas.com), Linq "One Text Away" c
 
 1. Tap **Text START** on the page. iMessage opens with START typed in.
 2. Forward the weird message.
-3. Get a sealed verdict and three short reasons why. No links in the first reply.
-4. Reply **STOP IT** for the steps (block, report, call the real number, call your bank if you paid), then **FAMILY** for a warning to forward.
+3. Get a sealed verdict with the warning signs quoted from your message, each with its official source, and the one thing to do now. No links in the first reply.
+4. Santa's pick follows: reply **1** and the Report Elf writes your Scamwatch report, **2** for the real number and the words to say, **3** for a warning to forward to your family, **BLOCK** for how to block the sender. **STOP IT** lists every step.
 
 On Android or a laptop, the **Try it here** box on the page gives the same verdict.
 
