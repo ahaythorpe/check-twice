@@ -42,3 +42,23 @@ describe("rule layer", () => {
     expect(checkMessageRules("START").reply).toContain("check it twice");
   });
 });
+
+import { checkMessage } from "../src/lib/brain";
+import { redact } from "../src/lib/redact";
+
+describe("checkMessage without a key", () => {
+  it("falls back to the rule layer", async () => {
+    delete process.env.OPENAI_API_KEY;
+    const r = await checkMessage("Your Netflix payment failed. Update your card here: netf1ix-billing.com");
+    expect(r.verdict).toBe("NAUGHTY");
+    expect(r.source).toBe("rules");
+  });
+});
+
+describe("redact", () => {
+  it("removes phone numbers and emails but keeps prices", () => {
+    expect(redact("Call 0412 345 678 or +61 2 9876 5432, email jo@example.com, pay $1.99")).toBe(
+      "Call [phone] or [phone], email [email], pay $1.99",
+    );
+  });
+});

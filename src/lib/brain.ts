@@ -272,3 +272,23 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand);
   return { verdict, scam_type, reasons, next_step, reply, actions, brand, source: "rules" };
 }
+
+const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
+
+// Full check: rule layer, plus the LLM layer when a key is set.
+// The more cautious verdict wins, so the LLM can raise a flag but never clear one.
+export async function checkMessage(text: string, ctx: CheckContext = {}): Promise<CheckResult> {
+  const rules = checkMessageRules(text, ctx);
+  if (rules.command) return rules;
+  const { llmCheck } = await import("./llm");
+  const llm = await llmCheck(text);
+  if (!llm) return rules;
+
+  const llmWins = SEVERITY[llm.verdict] > SEVERITY[rules.verdict];
+  const verdict = llmWins ? llm.verdict : rules.verdict;
+  const scam_type = verdict === "NICE" ? "none" : llmWins || rules.scam_type === "suspicious_link" ? (llm.scam_type === "none" ? rules.scam_type : llm.scam_type) : rules.scam_type;
+  const merged = verdict === rules.verdict ? [...rules.reasons.filter((r) => !llm.reasons.includes(r))] : [];
+  const reasons = padReasons([...llm.reasons.map(NO_SAFE), ...merged], verdict);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand);
+  return { verdict, scam_type, reasons, next_step, reply, actions, brand: rules.brand, source: "rules+llm" };
+}
