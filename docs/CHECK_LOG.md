@@ -41,3 +41,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: data/eval.json holds 30 fictional, labelled AU texts (18 scam, 12 real); `npm run eval` prints precision and recall for "caught" (NAUGHTY) and "flagged" (NAUGHTY or NOT SURE), listing every miss. First score: caught 100% precision / 77.8% recall; flagged 94.4% / 94.4%.
 - How to test: `npm run eval`.
 - Which note drove it: own testing (PRD security row "Scam eval"; the score should rise each version).
+
+## 📜 /learned page
+- What changed: a new /learned page with the version timeline (what shipped, what drove it, link to the release) and a "You said, we changed" list that stays honestly empty until a real tester says something; the home page footer links to it. The data lives in src/lib/learned.ts and a test checks every version against the CHANGELOG.
+- How to test: open http://localhost:3000/learned at 375px and desktop; `npm test` (tests/learned.test.ts).
+- Which note drove it: own testing (v1 leftover in HANDOFF; PRD "What we learned, every version").

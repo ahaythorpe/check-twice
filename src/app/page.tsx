@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChatPreview } from "@/components/ChatPreview";
 import { Promises } from "@/components/Promises";
 import { StartButton } from "@/components/StartButton";
@@ -18,6 +19,11 @@ export default function Home() {
       <Promises />
       <hr className="my-4 w-full max-w-xl border-line" />
       <TryIt />
+      <footer className="mt-6 flex w-full max-w-xl flex-wrap justify-center gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-semibold">
+        <Link href="/learned" className="underline underline-offset-4">
+          What we learned
+        </Link>
+      </footer>
     </main>
   );
 }
