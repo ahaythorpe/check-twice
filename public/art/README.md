@@ -14,3 +14,16 @@ Made in ChatGPT by Bella from [docs/design/design-prompts.md](../../docs/design/
 krampus.png and krampus-reactions.png have a checkerboard baked into the image (not real transparency); cut them out before using them on a coloured background. The sprites and seals are quantised to 256 colours to stay small.
 
 Krampus may be swapped for a Christmas-around-the-world theme later.
+
+## GIFs
+
+Looping animations in `gif/`, cut from the sprites above with a clean 1-bit alpha (works on any background). Use them for the verdict stamp on the web and in iMessage follow-ups, never in reply 1 (it must have no media).
+
+| File | Source | Frames | Size | Use |
+| --- | --- | --- | --- | --- |
+| gif/elf-stamp.gif | elf-stamping-sprite.png | 6 (120 ms, last held 600 ms), 266x533 | 176 KB | Elf inspecting and stamping while a check runs |
+| gif/seal-naughty.gif | seals-4.png | 7 (60 ms stamp, held 1.2 s), 256x256 | 135 KB | NAUGHTY verdict stamp |
+| gif/seal-nice.gif | seals-4.png | 7 (60 ms stamp, held 1.2 s), 256x256 | 137 KB | NICE verdict stamp |
+| gif/seal-not-sure.gif | seals-4.png | 7 (60 ms stamp, held 1.2 s), 256x256 | 142 KB | NOT SURE verdict stamp |
+| gif/seal-caught-one.gif | seals-4.png | 7 (60 ms stamp, held 1.2 s), 256x256 | 145 KB | "I caught one" share card and the Naughty List |
+| gif/krampus-sack.gif | krampus-sack-sprite.png | 3 (350 ms each), 512x512 | 327 KB | Savings counter (Nordic theme) |
