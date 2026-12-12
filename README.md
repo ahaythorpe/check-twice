@@ -1,3 +1,79 @@
-# Check Twice
+# Check Twice 🔏 Santa's Scam Desk
 
-Check Twice is a scam-check service for the Merry Shipmas 2026 hackathon (Linq challenge): instead of clicking a suspicious link or replying to a dodgy message, you text it to us and get a plain-language verdict back, with no login and no app. Routes so far: `GET /api/health` returns `{ ok: true, service: "check-twice" }`; `POST /api/brain` takes `{ "text": "..." }` and returns the verdict and iMessage reply (judges can test it on the web); `POST /api/linq/webhook` receives Linq messages (signature-checked, deduplicated) and replies in iMessage; `GET /api/turns` shows the last 5 turns with personal details removed. Going live: see `docs/SETUP.md`. Copy `.env.example` to `.env.local` for keys; run with `npm run dev`; test with `npm test`.
+**Don't click it. Text it.**
+
+Got a weird text about a parcel fee, a toll fine or "Hi Mum, new number"? Forward it to Check Twice in iMessage. An Elf checks it and stamps it **NAUGHTY**, **NOT SURE** or **NICE** with 3 plain reasons, then finishes the job: a warning for your family group, a ready-to-paste report, or the company's real contact details.
+
+No app. No login. It never opens your links, and it never calls a message "safe" (NICE means "No red flags found").
+
+Built for [Merry Shipmas 2026](https://merryshipmas.com), Linq "One Text Away" challenge. Solo entry by Bella ([@ahaythorpe](https://github.com/ahaythorpe)).
+
+## How it works
+
+1. Tap **Text START** on the page. iMessage opens with START typed in.
+2. Forward the weird message.
+3. Get a sealed verdict with 3 reasons and one "what to do now" line.
+4. Reply **1** to warn your family, **2** to report it, **3** to find the real number.
+
+On Android or a laptop, the **Try it here** box on the page gives the same verdict.
+
+## For judges
+
+Each row is something you can click or run. Rows marked ⏳ need the live deploy and are filled in as they land; nothing here is a mock-up.
+
+| Points | What to check | Where the proof is |
+| --- | --- | --- |
+| **40 Progress** | Versions shipped | [Releases](https://github.com/ahaythorpe/check-twice/releases) · [CHANGELOG](CHANGELOG.md) |
+| | Small, readable PRs | [Merged PRs](https://github.com/ahaythorpe/check-twice/pulls?q=is%3Apr+is%3Amerged) · [commits](https://github.com/ahaythorpe/check-twice/commits/main) |
+| | One log entry per change: what changed, how to test, which note drove it | [docs/CHECK_LOG.md](docs/CHECK_LOG.md) |
+| | Each version tied to a tester's own words | `/learned` page ([data](src/lib/learned.ts)) |
+| **20 Works** | Page opens with no login; `/` and `/api/health` return 200 | ⏳ live link · [health route](src/app/api/health/route.ts) |
+| | One-tap `sms:` START button above the fold | ⏳ live number · [StartButton](src/components/StartButton.tsx) |
+| | Test the replies online | Try it here box · `POST /api/brain` (example below) |
+| | Webhook: `whsec_` signature, 300 s replay guard, handled once, 200 at once | [webhook.ts](src/lib/webhook.ts) · [tests](tests/linq.test.ts) |
+| | Finishes a job, not an echo: warn family, report, real number | [follow-up tests](tests/followups.test.ts) |
+| **20 Real users** | Last 5 live turns with phone numbers, emails and names removed | `GET /api/turns` · [redact.ts](src/lib/redact.ts) |
+| | Senders stored only as HMAC-SHA256 hashes (`u_` + 24 hex) | [hash.ts](src/lib/hash.ts) |
+| | Counts come from real texts only | ⏳ counters on the page once people text it |
+| **20 Memorable** | The wax seal stamps every verdict | Tap a sample in the Try it here box |
+| | "Don't click it. Text it." | First screen |
+
+**How good is the checker?** `npm run eval` scores it on 30 labelled Australian texts (18 scams, 12 real). Rule layer today: scams caught with 100% precision and 77.8% recall; flagged (NAUGHTY or NOT SURE) 94.4% and 94.4%. The misses are listed in the [CHANGELOG](CHANGELOG.md).
+
+```bash
+curl -s -X POST http://localhost:3000/api/brain \
+  -H 'content-type: application/json' \
+  -d '{"text":"Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info"}'
+# {"verdict":"NAUGHTY","scam_type":"toll_fine","reasons":[...3 reasons...],"next_step":"..."}
+```
+
+## Run it
+
+Everything runs locally with no keys (the rule layer needs none).
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # unit tests
+npm run eval     # precision and recall on data/eval.json
+npm run build
+```
+
+| Route | Method | What it does |
+| --- | --- | --- |
+| `/` | GET | Companion page: START button, Try it here box |
+| `/learned` | GET | Version timeline with the notes that drove each one |
+| `/api/health` | GET | `200 {"ok":true}`, no database call |
+| `/api/brain` | POST | `{"text":"..."}` in, verdict JSON out (no message is sent) |
+| `/api/linq/webhook` | POST | Linq inbound: verify, dedupe, verdict, reply |
+| `/api/turns` | GET | Last 5 turns, personal details removed |
+
+Going live with Linq and Vercel: [docs/SETUP.md](docs/SETUP.md). Keys go in `.env.local` and Vercel only (copy `.env.example`); never in the repo.
+
+## Privacy
+
+- Phone numbers are hashed before anything is stored or logged. Raw numbers and message text are never logged.
+- The public turns mirror removes phone numbers, emails and names.
+- Links in forwarded messages are read as text. They are never opened.
+
+Check Twice gives a second opinion, not a guarantee. If money has already moved, call your bank first.

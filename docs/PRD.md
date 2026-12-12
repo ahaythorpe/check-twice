@@ -261,5 +261,5 @@ Judging runs Mon 21 to Wed 23 Dec; keep the Linq number, Vercel and the database
 
 - [ ] Does the Linq sandbox number stay live through judging? Yes per the brief: the sandbox runs to 1 Jan 2027 PT. Register early.
 - [ ] Exact webhook signature header and format: check the [Linq iMessage docs](https://docs.linqapp.com/channel/imessage/llms.txt) or run npx @linqapp/cli.
-- [ ] Check the submission in app.merryshipmas.com lists only Jay (no teammate).
+- [ ] Check the submission in app.merryshipmas.com lists only Bella (@arabella), no teammate.
 - [ ] Is a "tip the Elves" payment worth it for the First Dollar badge (recognition only), or skip? Is Luxor Agent Cloud worth a card for a $400 Power-Up?

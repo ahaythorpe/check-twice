@@ -46,3 +46,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: a new /learned page with the version timeline (what shipped, what drove it, link to the release) and a "You said, we changed" list that stays honestly empty until a real tester says something; the home page footer links to it. The data lives in src/lib/learned.ts and a test checks every version against the CHANGELOG.
 - How to test: open http://localhost:3000/learned at 375px and desktop; `npm test` (tests/learned.test.ts).
 - Which note drove it: own testing (v1 leftover in HANDOFF; PRD "What we learned, every version").
+
+## 🧑‍⚖️ README: For judges
+- What changed: the README now says what Check Twice is in plain words, has a "For judges" table mapping the 100 points to links you can click (rows that need the live deploy are marked ⏳, nothing is mocked), plus run steps, routes and privacy. The PRD checklist now names Bella (@arabella) as the only entrant.
+- How to test: open the README on GitHub and click each link in the table; run the curl example against `npm run dev`.
+- Which note drove it: own testing (v1 leftover in HANDOFF; the Ghost Fees judges' table).
