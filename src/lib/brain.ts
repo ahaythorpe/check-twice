@@ -230,11 +230,23 @@ function padReasons(reasons: string[], verdict: Verdict): [string, string, strin
   return out.slice(0, 3) as [string, string, string];
 }
 
-// Follow-up keywords: WARN, REAL, REPORT, START/HELP.
+// Follow-ups: 1 / YES / WARN, 2 / REPORT, 3 / REAL, and START / HELP.
+export function parseCommand(text: string, ctx: CheckContext = {}): Command | undefined {
+  const t = text.trim().toUpperCase();
+  const word = t.replace(/[^A-Z0-9]/g, "");
+  const flagged = ctx.last && ctx.last.verdict !== "NICE";
+  if (word === "WARN") return "WARN";
+  if (word === "REPORT") return "REPORT";
+  if (word === "REAL") return "REAL";
+  if (word === "START" || word === "HELP") return "HELP";
+  // Numbers and YES only mean something right after a check.
+  if (/^[123]$/.test(word)) return ctx.last ? (["WARN", "REPORT", "REAL"] as const)[Number(word) - 1] : "HELP";
+  if (flagged && /^(YES|Y|YEP|YEAH|OK|OKAY|PLEASE|YESPLEASE)$/.test(word)) return "WARN";
+  return undefined;
+}
+
 export function commandReply(text: string, ctx: CheckContext = {}): CheckResult | undefined {
-  const word = text.trim().toUpperCase().replace(/[^A-Z]/g, "");
-  const cmd: Command | undefined =
-    word === "WARN" ? "WARN" : word === "REAL" ? "REAL" : word === "REPORT" ? "REPORT" : word === "START" || word === "HELP" ? "HELP" : undefined;
+  const cmd = parseCommand(text, ctx);
   if (!cmd) return undefined;
 
   const last = ctx.last;
