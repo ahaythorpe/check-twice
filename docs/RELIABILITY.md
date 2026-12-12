@@ -27,6 +27,23 @@ Status checked against `main` on 13 Dec 2026.
 | 9 | Rate limits stay on | DONE | `src/lib/ratelimit.ts`: 20 checks per sender per hour (`handleInbound`), 30 per IP per hour (`src/app/api/brain/route.ts`). In memory, per instance |
 | 10 | No `export const dynamic` (Cache Components is on) | DONE | `cacheComponents: true` in `next.config.ts`; no `export const dynamic` in `src/`. Use `await connection()` for live routes, as `/api/turns` does |
 
+## Pre-merge checklist (copy into every PR body)
+
+```markdown
+- [ ] `npm test` passes
+- [ ] `npm run build` passes
+- [ ] On the Vercel preview: `curl -s -o /dev/null -w "%{http_code}" <preview>/` prints 200
+- [ ] On the Vercel preview: `curl -s -o /dev/null -w "%{http_code}" <preview>/api/health` prints 200
+- [ ] `curl -s <preview>/api/turns` shows no phone numbers or emails
+- [ ] Webhook PRs only: a forged request returns 401 and a duplicate event is ignored (tests cover both)
+```
+
+## Uptime
+
+- Add a free monitor (UptimeRobot or Better Stack free tier) on `https://<vercel-domain>/api/health` every 5 minutes, with email alerts to Bella.
+- Each evening, before tagging the release, check the Vercel logs for 4xx/5xx on `/api/linq/webhook` and for `handler_failed` lines.
+- Keep the Linq number, Vercel and the store live until scores lock (Thu 24 Dec 12:00 UTC).
+
 ## Gaps to fix
 
 One small PR each, in this order. Not fixed yet.
