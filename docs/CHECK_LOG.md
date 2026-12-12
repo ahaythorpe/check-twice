@@ -36,3 +36,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: each hashed sender gets 20 checks an hour, then one friendly "give me a little while" reply and silence until the hour rolls over; /api/brain allows 30 calls an hour per visitor IP and then answers 429 with Retry-After and a plain message the Try it box shows.
 - How to test: `npm test` (tests/ratelimit.test.ts). Locally, 31 quick POSTs to /api/brain give a 429 on the last one.
 - Which note drove it: own testing (PRD security row "Rate limits").
+
+## 📊 Eval set v1
+- What changed: data/eval.json holds 30 fictional, labelled AU texts (18 scam, 12 real); `npm run eval` prints precision and recall for "caught" (NAUGHTY) and "flagged" (NAUGHTY or NOT SURE), listing every miss. First score: caught 100% precision / 77.8% recall; flagged 94.4% / 94.4%.
+- How to test: `npm run eval`.
+- Which note drove it: own testing (PRD security row "Scam eval"; the score should rise each version).
