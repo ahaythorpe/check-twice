@@ -12,9 +12,11 @@ export async function processWebhook(
 ): Promise<{ status: number; body: Record<string, unknown> }> {
   const check = verifyWebhook(raw, headers);
   if (!check.ok) {
+    // One quiet log line (no body, no headers) and a 401, whatever the reason.
+    // A missing LINQ_WEBHOOK_SECRET is our own misconfiguration, but it must never
+    // surface as a 5xx: we cannot verify the request, so we refuse it.
     console.log(JSON.stringify({ route: "linq", rejected: check.reason }));
-    // no_secret is our misconfiguration: 500 so Linq retries once it's fixed.
-    return { status: check.reason === "no_secret" ? 500 : 401, body: { error: check.reason } };
+    return { status: 401, body: { error: "unauthorized" } };
   }
 
   let payload: unknown;
