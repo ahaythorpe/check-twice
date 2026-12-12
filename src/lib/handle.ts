@@ -13,11 +13,13 @@ export const FOGGED = "My magnifying glass fogged up. Send it again?";
 
 export type Sender = (chatId: string, text: string, idempotencyKey: string, service?: Service, mediaUrl?: string) => Promise<{ ok: boolean; status: number }>;
 
-// Bella's wax seals, sent as a picture with each verdict. Never with the first
-// reply of a chat (Linq allows no links or media there) and never with a
-// follow-up like STOP IT. Needs the live site address to point at.
+// Bella's wax seals, sent as a second message after each text verdict. Never
+// after the first reply of a chat (Linq allows no links or media there) and
+// never with a follow-up like STOP IT. Needs the live site address to point at.
 const SEAL_FILE = { NAUGHTY: "seal-naughty.png", NICE: "seal-nice.png", NOT_SURE: "seal-not-sure.png" } as const;
-export function sealUrl(verdict: keyof typeof SEAL_FILE, host = process.env.VERCEL_PROJECT_PRODUCTION_URL): string | undefined {
+export function sealUrl(verdict: keyof typeof SEAL_FILE): string | undefined {
+  // Vercel sets the first; the second covers production if that variable is ever missing.
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? (process.env.VERCEL_ENV === "production" ? "check-twice.vercel.app" : undefined);
   return host ? `https://${host}/art/chat/${SEAL_FILE[verdict]}` : undefined;
 }
 

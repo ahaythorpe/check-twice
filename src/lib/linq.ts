@@ -91,9 +91,11 @@ export const SEND_TIMEOUT_MS = 6000; // see AI_TIMEOUT_MS in llm.ts: 6 + 6 stays
 // `service` is how the person texted us. Someone who wrote by iMessage gets an
 // iMessage back: left to itself Linq can fall back to SMS, and an SMS from a US
 // number may never reach a phone overseas.
-// `mediaUrl` adds a picture bubble before the words (the verdict seal). It is
-// only ever sent over iMessage, and if Linq refuses the picture the words are
-// sent again on their own, so art can never cost anyone their answer.
+// `mediaUrl` sends a picture (the verdict seal) as a second message, after the
+// words have gone. iMessage only. The picture is a bonus: it gets 3 s, and if it
+// fails the answer has already arrived, so nothing is retried.
+export const SEAL_TIMEOUT_MS = 3000;
+
 export async function sendText(chatId: string, text: string, idempotencyKey: string, service?: Service, mediaUrl?: string): Promise<{ ok: boolean; status: number }> {
   const key = process.env.LINQ_API_KEY;
   if (!key) {
@@ -108,16 +110,10 @@ export async function sendText(chatId: string, text: string, idempotencyKey: str
       signal: AbortSignal.timeout(timeoutMs),
       body: JSON.stringify({ message: { parts, idempotency_key: idem, ...(service === "iMessage" ? { preferred_service: "iMessage" } : {}) } }),
     });
-  const words = { type: "text", value: text };
-  if (mediaUrl && service === "iMessage") {
-    // Half the time budget for the picture attempt, the rest kept for words alone.
-    const withArt = await post([{ type: "media", url: mediaUrl }, words], idempotencyKey, SEND_TIMEOUT_MS / 2).catch(() => undefined);
-    if (withArt?.ok) return { ok: true, status: withArt.status };
-    // Refused outright: send the words under a new key. No answer at all: reuse
-    // the same key, so if Linq did accept the first try nobody gets it twice.
-    const plain = await post([words], withArt ? `${idempotencyKey}-words` : idempotencyKey, SEND_TIMEOUT_MS / 2);
-    return { ok: plain.ok, status: plain.status };
+  const res = await post([{ type: "text", value: text }], idempotencyKey, SEND_TIMEOUT_MS);
+  if (res.ok && mediaUrl && service === "iMessage") {
+    const seal = await post([{ type: "media", url: mediaUrl }], `${idempotencyKey}-seal`, SEAL_TIMEOUT_MS).catch(() => undefined);
+    if (!seal?.ok) console.log(JSON.stringify({ route: "linq", seal_sent: false, status: seal?.status ?? 0 }));
   }
-  const res = await post([words], idempotencyKey, SEND_TIMEOUT_MS);
   return { ok: res.ok, status: res.status };
 }
