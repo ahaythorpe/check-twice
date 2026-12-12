@@ -1,5 +1,26 @@
 # Changelog
 
+## v1.0.0 "First seal" - 2026-12-13
+
+The scam checker you text, with its companion page. Everything below runs locally with no keys.
+
+**Shipped**
+- 🎨 Wax Seal theme: evergreen and snow, red/amber/green verdicts with AA-checked text, Fraunces + Inter (#1)
+- 🏠 Companion page above the fold: "Don't click it. Text it.", 3-bubble iMessage preview, START button (greyed until the Linq number is set), two promises (#2)
+- 🧪 Try it here: paste or tap one of five sample scams, get the verdict card from POST /api/brain (#3)
+- 🔏 Seal stamp on every verdict: drop, squash and ring in ~400ms; fade for reduced motion; no screen ever says "safe" (#4)
+- 👪 Numbered follow-ups: 1 / YES warn my family, 2 report it (Scamwatch summary, 7226, ReportCyber), 3 find the real number; START welcomes with a link-free sample (#5)
+- 🛡 Prompt-injection guard: forwarded text fenced as data, fixed JSON schema for LLM output, injection attempts are a red flag (#6)
+- 🚦 Rate limits: 20 checks/hour per hashed sender, 30/hour per IP on /api/brain (#7)
+- 📊 Eval set: 30 labelled AU messages and `npm run eval` (#8)
+- Earlier on main: rule-based brain, optional OpenAI layer, Linq webhook (Standard Webhooks signature, 300s replay guard, dedupe, fast 200 ack), HMAC-SHA256 sender IDs, redacted 5-turn /api/turns, no links in the first reply
+
+**Numbers:** 99 tests passing. Eval (rule layer, 30 messages): caught 100% precision / 77.8% recall; flagged 94.4% / 94.4%.
+
+**Daily checks passed locally:** / 200, /api/health 200, /api/turns 200 and clean, POST /api/brain returns a verdict, 375px layout, build, lint, tests, eval.
+
+**Pending (need live setup):** judge flow on a real iPhone, Vercel HTTPS, Linq number live on the START button, Merry Shipmas ingest (hashed_person_id) and /u.js, /learned page, README "For judges" table.
+
 ## v0 - 2026-12-13: project scaffold
 
 ## v0.1 - 2026-12-13: scam-check brain (rule layer + optional OpenAI layer), WARN/REAL/REPORT/HELP replies, POST /api/brain, tests
