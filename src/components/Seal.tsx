@@ -7,7 +7,10 @@ const SEAL: Record<Verdict, { word: string; icon: string; wax: string; text: str
   NICE: { word: "NICE", icon: "✓", wax: "var(--nice-ink)", text: "#fff", ring: "var(--nice)" },
 };
 
+// Under 56px the word no longer fits on the wax, so small seals show the icon only
+// (always put the word next to a small seal).
 export function SealFace({ verdict, size = 96 }: { verdict: Verdict; size?: number }) {
+  const mini = size < 56;
   const s = SEAL[verdict];
   return (
     <div
@@ -22,12 +25,14 @@ export function SealFace({ verdict, size = 96 }: { verdict: Verdict; size?: numb
         boxShadow: `inset 0 0 0 ${size * 0.06}px color-mix(in srgb, ${s.wax} 80%, black), 0 4px 10px rgb(0 0 0 / 0.18)`,
       }}
     >
-      <span aria-hidden className="leading-none" style={{ fontSize: size * 0.34 }}>
+      <span aria-hidden className="leading-none" style={{ fontSize: size * (mini ? 0.5 : 0.34) }}>
         {s.icon}
       </span>
-      <span aria-hidden className="absolute bottom-[18%] tracking-wider" style={{ fontSize: Math.max(9, size * 0.11) }}>
-        {s.word}
-      </span>
+      {!mini && (
+        <span aria-hidden className="absolute bottom-[18%] tracking-wider" style={{ fontSize: Math.max(9, size * 0.11) }}>
+          {s.word}
+        </span>
+      )}
     </div>
   );
 }

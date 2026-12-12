@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeroArt } from "@/components/HeroArt";
+import { HeroArt, PhoneStage } from "@/components/HeroArt";
 import { ChatPreview } from "@/components/ChatPreview";
 import { Promises } from "@/components/Promises";
 import { StartButton } from "@/components/StartButton";
@@ -18,7 +18,9 @@ export default function Home() {
           <span className="sm:hidden">An Elf stamps it in seconds. </span>No app, no login.
         </p>
       </header>
-      <ChatPreview />
+      <PhoneStage>
+        <ChatPreview />
+      </PhoneStage>
       <StartButton />
       <Promises />
       <hr className="my-4 w-full max-w-xl border-line" />

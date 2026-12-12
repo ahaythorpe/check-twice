@@ -61,3 +61,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the hero now has a big red wax seal with a pressed double tick, floating in a red and gold glow, and an Elf detective with a magnifying glass bobbing beside it. Both are light SVG stand-ins: drop seal.png or elf.png into public/art and the page uses those instead. The hero copy is shorter on phones so the START button sits at 631px on a 375 x 812 screen.
 - How to test: open http://localhost:3000 at 375px and desktop; the seal floats and the Elf bobs; with Reduce Motion on, both stay still.
 - Which note drove it: Bella: "UI too plain, match Ghost Fees" (the floating mascot with a glow halo).
+
+## 📱 iMessage mockup with the stamping reply
+- What changed: the chat preview is now an iMessage screen in a phone frame that plays the real flow: START, a forwarded AusPost scam, the Elf typing, then a reply where the red NAUGHTY seal stamps in (drop, squash, ink ring) before the words. It loops every 8 seconds, pauses when scrolled off screen, and stays on the finished chat for reduced motion. On a phone the wax seal and Elf sit on the corners of the phone frame, which puts the START button at 574px on a 375 x 812 screen (it was 631px).
+- How to test: open http://localhost:3000 and watch one loop; scroll it away and back; turn on Reduce Motion and it shows the finished chat with no loop.
+- Which note drove it: Bella: "UI too plain, match Ghost Fees" (lots of small purposeful motion).

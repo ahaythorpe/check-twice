@@ -1,32 +1,88 @@
-// Three-bubble iMessage preview: what texting Check Twice looks like.
-const BUBBLES = [
-  { from: "me", text: "START" },
-  { from: "me", text: "AusPost: your parcel is on hold. Pay the $1.99 redelivery fee within 24h: auspost-redeliver.help/pay" },
-  {
-    from: "us",
-    seal: true,
-    text: "NAUGHTY: fake parcel fee. Don't tap the link or pay. Open the AusPost app yourself to check.",
-  },
-] as const;
+"use client";
+// iMessage mockup in a phone frame. It plays the real flow on a loop: START,
+// a forwarded scam, the Elf typing, then a reply where the NAUGHTY seal stamps
+// in before the words appear. Loops every 8 s, pauses off-screen, and stays on
+// the finished conversation for people who prefer reduced motion.
+import { useEffect, useRef, useState } from "react";
+import { SealFace } from "./Seal";
+
+const SCAM = "AusPost: your parcel is on hold. Pay the $1.99 redelivery fee within 24h: auspost-redeliver.help/pay";
+const REPLY = "Fake parcel fee. Don't tap or pay. Check in the AusPost app.";
+
+// When each step starts, in ms from the top of the loop.
+const STEPS = [0, 700, 1700, 3000] as const; // START, scam, typing, stamped reply
+const LOOP_MS = 8000;
+const DONE = STEPS.length; // every bubble showing
 
 export function ChatPreview() {
+  const ref = useRef<HTMLElement>(null);
+  const [step, setStep] = useState<number>(DONE);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timers: number[] = [];
+    const stop = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+    const play = () => {
+      stop();
+      setStep(0);
+      STEPS.forEach((at, i) => timers.push(window.setTimeout(() => setStep(i + 1), at + 250)));
+      timers.push(window.setTimeout(play, LOOP_MS));
+    };
+    // Only animate while the phone is on screen.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        stop();
+        if (entry.isIntersecting) timers.push(window.setTimeout(play, 2200));
+        else setStep(DONE);
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      stop();
+    };
+  }, []);
+
   return (
-    <figure aria-label="Example conversation with Check Twice" className="mx-auto flex w-full max-w-sm flex-col gap-2 text-left text-[15px] leading-snug">
-      {BUBBLES.map((b, i) =>
-        b.from === "me" ? (
-          <p key={i} className="ml-10 self-end rounded-2xl rounded-br-md bg-[#0a84ff] px-3.5 py-2 text-white">
-            {b.text}
-          </p>
-        ) : (
-          <p key={i} className="mr-8 flex items-start gap-2 self-start rounded-2xl rounded-bl-md bg-[#e9e9eb] px-3.5 py-2 text-[#111]">
-            <span aria-hidden className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-naughty text-xs font-bold text-white ring-2 ring-naughty/30">
-              ✕
-            </span>
-            <span>{b.text}</span>
-          </p>
-        ),
-      )}
-      <figcaption className="sr-only">You forward a weird text, Check Twice stamps it with a verdict.</figcaption>
+    <figure ref={ref} className="phone w-full text-left">
+      <figcaption className="sr-only">
+        Example chat. You text START, then forward a parcel fee text. The Elf replies: NAUGHTY. {REPLY}
+      </figcaption>
+      <div aria-hidden className="phone-screen">
+        <div className="flex items-center justify-center gap-2 border-b border-black/10 bg-white/80 py-1.5 text-[11px] font-semibold text-[#111]">
+          <span className="grid size-5 place-items-center rounded-full bg-nice-ink text-[10px] text-white">🧝</span>
+          Check Twice Elf
+        </div>
+        <div className="flex h-[12.25rem] flex-col justify-end gap-1.5 px-2.5 py-2 text-[13px] leading-snug sm:h-[13.5rem] sm:text-[14px]">
+          {step >= 1 && <p className="bubble-me animate-pop">START</p>}
+          {step >= 2 && <p className="bubble-me animate-pop">{SCAM}</p>}
+          {step === 3 && (
+            <p className="bubble-us animate-pop flex w-14 items-center justify-center gap-1 py-2.5" data-typing>
+              <i className="typing-dot" />
+              <i className="typing-dot [animation-delay:0.15s]" />
+              <i className="typing-dot [animation-delay:0.3s]" />
+            </p>
+          )}
+          {step >= 4 && (
+            <div className="bubble-us flex items-center gap-2">
+              <span className="relative grid shrink-0 place-items-center">
+                <span className="animate-ink-ring absolute inset-0 rounded-full border-[3px] border-naughty [animation-delay:0.25s]" />
+                <span className="animate-seal-stamp">
+                  <SealFace verdict="NAUGHTY" size={38} />
+                </span>
+              </span>
+              <span className="animate-rise [animation-delay:0.45s]">
+                <strong className="text-naughty">NAUGHTY.</strong> {REPLY}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
     </figure>
   );
 }
