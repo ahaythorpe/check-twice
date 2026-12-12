@@ -207,6 +207,26 @@ body {
     font-weight: 600;
     min-height: 44px; /* tap target */
   }
+  /* Tappable chip: 44px tall, used for samples and small actions. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    border-radius: 9999px;
+    border-width: 2px;
+    padding: 0 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.15s;
+  }
+  .chip:hover {
+    transform: translateY(-2px);
+  }
+  .chip:active {
+    transform: scale(0.96);
+  }
   .btn-primary {
     background: var(--evergreen);
     color: var(--snow);
