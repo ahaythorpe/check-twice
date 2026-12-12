@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { SealFace } from "./Seal";
 
 const SCAM = "AusPost: your parcel is on hold. Pay the $1.99 redelivery fee within 24h: auspost-redeliver.help/pay";
-const REPLY = "Fake parcel fee. Don't tap the link or pay. Open the AusPost app yourself to check.";
+const REPLY = "Fake parcel fee. Don't tap or pay. Check in the AusPost app.";
 
 // When each step starts, in ms from the top of the loop.
 const STEPS = [0, 700, 1700, 3000] as const; // START, scam, typing, stamped reply
@@ -49,7 +49,7 @@ export function ChatPreview() {
   }, []);
 
   return (
-    <figure ref={ref} className="phone mx-auto w-full max-w-[19.5rem] text-left sm:max-w-sm">
+    <figure ref={ref} className="phone w-full text-left">
       <figcaption className="sr-only">
         Example chat. You text START, then forward a parcel fee text. The Elf replies: NAUGHTY. {REPLY}
       </figcaption>
@@ -58,7 +58,7 @@ export function ChatPreview() {
           <span className="grid size-5 place-items-center rounded-full bg-nice-ink text-[10px] text-white">🧝</span>
           Check Twice Elf
         </div>
-        <div className="flex h-[11.75rem] flex-col justify-end gap-1.5 px-2.5 py-2 text-[13px] leading-snug sm:h-[13.5rem] sm:text-[14px]">
+        <div className="flex h-[12.25rem] flex-col justify-end gap-1.5 px-2.5 py-2 text-[13px] leading-snug sm:h-[13.5rem] sm:text-[14px]">
           {step >= 1 && <p className="bubble-me animate-pop">START</p>}
           {step >= 2 && <p className="bubble-me animate-pop">{SCAM}</p>}
           {step === 3 && (
@@ -73,7 +73,7 @@ export function ChatPreview() {
               <span className="relative grid shrink-0 place-items-center">
                 <span className="animate-ink-ring absolute inset-0 rounded-full border-[3px] border-naughty [animation-delay:0.25s]" />
                 <span className="animate-seal-stamp">
-                  <SealFace verdict="NAUGHTY" size={42} />
+                  <SealFace verdict="NAUGHTY" size={38} />
                 </span>
               </span>
               <span className="animate-rise [animation-delay:0.45s]">
