@@ -1,10 +1,24 @@
 // Web test of the reply logic for judges: POST {text} -> brain result.
 import { checkMessage } from "@/lib/brain";
 import { redact } from "@/lib/redact";
+import { BRAIN_IP_LIMIT, HOUR, rateLimit } from "@/lib/ratelimit";
 
 const MAX_LEN = 2000;
 
+// First address in x-forwarded-for is the visitor on Vercel. Kept in memory only, never logged.
+function clientIp(request: Request): string {
+  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "local";
+}
+
 export async function POST(request: Request) {
+  const limit = await rateLimit(`ip:${clientIp(request)}`, BRAIN_IP_LIMIT, HOUR);
+  if (!limit.ok) {
+    return Response.json(
+      { error: "Slow down a little: that's 30 checks this hour. Try again soon, or text us instead." },
+      { status: 429, headers: { "retry-after": String(limit.retryAfterS) } },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
