@@ -266,7 +266,8 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
       ? `To check with ${BRANDS[brand].name}, use ${ctx.noLinks ? BRANDS[brand].app : BRANDS[brand].official}. Type it in yourself; don't use links or numbers from the message.`
       : "Search for the company yourself and use their official app or website. Don't use any number or link in the message.";
   } else if (cmd === "REPORT") {
-    reply = "Report it at scamwatch.gov.au, and forward the scam text to 7226 (free, in Australia). Then delete it. If you paid or shared details, call your bank now.";
+    const what = `${label === "scam texts" ? "a scam text" : `a ${label} text`}${brand ? ` pretending to be ${BRANDS[brand].name}` : ""}`;
+    reply = `Report it at scamwatch.gov.au (Report a scam). Copy this in:\n"I received ${what}. I did not click the link or pay."\n\nThen forward the text to 7226 and delete it. Lost money or shared details? Call your bank now and report at cyber.gov.au.`;
   } else {
     reply = ctx.last
       ? "Forward or paste any weird text and I'll check it twice. After a check, reply 1 to warn family, 2 to report it, 3 for the real number."
