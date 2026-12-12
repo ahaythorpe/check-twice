@@ -8,7 +8,7 @@ Never paste keys into chat, GitHub or the README. They only go in `.env.local` (
 1. Register through the Merry Shipmas link: https://linqapp.com/s/events/merry-shipmas
 2. In the Linq dashboard, copy:
    - your **API key** → `LINQ_API_KEY`
-   - your **phone number** in +1 format, e.g. `+14155550123` → `LINQ_PHONE_E164`
+   - your **phone number** in +1 format → `LINQ_PHONE_E164`. Our sandbox number is `+16505319005`
 
 ## 2. Make a hashing secret
 
@@ -40,7 +40,7 @@ Use the exact final URL: no `www` change, no trailing slash, `https`. Linq does 
 ```
 LINQ_API_KEY=...
 LINQ_WEBHOOK_SECRET=whsec_...
-LINQ_PHONE_E164=+1...
+LINQ_PHONE_E164=+16505319005
 HASH_SECRET=...
 OPENAI_API_KEY=        # optional: leave blank to use the free rule layer only
 MS_INGEST_KEY=         # Merry Shipmas tracking, from My Project → Connect your app (next step)
@@ -52,7 +52,11 @@ MS_INGEST_KEY=         # Merry Shipmas tracking, from My Project → Connect you
 
 The "Text START" button turns on by itself once `LINQ_PHONE_E164` is set (redeploy on Vercel after adding it; restart `npm run dev` locally). Until then it shows greyed out as "number coming soon", so nobody can text a placeholder number by accident.
 
-## 6. Test it
+## 6. First-message rule
+
+Linq doesn't allow links or media in the first message of a conversation. The first reply to each person (and START/HELP) never contains a website: it says "open the AusPost app" instead. Websites only appear in later replies such as REAL. This is enforced in code and tested.
+
+## 7. Test it
 
 1. Open the live site: `/` and `/api/health` should both load (HTTP 200).
 2. From your phone, text START to the Linq number, then paste a scam, e.g. the AusPost one from `tests/brain.test.ts`.

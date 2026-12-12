@@ -7,3 +7,5 @@
 ## v0.2 - 2026-12-13: Linq webhook (Standard Webhooks signature, 300s replay guard, dedupe), replies via Linq API, hashed senders, redacted 5-turn /api/turns, docs/SETUP.md
 
 ## v0.2.1 - 2026-12-13: no placeholder SMS button (shows only once LINQ_PHONE_E164 is set); "would send" log when LINQ_API_KEY is missing; tests that a retried webhook replies once with the verdict once
+
+## v0.2.2 - 2026-12-13: first reply in each chat (and START/HELP) has no links or domains, per Linq go-live rules; sandbox number in SETUP
