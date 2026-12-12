@@ -8,7 +8,7 @@ The two v1 leftovers, so judges and testers can see the proof before v2 changes 
 - 📜 /learned page: version timeline (what shipped, what drove it, link to the release) and a "You said, we changed" list that stays empty until a real tester says something (#9)
 - 🧑‍⚖️ README "For judges" table: each of the 100 points mapped to a link you can click, plus run steps, routes and privacy (#10)
 
-**Numbers:** 106 tests passing. Eval unchanged from v1.0.0.
+**Numbers:** 108 tests passing. Eval unchanged from v1.0.0.
 
 **Checks passed locally:** / 200, /learned 200, /api/health 200, /api/turns 200 and clean, POST /api/brain returns a verdict, no sideways scroll at 375px, build, lint, tests.
 
