@@ -23,7 +23,7 @@ Status checked against `main` on 13 Dec 2026.
 | 5 | Every outbound call (Linq send, Merry Shipmas tracking, AI) has try/catch and a timeout; tracking never blocks a reply | PARTLY | Linq send: 10 s timeout in `sendText`, caught in `handleInbound`. AI: 8 s, caught in `llmCheck`. Merry Shipmas tracking isn't built yet |
 | 6 | `/`, `/api/health` and `/api/turns` never return 500: health makes no database or network call; turns returns `[]` on any store error | PARTLY | `src/app/api/health/route.ts` is static: DONE. `src/app/api/turns/route.ts` has no try/catch (safe while the store is in memory, a risk once it moves to Redis) |
 | 7 | No personal data on /api/turns: phone numbers and emails stripped, hashed ids only | DONE | `redactForPublic` in `src/lib/redact.ts`, used by `handleInbound` in `src/lib/handle.ts` before `addTurn`. Sender ids aren't in turns at all |
-| 8 | A missing env var degrades instead of crashing | PARTLY | No `OPENAI_API_KEY`: rules only (`llmCheck`). No `LINQ_API_KEY`: logs and skips the send (`sendText`). But no `HASH_SECRET` makes `hashSender` throw, so nobody gets a reply, and no `LINQ_WEBHOOK_SECRET` gives 500 (rule 2) |
+| 8 | A missing env var degrades instead of crashing | PARTLY | No `OPENAI_API_KEY`: rules only (`llmCheck`). No `LINQ_API_KEY`: logs and skips the send (`sendText`). No `HASH_SECRET`: one log line and temporary `tmp_` ids that never count for tracking (`hashSender`), so the reply still goes out. But no `LINQ_WEBHOOK_SECRET` gives 500 (rule 2) |
 | 9 | Rate limits stay on | DONE | `src/lib/ratelimit.ts`: 20 checks per sender per hour (`handleInbound`), 30 per IP per hour (`src/app/api/brain/route.ts`). In memory, per instance |
 | 10 | No `export const dynamic` (Cache Components is on) | DONE | `cacheComponents: true` in `next.config.ts`; no `export const dynamic` in `src/`. Use `await connection()` for live routes, as `/api/turns` does |
 
@@ -48,7 +48,7 @@ Status checked against `main` on 13 Dec 2026.
 
 One small PR each, in this order. Not fixed yet.
 
-1. Rule 8: if `HASH_SECRET` is missing, log one line and reply anyway instead of throwing in `hashSender`.
+1. ~~Rule 8: if `HASH_SECRET` is missing, log one line and reply anyway instead of throwing in `hashSender`.~~ Fixed: temporary `tmp_` ids, tests in `tests/reliability.test.ts`.
 2. Rule 4: wrap `handleInbound` so any thrown error still sends "My magnifying glass fogged up. Send it again?".
 3. Rule 4: keep the whole reply under 15 s, e.g. AI timeout 6 s and Linq send timeout 6 s.
 4. Rule 2: decide on `no_secret`. 500 makes Linq retry, but it counts as a 5xx. Add a startup check, or a `/api/health` field, so a missing secret shows up before judges see it.

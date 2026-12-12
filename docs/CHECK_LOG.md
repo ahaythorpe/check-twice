@@ -66,3 +66,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the chat preview is now an iMessage screen in a phone frame that plays the real flow: START, a forwarded AusPost scam, the Elf typing, then a reply where the red NAUGHTY seal stamps in (drop, squash, ink ring) before the words. It loops every 8 seconds, pauses when scrolled off screen, and stays on the finished chat for reduced motion. On a phone the wax seal and Elf sit on the corners of the phone frame, which puts the START button at 574px on a 375 x 812 screen (it was 631px).
 - How to test: open http://localhost:3000 and watch one loop; scroll it away and back; turn on Reduce Motion and it shows the finished chat with no loop.
 - Which note drove it: Bella: "UI too plain, match Ghost Fees" (lots of small purposeful motion).
+
+## 🧂 A missing HASH_SECRET no longer stops replies
+- What changed: if HASH_SECRET is not set, the server logs one line and hashes senders with a throwaway key, giving ids that start with tmp_ instead of u_. The texter still gets their verdict, raw numbers are still never stored, and tmp_ ids never count as a real person for tracking.
+- How to test: `npm test` (tests/reliability.test.ts). Locally, unset HASH_SECRET and send a signed test event: the reply still goes out.
+- Which note drove it: own testing (docs/RELIABILITY.md rule 8, gap 1).
