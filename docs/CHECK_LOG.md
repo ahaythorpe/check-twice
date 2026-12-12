@@ -156,3 +156,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: pressing "Check it twice" (or a sample) now shows the scan. The Elf swaps to its magnifying-glass pose and lifts the glass, the message box gets a gold ring, and a gold beam sweeps across the pasted text twice. The whole thing is 1.4 seconds. With Reduce Motion on there is no beam, no lifting and no wait. Before and after: docs/screens/result-before-375.png and docs/screens/scan-after-375.png.
 - How to test: open http://localhost:3000 and tap "Parcel fee". Turn on Reduce Motion and tap again: the result appears at once.
 - Which note drove it: Bella: "the Elf in the corner lifts a magnifying glass, and a gold scan beam sweeps over the pasted text".
+
+## 📜 The Naughty or Nice list unfurls
+- What changed: the result is now a parchment scroll with a rolled rod at each end, titled "The Naughty or Nice List". It unfurls downward in 0.7 seconds, then the three reasons write themselves in from left to right, one after another (0.5 seconds each). With Reduce Motion on, the scroll and the reasons are simply there. Before and after: docs/screens/result-before-375.png, docs/screens/scroll-writing-375.png (mid-write) and docs/screens/scroll-after-375.png.
+- How to test: open http://localhost:3000, tap "Parcel fee" and watch the scroll open and the reasons write in.
+- Which note drove it: Bella: "the result appears as a scroll unfurling down, the Naughty or Nice list (parchment, curled ends), with the 3 reasons writing in one by one".
