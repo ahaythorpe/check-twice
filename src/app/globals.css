@@ -35,3 +35,41 @@ body {
   background: var(--snow);
   color: var(--evergreen);
 }
+
+/* Shared pieces */
+@layer components {
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 1.25rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.875rem 1.75rem;
+    font-weight: 600;
+    min-height: 44px; /* tap target */
+  }
+  .btn-primary {
+    background: var(--evergreen);
+    color: var(--snow);
+  }
+  .btn-primary:hover {
+    background: #145140;
+  }
+  .btn:focus-visible,
+  a:focus-visible,
+  button:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--unsure);
+    outline-offset: 2px;
+  }
+  .display {
+    font-family: var(--font-fraunces), Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
