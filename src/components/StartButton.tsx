@@ -6,13 +6,13 @@ export const SMS_LINK = LINQ_NUMBER && /^\+\d{8,15}$/.test(LINQ_NUMBER) ? `sms:$
 export function StartButton() {
   if (SMS_LINK) {
     return (
-      <a href={SMS_LINK} className="btn btn-primary w-full max-w-sm text-lg">
+      <a href={SMS_LINK} data-start className="btn btn-primary w-full max-w-sm text-lg">
         Text START to check a message
       </a>
     );
   }
   return (
-    <span aria-disabled="true" className="btn w-full max-w-sm cursor-not-allowed bg-line text-lg text-muted">
+    <span aria-disabled="true" data-start className="btn w-full max-w-sm cursor-not-allowed bg-line text-lg text-muted">
       Text START (coming soon)
     </span>
   );
