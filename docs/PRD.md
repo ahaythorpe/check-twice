@@ -2,7 +2,7 @@
 
 Dec 13, 2026
 
-Check Twice is a scam second opinion you text: forward a weird message to the Check Twice iMessage number and get a verdict in under 15 seconds, then a follow-up that finishes the job. Core flow: paste, upload or forward the message, the Elf explains why it's a scam, stamps REJECT or APPROVE, then gives the steps to stop it (see "Core flow"). Built on Next.js on Vercel for the Linq "One Text Away" challenge. Solo entry: Jay is the only person on the submission.
+Check Twice is a scam second opinion you text: forward a weird message to the Check Twice iMessage number and get a verdict in under 15 seconds, then a follow-up that finishes the job. Core flow: paste, upload or forward the message, the Elf explains why it's a scam, stamps REJECT or APPROVE, then Santa does the next step with one tap: writes the report, opens the official form, gives the exact number and script to call (see "Core flow"). Built on Next.js on Vercel for the Linq "One Text Away" challenge. Solo entry: Jay is the only person on the submission.
 
 **Timing (rules effective 12 Dec):** the sprint started Sat 12 Dec 03:00 UTC (2 PM Melbourne), so day 1 is already running. Submit closes Sun 20 Dec 07:59 UTC (6:59 PM Melbourne). The rules' framing is "make someone care and pay", so every version should win a real user, and a tip is a bonus (First Dollar badge, recognition only).
 
@@ -165,24 +165,18 @@ What judges look for: "feels like texting a sharp human operator in iMessage tha
 6. **Never log raw numbers or message text.** Never paste keys in chat; put them in Vercel env.
 7. **Real replies only after you text first** and switch real replies on yourself.
 
-## Core flow: Scan it, explain it, stamp it, stop it
+## Core flow: Scan it, explain it, stamp it, Santa does it
 
 This is THE product. Everything else (themes, villains, counters) decorates it. A demo animation alone is not the product: the home page leads with the real scan box.
 
-1. **Give it the suspicious thing.** Paste a text or email, paste a link, or upload a screenshot (image goes straight to the AI model as an image; no OCR library, no PDF parsing).
+1. **Give it the suspicious thing.** Paste a text or email, paste a link, or upload a screenshot.
 2. **Scan.** The Detective Elf inspects it: "🔎 Elf inspecting..." with the magnifying-glass animation, about 3 seconds.
-3. **Explain why.** Up to 3 red flags, each pointing at the exact words in the message that gave it away (highlighted in the original text), plus which Scam Squad villain uses this trick.
+3. **Explain why, using official red flags.** Up to 3 red flags from the official rule set below, each pointing at the exact words that gave it away (highlighted in the original text), each tagged with its source ("Scamwatch: urgency"), plus which Scam Squad villain uses this trick.
 4. **Verdict.** A big wax seal stamps in:
    - 🔴 **REJECT: NAUGHTY** – "This is a scam. Don't click, don't pay."
    - 🟢 **APPROVE: NICE** – "No red flags found. Still check in the official app." (never the word "safe")
-   - 🟡 **NOT SURE** – "Can't tell. If in doubt, don't. Here's how to check."
-5. **Stop it.** A "Stop it" checklist from the Elf Crew, matched to the scam type:
-   - Don't tap the link or reply
-   - Block the sender (short how-to for iPhone and Android)
-   - Report it: [Scamwatch](https://www.scamwatch.gov.au) and [ReportCyber](https://www.cyber.gov.au) (Report Elf writes the summary to paste)
-   - Call the real company on its official number (Phone Book Elf shows the official contact page)
-   - Already paid or shared details? Call your bank now; [IDCARE](https://www.idcare.org) 1800 595 160
-   - Warn my family (Messenger Elf writes the message)
+   - 🟡 **NOT SURE** – "Can't tell. If in doubt, don't."
+5. **Santa does it.** No checklist. Santa picks the one best next step for this scam and shows it as a big button, with 2 or 3 smaller ones under it (see "Santa's one-tap actions" and "Santa's scripts"). Each tap does the work: writes the text, copies it, opens the right official place, or shows the number to call and what to say.
 
 ### Home page screen spec (top to bottom, 375px first)
 
@@ -192,7 +186,7 @@ This is THE product. Everything else (themes, villains, counters) decorates it. 
 | Hero scan box (above the fold) | Headline "Got a weird message? Let the Elf check it twice." Big drop zone: "Paste a text, email or link, or drop a screenshot" with a paste button, an upload button and sample chips (Parcel fee, Hi Mum, Toll fine, Dream job, Netflix). Primary button "Check it twice" |
 | Or text it | Wax seal START button: "Prefer iMessage? Text START to the Elf" (sms: link, above the fold on mobile under the scan box) |
 | Scanning state | Elf with magnifying glass over the pasted message, scan-line sweep, "Elf inspecting..." |
-| Result card | 1) Seal stamps REJECT/APPROVE/NOT SURE; 2) one-line verdict; 3) the original message with red-flag words highlighted and numbered; 4) 3 "Why" rows matching the numbers; 5) villain sticker: "Classic Bin Chicken trick" + excuse; 6) "Stop it" checklist with buttons (Block how-to, Report it, Real number, Warn my family); 7) 👍/👎 "Did the Elf get it right?" |
+| Result card | 1) Seal stamps REJECT/APPROVE/NOT SURE; 2) one-line verdict; 3) the original message with red-flag words highlighted and numbered; 4) 3 "Why" rows matching the numbers; 5) villain sticker: "Classic Bin Chicken trick" + excuse; 6) Santa's pick as one big button (e.g. "Report to Scamwatch" or "Call NAB now") plus 2 or 3 smaller action buttons and a "Block it" how-to for the user's phone; 7) 👍/👎 "Did the Elf get it right?" |
 | Live Naughty List | Last 5 stamped scams (no personal details), savings counter |
 | Who does what | Elf Crew and Scam Squad cards |
 | What we learned | Latest version and the note that caused it |
@@ -201,12 +195,98 @@ This is THE product. Everything else (themes, villains, counters) decorates it. 
 
 No links in the first reply, so the steps come in the follow-up.
 
-1. User forwards the message (or a screenshot) to the Elf.
-2. Reply 1 (no links): "🔴 NAUGHTY: reject it. Classic Bin Chicken: fake parcel fee. Why: 1) asks for a tiny fee 2) link isn't auspost.com.au 3) 24-hour pressure. Reply STOP IT for the steps."
-3. User replies "STOP IT" (or 1/2/3).
-4. Reply 2: the Stop it checklist with the official links (Scamwatch, ReportCyber, the company's official contact page), plus "Reply FAMILY and I'll write a warning for your group chat."
+1. Reply 1 (no links): "🔴 NAUGHTY: reject it. Classic Bin Chicken: fake parcel fee. Why: 1) asks for a tiny fee 2) link isn't auspost.com.au 3) 24-hour pressure. Santa says: report it. Reply 1 and I'll write your report. 2 to warn your family. 3 if you already paid."
+2. User replies 1, 2 or 3.
+3. Reply 2 delivers the finished thing: the report text ready to paste plus the official link; or the family warning ready to forward; or the bank number and the exact words to say, then IDCARE.
 
 **Rules for every reply:** verdict first, why second, one joke at most, never "safe", never open links, under 3 short bubbles per reply.
+
+### Detection rules: official red flags
+
+The Detective Elf only flags what an Australian government source names as a warning sign, and cites it. Each reason shown must map to one rule id.
+
+| Rule | Red flag | Official source |
+| --- | --- | --- |
+| R1 Impersonation | Pretends to be your bank, the government, police, a business you use, or family | [Scamwatch: methods scammers use](https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use); [ACMA](https://www.acma.gov.au/phone-and-sms-scams) |
+| R2 Urgency | Deadlines, countdowns, "act now", threats to close your account | [Scamwatch: methods](https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use); [myGov](https://my.gov.au/en/about/privacy-and-security/security/mygov-scams/how-to-spot-a-mygov-scam) |
+| R3 Threat or reward | Promise of money, or threat of fines, debts or jail | [Scamwatch: methods](https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use) |
+| R4 Unexpected link or attachment | A link or attachment you didn't expect | [Scamwatch: methods](https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use); [myGov](https://my.gov.au/en/about/privacy-and-security/security/mygov-scams/how-to-spot-a-mygov-scam) |
+| R5 Odd payment method | Gift cards, preloaded cards, crypto, a new bank account or PayID | [Scamwatch: methods](https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use); [ACMA](https://www.acma.gov.au/phone-and-sms-scams) |
+| R6 New number, family in need | "Hi Mum, new phone" asking for money | [ACMA](https://www.acma.gov.au/phone-and-sms-scams) |
+| R7 Asks for logins or codes | Sign-in details, passwords, a one-time code or bank details | [myGov: how to spot a myGov scam](https://my.gov.au/en/about/privacy-and-security/security/mygov-scams/how-to-spot-a-mygov-scam) |
+| R8 myGov link in a text | myGov texts never contain links | [Services Australia](https://www.servicesaustralia.gov.au/mygov-text-message-link-scams) |
+| R9 Too good to be true | Prizes, "guaranteed" fast money, money you didn't expect | [Scamwatch: types of scams](https://www.scamwatch.gov.au/types-of-scams); [ACMA](https://www.acma.gov.au/phone-and-sms-scams) |
+| R10 Brand says it never does this | e.g. AusPost never texts asking for card details or calls asking for payment | [Australia Post](https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud) |
+
+NOT SURE uses Scamwatch's own words: Stop, Check, Protect ([Scamwatch](https://www.scamwatch.gov.au/stop-check-protect)).
+
+### Santa's one-tap actions
+
+Santa picks the best action for the scam and shows it first. Every action prepares things for the user to send, call or submit themselves. Check Twice never reads the user's bank, email or contacts, never sends anything for them and never submits a form for them.
+
+| Action | What one tap does | Verified target |
+| --- | --- | --- |
+| Report to Scamwatch (default for NAUGHTY) | Report Elf fills a template (what arrived, when, sender as the user typed it, red flags), copies it, opens the form | [forms.scamwatch.gov.au/report-a-scam](https://forms.scamwatch.gov.au/report-a-scam/); lost money: [portal.scamwatch.gov.au/report-a-scam](https://portal.scamwatch.gov.au/report-a-scam/). No public Scamwatch API found, so the user submits |
+| Forward to the brand's scam line | Opens a new text or email to the brand's official scam address with the scam pasted in | See Phone Book table below |
+| Call your bank now | Tap-to-call the bank's verified number and show the script | Phone Book table |
+| Warn my family | Messenger Elf fills the warning; opens the share sheet so the user picks who | No contacts access |
+| Already paid or shared details? | Bank script first, then tap-to-call IDCARE, then ReportCyber | IDCARE 1800 595 160 ([ACMA](https://www.acma.gov.au/phone-and-sms-scams)); [ReportCyber](https://www.cyber.gov.au/report-and-recover/report) |
+| Block it | Shows the 3 steps for the user's phone or mail app | Block steps table below |
+
+### Santa's scripts: who to call and what to say
+
+Scripts are fixed content in the repo (data/phonebook.json, data/scripts.json, data/block-steps.json), written once and checked against the official page, not made up by AI each time. Each row keeps its source URL and the date it was checked.
+
+**Phone Book (verified 13 Dec 2026)**
+
+| Who | Call | Forward scam texts | Forward scam emails | Source |
+| --- | --- | --- | --- | --- |
+| CommBank | 13 2221 (or message in the CommBank app) | – | hoax@cba.com.au | [CommBank](https://www.commbank.com.au/support/security/how-to-report-a-scam.html) |
+| Westpac | 132 032 | 0497 132 032 (texts only) | hoax@westpac.com.au | [Westpac](https://westpac.com.au/faq/received-hoax-spam-scam-fake-email) |
+| NAB | 13 22 65, option 3 | 0476 220 003 | phish@nab.com.au | [NAB](https://www.nab.com.au/securityalerts) |
+| ANZ | Cards 13 22 73; Internet Banking 13 33 50 | – | hoax@cybersecurity.anz.com (forward, not a screenshot) | [ANZ](https://www.anz.com.au/security/report-fraud/) |
+| Australia Post | – | – | scams@auspost.com.au (forward, not a screenshot) | [AusPost](https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud) |
+| myGov / Services Australia | – | – | reportascam@servicesaustralia.gov.au | [myGov](https://my.gov.au/en/about/privacy-and-security/security/mygov-scams/how-to-spot-a-mygov-scam) |
+| Telstra customers | – | 7226 (free) | – | [Telstra](https://www.telstra.com.au/exchange/snitch-a-scammer--our-new-reporting-number-to-help-customers-fig) |
+| IDCARE (identity help) | 1800 595 160 | – | – | [ACMA](https://www.acma.gov.au/phone-and-sms-scams) |
+
+Not shown until verified: Optus SMS number (Optus lists none), Vodafone, TPG, Linkt, ATO scam line. Fix in v1 code: data in brain.ts lists ANZ as 13 13 14; ANZ's fraud page gives 13 22 73 (cards) and 13 33 50 (internet banking).
+
+**What to say (word for word, shown on screen while calling)**
+
+- **Bank, if you paid or gave details:** "Hi, I think I've been scammed. I \[paid / gave my card details / gave a code\] to someone pretending to be \[brand\] at about \[time\]. Please freeze my card, stop or recall the payment if you can, and check my account for anything else." Then: "Can you give me a reference number?"
+- **Bank, if you only clicked:** "I clicked a link in a scam text pretending to be \[brand\]. I didn't enter details. Can you check my account and tell me if I should change anything?"
+- **IDCARE:** "My details were taken in a scam today. I'd like help with an identity response plan."
+- **Family warning (to send yourself):** "Heads up: a fake \[parcel fee\] text is going round. Don't tap the link. If you get one, forward it to Check Twice."
+- **Scamwatch report (pasted into the form):** "On \[date\] I got a \[text/email\] from \[sender as I typed it\] pretending to be \[brand\]. It \[asked for a fee / sent a link / asked for a code\]. Red flags: \[R2 urgency, R4 link\]. I \[did not click / clicked / paid $X\]."
+
+**Block steps (from official help pages)**
+
+| App | Steps | Source |
+| --- | --- | --- |
+| iPhone Messages | Open the chat, tap the sender at the top, scroll down, tap Block Caller | [Apple](https://support.apple.com/en-gb/HT202747) |
+| iPhone Phone | Recents, tap the info button next to the number, Block Caller | [Apple](https://support.apple.com/en-gb/HT202747) |
+| iPhone Mail | Open the email, tap the sender, Block this Contact | [Apple](https://support.apple.com/en-gb/HT202747) |
+| Android (Google Messages) | Touch and hold the chat, tap Block, then Report spam, OK | [Google](https://support.google.com/messages/answer/9061432) |
+| Gmail (computer) | Open the email, More (next to Reply), Report phishing | [Google](https://support.google.com/mail/answer/8253) |
+| Outlook app | Select the email, the three-dot menu, Report Junk, then Phishing or Block Sender | [Microsoft](https://support.microsoft.com/en-au/outlook/how-do-i-report-phishing-or-junk-email) |
+
+In the app, also: "Lock your card in your bank's app" (CommBank: Card settings).
+
+### The Elf Crew are built in (no AI key needed)
+
+Like Jay's Base44 agents, each Elf is a small module inside the app. None of them call an outside AI, so the core verdict and every action work with no AI key.
+
+| Elf | What it is in the code | Needs a key? |
+| --- | --- | --- |
+| Detective Elf | The rule set above (R1 to R10) as keyword and link checks; v1's brain.ts already does this and always runs with no key | No |
+| Phone Book Elf | Looks up data/phonebook.json by the brand the Detective found | No |
+| Report Elf | Fills the Scamwatch report template from the verdict | No |
+| Messenger Elf | Fills the family warning template (v1 stopit.ts already has it) | No |
+| Coach Elf | Picks a tip and the block steps for the user's device from data files | No |
+| Santa (picks the action) | A simple table: scam type and "did you pay?" to the first button | No |
+
+**What still needs AI (optional layer):** reading a screenshot, and odd wording the rules miss. v1 already has this as an optional OpenAI call (src/lib/llm.ts, used only when OPENAI\_API\_KEY is set, 6 s timeout, rules win if it fails). Cheapest choice: keep it optional and off by default. A free, no-key option for screenshots is Tesseract.js, which reads the text from the image in the user's browser, then the rule Elves judge it. LINQ\_API\_KEY is still required to text in iMessage; that is not AI.
 
 ## Stack and routes
 
@@ -280,7 +360,7 @@ Thirteen releases, Sun 13 to Sat 19 Dec (Melbourne): v1.0.0 on Sunday, then a mo
 | Version | When | Theme | Headline features (1 to 3 PRs each) | UI upgrade | Answers feedback | Before/after for the video |
 | --- | --- | --- | --- | --- | --- | --- |
 | v1.0.0 (frozen) | Sun 13 | First seal | Web check, verdict card, /api/health, /api/brain | Plain cream page | Starting point | The "before" of everything |
-| v2.0.0 | Mon 14 AM | Santa's Scam Desk | Core flow on the web (paste or screenshot, why with highlighted red flags, REJECT/APPROVE seal, Stop it checklist); Linq live with the same flow in iMessage | Night desk restyle, wax seal START button | "UI too plain, the demo is useless: let me scan my own message and tell me how to stop it" (Jay) | Plain page vs night desk |
+| v2.0.0 | Mon 14 AM | Santa's Scam Desk | Core flow on the web (paste or screenshot, why with highlighted red flags, REJECT/APPROVE seal, Santa's one-tap actions); Linq live with the same flow in iMessage | Night desk restyle, wax seal START button | "UI too plain, the demo is useless: let me scan my own message and tell me how to stop it" (Jay) | Plain page vs night desk |
 | v2.1.0 | Mon 14 PM | The Elf speaks | Comedy voice lines, "Elf inspecting..." typing | Stamping seal in the iMessage mockup | First texters: "felt like a robot" | Dry reply vs Elf reply |
 | v3.0.0 | Tue 15 AM | Warn the family | Warn my family, Report it, Find the real number | Follow-up chips | "OK, now what?" | Verdict with no next step vs 3 chips |
 | v3.1.0 | Tue 15 PM | Rate the Elf | 👍/👎 tapback rating; "Tell the Elf what happened" | Rating shown on /learned | Peer note (Ship 1) | No rating vs live ratings |

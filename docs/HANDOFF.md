@@ -6,11 +6,30 @@ Before every PR, follow docs/RELIABILITY.md.
 
 ## Read first
 
+- docs/BUILD_PROMPT.md → start here: full build plan (Part A Linq end to end, Part B Santa's one-tap actions, Part C cleaner UI) and PR order.
+- docs/STORYLINE.md → capture before/after screenshots and the story on every PR and tag.
+- docs/design/claude-design-redesign-prompt.md → Claude Design redesign brief.
 - `docs/PRD.md` → "Core flow: Scan it, explain it, stamp it, stop it" is THE product. The home page leads with the real scan box: paste or upload a text, email, link or screenshot → the Elf scans it → why, with red flags highlighted → REJECT / APPROVE / NOT SURE seal → Stop it checklist.
 - `docs/PRD.md` → "Update 4: the Scam Squad vs the Elf Crew": rotating Aussie villains (Bin Chicken lead, Dodgy Galah, Drop Bear, Cane Toad, Krampus as a guest for the Nordic theme) and the five Elf Crew helpers. One villain joins per release.
 - `docs/RELIABILITY.md` → follow before every PR.
 - `docs/prompts/claude-code-ui-restyle-prompt.md` → the UI restyle brief.
 - `docs/design/design-prompts.md` → image prompts 1–54; art already made is in `public/art/`.
+
+## Rubric check (every PR)
+
+| PR type | Progress 40 | Works 20 | Real users 20 | Memorable 20 | Linq requirement it protects |
+| --- | --- | --- | --- | --- | --- |
+| Linq/backend fix | ✓ | ✓ |  |  | whsec_ + 300 s replay; dedupe; <15 s reply; webhook never 5xx |
+| Reliability gap | ✓ | ✓ |  |  | / and /api/health 200; /api/turns never 500; tracking never blocks a reply |
+| New feature from feedback | ✓ | ✓ | ✓ |  | no links in reply 1; <15 s reply; no login |
+| UI/visual | ✓ |  |  | ✓ | START above the fold; / 200 with no login |
+| Copy/voice | ✓ |  |  | ✓ | never "safe"; no links in reply 1 |
+| Docs/storyline | ✓ |  |  |  | none directly (keeps the proof judges click) |
+| Release tag | ✓ | ✓ | ✓ |  | no PII on /api/turns; hashed_person_id for real inbound only |
+
+Gate: every PR passes docs/RELIABILITY.md's pre-merge checklist before merge. A PR that could break a Linq requirement is not merged.
+
+Every visible change follows docs/STORYLINE.md capture rule.
 
 ## Done in v1 "First seal" (tag v1.0.0)
 
