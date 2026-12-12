@@ -2,7 +2,9 @@
 // or NOT_SURE, and writes an iMessage-length reply that finishes a job.
 // Rule layer always runs with no keys. The optional LLM layer lives in llm.ts.
 
+import contactsData from "../../data/contacts.json";
 import redFlags from "../../data/red-flags.json";
+import scripts from "../../data/scripts.json";
 import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
@@ -22,7 +24,7 @@ export type ScamType =
   | "suspicious_link"
   | "none";
 
-export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "HELP";
+export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP";
 
 export interface CheckResult {
   verdict: Verdict;
@@ -37,6 +39,8 @@ export interface CheckResult {
   actions: string[];
   brand?: string; // claimed sender, if we recognised one
   command?: Command; // set when the text was a follow-up keyword
+  santa?: string; // Santa's pick: the recommended next step and the numbered options (flagged verdicts only)
+  signs?: string[]; // the official warning signs found, in plain words, for the report
   source: "rules" | "rules+llm";
 }
 
@@ -51,7 +55,7 @@ export interface Flag {
 export interface CheckContext {
   noLinks?: boolean; // first reply in a chat: Linq allows no links or domains
   mode?: Mode;
-  last?: Pick<CheckResult, "verdict" | "scam_type" | "brand">; // previous check in this chat
+  last?: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs">; // previous check in this chat
 }
 
 // Common Australian brands and where to check them yourself.
@@ -65,7 +69,7 @@ export const BRANDS: Record<string, { name: string; domains: string[]; official:
   centrelink: { name: "Centrelink", domains: ["servicesaustralia.gov.au", "gov.au"], official: "the Express Plus Centrelink app or my.gov.au", app: "the Express Plus Centrelink app" },
   commbank: { name: "CommBank", domains: ["commbank.com.au"], official: "the CommBank app or call 13 22 21", app: "the CommBank app or call 13 22 21" },
   westpac: { name: "Westpac", domains: ["westpac.com.au"], official: "the Westpac app or call 132 032", app: "the Westpac app or call 132 032" },
-  anz: { name: "ANZ", domains: ["anz.com.au", "anz.com"], official: "the ANZ app or call 13 13 14", app: "the ANZ app or call 13 13 14" },
+  anz: { name: "ANZ", domains: ["anz.com.au", "anz.com"], official: "the ANZ app or call 13 22 73", app: "the ANZ app or call 13 22 73" },
   nab: { name: "NAB", domains: ["nab.com.au"], official: "the NAB app or call 13 22 65", app: "the NAB app or call 13 22 65" },
   telstra: { name: "Telstra", domains: ["telstra.com.au", "telstra.com"], official: "the My Telstra app or telstra.com.au", app: "the My Telstra app" },
   optus: { name: "Optus", domains: ["optus.com.au"], official: "the My Optus app or optus.com.au", app: "the My Optus app" },
@@ -261,8 +265,26 @@ const NO_SAFE = (s: string) => s.replace(/\bsafe(ly)?\b/gi, "fine");
 // Link-free sample for the welcome (the first message can't contain links).
 export const WELCOME_SAMPLE = "Hi Mum, I dropped my phone, this is my new number. Can you help me pay a bill today?";
 
-// Every flagged verdict ends by offering the steps (docs/PRD.md, "iMessage version of the same flow").
-export const STOP_PROMPT = "Reply STOP IT for the steps.";
+// Phone Book Elf: verified contacts only (data/contacts.json).
+type Contact = { id: string; name: string; bank?: boolean; call?: string; call_note?: string; sms?: string; email?: string; url: string };
+const CONTACTS = new Map((contactsData.contacts as Contact[]).map((c) => [c.id, c]));
+export const contactFor = (brand?: string): Contact | undefined => (brand ? CONTACTS.get(brand) : undefined);
+
+// Santa's pick (docs/PRD.md, "Santa does it"): one recommended next step for
+// this scam, then the other numbered options. Sent as its own message after
+// every flagged verdict (result.santa), so the verdict bubble stays short.
+// 1 = Report Elf, 2 = Phone Book Elf, 3 = Messenger Elf, BLOCK = how to block.
+const OPTIONS = {
+  1: { pick: "reply 1 and I'll write your Scamwatch report", other: "1 for your Scamwatch report" },
+  2: { pick: "reply 2 for the real number and what to say", other: "2 for the real number and what to say" },
+  3: { pick: "reply 3 and I'll write a warning for your family", other: "3 to warn family" },
+} as const;
+
+export function santasPick(scamType: ScamType, brand?: string): string {
+  const best: 1 | 2 | 3 = scamType === "family_impersonation" ? 3 : contactFor(brand)?.bank || scamType === "code_theft" ? 2 : 1;
+  const others = ([1, 2, 3] as const).filter((n) => n !== best).map((n) => OPTIONS[n].other);
+  return `🎅 Santa's pick: ${OPTIONS[best].pick}.\nOr ${others.join(", ")}, BLOCK for how to block.`;
+}
 export const FAMILY_PROMPT = "Reply FAMILY and I'll write a warning for your group chat.";
 
 // A reason in a few words for a text reply. Never contains a link or domain,
@@ -327,13 +349,13 @@ const DO_NOW: Partial<Record<ScamType, string>> = {
 export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) }))): { reply: string; next_step: string; actions: string[] } {
   if (verdict === "NAUGHTY") {
     const next_step = DO_NOW[scamType] ?? `Don't tap the link or pay. ${checkLine(brand, noLinks)}`;
-    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n${signsBlock(flags)}Do this now: ${next_step}\n${STOP_PROMPT}`;
-    return { reply: NO_SAFE(reply), next_step, actions: ["STOP", "WARN", "REPORT", "REAL"] };
+    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n${signsBlock(flags)}Do this now: ${next_step}`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   if (verdict === "NOT_SURE") {
     const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks)}`;
-    const reply = `🟡 NOT SURE: if in doubt, don't.\n${signsBlock(flags)}Do this now: ${next_step}\n${STOP_PROMPT}`;
-    return { reply: NO_SAFE(reply), next_step, actions: ["STOP", "WARN", "REPORT", "REAL"] };
+    const reply = `🟡 NOT SURE: if in doubt, don't.\n${signsBlock(flags)}Do this now: ${next_step}`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
   const reply = `🟢 NICE: no red flags found. That's not a guarantee. ${next_step} Forward anything else weird anytime.`;
@@ -360,8 +382,8 @@ function toFlags(reasons: string[], signals: Signal[], text: string): Flag[] {
   });
 }
 
-// Follow-ups: STOP IT (or YES) for the steps, FAMILY / 1 / WARN, 2 / REPORT,
-// 3 / REAL, and START / HELP. A bare "STOP" is left alone: it is the word people
+// Follow-ups: 1 / REPORT, 2 / REAL, 3 / FAMILY / WARN, BLOCK, STOP IT (or YES)
+// for all the steps, and START / HELP. A bare "STOP" is left alone: it is the word people
 // use to opt out, not a request for the checklist.
 export function parseCommand(text: string, ctx: CheckContext = {}): Command | undefined {
   const t = text.trim().toUpperCase();
@@ -371,11 +393,35 @@ export function parseCommand(text: string, ctx: CheckContext = {}): Command | un
   if (word === "WARN" || word === "FAMILY") return "WARN";
   if (word === "REPORT") return "REPORT";
   if (word === "REAL") return "REAL";
+  if (word === "BLOCK" || word === "BLOCKIT") return "BLOCK";
   if (word === "START" || word === "HELP") return "HELP";
   // Numbers and YES only mean something right after a check.
-  if (/^[123]$/.test(word)) return flagged ? (["WARN", "REPORT", "REAL"] as const)[Number(word) - 1] : "HELP";
+  if (/^[123]$/.test(word)) return flagged ? (["REPORT", "REAL", "WARN"] as const)[Number(word) - 1] : "HELP";
   if (flagged && /^(YES|Y|YEP|YEAH|OK|OKAY|PLEASE|YESPLEASE)$/.test(word)) return "STOP";
   return undefined;
+}
+
+// Report Elf: the Scamwatch report, filled in from the check (data/scripts.json).
+export function reportText(last: CheckContext["last"], today = new Date()): string {
+  const date = today.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Melbourne" });
+  const brand = last?.brand ? BRANDS[last.brand].name : undefined;
+  const what = last && last.scam_type !== "none" ? LABELS[last.scam_type] : "scam message";
+  const signs = last?.signs?.length ? last.signs.join(", ") : "it asked me to act without checking";
+  return scripts.report.replace("{date}", date).replace("{who}", brand ? ` pretending to be ${brand}` : "").replace("{what}", what).replace("{signs}", signs);
+}
+
+// Phone Book Elf: the verified number (or scam address) and the exact words to say.
+export function realNumberReply(brand?: string): string {
+  const c = contactFor(brand);
+  const who = brand ? BRANDS[brand].name : "the company";
+  const paid = `If you paid or gave details, call your bank${c?.bank ? "" : " on the number on the back of your card"} and say:\n"${scripts.bank_paid.replace("{brand}", who)}"`;
+  const idcare = `Worried about your identity? IDCARE: ${contactsData.idcare.call}.`;
+  if (c?.call) {
+    return `📞 Phone Book Elf: the real ${c.name} number is ${c.call}${c.call_note ? ` (${c.call_note})` : ""}. It is from ${c.name}'s own website, not from the message.\nIf you only clicked, say:\n"${scripts.bank_clicked.replace("{brand}", who)}"\n${paid}\n${idcare}`;
+  }
+  const forward = c?.email ? `${c.name} asks you to forward scam messages to ${c.email}.` : c?.sms ? `${c.name} customers can forward scam texts to ${c.sms}.` : "";
+  const check = brand ? `To check with ${BRANDS[brand].name}, use ${BRANDS[brand].official}. Type it in yourself; never use a number or link from the message.` : "Find the company's number yourself, on a bill or the back of your card. Never use a number or link from the message.";
+  return `📞 Phone Book Elf: ${check}${forward ? `\n${forward}` : ""}\n${paid}\n${idcare}`;
 }
 
 export function commandReply(text: string, ctx: CheckContext = {}): CheckResult | undefined {
@@ -392,12 +438,11 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   } else if (cmd === "WARN") {
     reply = `Copy and forward this:\n"${familyWarning({ scam_type: last?.scam_type ?? "none" })}"`;
   } else if (cmd === "REAL") {
-    reply = brand
-      ? `To check with ${BRANDS[brand].name}, use ${ctx.noLinks ? BRANDS[brand].app : BRANDS[brand].official}. Type it in yourself; don't use links or numbers from the message.`
-      : "Search for the company yourself and use their official app or website. Don't use any number or link in the message.";
+    reply = realNumberReply(brand);
   } else if (cmd === "REPORT") {
-    const what = `${label === "scam texts" ? "a scam text" : `a ${label} text`}${brand ? ` pretending to be ${BRANDS[brand].name}` : ""}`;
-    reply = `Report it at scamwatch.gov.au (Report a scam). Copy this in:\n"I received ${what}. I did not click the link or pay."\n\nThen forward the text to 7226 and delete it. Lost money or shared details? Call your bank now and report at cyber.gov.au.`;
+    reply = `📝 Report Elf wrote your report. Copy it into the form at scamwatch.gov.au (Report a scam):\n"${reportText(last)}"\nChange the last sentence if you clicked or paid. Lost money? Call your bank first, then report at cyber.gov.au.`;
+  } else if (cmd === "BLOCK") {
+    reply = `🚫 Block them:\niPhone: ${scripts.block.iphone.steps}\nAndroid: ${scripts.block.android.steps}\nThen delete the message.`;
   } else {
     reply = ctx.last
       ? "Forward or paste any weird text and I'll check it twice. After a check, reply STOP IT for the steps or FAMILY for a warning to forward."
@@ -410,11 +455,18 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     flags: [],
     next_step: reply,
     reply,
-    actions: cmd === "HELP" ? [] : ["STOP", "WARN", "REAL", "REPORT"].filter((a) => a !== cmd),
+    actions: cmd === "HELP" ? [] : ["REPORT", "REAL", "WARN", "BLOCK", "STOP"].filter((a) => a !== cmd),
     brand,
     command: cmd,
     source: "rules",
   };
+}
+
+// Santa's pick and the warning signs in plain words, kept for the follow-ups.
+function extras(verdict: Verdict, scamType: ScamType, brand: string | undefined, flags: Flag[]): Pick<CheckResult, "santa" | "signs"> {
+  if (verdict === "NICE") return {};
+  const signs = [...new Set(flags.map((f) => (f.rule ? RULES.get(f.rule)?.label.toLowerCase() : undefined)).filter((x): x is string => Boolean(x)))];
+  return { santa: santasPick(scamType, brand), signs };
 }
 
 // Rule layer only: synchronous, no keys, no network.
@@ -431,7 +483,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const flags = toFlags(reasons, signals, text);
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags);
-  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules" }, ctx);
+  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", ...extras(verdict, scam_type, brand, flags) }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
@@ -454,7 +506,7 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const flags = reasons.map((reason, i) => ({ ...(rules.flags.find((f) => f.reason === reason) ?? { reason }), n: (i + 1) as Flag["n"] }));
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags);
-  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm" }, ctx);
+  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", ...extras(verdict, scam_type, rules.brand, flags) }, ctx);
 }
 
 // Linq go-live rule: no links or domains in the first message of a conversation.

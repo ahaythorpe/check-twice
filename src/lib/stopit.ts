@@ -1,6 +1,7 @@
 // The "Stop it" checklist (docs/PRD.md, Core flow step 5): what to do after a
 // NAUGHTY or NOT SURE verdict, matched to the scam. Each job belongs to one of
 // the Elf Crew. Shared by the web card and the iMessage STOP IT reply.
+import scripts from "../../data/scripts.json";
 import { BRANDS, type CheckResult, type ScamType } from "./brain";
 
 // The scam type in plain words, to slot into "a fake ___ text".
@@ -56,8 +57,8 @@ export function stopSteps(about: About): StopStep[] {
       title: "Block the sender",
       detail: "It takes a few taps.",
       how: {
-        iphone: "Open the message, tap the name or number at the top, tap Info, then Block Caller.",
-        android: "Open the message, tap the three dots at the top, then Block and report spam.",
+        iphone: scripts.block.iphone.steps,
+        android: scripts.block.android.steps,
       },
     },
     {
