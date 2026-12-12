@@ -1,7 +1,7 @@
 // Sliding-window rate limits. In-memory like the rest of the store for now:
 // swap for Redis (Upstash) alongside store.ts before judging.
 const g = globalThis as unknown as { __ctRate?: Map<string, number[]> };
-const hits = (g.__ctRate ??= new Map());
+const hits: Map<string, number[]> = (g.__ctRate ??= new Map());
 
 export interface Limit {
   ok: boolean;
