@@ -3,7 +3,7 @@ import { checkMessage } from "./brain";
 import { hashSender } from "./hash";
 import { redactForPublic } from "./redact";
 import { addTurn, getLast, isFirstContact, setLast } from "./store";
-import { sendText, type Inbound, type Service } from "./linq";
+import { sendText, showWorking, type Inbound, type Service } from "./linq";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
 
 export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little while and send it again. If something looks urgent, don't tap anything and call the company using their official app.";
@@ -14,12 +14,13 @@ export const FOGGED = "My magnifying glass fogged up. Send it again?";
 export type Sender = (chatId: string, text: string, idempotencyKey: string, service?: Service) => Promise<{ ok: boolean; status: number }>;
 
 type Check = typeof checkMessage;
+type Signal = (chatId: string, service?: Service) => Promise<void>;
 
 // Never throws. If the check or the store fails, the texter still gets one short
 // reply asking them to send it again (no message text is logged).
-export async function handleInbound(msg: Inbound, send: Sender = sendText, check: Check = checkMessage) {
+export async function handleInbound(msg: Inbound, send: Sender = sendText, check: Check = checkMessage, signal: Signal = showWorking) {
   try {
-    return await inspect(msg, send, check);
+    return await inspect(msg, send, check, signal);
   } catch {
     let sent = { ok: false, status: 0 };
     try {
@@ -32,7 +33,7 @@ export async function handleInbound(msg: Inbound, send: Sender = sendText, check
   }
 }
 
-async function inspect(msg: Inbound, send: Sender, check: Check) {
+async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal) {
   const started = Date.now();
   const who = hashSender(msg.sender); // raw number goes no further than this line
   const limit = await rateLimit(`sender:${who}`, SENDER_LIMIT, HOUR);
@@ -44,6 +45,8 @@ async function inspect(msg: Inbound, send: Sender, check: Check) {
     return { who, limited: true as const };
   }
 
+  // Read receipt and typing bubble go out at once, while the check runs.
+  const working = signal(msg.chatId, msg.service).catch(() => undefined);
   const last = await getLast(who);
   const noLinks = await isFirstContact(who); // Linq: no links or domains in a first message
   const result = await check(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks });
@@ -51,6 +54,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check) {
   await addTurn({ at: new Date(started).toISOString(), direction: "in", text: redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
   if (!result.command) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand });
 
+  await working; // capped at 2 s; the reply itself clears the typing bubble
   let sent = { ok: false, status: 0 };
   try {
     sent = await send(msg.chatId, result.reply, `reply-${msg.eventId}`, msg.service);

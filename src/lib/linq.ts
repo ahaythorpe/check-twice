@@ -73,6 +73,19 @@ export function parseInbound(payload: unknown): Inbound | undefined {
   return { eventId: p.event_id, chatId, sender, text, isGroup: Boolean(v2026 ? d.chat?.is_group : d.is_group), ...(service ? { service } : {}) };
 }
 
+// "Elf inspecting...": mark the chat as read and show the typing bubble the
+// moment a message lands. iMessage only (SMS has neither). Both calls are capped
+// at 2 s and never throw: a missed typing bubble must not cost anyone their reply.
+export const SIGNAL_TIMEOUT_MS = 2000;
+
+export async function showWorking(chatId: string, service?: Service): Promise<void> {
+  const key = process.env.LINQ_API_KEY;
+  if (!key || service === "SMS" || service === "RCS") return;
+  const call = (path: string) =>
+    fetch(`${LINQ_API}/chats/${encodeURIComponent(chatId)}/${path}`, { method: "POST", headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(SIGNAL_TIMEOUT_MS) }).catch(() => undefined);
+  await Promise.all([call("read"), call("typing")]);
+}
+
 export const SEND_TIMEOUT_MS = 6000; // see AI_TIMEOUT_MS in llm.ts: 6 + 6 stays under 15 s
 
 // `service` is how the person texted us. Someone who wrote by iMessage gets an
