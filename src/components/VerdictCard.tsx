@@ -5,7 +5,7 @@
 // with its red-flag words highlighted and numbered, the three matching "Why"
 // rows, and which Scam Squad villain uses the trick. Each verdict has a word and
 // an icon, never colour alone. NICE never says "safe".
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useAnimationControls, useReducedMotion } from "motion/react";
 import type { CheckResult, Verdict } from "@/lib/brain";
 import { highlight } from "@/lib/highlight";
 import { SealStamp } from "./SealStamp";
@@ -64,6 +64,27 @@ export function VerdictCard({
   const pieces = message ? highlight(message, flags) : [];
   const flagged = pieces.some((p) => p.n);
   const calm = useReducedMotion();
+  const paper = useAnimationControls();
+  // As the seal lands: the page gives a small thud, and a NICE verdict gets confetti.
+  function thud() {
+    paper.start({
+      y: [0, 6, -3, 0],
+      transition: { duration: 0.28, ease: "easeOut" },
+    });
+    if (result.verdict !== "NICE") return;
+    import("canvas-confetti")
+      .then(({ default: confetti }) =>
+        confetti({
+          particleCount: 70,
+          spread: 70,
+          startVelocity: 32,
+          origin: { y: 0.55 },
+          colors: ["#1e8e5a", "#f2c14e", "#faf7f2"],
+          disableForReducedMotion: true,
+        }),
+      )
+      .catch(() => undefined);
+  }
   return (
     <motion.article
       key={result.reply}
@@ -75,12 +96,18 @@ export function VerdictCard({
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
       <span aria-hidden className="scroll-rod" />
-      <div className="scroll-paper flex flex-col gap-3">
+      <motion.div className="scroll-paper flex flex-col gap-3" animate={paper}>
         <p className="text-center text-[11px] font-bold tracking-[0.25em] text-[#7a5a2b] uppercase">
           The Naughty or Nice List
         </p>
         <div className="flex items-center gap-4">
-          <SealStamp key={result.reply} verdict={result.verdict} size={96} />
+          <SealStamp
+            key={result.reply}
+            verdict={result.verdict}
+            size={96}
+            delay={0.45}
+            onImpact={thud}
+          />
           <div>
             <p className={`text-sm font-extrabold tracking-wide ${s.ink}`}>
               {s.stamp}
@@ -161,7 +188,7 @@ export function VerdictCard({
         ) : (
           <StopIt key={result.reply} result={result} />
         )}
-      </div>
+      </motion.div>
       <span aria-hidden className="scroll-rod" />
     </motion.article>
   );
