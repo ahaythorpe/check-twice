@@ -33,14 +33,7 @@ export async function llmCheck(text: string, timeoutMs = 8000): Promise<LlmVerdi
     });
     if (!res.ok) return undefined;
     const data = await res.json();
-    const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
-    const verdict = ["NAUGHTY", "NICE", "NOT_SURE"].includes(parsed.verdict) ? (parsed.verdict as Verdict) : undefined;
-    if (!verdict) return undefined;
-    return {
-      verdict,
-      scam_type: TYPES.includes(parsed.scam_type) ? parsed.scam_type : "suspicious_link",
-      reasons: Array.isArray(parsed.reasons) ? parsed.reasons.filter((r: unknown) => typeof r === "string").slice(0, 3) : [],
-    };
+    return parseLlmOutput(data?.choices?.[0]?.message?.content);
   } catch {
     return undefined; // timeout, network or bad JSON: rule layer wins
   }
@@ -50,4 +43,28 @@ export async function llmCheck(text: string, timeoutMs = 8000): Promise<LlmVerdi
 export function wrapAsData(text: string): string {
   const fenced = text.replace(/<\/?\s*forwarded_message\s*>/gi, "[tag removed]");
   return `<forwarded_message>\n${fenced}\n</forwarded_message>`;
+}
+
+// Fixed schema: exactly these keys, known values, short plain strings.
+// Anything else (extra keys, a "SAFE" verdict, long text, the word safe) is rejected
+// and the rule layer's answer stands.
+const KEYS = ["next_step", "reasons", "scam_type", "verdict"];
+export function parseLlmOutput(content: unknown): LlmVerdict | undefined {
+  if (typeof content !== "string" || content.length > 4000) return undefined;
+  let o: Record<string, unknown>;
+  try {
+    o = JSON.parse(content);
+  } catch {
+    return undefined;
+  }
+  if (!o || typeof o !== "object" || Array.isArray(o)) return undefined;
+  if (Object.keys(o).sort().join() !== KEYS.join()) return undefined;
+  const { verdict, scam_type, reasons, next_step } = o;
+  if (verdict !== "NAUGHTY" && verdict !== "NICE" && verdict !== "NOT_SURE") return undefined;
+  if (!TYPES.includes(scam_type as ScamType)) return undefined;
+  if (typeof next_step !== "string" || next_step.length > 300) return undefined;
+  if (!Array.isArray(reasons) || reasons.length < 1 || reasons.length > 3) return undefined;
+  if (!reasons.every((r) => typeof r === "string" && r.length > 0 && r.length <= 200)) return undefined;
+  if ([next_step, ...reasons].some((r) => /\bsafe(ly)?\b|https?:\/\//i.test(r as string))) return undefined;
+  return { verdict, scam_type: scam_type as ScamType, reasons: reasons as string[] };
 }
