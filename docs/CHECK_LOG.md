@@ -131,3 +131,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the moment an iMessage arrives, the server marks the chat as read and shows the typing bubble, while the check runs. The reply then clears the bubble. Both calls are capped at 2 seconds, run alongside the check (so they add no time), and a failure never costs the reply. SMS chats skip it because SMS has no typing bubble.
 - How to test: `npm test` (tests/reliability.test.ts, "Elf inspecting"). On a real iPhone: send a message and the three dots appear before the answer.
 - Which note drove it: own testing (PRD core flow step 3: "Typing indicator shows at once").
+
+## 🏷 New name: Naughty or Nice?
+- What changed: the product is now "Naughty or Nice?" with the tagline "Santa's Scam Desk" (formerly Check Twice). The page title, sticker, /learned and README use the new name, and the README and GitHub description keep "formerly Check Twice". The START welcome is now the PRD line word for word: "🧝 Elf on duty. Forward me any weird text and I'll check it twice. No links, no judgement, just a wax seal." The web address and repo address are unchanged.
+- How to test: open http://localhost:3000: the sticker reads "Naughty or Nice?". `npm test` (tests/followups.test.ts checks the welcome).
+- Which note drove it: Bella: "come up with a better name around naughty or nice", then chose "Naughty or Nice?".
