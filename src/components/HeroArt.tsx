@@ -19,7 +19,7 @@ export function PhoneStage({ children }: { children: React.ReactNode }) {
       <div className="animate-float absolute -top-7 -left-5 z-10 size-[4.25rem] drop-shadow-[0_8px_14px_rgb(0_0_0/0.5)]">
         <SealArt />
       </div>
-      <div className="animate-bob absolute -right-9 -bottom-5 z-10 w-28 sm:-right-24 sm:w-44">
+      <div className="animate-bob absolute -right-3 -bottom-5 z-10 w-24 sm:-right-24 sm:w-44">
         <ElfArt />
       </div>
       {children}
