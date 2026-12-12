@@ -1,0 +1,65 @@
+# Check Twice: going live with Linq
+
+Do these once the Linq sandbox number is ready. No step here needs code changes.
+Never paste keys into chat, GitHub or the README. They only go in `.env.local` (your laptop) and Vercel (the live site).
+
+## 1. Get your Linq details
+
+1. Register through the Merry Shipmas link: https://linqapp.com/s/events/merry-shipmas
+2. In the Linq dashboard, copy:
+   - your **API key** → `LINQ_API_KEY`
+   - your **phone number** in +1 format, e.g. `+14155550123` → `LINQ_PHONE_E164`
+
+## 2. Make a hashing secret
+
+Run this once and copy the output → `HASH_SECRET` (it hashes sender numbers; keep it the same forever, or user counts reset):
+
+```bash
+openssl rand -hex 32
+```
+
+## 3. Deploy the site and register the webhook
+
+1. Deploy to Vercel (Import the GitHub repo `check-twice`, framework Next.js). Note the URL, e.g. `https://check-twice.vercel.app`.
+2. Create the webhook subscription. The response contains a `signing_secret` starting `whsec_`, shown **only once**: that's `LINQ_WEBHOOK_SECRET`.
+
+```bash
+curl -X POST https://api.linqapp.com/api/partner/v3/webhook-subscriptions \
+  -H "Authorization: Bearer $LINQ_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"target_url":"https://check-twice.vercel.app/api/linq/webhook?version=2026-02-03","subscribed_events":["message.received"]}'
+```
+
+(Or add it in the Linq dashboard with the same URL and the `message.received` event.)
+Use the exact final URL: no `www` change, no trailing slash, `https`. Linq does not follow redirects properly.
+
+## 4. Put the values in both places
+
+**Your laptop:** create `.env.local` in the project folder (it's ignored by git):
+
+```
+LINQ_API_KEY=...
+LINQ_WEBHOOK_SECRET=whsec_...
+LINQ_PHONE_E164=+1...
+HASH_SECRET=...
+OPENAI_API_KEY=        # optional: leave blank to use the free rule layer only
+MS_INGEST_KEY=         # Merry Shipmas tracking, from My Project → Connect your app (next step)
+```
+
+**Vercel:** Project → Settings → Environment Variables, add the same names and values for Production, then redeploy.
+
+## 5. Swap the number on the home page
+
+In `src/app/page.tsx`, replace `+15550101234` in `SMS_LINK` with your Linq number. Commit and push.
+
+## 6. Test it
+
+1. Open the live site: `/` and `/api/health` should both load (HTTP 200).
+2. From your phone, text START to the Linq number, then paste a scam, e.g. the AusPost one from `tests/brain.test.ts`.
+3. You should get the 🔴 NAUGHTY reply within a few seconds. Reply WARN, REAL, REPORT.
+4. Open `/api/turns`: your last 5 turns appear with phone numbers, emails and names removed.
+5. Vercel → Logs shows lines like `{"route":"linq","who":"u_…","verdict":"NAUGHTY","sent":true}`. If `sent` is false, check `LINQ_API_KEY`. A `rejected: bad_signature` line means `LINQ_WEBHOOK_SECRET` doesn't match the subscription.
+
+## Before judging: shared storage
+
+Chat memory (for WARN/REAL), duplicate checks and the turns mirror are held in server memory. On Vercel this resets on cold starts and isn't shared between instances, so `/api/turns` can look empty and REAL can forget the last scam. Fix before judging: add Upstash Redis from the Vercel Marketplace (free tier) and swap `src/lib/store.ts` to use it. Only that file changes.
