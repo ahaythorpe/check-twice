@@ -23,6 +23,67 @@ The vibe is "Santa vs the scammers": a challenge everyone can join. Check Twice 
 
 The challenge name and description on submission follow this: "Santa's Scam Desk: don't click it, text it. An Elf checks it twice."
 
+## Update 3: the quirky comedy voice
+
+Check Twice is funny but kind. The Elf is a cheerful, slightly over-serious detective; Krampus is the scammers' hopeless mascot who keeps getting caught. We roast the scammer, never the person who asked. Every reply stays clear and fast: verdict first, joke second, one action last. No links in the first reply.
+
+**Voice rules:** verdict word first (NAUGHTY / NICE / NOT SURE) · one joke at most per reply, never in the action line · never mock the user, their age or spelling · never joke on NOT SURE when money may already be gone (switch to calm help) · never say "safe".
+
+| Where | Line |
+| --- | --- |
+| Welcome (after START) | "🧝 Elf on duty. Forward me any weird text and I'll check it twice. No links, no judgement, just a wax seal." |
+| Typing | "🔎 Elf inspecting... (magnifying glass out, very serious face)" |
+| NAUGHTY opener | "🔴 NAUGHTY. Stamped, sealed, sent straight to the Naughty List." |
+| NAUGHTY parcel fee | "NAUGHTY: fake parcel fee. Real couriers don't hold your parcel hostage for $1.99." |
+| NAUGHTY "Hi Mum" | "NAUGHTY: 'new number' scam. Your real kid can survive one phone call before you pay." |
+| NAUGHTY toll fine | "NAUGHTY: fake toll fine. The only thing overdue here is this scammer's career change." |
+| NAUGHTY dream job | "NAUGHTY: fake job. Real jobs don't pay $800 a day to 'like videos'." |
+| NICE opener | "🟢 NICE. No red flags found. Still check in the official app, because Elves are thorough, not psychic." |
+| NOT SURE opener | "🟡 NOT SURE. This one's wearing a disguise. Here's how to check it yourself." |
+| NOT SURE, money gone | "Okay, no jokes for this one. Call your bank now on the number on your card. You've done nothing silly; these are built to fool people." |
+| Action line | "Do this: delete it, then check in the official app." |
+| Warn my family | "📌 Family heads-up from the Elf: a fake \[scam type\] text is going around. Don't tap the link. Forward it to Check Twice instead." |
+| Report it | "Report it so the scammer gets coal: Scamwatch and ReportCyber. Want me to write the summary for you?" |
+| Rate it | "Did the Elf earn a cookie? Reply 👍 or 👎." |
+| Repeat scam | "Ah, this one again. Krampus is running out of ideas. 23 people sent me this exact scam this week." |
+| Rate limit | "Easy, the Elf needs a cocoa break. Try again in a minute." |
+| Error | "My magnifying glass fogged up. Send it again?" |
+| Savings counter (UI) | "$1,284 kept out of Krampus's sack this week" |
+| Naughty List empty (UI) | "Nobody on the Naughty List yet. Krampus is suspiciously quiet." |
+| Share card (UI) | "I caught a scam. The Elf stamped it. Don't click it, text it." |
+
+## Similar products: what to steal
+
+The big scam checkers either need an account and an app or only take reports without answering. Check Twice's gap: an instant answer in the app people already use, with no sign-up.
+
+| Product | What people get | What we steal (small) |
+| --- | --- | --- |
+| [Bitdefender Scamio](https://www.bitdefender.com/en-au/consumer/scamio) | Free chatbot on web, WhatsApp, Messenger, Discord; accepts text, links, QR codes, screenshots or a description; asks you to rate the answer. Needs a Bitdefender sign-in once | 1. "Tell the Elf what happened": accept a plain description, not only a forwarded text. 2. Rate the answer with a 👍/👎 tapback; every 👎 becomes a note on /learned |
+| [Norton Genie](https://us.norton.com/products/genie-scam-detector) | AI scam checks for texts and emails plus real-time tips; now part of paid Norton 360 plans | 3. One "Elf tip" line after each verdict, matched to the scam type |
+| [UK 7726](https://ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/7726-reporting-scam-texts-and-calls) | Forward a scam text to 7726 for free; the mobile provider can investigate and block the number | 4. The forward-a-text habit is our core flow; "Report it" also tells UK visitors about 7726 |
+| [NZ 7726 (DIA)](https://www.dia.govt.nz/Spam-Report-TXT-Spam) | Forward to 7726; DIA texts back asking for the sender's number to complete the report | 5. After NAUGHTY, ask once: "Who sent it? Paste the number or name and I'll add it to your report summary." (kept on the server, never shown) |
+| [ACMA / Scamwatch (AU)](https://www.acma.gov.au/phone-and-sms-scams) | Report to Scamwatch and ReportCyber; rule "If in doubt, don't"; list of common scam types | 6. Our scam types match ACMA's list (brand impersonation, "new phone" family, too good to be true, urgent pressure, gift card/crypto/PayID). 7. "If in doubt, don't" as the NOT SURE closing line |
+| [ScamAdviser](https://www.scamadviser.com/articles/scamadviser-algorithm-explainer) | Trust score for websites and shops | 8. Lookalike check: compare a link's domain with a short list of 20 real AU brands (auspost.com.au, linkt.com.au, my.gov.au, the big 4 banks) and say "This isn't auspost.com.au" |
+
+Not stolen (too heavy for this week): screenshot and QR reading, deepfake video checks, paid plans, app downloads, accounts.
+
+## Update 4: Krampus, themes and extras
+
+Like Ghost Fees' theme switcher, themes change only words, colours and art, never features or numbers. All theme copy and colours live in one file (themes.ts) and the choice is saved in the browser. A small switcher sits in the header: 🎄 Night Desk · 🏖 Aussie Summer · 📖 Story. iMessage replies keep the default voice so judges always get the same fast flow.
+
+**Krampus, the scammers' hopeless mascot:** he gets a name tag ("Krampus, Head of Scams"), a running joke (an excuse each time he's caught), and a small scoreboard: "Krampus 0, Elf 41 this week". Still child-friendly, never scary, and he never stands for a real person.
+
+| Extra | What the user sees | Ships in (rides with that release) | Before/after for the video |
+| --- | --- | --- | --- |
+| Krampus excuses | Under each NAUGHTY on the web: "Krampus says: 'It was the reindeer's idea.'" (10 rotating lines) | v2.1.0 Mon PM | Plain verdict vs verdict + Krampus excuse |
+| Elf vs Krampus scoreboard | Header badge "Elf 41 : 0 Krampus" from real NAUGHTY counts | v4.0.0 Wed AM | No score vs live score |
+| Theme switcher + Aussie Summer | Beach Santa, Elf in thongs and sunnies, sand-and-surf palette (sand #F4E3C1, ocean #0E7C86, sunset #F26B3A), heat-haze shimmer instead of snow; copy like "Don't let a scammer ruin your barbie" | v4.1.0 Wed PM | Night Desk flips to Aussie Summer in one tap |
+| Story mode theme | The page reads as a storybook: "Chapter 1: The text arrives", "Chapter 2: The Elf inspects", "Chapter 3: Stamped NAUGHTY"; comic-panel verdict card with page-turn animation | v5.1.0 Thu PM | Card vs comic strip of the same scam |
+| Spot the scam game | 3 sample texts, tap NAUGHTY or NICE, the Elf stamps your answer, score shared as a card ("I spotted 3/3") | v6.1.0 Fri PM | Learning by reading vs by playing |
+| Scam of the day | One real scam type a day (from the Naughty List) as a small advent-calendar door | v7.0.0 Sat AM | Closed door vs opened door |
+
+Each extra is 1 PR (2 for the switcher). Out of scope still: logins, accounts, theme changes to iMessage replies.
+
 ## Product
 
 - **Problem:** parents and older adults get fake parcel fees, toll fines and "Hi Mum, new number" texts. They don't want an app; they want to ask someone.
@@ -146,20 +207,20 @@ The Wax Seal look stays: evergreen #0F3D2E, snow #FAF7F2, verdict red #C8102E / 
 
 | Pattern | Seen in | Use in Check Twice |
 | --- | --- | --- |
-| Calm result headline plus one "what to do" card, single retry button | Starling Scam Intelligence | NICE verdict: "No red flags found" plus "Still check in the official app" |
-| Big icon, one-line warning, clear two-button choice | Binance scam warning | NAUGHTY verdict: seal on top, "Delete it" and "Warn my family" |
-| Speech-bubble illustration that names the threat | Cash App scam warnings | Hero art: a sample scam bubble getting stamped NAUGHTY |
-| Hand-drawn illustration, warm colour, one rule in plain words | Plenty of Fish safety tips | /wall tips and empty states with the Krampus mascot |
-| Assistant intro: icon, 2 promises with small icons, one "Start chat" button | Zip's Zia intro | Above-the-fold START card: "Never opens your links" and "Answers in seconds" |
-| Chat preview bubbles inside the onboarding card | ElevenReader | Show a 3-bubble iMessage preview right above the START button |
-| Checklist of reasons with a single action | Zomato report fraud | "Report it" follow-up on the web: tick what happened, get the report text |
+| Calm result headline plus one "what to do" card, single retry button | [Starling Scam Intelligence](https://mobbin.com/screens/93e80ddb-4c09-4057-b50e-562564436041) | NICE verdict: "No red flags found" plus "Still check in the official app" |
+| Big icon, one-line warning, clear two-button choice | [Binance scam warning](https://mobbin.com/screens/6d4118f2-2d78-404f-a716-210fa683984d) | NAUGHTY verdict: seal on top, "Delete it" and "Warn my family" |
+| Speech-bubble illustration that names the threat | [Cash App scam warnings](https://mobbin.com/screens/1b58d10a-e494-4fb7-a03f-1dcf1c8acdf5) | Hero art: a sample scam bubble getting stamped NAUGHTY |
+| Hand-drawn illustration, warm colour, one rule in plain words | [Plenty of Fish safety tips](https://mobbin.com/screens/df433289-f4e7-4eb0-917c-a3bb6658e6df) | /wall tips and empty states with the Krampus mascot |
+| Assistant intro: icon, 2 promises with small icons, one "Start chat" button | [Zip's Zia intro](https://mobbin.com/screens/0de02327-ea76-4fb6-8ff0-8b63bc7a5591) | Above-the-fold START card: "Never opens your links" and "Answers in seconds" |
+| Chat preview bubbles inside the onboarding card | [ElevenReader](https://mobbin.com/screens/23d3c77d-9d77-4627-ac64-c1cedc9d0c81) | Show a 3-bubble iMessage preview right above the START button |
+| Checklist of reasons with a single action | [Zomato report fraud](https://mobbin.com/screens/7e347cae-8ae5-4048-9193-e0d7dc700070) | "Report it" follow-up on the web: tick what happened, get the report text |
 
 ### Animations and 3D (craft, 20 points)
 
 The aim is one moment a judge remembers. Keep the page light: / must still return 200 instantly, so 3D loads after the page is visible.
 
 - **Seal stamp:** on every verdict the seal drops, squashes and leaves a ring (Framer Motion, about 400 ms). Reduced-motion users get a fade.
-- **3D wax seal on the hero:** make the seal image in ChatGPT, turn it into a 3D model with an image-to-3D tool (Meshy or Tripo), export a GLB under 1 MB, and show it with the model-viewer web component. It slowly turns and tilts toward the cursor or phone.
+- **3D wax seal on the hero:** make the seal image in ChatGPT, turn it into a 3D model with an image-to-3D tool ([Meshy](https://www.krea.ai/blog/best-ai-3d-model-generators-2026) or [Tripo](https://www.tripo3d.ai/blog/best-image-to-3d-ai-tools)), export a GLB under 1 MB, and show it with the model-viewer web component. It slowly turns and tilts toward the cursor or phone.
 - **3D mascot and Elf:** same pipeline for the Krampus mascot (/wall) and an Elf (/trust). Use a flat image if the model looks rough.
 - **Live turns ticker:** new turns slide in with a small seal pop.
 - **Counters:** numbers count up on load.
@@ -169,17 +230,27 @@ The aim is one moment a judge remembers. Keep the page light: / must still retur
 
 Solo build: Jay does everything, with Claude Code writing the code. Small pull requests with plain titles, one CHECK\_LOG entry per change, a GitHub release per version (the Ghost Fees pattern).
 
-Seven versions, one a day, Sun 13 to Sat 19 Dec (Melbourne). Sun 20 is for the video and submitting before 6:59 PM. Each version is tested by outside people before the next and tied to a named note on /learned.
+Thirteen releases, Sun 13 to Sat 19 Dec (Melbourne): v1.0.0 on Sunday, then a morning and an evening release each day. Sun 20 is for the video and submitting before 6:59 PM. Each release is tested by outside people and tied to a named note on /learned. In the commit table below, each day's commits split across its morning (x.0.0) and evening (x.1.0) release.
 
-| Version | Day | What ships | Who tests it |
-| --- | --- | --- | --- |
-| v1 "First seal" | Sun 13 | Companion page (hero, Try it box, START button placeholder), verdict card with seal stamp, /api/health, /api/brain, /learned stub, keys in Vercel env | 2 builders via tester link (Receive 2), 5 family members |
-| v2 "Santa's Scam Desk" | Mon 14 | Linq live: START, Elf welcome, "Elf inspecting..." then NAUGHTY/NICE seal reply; webhook check, no repeats, fast ack; 3-bubble chat preview above the fold | 10 outside texters (family group, finance contacts) |
-| v3 "Warn the family" | Tue 15 | Follow-ups: warn family, report it, real number; hashed IDs, Merry Shipmas tracking, clean /api/turns; first peer-feedback change (Ship 1) | 15 outside texters, 2 more builders |
-| v4 "Live proof" | Wed 16 | Naughty List strip of live turns, savings counter, /u.js, 3D wax seal on the hero | Community group post, 25 texters |
-| v5 "Santa vs the scammers" | Thu 17 | Full /wall on a parchment scroll with 3D Krampus, "I caught one" share card, weekly scammer leaderboard | Local Facebook and seniors groups |
-| v6 "Family guardian" | Fri 18 | Check Twice in the family group chat, Elf desk preview, fixes from notes | Families from earlier versions |
-| v7 "Polish" | Sat 19 | Fixes from notes, speed pass (median reply under 6 s), tip the Elves link, README "For judges" table | Everyone again; line up People's Choice votes for Sun 20 |
+**Version plan v3: 13 releases, morning and evening.** v1.0.0 is frozen as the starting point. A morning release ships the headline feature; the evening release ships the fixes from that day's testers. This makes progress big and continuous for the 40 points.
+
+| Version | When | Theme | Headline features (1 to 3 PRs each) | UI upgrade | Answers feedback | Before/after for the video |
+| --- | --- | --- | --- | --- | --- | --- |
+| v1.0.0 (frozen) | Sun 13 | First seal | Web check, verdict card, /api/health, /api/brain | Plain cream page | Starting point | The "before" of everything |
+| v2.0.0 | Mon 14 AM | Santa's Scam Desk | Linq live: START, Elf welcome, seal verdict in iMessage | Night desk restyle, wax seal START button | "UI too plain" (Jay) | Plain page vs night desk |
+| v2.1.0 | Mon 14 PM | The Elf speaks | Comedy voice lines, "Elf inspecting..." typing | Stamping seal in the iMessage mockup | First texters: "felt like a robot" | Dry reply vs Elf reply |
+| v3.0.0 | Tue 15 AM | Warn the family | Warn my family, Report it, Find the real number | Follow-up chips | "OK, now what?" | Verdict with no next step vs 3 chips |
+| v3.1.0 | Tue 15 PM | Rate the Elf | 👍/👎 tapback rating; "Tell the Elf what happened" | Rating shown on /learned | Peer note (Ship 1) | No rating vs live ratings |
+| v4.0.0 | Wed 16 AM | Live proof | Live Naughty List strip from /api/turns, savings counter | Parchment strip, counting numbers | "Is anyone using this?" | Empty page vs live list |
+| v4.1.0 | Wed 16 PM | Lookalike links | Lookalike check against 20 AU brands | "This isn't auspost.com.au" reason row | "Why is it fake?" | Vague reason vs named domain |
+| v5.0.0 | Thu 17 AM | Santa vs the scammers | Full /wall scroll, weekly scammer leaderboard | 3D wax seal, Krampus reactions | "Make it shareable" | Flat list vs scroll + leaderboard |
+| v5.1.0 | Thu 17 PM | I caught one | "I caught a scam" share card | Card preview with stamp | Share requests | No share vs share card |
+| v6.0.0 | Fri 18 AM | Family guardian | Check Twice in a family group chat | Group-chat mockup on / | "Can it watch Mum's texts?" | 1:1 chat vs family group |
+| v6.1.0 | Fri 18 PM | Elf tips | One Elf tip per scam type; repeat-scam line | Tip card under verdict | "Teach me what to look for" | Verdict only vs verdict + tip |
+| v7.0.0 | Sat 19 AM | Polish | Speed pass, reduced-motion check, README "For judges" | Final motion polish | All open notes | Side-by-side v1 vs v7 |
+| v7.1.0 | Sat 19 PM | Thank-you | /learned thank-you wall of testers, tip the Elves link (optional) | Credits roll on /learned | People's Choice ask | Final journey video |
+
+Sun 20: record the journey video, submit before 6:59 PM Melbourne, then ask real users to vote in People's Choice from 7 PM.
 
 ## Commit and PR plan (the Ghost Fees pattern)
 
@@ -261,5 +332,7 @@ Judging runs Mon 21 to Wed 23 Dec; keep the Linq number, Vercel and the database
 
 - [ ] Does the Linq sandbox number stay live through judging? Yes per the brief: the sandbox runs to 1 Jan 2027 PT. Register early.
 - [ ] Exact webhook signature header and format: check the [Linq iMessage docs](https://docs.linqapp.com/channel/imessage/llms.txt) or run npx @linqapp/cli.
-- [ ] Check the submission in app.merryshipmas.com lists only Bella (@arabella), no teammate.
+- [ ] Check the submission in app.merryshipmas.com lists only Jay (no teammate).
 - [ ] Is a "tip the Elves" payment worth it for the First Dollar badge (recognition only), or skip? Is Luxor Agent Cloud worth a card for a $400 Power-Up?
+
+Sources: [Builder Rules](https://merryshipmas.com/rules); Linq brief in app.merryshipmas.com (screenshots from Jay); Mobbin screens linked above.
