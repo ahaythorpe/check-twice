@@ -68,6 +68,8 @@ export function parseInbound(payload: unknown): Inbound | undefined {
   return { eventId: p.event_id, chatId, sender, text, isGroup: Boolean(v2026 ? d.chat?.is_group : d.is_group) };
 }
 
+export const SEND_TIMEOUT_MS = 6000; // see AI_TIMEOUT_MS in llm.ts: 6 + 6 stays under 15 s
+
 export async function sendText(chatId: string, text: string, idempotencyKey: string): Promise<{ ok: boolean; status: number }> {
   const key = process.env.LINQ_API_KEY;
   if (!key) {
@@ -78,7 +80,7 @@ export async function sendText(chatId: string, text: string, idempotencyKey: str
   const res = await fetch(`${LINQ_API}/chats/${encodeURIComponent(chatId)}/messages`, {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    signal: AbortSignal.timeout(10_000),
+    signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     body: JSON.stringify({ message: { parts: [{ type: "text", value: text }], idempotency_key: idempotencyKey } }),
   });
   return { ok: res.ok, status: res.status };

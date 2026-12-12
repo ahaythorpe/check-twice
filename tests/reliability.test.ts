@@ -1,7 +1,9 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hashSender, isStableId } from "../src/lib/hash";
 import { FOGGED, handleInbound } from "../src/lib/handle";
 import { resetStore } from "../src/lib/store";
+import { AI_TIMEOUT_MS, llmCheck } from "../src/lib/llm";
+import { SEND_TIMEOUT_MS, sendText } from "../src/lib/linq";
 
 // docs/RELIABILITY.md: a broken or missing setting must never leave a texter without a reply.
 const PHONE = "+61412345678";
@@ -75,5 +77,38 @@ describe("rule 4: any error still sends one fallback reply", () => {
       boom,
     );
     expect(out).toMatchObject({ failed: true, sent: { ok: false } });
+  });
+});
+
+describe("rule 4: every reply lands under 15 s", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    delete process.env.OPENAI_API_KEY;
+    delete process.env.LINQ_API_KEY;
+  });
+
+  it("the worst case (slow AI then slow Linq) fits with 2 s to spare", () => {
+    expect(AI_TIMEOUT_MS + SEND_TIMEOUT_MS).toBeLessThanOrEqual(13_000);
+  });
+
+  // A fetch that never answers until its abort signal fires.
+  const hang = (_url: unknown, init?: RequestInit) =>
+    new Promise<Response>((_resolve, reject) => init?.signal?.addEventListener("abort", () => reject(new Error("aborted"))));
+
+  it("a hung AI call gives up and the rule layer answers", async () => {
+    process.env.OPENAI_API_KEY = "test-key";
+    vi.stubGlobal("fetch", vi.fn(hang));
+    const t = Date.now();
+    expect(await llmCheck("hello", 50)).toBeUndefined();
+    expect(Date.now() - t).toBeLessThan(1000);
+  });
+
+  it("the Linq send carries a timeout signal", async () => {
+    process.env.LINQ_API_KEY = "test-key";
+    const fetchMock = vi.fn(async () => new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await sendText("chat_1", "hi", "k1");
+    const init = (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1];
+    expect(init.signal).toBeInstanceOf(AbortSignal);
   });
 });
