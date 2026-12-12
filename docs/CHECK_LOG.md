@@ -76,3 +76,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: if anything in the reply path throws (the check, the store, anything), the texter gets exactly one short reply, "My magnifying glass fogged up. Send it again?", instead of silence. The handler itself never throws and logs one line with no message text.
 - How to test: `npm test` (tests/reliability.test.ts, "rule 4").
 - Which note drove it: own testing (docs/RELIABILITY.md rule 4, gap 2; the line is the PRD's "Error" line).
+
+## ⏱ Every reply under 15 seconds
+- What changed: the AI call now gives up after 6 seconds (was 8) and the Linq send after 6 seconds (was 10), so the slowest possible reply is about 12 seconds instead of 18. If the AI is slow the rule layer answers, as before.
+- How to test: `npm test` (tests/reliability.test.ts, "every reply lands under 15 s").
+- Which note drove it: own testing (docs/RELIABILITY.md rule 4, gap 3; judges need each reply in under 15 s).
