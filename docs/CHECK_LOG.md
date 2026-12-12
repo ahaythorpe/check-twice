@@ -56,3 +56,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the page is now night at Santa's desk: deep evergreen #0B2A20 with a candle glow behind the hero, slow CSS-only snow, snow-paper cards with a gold inner border and paper grain, a sticker-style "Check Twice" title with the "Santa's Scam Desk" tagline, and a motion kit (float, bob, seal-stamp, ink-ring, pop, rise, glow-pulse). Reduced motion hides the snow and turns entrances into a fade. The v1 look is saved in docs/screens for before/after.
 - How to test: open http://localhost:3000 and /learned at 375px and desktop; turn on Reduce Motion and the snow goes away. / and /api/health still return 200.
 - Which note drove it: Bella: "UI too plain, match Ghost Fees" (own review of v1).
+
+## 🔴 Floating wax seal and the Elf
+- What changed: the hero now has a big red wax seal with a pressed double tick, floating in a red and gold glow, and an Elf detective with a magnifying glass bobbing beside it. Both are light SVG stand-ins: drop seal.png or elf.png into public/art and the page uses those instead. The hero copy is shorter on phones so the START button sits at 631px on a 375 x 812 screen.
+- How to test: open http://localhost:3000 at 375px and desktop; the seal floats and the Elf bobs; with Reduce Motion on, both stay still.
+- Which note drove it: Bella: "UI too plain, match Ghost Fees" (the floating mascot with a glow halo).
