@@ -44,7 +44,11 @@ export interface Inbound {
   sender: string; // raw handle: hash it straight away, never store or log it
   text: string;
   isGroup: boolean;
+  service?: Service; // how they reached us, so we can answer the same way
 }
+
+export type Service = "iMessage" | "SMS" | "RCS";
+const asService = (v: unknown): Service | undefined => (v === "iMessage" || v === "SMS" || v === "RCS" ? v : undefined);
 
 interface Part { type?: string; value?: string }
 
@@ -65,12 +69,16 @@ export function parseInbound(payload: unknown): Inbound | undefined {
   const text = parts.filter((x) => x?.type === "text" && typeof x.value === "string").map((x) => x.value).join("\n").trim();
   if (isMe || typeof chatId !== "string" || typeof sender !== "string" || !text) return undefined;
   if (v2026 && d.direction && d.direction !== "inbound") return undefined;
-  return { eventId: p.event_id, chatId, sender, text, isGroup: Boolean(v2026 ? d.chat?.is_group : d.is_group) };
+  const service = asService(d.service ?? d.message?.service ?? senderHandle?.service);
+  return { eventId: p.event_id, chatId, sender, text, isGroup: Boolean(v2026 ? d.chat?.is_group : d.is_group), ...(service ? { service } : {}) };
 }
 
 export const SEND_TIMEOUT_MS = 6000; // see AI_TIMEOUT_MS in llm.ts: 6 + 6 stays under 15 s
 
-export async function sendText(chatId: string, text: string, idempotencyKey: string): Promise<{ ok: boolean; status: number }> {
+// `service` is how the person texted us. Someone who wrote by iMessage gets an
+// iMessage back: left to itself Linq can fall back to SMS, and an SMS from a US
+// number may never reach a phone overseas.
+export async function sendText(chatId: string, text: string, idempotencyKey: string, service?: Service): Promise<{ ok: boolean; status: number }> {
   const key = process.env.LINQ_API_KEY;
   if (!key) {
     // No key: never send anything, by any route. Just say what would have happened.
@@ -81,7 +89,9 @@ export async function sendText(chatId: string, text: string, idempotencyKey: str
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
     signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
-    body: JSON.stringify({ message: { parts: [{ type: "text", value: text }], idempotency_key: idempotencyKey } }),
+    body: JSON.stringify({
+      message: { parts: [{ type: "text", value: text }], idempotency_key: idempotencyKey, ...(service === "iMessage" ? { preferred_service: "iMessage" } : {}) },
+    }),
   });
   return { ok: res.ok, status: res.status };
 }
