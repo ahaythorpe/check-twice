@@ -151,3 +151,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: the verdict text now goes first and Bella's wax seal follows as its own second message, instead of the picture arriving before the words. The words are the answer; the seal is a bonus with 3 seconds to send, and if it fails nothing is retried because the answer already arrived. Still never after the first reply of a chat, never with STOP IT or FAMILY, and only over iMessage.
 - How to test: `npm test` (tests/imessage.test.ts). On a real iPhone, after START: send a scam; the reasons arrive, then the red seal.
 - Which note drove it: Bella: "send the seal image as a second iMessage reply after the text verdict (never in the first reply)".
+
+## 🔎 Scan: magnifying glass and gold beam
+- What changed: pressing "Check it twice" (or a sample) now shows the scan. The Elf swaps to its magnifying-glass pose and lifts the glass, the message box gets a gold ring, and a gold beam sweeps across the pasted text twice. The whole thing is 1.4 seconds. With Reduce Motion on there is no beam, no lifting and no wait. Before and after: docs/screens/result-before-375.png and docs/screens/scan-after-375.png.
+- How to test: open http://localhost:3000 and tap "Parcel fee". Turn on Reduce Motion and tap again: the result appears at once.
+- Which note drove it: Bella: "the Elf in the corner lifts a magnifying glass, and a gold scan beam sweeps over the pasted text".
