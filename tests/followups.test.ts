@@ -4,22 +4,23 @@ import { checkMessageRules, hasLink, WELCOME_SAMPLE } from "../src/lib/brain";
 const scam = checkMessageRules("Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info");
 const nice = checkMessageRules("Running 10 min late, see you at the cafe");
 
-describe("numbered follow-ups", () => {
-  it("flagged verdicts offer 1 / YES, 2 and 3", () => {
-    expect(scam.reply).toContain("Reply 1 (or YES)");
-    expect(scam.reply).toContain("2 Report it");
-    expect(scam.reply).toContain("3 Find the real number");
+describe("follow-ups", () => {
+  it("flagged verdicts end by offering the steps", () => {
+    expect(scam.reply.endsWith("Reply STOP IT for the steps.")).toBe(true);
     expect(scam.reply.length).toBeLessThanOrEqual(320);
   });
 
   it("NICE does not offer follow-ups", () => {
-    expect(nice.reply).not.toContain("Reply 1");
+    expect(nice.reply).not.toContain("STOP IT");
   });
 
   it.each([
+    ["STOP IT", "STOP"],
+    ["stop it!", "STOP"],
+    ["yes", "STOP"],
+    ["Yes please", "STOP"],
     ["1", "WARN"],
-    ["yes", "WARN"],
-    ["Yes please", "WARN"],
+    ["FAMILY", "WARN"],
     ["WARN", "WARN"],
     ["2", "REPORT"],
     ["report", "REPORT"],
@@ -29,10 +30,10 @@ describe("numbered follow-ups", () => {
     expect(checkMessageRules(text, { last: scam }).command).toBe(cmd);
   });
 
-  it("1 gives a forwardable family warning naming the brand", () => {
-    const r = checkMessageRules("1", { last: scam });
-    expect(r.reply).toContain("Copy and forward this");
-    expect(r.reply).toContain("Linkt");
+  it("1 or FAMILY gives the forwardable family warning, word for word from the PRD", () => {
+    const r = checkMessageRules("FAMILY", { last: scam });
+    expect(r.reply).toBe('Copy and forward this:\n"📌 Family heads-up from the Elf: a fake toll fine text is going around. Don\'t tap the link. Forward it to Check Twice instead."');
+    expect(checkMessageRules("1", { last: scam }).reply).toBe(r.reply);
   });
 
   it("2 gives Scamwatch with a ready-to-paste summary and ReportCyber", () => {
@@ -59,9 +60,9 @@ describe("numbered follow-ups", () => {
     expect(checkMessageRules(WELCOME_SAMPLE).verdict).toBe("NAUGHTY");
   });
 
-  it("the first reply keeps follow-ups but no links", () => {
+  it("the first reply offers the steps but has no links", () => {
     const r = checkMessageRules("Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info", { noLinks: true });
-    expect(r.reply).toContain("Reply 1");
+    expect(r.reply).toContain("Reply STOP IT");
     expect(hasLink(r.reply)).toBe(false);
   });
 });

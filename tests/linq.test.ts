@@ -97,7 +97,7 @@ describe("inbound flow", () => {
     await handleInbound(parseInbound(event("AusPost: your parcel is on hold due to an unpaid $1.99 redelivery fee. Pay within 24h: auspost-redeliver.help/pay. Call me on 0412 999 888"))!, send);
     await handleInbound(parseInbound(event("REAL", "evt_2"))!, send);
 
-    expect(sent[0]).toMatch(/^🔴 NAUGHTY: fake parcel fee/);
+    expect(sent[0]).toMatch(/^🔴 NAUGHTY: reject it\. Classic Bin Chicken: fake parcel fee\./);
     expect(sent[1]).toContain("auspost.com.au");
 
     const turns = await lastTurns();
@@ -139,7 +139,7 @@ describe("webhook end to end (no real sending)", () => {
     expect(retry.body).toMatchObject({ duplicate: true });
     expect(sent).toHaveLength(1);
     expect(sent[0].match(/NAUGHTY/g)).toHaveLength(1);
-    expect(sent[0].match(/Don't tap the link/g)).toHaveLength(1);
+    expect(sent[0].match(/Reply STOP IT for the steps\./g)).toHaveLength(1);
   });
 
   it("never sends without LINQ_API_KEY: logs 'would send' and reports not sent", async () => {
@@ -193,7 +193,7 @@ describe("Linq rule: no links in the first message", () => {
     const send = async (_c: string, t: string) => (sent.push(t), { ok: true, status: 200 });
     await handleInbound(parseInbound(event(SAMPLES[0], "a1"))!, send);
     await handleInbound(parseInbound(event("REAL", "a2"))!, send);
-    expect(sent[0]).toContain("AusPost app");
+    expect(sent[0]).toContain("Reply STOP IT");
     expect(hasLink(sent[0])).toBe(false);
     expect(sent[1]).toContain("auspost.com.au");
   });
