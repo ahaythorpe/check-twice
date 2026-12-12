@@ -4,12 +4,24 @@ import { hashSender } from "./hash";
 import { redactForPublic } from "./redact";
 import { addTurn, getLast, isFirstContact, setLast } from "./store";
 import { sendText, type Inbound } from "./linq";
+import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
+
+export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little while and send it again. If something looks urgent, don't tap anything and call the company using their official app.";
 
 export type Sender = (chatId: string, text: string, idempotencyKey: string) => Promise<{ ok: boolean; status: number }>;
 
 export async function handleInbound(msg: Inbound, send: Sender = sendText) {
   const started = Date.now();
   const who = hashSender(msg.sender); // raw number goes no further than this line
+  const limit = await rateLimit(`sender:${who}`, SENDER_LIMIT, HOUR);
+  if (!limit.ok) {
+    // Say "slow down" once per window, then stay quiet so we never spam anyone.
+    const warned = await rateLimit(`warned:${who}`, 1, limit.retryAfterS * 1000);
+    if (warned.ok) await send(msg.chatId, SLOW_DOWN, `slow-${msg.eventId}`).catch(() => undefined);
+    console.log(JSON.stringify({ route: "linq", who, rate_limited: true }));
+    return { who, limited: true as const };
+  }
+
   const last = await getLast(who);
   const noLinks = await isFirstContact(who); // Linq: no links or domains in a first message
   const result = await checkMessage(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks });
