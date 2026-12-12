@@ -4,6 +4,14 @@ From here you drive with Claude Code inside VS Code. Read `docs/PRD.md` (v2, San
 
 Before every PR, follow docs/RELIABILITY.md.
 
+## Read first
+
+- `docs/PRD.md` → "Core flow: Scan it, explain it, stamp it, stop it" is THE product. The home page leads with the real scan box: paste or upload a text, email, link or screenshot → the Elf scans it → why, with red flags highlighted → REJECT / APPROVE / NOT SURE seal → Stop it checklist.
+- `docs/PRD.md` → "Update 4: the Scam Squad vs the Elf Crew": rotating Aussie villains (Bin Chicken lead, Dodgy Galah, Drop Bear, Cane Toad, Krampus as a guest for the Nordic theme) and the five Elf Crew helpers. One villain joins per release.
+- `docs/RELIABILITY.md` → follow before every PR.
+- `docs/prompts/claude-code-ui-restyle-prompt.md` → the UI restyle brief.
+- `docs/design/design-prompts.md` → image prompts 1–54; art already made is in `public/art/`.
+
 ## Done in v1 "First seal" (tag v1.0.0)
 
 - Companion page: hero, 3-bubble iMessage preview, START button (greyed until the Linq number is set), Try it box with 5 sample scams, verdict card with the wax seal stamp.
