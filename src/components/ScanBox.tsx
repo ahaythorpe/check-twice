@@ -2,13 +2,15 @@
 // The scan box: THE product. Paste a text, an email or a link, or add a
 // screenshot, and the Elf checks it twice. Calls POST /api/brain; nothing is
 // sent to anyone else and nothing is kept.
+import { motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { SAMPLE_SCAMS } from "@/lib/samples";
 import { VerdictCard } from "./VerdictCard";
 
 type Scan = CheckResult & { scanned_text?: string };
-const NO_SCREENSHOTS = "The Elf can't read screenshots just yet. Type or paste the words from it instead.";
+const NO_SCREENSHOTS =
+  "The Elf can't read screenshots just yet. Type or paste the words from it instead.";
 
 // Shrink a screenshot in the browser (longest side 1280px, JPEG) so the upload is small and quick.
 async function toDataUrl(file: File): Promise<string> {
@@ -21,13 +23,18 @@ async function toDataUrl(file: File): Promise<string> {
   return canvas.toDataURL("image/jpeg", 0.85);
 }
 
-export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) {
+export function ScanBox({
+  canReadImages = false,
+}: {
+  canReadImages?: boolean;
+}) {
   const [text, setText] = useState("");
   const [result, setResult] = useState<Scan | null>(null);
   const [scanned, setScanned] = useState(""); // the message the result is about
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const calm = useReducedMotion();
   const fileInput = useRef<HTMLInputElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
 
@@ -36,18 +43,31 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
     setError(null);
     setResult(null);
     // Give the Elf time to inspect and slam the stamp (skipped for reduced motion).
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const show = new Promise((done) => setTimeout(done, calm ? 0 : 1500));
+    const show = new Promise((done) => setTimeout(done, calm ? 0 : 1400));
     try {
-      const [res] = await Promise.all([fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }), show]);
+      const [res] = await Promise.all([
+        fetch("/api/brain", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        }),
+        show,
+      ]);
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "My magnifying glass fogged up. Send it again?");
+      if (!res.ok)
+        throw new Error(
+          data.error ?? "My magnifying glass fogged up. Send it again?",
+        );
       if (data.scanned_text) setText(data.scanned_text);
       setScanned(data.scanned_text ?? ("text" in body ? body.text : ""));
       setResult(data);
     } catch (e) {
       setResult(null);
-      setError(e instanceof Error ? e.message : "My magnifying glass fogged up. Send it again?");
+      setError(
+        e instanceof Error
+          ? e.message
+          : "My magnifying glass fogged up. Send it again?",
+      );
     } finally {
       setBusy(false);
     }
@@ -66,7 +86,9 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
     try {
       await scan({ image: await toDataUrl(file) });
     } catch {
-      setError("The Elf couldn't open that picture. Type or paste the words from it instead.");
+      setError(
+        "The Elf couldn't open that picture. Type or paste the words from it instead.",
+      );
     }
   }
 
@@ -101,11 +123,38 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
       <h2 id="scan-heading" className="sr-only">
         Scan a message
       </h2>
-      {/* The Detective Elf stands on the box and acts out the scan. */}
+      {/* The Detective Elf stands on the box. While it scans, it swaps to the
+          magnifying-glass pose and lifts the glass over the message. */}
       <span
         aria-hidden
-        data-state={busy ? "scanning" : result ? (result.verdict === "NAUGHTY" ? "naughty" : "done") : "idle"}
-        className="elf-desk pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] sm:-top-16 sm:right-5 sm:h-32"
+        data-state={
+          result ? (result.verdict === "NAUGHTY" ? "naughty" : "done") : "idle"
+        }
+        className={`elf-desk pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] sm:-top-16 sm:right-5 sm:h-32 ${busy ? "opacity-0" : ""}`}
+      />
+      <motion.img
+        aria-hidden
+        src="/art/web/elf-detective.webp"
+        alt=""
+        className="pointer-events-none absolute -top-10 right-0 z-10 h-[6.75rem] w-auto origin-bottom drop-shadow-[0_6px_8px_rgb(0_0_0/0.35)] sm:-top-[4.5rem] sm:right-1 sm:h-36"
+        initial={false}
+        animate={
+          busy
+            ? calm
+              ? { opacity: 1 }
+              : {
+                  opacity: 1,
+                  y: [0, -12, -7, -12, -7],
+                  rotate: [0, -7, 5, -5, 3],
+                  scale: [1, 1.1, 1.08, 1.1, 1.08],
+                }
+            : { opacity: 0, y: 0, rotate: 0, scale: 1 }
+        }
+        transition={
+          busy
+            ? { duration: 1.4, ease: "easeInOut", opacity: { duration: 0.12 } }
+            : { duration: 0.12 }
+        }
       />
       <form
         onSubmit={(e) => {
@@ -114,40 +163,89 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
         }}
         className="flex flex-col gap-2.5"
       >
-        <label htmlFor="msg" className="display text-lg leading-tight font-semibold">
+        <label
+          htmlFor="msg"
+          className="display text-lg leading-tight font-semibold"
+        >
           Paste the message here
         </label>
-        <textarea
-          id="msg"
-          ref={textarea}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          onPaste={(e) => {
-            const image = [...e.clipboardData.files].find((f) => f.type.startsWith("image/"));
-            if (image) {
-              e.preventDefault();
-              addScreenshot(image);
+        <div
+          className={`relative overflow-hidden rounded-2xl ${busy ? "ring-2 ring-gold" : ""}`}
+        >
+          <textarea
+            id="msg"
+            ref={textarea}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onPaste={(e) => {
+              const image = [...e.clipboardData.files].find((f) =>
+                f.type.startsWith("image/"),
+              );
+              if (image) {
+                e.preventDefault();
+                addScreenshot(image);
+              }
+            }}
+            maxLength={2000}
+            rows={2}
+            placeholder={
+              canReadImages
+                ? "A text, an email, a link, or drop a screenshot"
+                : "A text, an email or a link"
             }
-          }}
-          maxLength={2000}
-          rows={2}
-          placeholder={canReadImages ? "A text, an email, a link, or drop a screenshot" : "A text, an email or a link"}
-          className="min-h-[4.75rem] w-full resize-none rounded-2xl border-2 border-dashed border-line bg-white p-3 text-[16px] placeholder:text-muted"
-        />
+            className="block min-h-[4.75rem] w-full resize-none rounded-2xl border-2 border-dashed border-line bg-white p-3 text-[16px] placeholder:text-muted"
+          />
+          {/* Gold scan beam: two sweeps across the pasted text while the Elf inspects. */}
+          {busy && !calm && (
+            <motion.span
+              aria-hidden
+              data-scan-beam
+              className="pointer-events-none absolute inset-y-0 left-0 w-2/5 bg-[linear-gradient(90deg,transparent,rgb(242_193_78/0.75),rgb(255_244_200/0.95),rgb(242_193_78/0.75),transparent)] mix-blend-multiply"
+              initial={{ x: "-110%" }}
+              animate={{ x: "260%" }}
+              transition={{
+                duration: 0.7,
+                ease: "easeInOut",
+                repeat: 1,
+                repeatType: "loop",
+              }}
+            />
+          )}
+        </div>
         <div className="flex gap-2">
-          <button type="button" onClick={pasteFromClipboard} className="chip flex-1 justify-center border-ink bg-white">
+          <button
+            type="button"
+            onClick={pasteFromClipboard}
+            className="chip flex-1 justify-center border-ink bg-white"
+          >
             <span aria-hidden>📋</span> Paste what I copied
           </button>
           {/* Only offered when the server can really read pictures: never a dead button. */}
           {canReadImages && (
-            <button type="button" onClick={() => fileInput.current?.click()} className="chip flex-1 justify-center border-ink bg-white">
+            <button
+              type="button"
+              onClick={() => fileInput.current?.click()}
+              className="chip flex-1 justify-center border-ink bg-white"
+            >
               <span aria-hidden>🖼</span> Upload a screenshot
             </button>
           )}
-          <input ref={fileInput} type="file" accept="image/*" className="hidden" onChange={(e) => addScreenshot(e.target.files?.[0])} />
+          <input
+            ref={fileInput}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => addScreenshot(e.target.files?.[0])}
+          />
         </div>
-        <p className="-mb-1 text-[13px] font-semibold text-muted">Nothing to paste? Try a sample (10 seconds):</p>
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible" role="group" aria-label="Sample scams">
+        <p className="-mb-1 text-[13px] font-semibold text-muted">
+          Nothing to paste? Try a sample (10 seconds):
+        </p>
+        <div
+          className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible"
+          role="group"
+          aria-label="Sample scams"
+        >
           {SAMPLE_SCAMS.map((s) => (
             <button
               key={s.label}
@@ -157,14 +255,26 @@ export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) 
                 check(s.text);
               }}
               className="chip shrink-0"
-              style={{ borderColor: s.colour, background: `${s.colour}1f`, boxShadow: `0 0 12px ${s.colour}40` }}
+              style={{
+                borderColor: s.colour,
+                background: `${s.colour}1f`,
+                boxShadow: `0 0 12px ${s.colour}40`,
+              }}
             >
-              <span aria-hidden className="size-2.5 rounded-full" style={{ background: s.colour }} />
+              <span
+                aria-hidden
+                className="size-2.5 rounded-full"
+                style={{ background: s.colour }}
+              />
               {s.label}
             </button>
           ))}
         </div>
-        <button type="submit" disabled={busy} className="btn btn-check w-full text-[17px] disabled:opacity-70">
+        <button
+          type="submit"
+          disabled={busy}
+          className="btn btn-check w-full text-[17px] disabled:opacity-70"
+        >
           {busy ? "🔎 Elf inspecting..." : "Check it twice"}
         </button>
       </form>
