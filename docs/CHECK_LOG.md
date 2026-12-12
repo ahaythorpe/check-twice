@@ -11,3 +11,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: hero "Don't click it. Text it.", a 3-bubble iMessage preview (START, a sample scam, a sealed NAUGHTY reply), the START button (greyed until LINQ_PHONE_E164 is set) and two promises with icons.
 - How to test: open http://localhost:3000 on a phone or at 375px wide; everything down to the promises fits without scrolling far, and there is no login anywhere.
 - Which note drove it: own testing (PRD core flow and Mobbin patterns: Zip intro, ElevenReader preview).
+
+## 🧪 Try it here box
+- What changed: a box on the home page where you paste a message or tap one of five sample scams; it calls POST /api/brain and shows a verdict card (word + icon, 3 reasons, what to do now).
+- How to test: open localhost:3000, tap "Parcel fee": a NAUGHTY card appears. Paste "Running 10 min late" and press Check it twice: NICE, "No red flags found".
+- Which note drove it: own testing (PRD web flow for judges and Android users).
