@@ -3,7 +3,8 @@ import { hashSender, isStableId } from "../src/lib/hash";
 import { FOGGED, handleInbound } from "../src/lib/handle";
 import { resetStore } from "../src/lib/store";
 import { AI_TIMEOUT_MS, llmCheck } from "../src/lib/llm";
-import { SEND_TIMEOUT_MS, sendText } from "../src/lib/linq";
+import { SEND_TIMEOUT_MS, sendText, signWebhook } from "../src/lib/linq";
+import { processWebhook } from "../src/lib/webhook";
 
 // docs/RELIABILITY.md: a broken or missing setting must never leave a texter without a reply.
 const PHONE = "+61412345678";
@@ -110,5 +111,40 @@ describe("rule 4: every reply lands under 15 s", () => {
     await sendText("chat_1", "hi", "k1");
     const init = (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1];
     expect(init.signal).toBeInstanceOf(AbortSignal);
+  });
+});
+
+describe("rule 2: the webhook refuses quietly, never with a 5xx", () => {
+  const saved = process.env.LINQ_WEBHOOK_SECRET;
+  afterEach(() => {
+    if (saved === undefined) delete process.env.LINQ_WEBHOOK_SECRET;
+    else process.env.LINQ_WEBHOOK_SECRET = saved;
+    vi.restoreAllMocks();
+  });
+  const raw = JSON.stringify({ event_type: "message.received", event_id: "evt_q1", data: {} });
+  const now = Math.floor(Date.now() / 1000);
+  const signed = (secret: string) =>
+    new Headers({ "webhook-id": "m1", "webhook-timestamp": String(now), "webhook-signature": signWebhook(raw, "m1", now, secret) });
+
+  it("no LINQ_WEBHOOK_SECRET: 401, nothing scheduled, one log line without the message", async () => {
+    delete process.env.LINQ_WEBHOOK_SECRET;
+    const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const schedule = vi.fn();
+    const res = await processWebhook(raw, signed("whsec_aGVsbG8="), schedule);
+    expect(res).toEqual({ status: 401, body: { error: "unauthorized" } });
+    expect(schedule).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(String(log.mock.calls[0][0])).not.toContain("evt_q1");
+  });
+
+  it.each([
+    ["a wrong signature", () => signed("whsec_d3Jvbmc=")],
+    ["no signature headers", () => new Headers()],
+    ["a stale timestamp", () => new Headers({ "webhook-id": "m1", "webhook-timestamp": String(now - 3600), "webhook-signature": "v1,abc" })],
+  ])("%s: 401 with the same quiet body", async (_name, headers) => {
+    process.env.LINQ_WEBHOOK_SECRET = "whsec_aGVsbG8=";
+    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const res = await processWebhook(raw, headers(), vi.fn());
+    expect(res).toEqual({ status: 401, body: { error: "unauthorized" } });
   });
 });
