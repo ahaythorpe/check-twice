@@ -1,5 +1,8 @@
-// Web test of the reply logic for judges: POST {text} -> brain result.
+// Web scan for judges and visitors: POST {text} or {image} -> brain result.
+// {image} is a screenshot as a data URL; the AI copies out the words, then the
+// same check runs. Nothing is sent to anyone and nothing is stored.
 import { checkMessage } from "@/lib/brain";
+import { IMAGE_RE, MAX_IMAGE_CHARS, canReadScreenshots, readScreenshot } from "@/lib/llm";
 import { redact } from "@/lib/redact";
 import { BRAIN_IP_LIMIT, HOUR, rateLimit } from "@/lib/ratelimit";
 
@@ -25,7 +28,25 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ error: "Send JSON like {\"text\": \"...\"}" }, { status: 400 });
   }
-  const text = (body as { text?: unknown })?.text;
+  const image = (body as { image?: unknown })?.image;
+  let text = (body as { text?: unknown })?.text;
+  let scanned_text: string | undefined;
+  if (image !== undefined) {
+    if (typeof image !== "string" || !IMAGE_RE.test(image)) {
+      return Response.json({ error: "\"image\" must be a PNG, JPEG or WebP data URL" }, { status: 400 });
+    }
+    if (image.length > MAX_IMAGE_CHARS) {
+      return Response.json({ error: "That screenshot is too big. Crop it to just the message and try again." }, { status: 413 });
+    }
+    if (!canReadScreenshots()) {
+      return Response.json({ error: "The Elf can't read screenshots just yet. Type or paste the words from it instead." }, { status: 503 });
+    }
+    scanned_text = await readScreenshot(image);
+    if (!scanned_text) {
+      return Response.json({ error: "The Elf couldn't read that screenshot. Type or paste the words from it instead." }, { status: 422 });
+    }
+    text = scanned_text;
+  }
   if (typeof text !== "string" || !text.trim()) {
     return Response.json({ error: "\"text\" must be a non-empty string" }, { status: 400 });
   }
@@ -36,6 +57,6 @@ export async function POST(request: Request) {
   const started = Date.now();
   const result = await checkMessage(text);
   // Log only redacted text, never raw phone numbers or emails.
-  console.log(JSON.stringify({ route: "brain", verdict: result.verdict, ms: Date.now() - started, text: redact(text).slice(0, 200) }));
-  return Response.json(result, { status: 200 });
+  console.log(JSON.stringify({ route: "brain", from: scanned_text ? "screenshot" : "text", verdict: result.verdict, ms: Date.now() - started, text: redact(text).slice(0, 200) }));
+  return Response.json(scanned_text ? { ...result, scanned_text } : result, { status: 200 });
 }

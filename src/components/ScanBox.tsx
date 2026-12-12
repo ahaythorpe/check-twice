@@ -1,0 +1,160 @@
+"use client";
+// The scan box: THE product. Paste a text, an email or a link, or add a
+// screenshot, and the Elf checks it twice. Calls POST /api/brain; nothing is
+// sent to anyone else and nothing is kept.
+import { useRef, useState } from "react";
+import type { CheckResult } from "@/lib/brain";
+import { SAMPLE_SCAMS } from "@/lib/samples";
+import { VerdictCard } from "./VerdictCard";
+
+type Scan = CheckResult & { scanned_text?: string };
+const NO_SCREENSHOTS = "The Elf can't read screenshots just yet. Type or paste the words from it instead.";
+
+// Shrink a screenshot in the browser (longest side 1280px, JPEG) so the upload is small and quick.
+async function toDataUrl(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1280 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.85);
+}
+
+export function ScanBox({ canReadImages = false }: { canReadImages?: boolean }) {
+  const [text, setText] = useState("");
+  const [result, setResult] = useState<Scan | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const textarea = useRef<HTMLTextAreaElement>(null);
+
+  async function scan(body: { text: string } | { image: string }) {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "My magnifying glass fogged up. Send it again?");
+      if (data.scanned_text) setText(data.scanned_text);
+      setResult(data);
+    } catch (e) {
+      setResult(null);
+      setError(e instanceof Error ? e.message : "My magnifying glass fogged up. Send it again?");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const check = (message: string) => {
+    if (message.trim()) scan({ text: message });
+  };
+
+  async function addScreenshot(file: File | undefined) {
+    if (!file || !file.type.startsWith("image/")) return;
+    if (!canReadImages) return setError(NO_SCREENSHOTS);
+    try {
+      await scan({ image: await toDataUrl(file) });
+    } catch {
+      setError("The Elf couldn't open that picture. Type or paste the words from it instead.");
+    }
+  }
+
+  async function pasteFromClipboard() {
+    try {
+      const pasted = await navigator.clipboard.readText();
+      if (pasted.trim()) {
+        setText(pasted.slice(0, 2000));
+        return;
+      }
+    } catch {
+      // The browser said no: fall through and let them paste by hand.
+    }
+    textarea.current?.focus();
+  }
+
+  return (
+    <section
+      aria-labelledby="scan-heading"
+      onDragOver={(e) => {
+        e.preventDefault();
+        setDragging(true);
+      }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setDragging(false);
+        addScreenshot(e.dataTransfer.files[0]);
+      }}
+      className={`card flex w-full max-w-xl flex-col gap-2.5 text-left transition-shadow ${dragging ? "ring-4 ring-gold" : ""}`}
+    >
+      <h2 id="scan-heading" className="sr-only">
+        Scan a message
+      </h2>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          check(text);
+        }}
+        className="flex flex-col gap-2.5"
+      >
+        <label htmlFor="msg" className="sr-only">
+          Message to check
+        </label>
+        <textarea
+          id="msg"
+          ref={textarea}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onPaste={(e) => {
+            const image = [...e.clipboardData.files].find((f) => f.type.startsWith("image/"));
+            if (image) {
+              e.preventDefault();
+              addScreenshot(image);
+            }
+          }}
+          maxLength={2000}
+          rows={3}
+          placeholder="Paste a text, email or link, or drop a screenshot"
+          className="w-full resize-none rounded-2xl border-2 border-dashed border-line bg-white p-3 text-[16px] placeholder:text-muted"
+        />
+        <div className="flex gap-2">
+          <button type="button" onClick={pasteFromClipboard} className="chip flex-1 justify-center border-line bg-white">
+            <span aria-hidden>📋</span> Paste
+          </button>
+          <button type="button" onClick={() => (canReadImages ? fileInput.current?.click() : setError(NO_SCREENSHOTS))} className="chip flex-1 justify-center border-line bg-white">
+            <span aria-hidden>🖼</span> Screenshot
+          </button>
+          <input ref={fileInput} type="file" accept="image/*" className="hidden" onChange={(e) => addScreenshot(e.target.files?.[0])} />
+        </div>
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible" role="group" aria-label="Or try a sample scam">
+          {SAMPLE_SCAMS.map((s) => (
+            <button
+              key={s.label}
+              type="button"
+              onClick={() => {
+                setText(s.text);
+                check(s.text);
+              }}
+              className="chip shrink-0"
+              style={{ borderColor: s.colour, background: `${s.colour}1f`, boxShadow: `0 0 12px ${s.colour}40` }}
+            >
+              <span aria-hidden className="size-2.5 rounded-full" style={{ background: s.colour }} />
+              {s.label}
+            </button>
+          ))}
+        </div>
+        <button type="submit" disabled={busy || !text.trim()} className="btn btn-primary w-full text-[17px] disabled:opacity-60">
+          {busy ? "🔎 Elf inspecting..." : "Check it twice"}
+        </button>
+      </form>
+      {error && (
+        <p role="alert" className="text-sm font-semibold text-naughty">
+          {error}
+        </p>
+      )}
+      {result && <VerdictCard result={result} />}
+    </section>
+  );
+}
