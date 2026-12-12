@@ -242,6 +242,24 @@ body {
   .seal-btn-off:active {
     transform: none;
   }
+  /* The main "Check it twice" button: candle gold, always looks ready. */
+  .btn-check {
+    color: var(--ink);
+    font-weight: 800;
+    background: linear-gradient(180deg, #f8d77e, var(--gold) 55%, #dba72e);
+    border: 1px solid #b8891f;
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.5),
+      inset 0 -3px 0 rgb(0 0 0 / 0.12),
+      0 6px 20px rgb(242 193 78 / 0.45);
+    transition: transform 0.12s;
+  }
+  .btn-check:hover {
+    transform: translateY(-2px);
+  }
+  .btn-check:active {
+    transform: scale(0.97);
+  }
   /* Tappable chip: 44px tall, used for samples and small actions. */
   .chip {
     display: inline-flex;
