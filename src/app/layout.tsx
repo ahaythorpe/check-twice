@@ -7,7 +7,7 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Check Twice · Santa's Scam Desk: don't click it, text it",
+  title: "Naughty or Nice? · Santa's Scam Desk: don't click it, text it",
   description: "Forward any weird text to Santa's Scam Desk. An Elf checks it twice and stamps it NAUGHTY or NICE in seconds. No app, no login.",
 };
 

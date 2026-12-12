@@ -56,7 +56,7 @@ export function ChatPreview() {
       <div aria-hidden className="phone-screen">
         <div className="flex items-center justify-center gap-2 border-b border-black/10 bg-white/80 py-1.5 text-[11px] font-semibold text-[#111]">
           <span className="grid size-5 place-items-center rounded-full bg-nice-ink text-[10px] text-white">🧝</span>
-          Check Twice Elf
+          Detective Elf
         </div>
         <div className="flex h-[12.25rem] flex-col justify-end gap-1.5 px-2.5 py-2 text-[13px] leading-snug sm:h-[13.5rem] sm:text-[14px]">
           {step >= 1 && <p className="bubble-me animate-pop">START</p>}

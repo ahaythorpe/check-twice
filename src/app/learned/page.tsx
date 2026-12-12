@@ -5,8 +5,8 @@ import Link from "next/link";
 import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
 
 export const metadata: Metadata = {
-  title: "What we learned · Check Twice",
-  description: "Every Check Twice version, what shipped and the tester note that caused it.",
+  title: "What we learned · Naughty or Nice?",
+  description: "Every Naughty or Nice? version (formerly Check Twice), what shipped and the tester note that caused it.",
 };
 
 export default function Learned() {
@@ -14,7 +14,7 @@ export default function Learned() {
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-5 py-8 sm:py-14">
       <header className="flex flex-col gap-2">
         <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
-          ← Check Twice
+          ← Naughty or Nice?
         </Link>
         <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">What we learned</h1>
         <p className="text-base text-muted">
