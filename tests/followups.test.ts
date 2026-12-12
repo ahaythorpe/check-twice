@@ -7,7 +7,7 @@ const nice = checkMessageRules("Running 10 min late, see you at the cafe");
 describe("follow-ups", () => {
   it("flagged verdicts end by offering the steps", () => {
     expect(scam.reply.endsWith("Reply STOP IT for the steps.")).toBe(true);
-    expect(scam.reply.length).toBeLessThanOrEqual(320);
+    expect(scam.reply.length).toBeLessThanOrEqual(480);
   });
 
   it("NICE does not offer follow-ups", () => {

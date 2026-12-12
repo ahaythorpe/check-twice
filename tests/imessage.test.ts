@@ -11,18 +11,26 @@ const inbound = (text: string, eventId: string) => ({ eventId, chatId: "chat_i",
 
 // docs/PRD.md, "iMessage version of the same flow".
 describe("reply 1: verdict and why, no links", () => {
-  it("reads verdict, whose trick it is, three short reasons, then the STOP IT offer", () => {
+  it("reads verdict, whose trick it is, the warning signs with their sources, one action, then the STOP IT offer", () => {
     expect(checkMessageRules(PARCEL, { noLinks: true }).reply).toBe(
-      "🔴 NAUGHTY: reject it. Classic Bin Chicken: fake parcel fee. Why: 1) the link imitates Australia Post 2) asks for a small fee 3) pushes you to act fast. Reply STOP IT for the steps.",
+      [
+        "🔴 NAUGHTY: reject it. Classic Bin Chicken: fake parcel fee.",
+        "Warning signs:",
+        "1) the link imitates Australia Post (Scamwatch)",
+        '2) "$1.99": asks for a small fee (Australia Post)',
+        '3) "within 24h": pushes you to act fast (Scamwatch)',
+        "Do this now: Don't tap the link or pay. Open the AusPost app yourself to check.",
+        "Reply STOP IT for the steps.",
+      ].join("\n"),
     );
   });
 
-  it.each(SAMPLE_SCAMS)("$label: verdict first, a numbered Why, no link, one short bubble", (s) => {
+  it.each(SAMPLE_SCAMS)("$label: verdict first, numbered warning signs, one action, no link", (s) => {
     const r = checkMessageRules(s.text, { noLinks: true });
     expect(r.reply).toMatch(/^(🔴 NAUGHTY: reject it\.|🟡 NOT SURE: if in doubt, don't\.)/);
-    expect(r.reply).toMatch(/Why: 1\) .+ 2\) .+ 3\) .+\. Reply STOP IT for the steps\.$/);
+    expect(r.reply).toMatch(/\nWarning signs:\n1\) .+\n(2\) .+\n)?(3\) .+\n)?Do this now: .+\nReply STOP IT for the steps\.$/);
     expect(hasLink(r.reply)).toBe(false);
-    expect(r.reply.length).toBeLessThanOrEqual(320);
+    expect(r.reply.length).toBeLessThanOrEqual(480);
     expect(r.reply).not.toMatch(/\bsafe(ly)?\b/i);
   });
 

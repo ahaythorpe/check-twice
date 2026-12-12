@@ -163,6 +163,12 @@ export function VerdictCard({
                 <Badge n={f.n} className="mt-0.5" />
                 <span className="display text-[16px] leading-snug">
                   {f.reason}
+                  {/* Who names this warning sign (data/red-flags.json). */}
+                  {"source" in f && f.source && (
+                    <span className="ml-1.5 rounded-full bg-ink/10 px-1.5 py-0.5 align-middle font-sans text-[11px] font-bold whitespace-nowrap text-ink">
+                      {f.source}
+                    </span>
+                  )}
                 </span>
               </motion.li>
             ))}
