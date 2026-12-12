@@ -1,4 +1,4 @@
-# Check Twice 🔏 Santa's Scam Desk
+# Santa's Scam Desk 🔏 (formerly Check Twice)
 
 **Don't click it. Text it.**
 
