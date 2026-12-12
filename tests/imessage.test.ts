@@ -103,7 +103,7 @@ describe("Bella's seal art in the chat", () => {
     expect(sealUrl("NAUGHTY")).toBeUndefined();
   });
 
-  it("never in the first reply of a chat, then with every verdict, never with a follow-up", async () => {
+  it("never after the first reply of a chat, then after every verdict, never with a follow-up", async () => {
     const art: (string | undefined)[] = [];
     const send = async (_c: string, _t: string, _k: string, _s?: string, mediaUrl?: string) => (art.push(mediaUrl), { ok: true, status: 202 });
     await handleInbound(imsg("START", "a1"), send, undefined, quiet); // first reply: words only
@@ -113,43 +113,36 @@ describe("Bella's seal art in the chat", () => {
     expect(art).toEqual([undefined, "https://example.test/art/chat/seal-naughty.png", undefined, "https://example.test/art/chat/seal-nice.png"]);
   });
 
-  it("sends the picture first, then the words, over iMessage only", async () => {
+  it("sends the words first, then the seal as a second message, over iMessage only", async () => {
     process.env.LINQ_API_KEY = "test-key";
-    const bodies: { parts: { type: string }[] }[] = [];
-    vi.stubGlobal("fetch", vi.fn(async (_u: unknown, init?: RequestInit) => (bodies.push(JSON.parse(String(init?.body)).message), new Response("{}", { status: 202 }))));
+    const sent: { parts: { type: string }[]; idempotency_key: string }[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_u: unknown, init?: RequestInit) => (sent.push(JSON.parse(String(init?.body)).message), new Response("{}", { status: 202 }))));
     await sendText("c", "words", "k1", "iMessage", "https://example.test/art/chat/seal-naughty.png");
+    expect(sent.map((m) => m.parts.map((p) => p.type))).toEqual([["text"], ["media"]]);
+    expect(sent.map((m) => m.idempotency_key)).toEqual(["k1", "k1-seal"]);
+    sent.length = 0;
     await sendText("c", "words", "k2", "SMS", "https://example.test/art/chat/seal-naughty.png");
-    expect(bodies[0].parts.map((p) => p.type)).toEqual(["media", "text"]);
-    expect(bodies[1].parts.map((p) => p.type)).toEqual(["text"]);
+    expect(sent.map((m) => m.parts.map((p) => p.type))).toEqual([["text"]]);
   });
 
-  it("if Linq refuses the picture, the words still go out on their own", async () => {
+  it("a failed seal never changes the result: the words already arrived", async () => {
     process.env.LINQ_API_KEY = "test-key";
-    const calls: { parts: { type: string }[]; idempotency_key: string }[] = [];
-    vi.stubGlobal("fetch", vi.fn(async (_u: unknown, init?: RequestInit) => {
-      const m = JSON.parse(String(init?.body)).message;
-      calls.push(m);
-      return new Response("{}", { status: m.parts.length > 1 ? 400 : 202 });
-    }));
-    const out = await sendText("c", "words", "k1", "iMessage", "https://example.test/x.png");
-    expect(out).toEqual({ ok: true, status: 202 });
-    expect(calls.map((c) => c.parts.map((p) => p.type))).toEqual([["media", "text"], ["text"]]);
-    expect(calls[1].idempotency_key).toBe("k1-words");
-  });
-
-  it("if the picture send gets no answer, the retry reuses the key so nobody gets it twice", async () => {
-    process.env.LINQ_API_KEY = "test-key";
-    const keys: string[] = [];
-    let first = true;
-    vi.stubGlobal("fetch", vi.fn(async (_u: unknown, init?: RequestInit) => {
-      keys.push(JSON.parse(String(init?.body)).message.idempotency_key);
-      if (first) {
-        first = false;
-        throw new Error("timeout");
-      }
+    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    let n = 0;
+    vi.stubGlobal("fetch", vi.fn(async () => {
+      if (++n === 2) throw new Error("media endpoint down");
       return new Response("{}", { status: 202 });
     }));
-    await sendText("c", "words", "k9", "iMessage", "https://example.test/x.png");
-    expect(keys).toEqual(["k9", "k9"]);
+    expect(await sendText("c", "words", "k1", "iMessage", "https://example.test/x.png")).toEqual({ ok: true, status: 202 });
+    expect(n).toBe(2);
+    vi.restoreAllMocks();
+  });
+
+  it("no seal if the words themselves were refused", async () => {
+    process.env.LINQ_API_KEY = "test-key";
+    const fetchMock = vi.fn(async () => new Response("{}", { status: 500 }));
+    vi.stubGlobal("fetch", fetchMock);
+    expect((await sendText("c", "words", "k1", "iMessage", "https://example.test/x.png")).ok).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
