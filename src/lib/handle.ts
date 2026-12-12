@@ -58,7 +58,8 @@ async function inspect(msg: Inbound, send: Sender, check: Check) {
     // network error or timeout: logged below, never with the message text
   }
   const latency_ms = Date.now() - started;
-  await addTurn({ at: new Date().toISOString(), direction: "out", text: result.reply, latency_ms });
+  // Our own replies are redacted for the public mirror too: the Stop it steps include a helpline number.
+  await addTurn({ at: new Date().toISOString(), direction: "out", text: redactForPublic(result.reply), latency_ms });
   console.log(JSON.stringify({ route: "linq", who, verdict: result.verdict, command: result.command, sent: sent.ok, status: sent.status, latency_ms }));
   return { who, result, sent, latency_ms };
 }
