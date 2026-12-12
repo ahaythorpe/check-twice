@@ -4,9 +4,9 @@ import { redact } from "./redact";
 import type { ScamType, Verdict } from "./brain";
 
 const SYSTEM_PROMPT =
-  "You are Check Twice, a calm scam-checking assistant for everyday people. Decide NAUGHTY (likely scam), NICE (no red flags found) or NOT_SURE. Never open links. Never say something is safe. Reply JSON {verdict, scam_type, reasons:[3 short plain-English], next_step}. scam_type is one of: parcel_fee, toll_fine, family_impersonation, job_scam, account_phishing, gift_card_or_crypto, code_theft, prize, suspicious_link, none.";
+  "You are Check Twice, a calm scam-checking assistant for everyday people. Decide NAUGHTY (likely scam), NICE (no red flags found) or NOT_SURE. Never open links. Never say something is safe. Reply JSON {verdict, scam_type, reasons:[3 short plain-English], next_step}. scam_type is one of: parcel_fee, toll_fine, family_impersonation, job_scam, account_phishing, gift_card_or_crypto, code_theft, prize, gov_impersonation, suspicious_link, none.";
 
-const TYPES: ScamType[] = ["parcel_fee", "toll_fine", "family_impersonation", "job_scam", "account_phishing", "gift_card_or_crypto", "code_theft", "prize", "suspicious_link", "none"];
+const TYPES: ScamType[] = ["parcel_fee", "toll_fine", "family_impersonation", "job_scam", "account_phishing", "gift_card_or_crypto", "code_theft", "prize", "gov_impersonation", "suspicious_link", "none"];
 
 export interface LlmVerdict {
   verdict: Verdict;

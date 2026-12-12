@@ -14,6 +14,7 @@ export type ScamType =
   | "gift_card_or_crypto"
   | "code_theft"
   | "prize"
+  | "gov_impersonation"
   | "suspicious_link"
   | "none";
 
@@ -67,6 +68,7 @@ const LABELS: Record<ScamType, string> = {
   gift_card_or_crypto: "gift card or crypto payment request",
   code_theft: "attempt to get your code or password",
   prize: "too-good-to-be-true prize",
+  gov_impersonation: "fake government refund or debt",
   suspicious_link: "suspicious link",
   none: "no red flags found",
 };
@@ -162,6 +164,16 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
 
   if (/\b(whatsapp|telegram|signal app)\b/i.test(text))
     add(2, "job_scam", "It moves you to WhatsApp or Telegram, away from official channels.");
+
+  const GOV_BRANDS = ["ato", "mygov", "medicare", "centrelink"];
+  const govClaim = /\b(ato|mygov|my gov|tax office|australian taxation office|centrelink|medicare|services australia)\b/i.test(text) || (brand !== undefined && GOV_BRANDS.includes(brand));
+  const nonGovLink = hosts.some((h) => !(h === "gov.au" || h.endsWith(".gov.au")));
+  if (govClaim && nonGovLink && /\b(refund|rebate|debt|owe|owing|overpaid|tax return|payment|claim|verify|suspend\w*|fine|penalty)\b/i.test(text))
+    add(5, "gov_impersonation", "Government agencies never text a link to claim a refund or pay a debt. Real ones only use .gov.au and myGov.");
+
+  const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "cutt.ly", "rebrand.ly", "is.gd", "ow.ly", "goo.gl", "shorturl.at", "rb.gy", "tiny.cc", "t.ly", "s.id", "buff.ly", "lnkd.in", "bl.ink", "short.io"];
+  if (hosts.some((h) => SHORTENERS.includes(h.replace(/^www\./, ""))))
+    add(3, "suspicious_link", "It uses a shortened link that hides where it really goes.");
 
   if (/\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i.test(text))
     add(2, "prize", "It says you've won or been selected for something you didn't apply for.");
