@@ -16,3 +16,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: a box on the home page where you paste a message or tap one of five sample scams; it calls POST /api/brain and shows a verdict card (word + icon, 3 reasons, what to do now).
 - How to test: open localhost:3000, tap "Parcel fee": a NAUGHTY card appears. Paste "Running 10 min late" and press Check it twice: NICE, "No red flags found".
 - Which note drove it: own testing (PRD web flow for judges and Android users).
+
+## 🔏 Seal stamp on every verdict
+- What changed: a wax Seal (red NAUGHTY ✕, amber NOT SURE ?, green NICE ✓, word and icon on every seal) that drops, squashes and leaves a ring in about 400ms; people with reduced motion get a fade. NICE reads "No red flags found" and "Still check in the official app".
+- How to test: tap a sample on localhost:3000 and watch the stamp; turn on Reduce Motion (macOS: Accessibility > Display) and it fades instead. `npm test` checks no screen says "safe".
+- Which note drove it: own testing (PRD craft: "one moment a judge remembers").
