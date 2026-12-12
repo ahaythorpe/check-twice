@@ -1,8 +1,27 @@
 # Check Twice PRD (Linq spec, Next.js)
 
-Dec 13, 2026 · solo build by Jay (Arabella Haythorpe)
+Dec 13, 2026
 
-Check Twice is a scam second opinion you text: forward a weird message to the Check Twice iMessage number and get a verdict in under 15 seconds, then a follow-up that finishes the job. Built on Next.js on Vercel for the Linq "One Text Away" challenge. Solo build: Jay owns everything, with Claude Code as the coding agent.
+Check Twice is a scam second opinion you text: forward a weird message to the Check Twice iMessage number and get a verdict in under 15 seconds, then a follow-up that finishes the job. Built on Next.js on Vercel for the Linq "One Text Away" challenge. Solo entry: Jay is the only person on the submission.
+
+**Timing (rules effective 12 Dec):** the sprint started Sat 12 Dec 03:00 UTC (2 PM Melbourne), so day 1 is already running. Submit closes Sun 20 Dec 07:59 UTC (6:59 PM Melbourne). The rules' framing is "make someone care and pay", so every version should win a real user, and a tip is a bonus (First Dollar badge, recognition only).
+
+**Entry:** Linq as Main; Power-Ups optional: Shelled AI ($700, build proof plus private note) and maybe Luxor Agent Cloud ($400, needs real Luxor Sandbox execution and a card). Pick a community for the Community Cup ($400/$300/$100). Solo entry, so no teammate is added in the app.
+
+## Update 2: Santa's Scam Desk (from v2)
+
+The vibe is "Santa vs the scammers": a challenge everyone can join. Check Twice becomes Santa's Scam Desk, where an Elf detective inspects every forwarded text and stamps it with a wax seal. As with Ghost Fees, the features grow version by version from feedback, mostly in code in the web app, and the design carries the story.
+
+| Feature | What the user sees | First version | Rubric points |
+| --- | --- | --- | --- |
+| Elf inspects and stamps | In iMessage: "🔎 Elf inspecting..." then a NAUGHTY or NICE seal reply with 3 reasons | v2 | Works 20, Memorable 20 |
+| Naughty List wall | Live wall of stamped scams, no personal details, newest sliding in on a parchment scroll | v4 (strip), v5 (full /wall) | Real users 20, Memorable 20 |
+| Savings counter | "$X kept from scammers this week": the asked amount from each NAUGHTY text (e.g. $1.99 fee, $150 fine), counted once | v4 | Real users 20, Memorable 20 |
+| Family guardian | Add Check Twice to the family group chat; anyone forwards a text and the Elf answers for everyone; "Warn my family" posts a short warning | v3 (warning text), v6 (group chat) | Works 20, Real users 20 |
+| Santa vs the scammers | Shareable "I caught one" card with the scam type and the seal; weekly scammer leaderboard on /wall | v5 | Real users 20, Memorable 20 |
+| What we learned | Each new feature on /learned with the tester note that caused it | every version | Progress 40 |
+
+The challenge name and description on submission follow this: "Santa's Scam Desk: don't click it, text it. An Elf checks it twice."
 
 ## Product
 
@@ -22,18 +41,18 @@ Check Twice is a scam second opinion you text: forward a weird message to the Ch
 
 Every item on Linq's "What you need to submit" list and Merry Shipmas's "What we track" list, with where it lives in Check Twice. The Linq prize needs a working integration; a simulation alone does not qualify, and the video is optional.
 
-| Requirement | Tracked signal | Where it lives | Owner |
-| --- | --- | --- | --- |
-| Page opens with no sign-in; / and /api/health return 200 over HTTPS | companion\_url\_http\_200 | Vercel; /api/health returns {ok:true} | Jay |
-| Linq number saved in Merry Shipmas; one-tap START button above the fold | linq\_phone\_e164 | Home hero button: sms:+1...?&body=START | Jay |
-| Real user completes the task in iMessage | channel:linq | POST /api/linq/webhook to verdict to reply | Jay |
-| 5 live turns with no personal details | sanitized\_turns\_mirror | GET /api/turns | Jay |
-| Judges test replies online | (judge test) | POST /api/brain and a "Try it here" box on the page | Jay |
-| HMAC-SHA256 sender IDs; hashed\_person\_id on channel linq for real inbound only | hashed\_person\_id | Server hash u\_<24 hex>; POST to app.merryshipmas.com/api/v1/public/users with MS\_INGEST\_KEY | Jay |
-| /u.js on the public page | (visitor tracking) | Script tag in the root layout | Jay |
-| Replies fast enough for judges (under 15 seconds) | median\_reply\_latency\_ms | Typing indicator at once; verdict target under 6 s | Jay |
-| 1+ version, give 2, get 2, log 1 feedback change by Sat 19 Dec 23:59 PT | versions\_shipped, peer\_feedback\_gate\_221 | /learned page, GitHub releases | Jay |
-| Optional first payment | first\_dollar\_verified | "Tip the Elves" link (Stripe payment link, no code) | Jay |
+| Requirement | Tracked signal | Where it lives |
+| --- | --- | --- |
+| Page opens with no sign-in; / and /api/health return 200 over HTTPS | companion\_url\_http\_200 | Vercel; /api/health returns {ok:true} |
+| Linq number saved in Merry Shipmas; one-tap START button above the fold | linq\_phone\_e164 | Home hero button: sms:+1...?&body=START |
+| Real user completes the task in iMessage | channel:linq | POST /api/linq/webhook to verdict to reply |
+| 5 live turns with no personal details | sanitized\_turns\_mirror | GET /api/turns |
+| Judges test replies online | (judge test) | POST /api/brain and a "Try it here" box on the page |
+| HMAC-SHA256 sender IDs; hashed\_person\_id on channel linq for real inbound only | hashed\_person\_id | Server hash u\_<24 hex>; POST to app.merryshipmas.com/api/v1/public/users with MS\_INGEST\_KEY |
+| /u.js on the public page | (visitor tracking) | Script tag in the root layout |
+| Replies fast enough for judges (under 15 seconds) | median\_reply\_latency\_ms | Typing indicator at once; verdict target under 6 s |
+| 1+ version, give 2, get 2, log 1 feedback change by Sat 19 Dec 23:59 PT | versions\_shipped, peer\_feedback\_gate\_221 | /learned page, GitHub releases |
+| Optional first payment | first\_dollar\_verified | "Tip the Elves" link (Stripe payment link, no code) |
 
 Outside users, peer testers and People's Choice voters are counted separately. Only real outside texters earn the 20 user points.
 
@@ -103,24 +122,21 @@ Next.js (App Router) on Vercel, built with Claude Code. Postgres on Vercel (Neon
 
 **Secrets (Vercel env):** LINQ\_API\_KEY, LINQ\_WEBHOOK\_SECRET, HASH\_SALT, MS\_INGEST\_KEY (separate from the Linq key), LLM key.
 
-## Security
+## Security: only what Linq requires
 
-A small, visible security layer that judges can see on a /trust page. Each item ships in one day, is on by v4, and never blocks Jay's UI work. Jay's rule still holds for the UI side: no heavy masking or PDF tools.
+Cut to the items the Linq brief checks, so a broken one can't disqualify the entry. Claude Code writes each one from the [official example](https://github.com/linq-team/ai-agent-example); no custom security work beyond this.
 
-| Item | What ships | Done when | Day |
+| Item | What ships | Done when | Version |
 | --- | --- | --- | --- |
-| Webhook signature | Verify Linq's webhook signature on every POST to /api/linq/webhook; reject with 401 if it fails | A forged request gets 401 in a test | Mon 14 |
-| Replay guard | Standard Webhooks (whsec\_) check: reject events older than 300 s; store event\_id and drop repeats | Re-sending the same event does nothing | Mon 14 |
-| Fast ack | Return 200 within 10 s, do the verdict after | No Linq retries in logs | Mon 14 |
-| HMAC sender IDs | HMAC-SHA256(phone, HASH\_SALT) as u\_<24 hex>; raw numbers never stored or logged | turns table has no phone numbers | Tue 15 |
-| Ingest to Merry Shipmas | POST hashed\_person\_id on channel linq, real inbound only, with MS\_INGEST\_KEY | Platform shows the count | Tue 15 |
-| Clean turns | /api/turns strips phone numbers, emails and names with simple patterns before returning | Spot check of 20 turns shows none | Tue 15 |
-| Rate limits | Per hashed sender: 20 checks/hour; per IP on /api/brain: 30/hour; friendly "slow down" reply | Load test hits the limit cleanly | Wed 16 |
-| Prompt-injection guard | Treat the forwarded text as data only; fixed JSON schema; reject replies that break it | "Ignore your rules" messages still get a verdict | Wed 16 |
-| Scam eval | 100 labelled messages (60 scam, 40 real) from Scamwatch examples and team inboxes; score precision and recall each version | Score shown on /learned per version | Thu 17, then daily |
-| /trust page | Plain-English list of the above, plus the eval score | Page live | Fri 18 |
+| Webhook check | Verify the Standard Webhooks (whsec\_) signature; reject events older than 300 s | A forged request gets 401 | v2 |
+| No repeats | Store event\_id; the same event is handled once | Re-sending an event does nothing | v2 |
+| Fast ack | Return 200 at once, send the verdict after; never hang over 60 s | No Linq retries in logs | v2 |
+| Hashed sender IDs | HMAC-SHA256(phone, HASH\_SALT) as u\_<24 hex>; raw numbers and message text never logged | No phone numbers in the database or logs | v3 |
+| Merry Shipmas tracking | Send hashed\_person\_id on channel linq for real inbound only; a tracking failure never blocks a reply | Counter goes up after a real text | v3 |
+| Clean turns | /api/turns hides phone numbers and emails with simple patterns | Spot check of the 5 turns shows none | v3 |
+| Keys on the server | LINQ\_API\_KEY, LINQ\_WEBHOOK\_SECRET, HASH\_SALT, MS\_INGEST\_KEY only in Vercel env | Nothing secret in the repo | v1 |
 
-**Bounds:** one pull request per row, each merged the same day. No new services, no custom ML model, no dashboards beyond the eval score. If a row slips a day, it drops to "later"; the UI and user work never waits on it.
+Optional only if time is spare: a simple per-sender limit (20 checks an hour) and a one-screen /trust page listing the rows above for the Memorable points.
 
 ## Theme: Wax Seal, made in Claude Design
 
@@ -130,13 +146,13 @@ The Wax Seal look stays: evergreen #0F3D2E, snow #FAF7F2, verdict red #C8102E / 
 
 | Pattern | Seen in | Use in Check Twice |
 | --- | --- | --- |
-| Calm result headline plus one "what to do" card, single retry button | [Starling Scam Intelligence](https://mobbin.com/screens/93e80ddb-4c09-4057-b50e-562564436041) | NICE verdict: "No red flags found" plus "Still check in the official app" |
-| Big icon, one-line warning, clear two-button choice | [Binance scam warning](https://mobbin.com/screens/6d4118f2-2d78-404f-a716-210fa683984d) | NAUGHTY verdict: seal on top, "Delete it" and "Warn my family" |
-| Speech-bubble illustration that names the threat | [Cash App scam warnings](https://mobbin.com/screens/1b58d10a-e494-4fb7-a03f-1dcf1c8acdf5) | Hero art: a sample scam bubble getting stamped NAUGHTY |
-| Hand-drawn illustration, warm colour, one rule in plain words | [Plenty of Fish safety tips](https://mobbin.com/screens/df433289-f4e7-4eb0-917c-a3bb6658e6df) | /wall tips and empty states with the Krampus mascot |
-| Assistant intro: icon, 2 promises with small icons, one "Start chat" button | [Zip's Zia intro](https://mobbin.com/screens/0de02327-ea76-4fb6-8ff0-8b63bc7a5591) | Above-the-fold START card: "Never opens your links" and "Answers in seconds" |
-| Chat preview bubbles inside the onboarding card | [ElevenReader](https://mobbin.com/screens/23d3c77d-9d77-4627-ac64-c1cedc9d0c81) | Show a 3-bubble iMessage preview right above the START button |
-| Checklist of reasons with a single action | [Zomato report fraud](https://mobbin.com/screens/7e347cae-8ae5-4048-9193-e0d7dc700070) | "Report it" follow-up on the web: tick what happened, get the report text |
+| Calm result headline plus one "what to do" card, single retry button | Starling Scam Intelligence | NICE verdict: "No red flags found" plus "Still check in the official app" |
+| Big icon, one-line warning, clear two-button choice | Binance scam warning | NAUGHTY verdict: seal on top, "Delete it" and "Warn my family" |
+| Speech-bubble illustration that names the threat | Cash App scam warnings | Hero art: a sample scam bubble getting stamped NAUGHTY |
+| Hand-drawn illustration, warm colour, one rule in plain words | Plenty of Fish safety tips | /wall tips and empty states with the Krampus mascot |
+| Assistant intro: icon, 2 promises with small icons, one "Start chat" button | Zip's Zia intro | Above-the-fold START card: "Never opens your links" and "Answers in seconds" |
+| Chat preview bubbles inside the onboarding card | ElevenReader | Show a 3-bubble iMessage preview right above the START button |
+| Checklist of reasons with a single action | Zomato report fraud | "Report it" follow-up on the web: tick what happened, get the report text |
 
 ### Animations and 3D (craft, 20 points)
 
@@ -149,21 +165,21 @@ The aim is one moment a judge remembers. Keep the page light: / must still retur
 - **Counters:** numbers count up on load.
 - **Budget:** 3D lazy-loaded below the hero text, static image placeholder first, total page under 2 MB, Lighthouse performance 90+ on mobile.
 
-## Team and versions
+## Versions
 
-**Jay (solo):** everything: UI, theme, Linq, security table, scam eval, users, /learned, video, submission. Small pull requests with plain titles, one CHECK\_LOG entry per change, a GitHub release per version (the Ghost Fees pattern).
+Solo build: Jay does everything, with Claude Code writing the code. Small pull requests with plain titles, one CHECK\_LOG entry per change, a GitHub release per version (the Ghost Fees pattern).
 
 Seven versions, one a day, Sun 13 to Sat 19 Dec (Melbourne). Sun 20 is for the video and submitting before 6:59 PM. Each version is tested by outside people before the next and tied to a named note on /learned.
 
-| Version | Day | UI ships | Security/eval ships | Who tests it |
-| --- | --- | --- | --- | --- |
-| v1 "First seal" | Sun 13 | Companion page (hero, Try it box, START button placeholder), verdict card with seal stamp, /api/health, /api/brain, /learned stub | Repo setup, env secrets, eval set (first 30 messages) | 2 builders via tester link (Receive 2), 5 family members |
-| v2 "Text it" | Mon 14 | Linq live: START, welcome, verdict reply in iMessage; real number on the button; 3-bubble chat preview above the fold | Webhook signature, replay guard, fast 200 ack | 10 outside texters (family group, finance contacts) |
-| v3 "Finish the job" | Tue 15 | Follow-ups: 1 warn family, 2 report it, 3 real number; first peer-feedback change shipped (Ship 1) | HMAC IDs, Merry Shipmas ingest, clean /api/turns | 15 outside texters, 2 more builders |
-| v4 "Live proof" | Wed 16 | Live turns strip, counters, /u.js, 3D wax seal on the hero | Rate limits, prompt-injection guard | Community group post, 25 texters |
-| v5 "Naughty list" | Thu 17 | /wall with real scam counts and 3D Krampus, shareable OG card | Eval score v1 on /learned | Share card in local Facebook and seniors groups |
-| v6 "Elves" | Fri 18 | Elf desk preview, /trust page design, fixes from notes | /trust content, eval v2 | Security friends as Elves |
-| v7 "Polish" | Sat 19 | Fixes from notes, tip the Elves link, README "For judges" table | Speed pass: median reply under 6 s, final eval | Everyone again; ask outside users for People's Choice votes from Sun 20 |
+| Version | Day | What ships | Who tests it |
+| --- | --- | --- | --- |
+| v1 "First seal" | Sun 13 | Companion page (hero, Try it box, START button placeholder), verdict card with seal stamp, /api/health, /api/brain, /learned stub, keys in Vercel env | 2 builders via tester link (Receive 2), 5 family members |
+| v2 "Santa's Scam Desk" | Mon 14 | Linq live: START, Elf welcome, "Elf inspecting..." then NAUGHTY/NICE seal reply; webhook check, no repeats, fast ack; 3-bubble chat preview above the fold | 10 outside texters (family group, finance contacts) |
+| v3 "Warn the family" | Tue 15 | Follow-ups: warn family, report it, real number; hashed IDs, Merry Shipmas tracking, clean /api/turns; first peer-feedback change (Ship 1) | 15 outside texters, 2 more builders |
+| v4 "Live proof" | Wed 16 | Naughty List strip of live turns, savings counter, /u.js, 3D wax seal on the hero | Community group post, 25 texters |
+| v5 "Santa vs the scammers" | Thu 17 | Full /wall on a parchment scroll with 3D Krampus, "I caught one" share card, weekly scammer leaderboard | Local Facebook and seniors groups |
+| v6 "Family guardian" | Fri 18 | Check Twice in the family group chat, Elf desk preview, fixes from notes | Families from earlier versions |
+| v7 "Polish" | Sat 19 | Fixes from notes, speed pass (median reply under 6 s), tip the Elves link, README "For judges" table | Everyone again; line up People's Choice votes for Sun 20 |
 
 ## Commit and PR plan (the Ghost Fees pattern)
 
@@ -174,11 +190,11 @@ Ghost Fees won with 868 commits and 200+ merged PRs in 10 days. Check Twice targ
 | Version | Commits | PRs | Tag and release | Example PR titles |
 | --- | --- | --- | --- | --- |
 | v1 | 90 | 22 | v1.0.0 "First seal" | 🎨 Wax Seal colours and fonts · 🔏 Seal stamp animation on verdict · 🩺 /api/health returns 200 |
-| v2 | 110 | 28 | v2.0.0 "Text it" | 💬 START button opens iMessage · 🔐 Verify Linq webhook signature · ⏱ Reply within 10 s, verdict after |
-| v3 | 110 | 28 | v3.0.0 "Finish the job" | 👪 Warn my family follow-up · 🧂 Hash sender IDs (HMAC-SHA256) · 📝 Fix from peer note: clearer next step |
-| v4 | 100 | 25 | v4.0.0 "Live proof" | 📡 Live turns strip · 🧊 3D wax seal, lazy-loaded · 🚦 Rate limit per sender |
-| v5 | 100 | 25 | v5.0.0 "Naughty list" | 📋 Naughty list from real checks · 😈 3D Krampus on /wall · 📊 Eval score on /learned |
-| v6 | 100 | 25 | v6.0.0 "Elves" | 🧝 Elf desk preview · 🛡 /trust page · 📝 Fix from tester note: bigger START button |
+| v2 | 110 | 28 | v2.0.0 "Santa's Scam Desk" | 💬 START button opens iMessage · 🔐 Verify Linq webhook signature · ⏱ Reply at once, verdict after |
+| v3 | 110 | 28 | v3.0.0 "Warn the family" | 👪 Warn my family follow-up · 🧂 Hash sender IDs (HMAC-SHA256) · 📝 Fix from peer note: clearer next step |
+| v4 | 100 | 25 | v4.0.0 "Live proof" | 📡 Live turns strip · 🧊 3D wax seal, lazy-loaded · 🔢 Counters count up |
+| v5 | 100 | 25 | v5.0.0 "Santa vs the scammers" | 📋 Naughty list from real checks · 😈 3D Krampus on /wall · 🖼 Share card |
+| v6 | 100 | 25 | v6.0.0 "Family guardian" | 🧝 Elf desk preview · 🛡 /trust page · 📝 Fix from tester note: bigger START button |
 | v7 | 100 | 25 | v7.0.0 "Polish" | ✨ Final polish from notes · 💝 Tip the Elves link · 📖 README: For judges |
 | **Total** | **710** | **178** | 7 releases |  |
 
@@ -204,18 +220,19 @@ Run these every evening before tagging the release.
 
 - [ ] **Judge flow on a real iPhone:** open page with no login, tap START, send 2 to 4 messages, every reply under 15 s
 - [ ] **Health:** / and /api/health return 200 over HTTPS
-- [ ] **Turns:** /api/turns shows 5 live turns, no phone numbers, emails or names
+- [ ] **Turns:** /api/turns shows 5 live turns, no phone numbers or emails
 - [ ] **Brain:** POST /api/brain returns a verdict from the web page
-- [ ] **Speed:** median reply latency logged; under 6 s target, never over 15 s
+- [ ] **Speed:** median reply latency under 6 s, never over 15 s
 - [ ] **Signals:** hashed\_person\_id sent to Merry Shipmas for real inbound only
 - [ ] **Mobile:** page looks right at 375px; Lighthouse mobile 90+
 - [ ] **Proof:** tag, GitHub Release, CHANGELOG, CHECK\_LOG and /learned entry done
 - [ ] **People:** new outside users counted, notes logged, at least one note turned into a fix
 - [ ] **Screenshots:** before/after for the progress video
+- [ ] **ms\_next\_step:** check the Merry Shipmas MCP for anything missing
 
 ## Rubric tracker (100 points)
 
-Every action mapped to the points it earns, from the [Builder Rules](https://merryshipmas.com/rules).
+Every action mapped to the points it earns, from the [Builder Rules](https://merryshipmas.com/rules). Tick as you go; the proof column is what a judge clicks.
 
 | Points | Action | Proof the judge sees |
 | --- | --- | --- |
@@ -223,7 +240,6 @@ Every action mapped to the points it earns, from the [Builder Rules](https://mer
 |  | 700+ small commits, 175+ PRs with readable titles | Closed PRs list, linked from README |
 |  | Every version tied to a named note | Feedback-to-fix log |
 |  | Before/after screenshots and journey video | Video on / and /learned |
-|  | Eval score rising version to version | Score per version on /learned |
 | **20 Works** | Page and /api/health 200, no login | Live link |
 |  | Judge flow: 2 to 4 messages, each reply under 15 s | Their own iPhone test |
 |  | Linq integration live (no simulation) | Real iMessage replies; /api/turns |
@@ -231,20 +247,19 @@ Every action mapped to the points it earns, from the [Builder Rules](https://mer
 | **20 Real users** | Outside users text it (not peers, builders or voters) | Merry Shipmas counts hashed\_person\_id; counters on / |
 |  | Outreach: family groups, finance contacts, seniors and community groups | Named quotes (with permission) on /learned |
 | **20 Memorable** | Seal stamp, 3D seal, "Don't click it. Text it." | First 10 seconds on the page |
-|  | /trust page with real security | /trust |
 | **Gate (pass/fail)** | Give 2: test 2 other builders' projects for 45 s+ each via the tester link, concrete notes | Merry Shipmas app |
 |  | Receive 2: v1 live so 2 builders can test it | Merry Shipmas app |
 |  | Ship 1: a version tied to peer feedback, change explained | v3 release notes |
-| **People's Choice** ($500) | Ask real users to vote in ASI:One, Sun 20 Dec 08:00 to Wed 23 Dec 23:59 UTC; 3 votes per account; no fake or bought votes | ASI:One |
+| **People's Choice** ($500) | Ask real users to vote in ASI:One, Sun 20 Dec 08:00 to Wed 23 Dec 23:59 UTC (Sun 20 7 PM to Thu 24 11 AM Melbourne); 3 votes per account; no fake or bought votes | ASI:One |
 | **Linq prize** | Working iMessage integration; video optional | Live number |
 
 Judging runs Mon 21 to Wed 23 Dec; keep the Linq number, Vercel and the database live until scores lock Thu 24 Dec 12:00 UTC (11 PM Melbourne).
 
 ## Out of scope and open questions
 
-**Out of scope:** logins, PDF or screenshot parsing, heavy data masking, custom ML models, Android app, any feature that blocks UI work.
+**Out of scope:** logins, PDF or screenshot parsing, heavy data masking, custom ML models, scam-score evals, Android app, teammates.
 
-- [ ] Does the Linq sandbox number stay live through judging? Yes per the brief: the sandbox runs to 1 Jan 2027 PT.
-- [ ] Exact webhook signature header and format: check the Linq iMessage docs or run npx @linqapp/cli.
-- [x] Team: solo. No teammate is added to Merry Shipmas, the repo or the submission.
-- [ ] Is a "tip the Elves" payment worth it for first\_dollar\_verified, or skip?
+- [ ] Does the Linq sandbox number stay live through judging? Yes per the brief: the sandbox runs to 1 Jan 2027 PT. Register early.
+- [ ] Exact webhook signature header and format: check the [Linq iMessage docs](https://docs.linqapp.com/channel/imessage/llms.txt) or run npx @linqapp/cli.
+- [ ] Check the submission in app.merryshipmas.com lists only Jay (no teammate).
+- [ ] Is a "tip the Elves" payment worth it for the First Dollar badge (recognition only), or skip? Is Luxor Agent Cloud worth a card for a $400 Power-Up?
