@@ -16,3 +16,33 @@ Built for [Merry Shipmas 2026](https://merryshipmas.com), Linq "One Text Away" c
 4. Reply **1** to warn your family, **2** to report it, **3** to find the real number.
 
 On Android or a laptop, the **Try it here** box on the page gives the same verdict.
+
+## For judges
+
+Each row is something you can click or run. Rows marked ⏳ need the live deploy and are filled in as they land; nothing here is a mock-up.
+
+| Points | What to check | Where the proof is |
+| --- | --- | --- |
+| **40 Progress** | Versions shipped | [Releases](https://github.com/ahaythorpe/check-twice/releases) · [CHANGELOG](CHANGELOG.md) |
+| | Small, readable PRs | [Merged PRs](https://github.com/ahaythorpe/check-twice/pulls?q=is%3Apr+is%3Amerged) · [commits](https://github.com/ahaythorpe/check-twice/commits/main) |
+| | One log entry per change: what changed, how to test, which note drove it | [docs/CHECK_LOG.md](docs/CHECK_LOG.md) |
+| | Each version tied to a tester's own words | `/learned` page ([data](src/lib/learned.ts)) |
+| **20 Works** | Page opens with no login; `/` and `/api/health` return 200 | ⏳ live link · [health route](src/app/api/health/route.ts) |
+| | One-tap `sms:` START button above the fold | ⏳ live number · [StartButton](src/components/StartButton.tsx) |
+| | Test the replies online | Try it here box · `POST /api/brain` (example below) |
+| | Webhook: `whsec_` signature, 300 s replay guard, handled once, 200 at once | [webhook.ts](src/lib/webhook.ts) · [tests](tests/linq.test.ts) |
+| | Finishes a job, not an echo: warn family, report, real number | [follow-up tests](tests/followups.test.ts) |
+| **20 Real users** | Last 5 live turns with phone numbers, emails and names removed | `GET /api/turns` · [redact.ts](src/lib/redact.ts) |
+| | Senders stored only as HMAC-SHA256 hashes (`u_` + 24 hex) | [hash.ts](src/lib/hash.ts) |
+| | Counts come from real texts only | ⏳ counters on the page once people text it |
+| **20 Memorable** | The wax seal stamps every verdict | Tap a sample in the Try it here box |
+| | "Don't click it. Text it." | First screen |
+
+**How good is the checker?** `npm run eval` scores it on 30 labelled Australian texts (18 scams, 12 real). Rule layer today: scams caught with 100% precision and 77.8% recall; flagged (NAUGHTY or NOT SURE) 94.4% and 94.4%. The misses are listed in the [CHANGELOG](CHANGELOG.md).
+
+```bash
+curl -s -X POST http://localhost:3000/api/brain \
+  -H 'content-type: application/json' \
+  -d '{"text":"Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info"}'
+# {"verdict":"NAUGHTY","scam_type":"toll_fine","reasons":[...3 reasons...],"next_step":"..."}
+```
