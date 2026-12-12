@@ -48,9 +48,9 @@ MS_INGEST_KEY=         # Merry Shipmas tracking, from My Project → Connect you
 
 **Vercel:** Project → Settings → Environment Variables, add the same names and values for Production, then redeploy.
 
-## 5. Swap the number on the home page
+## 5. The home page button
 
-In `src/app/page.tsx`, replace `+15550101234` in `SMS_LINK` with your Linq number. Commit and push.
+The "Text START" button turns on by itself once `LINQ_PHONE_E164` is set (redeploy on Vercel after adding it; restart `npm run dev` locally). Until then it shows greyed out as "number coming soon", so nobody can text a placeholder number by accident.
 
 ## 6. Test it
 
