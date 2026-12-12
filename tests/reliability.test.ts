@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { hashSender, isStableId } from "../src/lib/hash";
-import { handleInbound } from "../src/lib/handle";
+import { FOGGED, handleInbound } from "../src/lib/handle";
 import { resetStore } from "../src/lib/store";
 
 // docs/RELIABILITY.md: a broken or missing setting must never leave a texter without a reply.
@@ -37,6 +37,43 @@ describe("rule 8: a missing HASH_SECRET degrades instead of crashing", () => {
     });
     expect(sent).toHaveLength(1);
     expect(sent[0]).toContain("NAUGHTY");
-    expect(out.who).toMatch(/^tmp_/);
+    expect(out).toMatchObject({ who: expect.stringMatching(/^tmp_/) });
+  });
+});
+
+describe("rule 4: any error still sends one fallback reply", () => {
+  beforeEach(() => resetStore());
+  const boom = async () => {
+    throw new Error("brain fell over");
+  };
+
+  it("uses the exact line from the PRD, with no links", () => {
+    expect(FOGGED).toBe("My magnifying glass fogged up. Send it again?");
+    expect(FOGGED).not.toMatch(/https?:|\.com|\.au/);
+  });
+
+  it("sends the fallback once when the check throws", async () => {
+    const sent: string[] = [];
+    const out = await handleInbound(
+      msg("anything", "evt_boom"),
+      async (_chat, text) => {
+        sent.push(text);
+        return { ok: true, status: 200 };
+      },
+      boom,
+    );
+    expect(sent).toEqual([FOGGED]);
+    expect(out).toMatchObject({ failed: true, sent: { ok: true } });
+  });
+
+  it("never throws, even if the fallback cannot be sent either", async () => {
+    const out = await handleInbound(
+      msg("anything", "evt_boom2"),
+      async () => {
+        throw new Error("network down");
+      },
+      boom,
+    );
+    expect(out).toMatchObject({ failed: true, sent: { ok: false } });
   });
 });

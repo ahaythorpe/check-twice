@@ -71,3 +71,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: if HASH_SECRET is not set, the server logs one line and hashes senders with a throwaway key, giving ids that start with tmp_ instead of u_. The texter still gets their verdict, raw numbers are still never stored, and tmp_ ids never count as a real person for tracking.
 - How to test: `npm test` (tests/reliability.test.ts). Locally, unset HASH_SECRET and send a signed test event: the reply still goes out.
 - Which note drove it: own testing (docs/RELIABILITY.md rule 8, gap 1).
+
+## 🔎 Fogged-up fallback on any error
+- What changed: if anything in the reply path throws (the check, the store, anything), the texter gets exactly one short reply, "My magnifying glass fogged up. Send it again?", instead of silence. The handler itself never throws and logs one line with no message text.
+- How to test: `npm test` (tests/reliability.test.ts, "rule 4").
+- Which note drove it: own testing (docs/RELIABILITY.md rule 4, gap 2; the line is the PRD's "Error" line).
