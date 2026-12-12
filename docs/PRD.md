@@ -31,7 +31,7 @@ Check Twice is funny but kind. The Elf is a cheerful, slightly over-serious dete
 
 | Where | Line |
 | --- | --- |
-| Welcome (after START) | "🧝 Elf on duty. Forward me any weird text and I'll check it twice. No links, no judgement, just a wax seal." |
+| Welcome (after START) | "🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement." |
 | Typing | "🔎 Elf inspecting... (magnifying glass out, very serious face)" |
 | NAUGHTY opener | "🔴 NAUGHTY. Stamped, sealed, sent straight to the Naughty List." |
 | NAUGHTY parcel fee | "NAUGHTY: fake parcel fee. Real couriers don't hold your parcel hostage for $1.99." |
