@@ -1,0 +1,16 @@
+{
+  "note": "The official warning signs the Detective Elf is allowed to flag (docs/PRD.md, Detection rules). Each reason shown to a person maps to one of these and names its source.",
+  "checked": "2026-12-13",
+  "rules": [
+    { "id": "R1", "label": "Impersonation", "line": "Pretends to be your bank, the government, a business you use, or family.", "source": "Scamwatch", "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use" },
+    { "id": "R2", "label": "Urgency", "line": "Deadlines, countdowns, \"act now\", threats to close your account.", "source": "Scamwatch", "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use" },
+    { "id": "R3", "label": "Threat or reward", "line": "A promise of money, or a threat of fines, debts or jail.", "source": "Scamwatch", "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use" },
+    { "id": "R4", "label": "Unexpected link", "line": "A link or attachment you didn't expect.", "source": "Scamwatch", "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use" },
+    { "id": "R5", "label": "Odd payment method", "line": "Gift cards, preloaded cards, crypto, a new bank account or PayID.", "source": "Scamwatch", "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use" },
+    { "id": "R6", "label": "New number, family in need", "line": "\"Hi Mum, new phone\" asking for money.", "source": "ACMA", "url": "https://www.acma.gov.au/phone-and-sms-scams" },
+    { "id": "R7", "label": "Asks for logins or codes", "line": "Sign-in details, passwords, a one-time code or bank details.", "source": "myGov", "url": "https://my.gov.au/en/about/privacy-and-security/security/mygov-scams/how-to-spot-a-mygov-scam" },
+    { "id": "R8", "label": "Government link in a text", "line": "myGov texts never contain links.", "source": "Services Australia", "url": "https://www.servicesaustralia.gov.au/mygov-text-message-link-scams" },
+    { "id": "R9", "label": "Too good to be true", "line": "Prizes, \"guaranteed\" fast money, money you didn't expect.", "source": "Scamwatch", "url": "https://www.scamwatch.gov.au/types-of-scams" },
+    { "id": "R10", "label": "The brand says it never does this", "line": "Australia Post never texts asking for payment or card details.", "source": "Australia Post", "url": "https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud" }
+  ]
+}
