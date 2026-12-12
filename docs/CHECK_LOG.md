@@ -166,3 +166,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: once the scroll opens, the wax seal drops from above, squashes as it lands, shakes, and leaves an ink ring and a splash of colour: red for NAUGHTY, green for NICE, amber for NOT SURE. As it lands the scroll gives a small thud (it jolts a few pixels). A NICE verdict gets a short burst of green and gold confetti; NAUGHTY and NOT SURE never do. The stamp takes about 0.9 seconds. Confetti is loaded only when a NICE verdict lands. Reduced motion: the seal fades in, with no thud and no confetti. Screenshots: docs/screens/seal-drop-375.png and docs/screens/seal-nice-confetti-375.png.
 - How to test: tap "Parcel fee" (red stamp, thud, no confetti); paste "Running 10 min late, see you soon" and check it (green stamp with confetti).
 - Which note drove it: Bella: "the wax seal drops and stamps with a squash, a shake and a small screen thud... Confetti on NICE only".
+
+## 🐦 The villain slides in, caught
+- What changed: after the reasons have written in, the villain sticker ("Classic Bin Chicken trick", for parcel fees and toll fines) slides in from the side at a tilt and springs into place with a red CAUGHT tag, and Bella's gold CAUGHT ONE seal pops onto its corner. About 0.6 seconds. Reduced motion: it is simply there. Screenshots: docs/screens/villain-sliding-375.png and docs/screens/villain-caught-375.png.
+- How to test: tap "Parcel fee" or "Toll fine" and watch below the reasons. "Hi Mum" shows no villain yet (the Dodgy Galah joins in a later release).
+- Which note drove it: Bella: "the villain sticker (the Bin Chicken for parcel and toll) slides in, caught".
