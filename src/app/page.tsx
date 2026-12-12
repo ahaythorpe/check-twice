@@ -7,7 +7,7 @@ import { TryIt } from "@/components/TryIt";
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-6 px-5 py-8 text-center sm:py-14">
-      <header className="flex flex-col items-center gap-2">
+      <header className="animate-rise flex flex-col items-center gap-2">
         <p className="sticker -rotate-2 text-[1.6rem] sm:text-[1.9rem]">Check Twice</p>
         <p className="text-xs font-bold tracking-[0.2em] text-gold uppercase">Santa&apos;s Scam Desk</p>
         <h1 className="display mt-2 text-[2.3rem] leading-[1.05] font-bold sm:text-6xl">Don&apos;t click it. Text it.</h1>
