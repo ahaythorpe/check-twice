@@ -1,4 +1,4 @@
-# Santa's Scam Desk 🔏 (formerly Check Twice)
+# Naughty or Nice? 🔏 Santa's Scam Desk (formerly Check Twice)
 
 **Don't click it. Text it.**
 
