@@ -39,7 +39,7 @@ describe("rule 8: a missing HASH_SECRET degrades instead of crashing", () => {
       sent.push(text);
       return { ok: true, status: 200 };
     });
-    expect(sent).toHaveLength(1);
+    expect(sent).toHaveLength(2); // the verdict, then Santa's pick
     expect(sent[0]).toContain("NAUGHTY");
     expect(out).toMatchObject({ who: expect.stringMatching(/^tmp_/) });
   });
