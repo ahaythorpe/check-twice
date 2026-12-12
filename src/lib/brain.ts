@@ -1,0 +1,274 @@
+// Check Twice brain: decides NAUGHTY (likely scam), NICE (no red flags found)
+// or NOT_SURE, and writes an iMessage-length reply that finishes a job.
+// Rule layer always runs with no keys. The optional LLM layer lives in llm.ts.
+
+export type Verdict = "NAUGHTY" | "NICE" | "NOT_SURE";
+export type Mode = "solo" | "family"; // family group-chat mode: no logic yet
+
+export type ScamType =
+  | "parcel_fee"
+  | "toll_fine"
+  | "family_impersonation"
+  | "job_scam"
+  | "account_phishing"
+  | "gift_card_or_crypto"
+  | "code_theft"
+  | "prize"
+  | "suspicious_link"
+  | "none";
+
+export type Command = "WARN" | "REAL" | "REPORT" | "HELP";
+
+export interface CheckResult {
+  verdict: Verdict;
+  scam_type: ScamType;
+  reasons: [string, string, string];
+  next_step: string;
+  reply: string;
+  actions: string[];
+  brand?: string; // claimed sender, if we recognised one
+  command?: Command; // set when the text was a follow-up keyword
+  source: "rules" | "rules+llm";
+}
+
+export interface CheckContext {
+  mode?: Mode;
+  last?: Pick<CheckResult, "verdict" | "scam_type" | "brand">; // previous check in this chat
+}
+
+// Common Australian brands and where to check them yourself.
+export const BRANDS: Record<string, { name: string; domains: string[]; official: string }> = {
+  auspost: { name: "Australia Post", domains: ["auspost.com.au"], official: "the AusPost app or auspost.com.au" },
+  linkt: { name: "Linkt", domains: ["linkt.com.au"], official: "the Linkt app or linkt.com.au" },
+  netflix: { name: "Netflix", domains: ["netflix.com"], official: "the Netflix app or netflix.com" },
+  mygov: { name: "myGov", domains: ["my.gov.au", "gov.au"], official: "the myGov app or my.gov.au (type it in yourself)" },
+  ato: { name: "the ATO", domains: ["ato.gov.au", "gov.au"], official: "ato.gov.au or call the ATO on 13 28 61" },
+  medicare: { name: "Medicare", domains: ["servicesaustralia.gov.au", "gov.au"], official: "the Express Plus Medicare app or my.gov.au" },
+  centrelink: { name: "Centrelink", domains: ["servicesaustralia.gov.au", "gov.au"], official: "the Express Plus Centrelink app or my.gov.au" },
+  commbank: { name: "CommBank", domains: ["commbank.com.au"], official: "the CommBank app or 13 22 21" },
+  westpac: { name: "Westpac", domains: ["westpac.com.au"], official: "the Westpac app or 132 032" },
+  anz: { name: "ANZ", domains: ["anz.com.au", "anz.com"], official: "the ANZ app or 13 13 14" },
+  nab: { name: "NAB", domains: ["nab.com.au"], official: "the NAB app or 13 22 65" },
+  telstra: { name: "Telstra", domains: ["telstra.com.au", "telstra.com"], official: "the My Telstra app or telstra.com.au" },
+  optus: { name: "Optus", domains: ["optus.com.au"], official: "the My Optus app or optus.com.au" },
+  paypal: { name: "PayPal", domains: ["paypal.com"], official: "the PayPal app or paypal.com" },
+  amazon: { name: "Amazon", domains: ["amazon.com.au", "amazon.com"], official: "the Amazon app or amazon.com.au" },
+  apple: { name: "Apple", domains: ["apple.com", "icloud.com"], official: "Settings on your iPhone or apple.com" },
+  dhl: { name: "DHL", domains: ["dhl.com", "dhl.com.au"], official: "dhl.com.au" },
+};
+
+const LABELS: Record<ScamType, string> = {
+  parcel_fee: "fake parcel fee",
+  toll_fine: "fake toll or fine",
+  family_impersonation: "\"Hi Mum/Dad, new number\" scam",
+  job_scam: "fake job offer",
+  account_phishing: "fake account or payment alert",
+  gift_card_or_crypto: "gift card or crypto payment request",
+  code_theft: "attempt to get your code or password",
+  prize: "too-good-to-be-true prize",
+  suspicious_link: "suspicious link",
+  none: "no red flags found",
+};
+
+interface Signal {
+  weight: number;
+  type: ScamType;
+  reason: string;
+}
+
+const URL_RE = /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?:\/[^\s]*)?/gi;
+
+// Undo common character swaps used in lookalike domains (netf1ix, c0mmbank).
+function deLeet(s: string): string {
+  return s.replace(/1/g, "l").replace(/0/g, "o").replace(/3/g, "e").replace(/5/g, "s").replace(/rn/g, "m");
+}
+
+function hostsIn(text: string): string[] {
+  return [...text.matchAll(URL_RE)].map((m) => m[1].toLowerCase()).filter((h) => !/^\d+(\.\d+)+$/.test(h));
+}
+
+function isOfficial(host: string, brandKey: string): boolean {
+  return BRANDS[brandKey].domains.some((d) => host === d || host.endsWith("." + d));
+}
+
+// Which brand a host is pretending to be, matched on whole tokens (so "ato" doesn't match "tomato").
+function brandInHost(host: string): string | undefined {
+  const plain = deLeet(host);
+  const tokens = plain.split(/[.-]/);
+  return Object.keys(BRANDS).find((k) => (k.length <= 4 ? tokens.includes(k) : plain.includes(k)));
+}
+
+function brandInText(lower: string): string | undefined {
+  const aliases: Record<string, string> = {
+    "australia post": "auspost",
+    "aus post": "auspost",
+    "commonwealth bank": "commbank",
+    "my gov": "mygov",
+    "tax office": "ato",
+    "services australia": "centrelink",
+  };
+  for (const [alias, key] of Object.entries(aliases)) if (lower.includes(alias)) return key;
+  return Object.keys(BRANDS).find((k) => new RegExp(`\\b${k}\\b`, "i").test(lower));
+}
+
+function collectSignals(text: string): { signals: Signal[]; brand?: string } {
+  const lower = text.toLowerCase();
+  const signals: Signal[] = [];
+  const add = (weight: number, type: ScamType, reason: string) => signals.push({ weight, type, reason });
+
+  const hosts = hostsIn(text);
+  let brand = brandInText(lower);
+
+  // Lookalike or mismatched links.
+  for (const host of hosts) {
+    const hostBrand = brandInHost(host);
+    if (hostBrand && !isOfficial(host, hostBrand)) {
+      brand ??= hostBrand;
+      add(4, "suspicious_link", `The link (${host}) imitates ${BRANDS[hostBrand].name} but isn't their real website.`);
+    } else if (brand && !isOfficial(host, brand)) {
+      add(3, "suspicious_link", `It claims to be ${BRANDS[brand].name}, but the link goes to ${host}, not their website.`);
+    }
+  }
+
+  if (/\b(urgent|immediately|asap|final (notice|warning)|overdue|suspend(ed)?|locked|expires?|within \d+ ?(h|hrs?|hours?|days?)|\d+ ?h\b|avoid (a|an)\b.*\b(fine|penalty|fee)|legal action|arrest)/i.test(text))
+    add(2, "none", "It pushes you to act fast, a classic pressure tactic.");
+
+  if (/\$\s?\d{1,2}(\.\d{2})?\b/.test(text) && /\b(fee|redeliver\w*|delivery|unpaid|customs|toll|postage|shipping)\b/i.test(text))
+    add(3, /toll/i.test(text) ? "toll_fine" : "parcel_fee", "It asks for a small, unexpected fee, which is how card details get stolen.");
+
+  if (/\b(parcel|package|delivery|redeliver\w*)\b/i.test(text) && /\b(on hold|held|failed|unpaid|missed)\b/i.test(text))
+    add(2, "parcel_fee", "Real couriers don't text you a link to pay to release a parcel.");
+
+  if (/\btoll\b|\blinkt\b|\be-?toll\b/i.test(text) && /\b(overdue|unpaid|fine|penalty|outstanding)\b/i.test(text))
+    add(2, "toll_fine", "Toll companies don't text links demanding payment of fines.");
+
+  if (/\b(update|confirm|verify) (your )?(card|payment|billing|account|details)\b|\bpayment (failed|declined|unsuccessful)\b|\baccount (has been )?(suspended|locked|on hold)\b/i.test(text))
+    add(2, "account_phishing", "It asks you to update payment or account details through a link.");
+
+  if (/\b(gift ?cards?|itunes card|google play card|steam card|bitcoin|crypto|usdt|wire transfer|western union|moneygram)\b/i.test(text))
+    add(4, "gift_card_or_crypto", "It asks for payment by gift card, crypto or wire, which can't be traced or refunded.");
+
+  if (/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i.test(text) || /\bnew (phone )?number\b/i.test(text)) {
+    const asksMoney = /\b(pay|bill|money|transfer|send|help|bank|urgent)\b/i.test(text);
+    add(asksMoney ? 5 : 2, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.");
+  }
+
+  if (/\b(verification|security|one[- ]time|otp|login|sms) code\b|\bpassword\b|\bpin\b|\bpasscode\b/i.test(text) && /\b(send|share|tell|reply|give|forward)\b/i.test(text))
+    add(4, "code_theft", "It asks for a code or password. No real company will ever ask you for these.");
+
+  if (/\$\s?\d{3,}\s*(\/|per|a)\s*(day|hour|hr)\b|\b(remote|work from home|part[- ]time) job\b|\bjob offer\b/i.test(text))
+    add(4, "job_scam", "Unrequested job offers with high pay for little work are a known scam.");
+
+  if (/\b(whatsapp|telegram|signal app)\b/i.test(text))
+    add(2, "job_scam", "It moves you to WhatsApp or Telegram, away from official channels.");
+
+  if (/\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i.test(text))
+    add(2, "prize", "It says you've won or been selected for something you didn't apply for.");
+
+  return { signals, brand };
+}
+
+function pickType(signals: Signal[]): ScamType {
+  const totals = new Map<ScamType, number>();
+  for (const s of signals) if (s.type !== "none") totals.set(s.type, (totals.get(s.type) ?? 0) + s.weight);
+  let best: ScamType = signals.length ? "suspicious_link" : "none";
+  let bestScore = 0;
+  for (const [t, w] of totals) {
+    // A specific story beats the generic "suspicious link" on a tie.
+    if (w > bestScore || (w === bestScore && best === "suspicious_link")) {
+      best = t;
+      bestScore = w;
+    }
+  }
+  if (bestScore === 0 && signals.length) return "suspicious_link";
+  return best;
+}
+
+export function verdictFromScore(score: number): Verdict {
+  if (score >= 5) return "NAUGHTY";
+  if (score >= 2) return "NOT_SURE";
+  return "NICE";
+}
+
+function checkLine(brand?: string): string {
+  return brand ? `Open ${BRANDS[brand].official} yourself to check.` : "Contact the company or person another way, not using anything in the message.";
+}
+
+const NO_SAFE = (s: string) => s.replace(/\bsafe(ly)?\b/gi, "fine");
+
+export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string): { reply: string; next_step: string; actions: string[] } {
+  if (verdict === "NAUGHTY") {
+    const next_step = `Don't tap the link or pay. ${checkLine(brand)}`;
+    const reply = `🔴 NAUGHTY: ${LABELS[scamType]}. ${next_step} Reply WARN and I'll write a heads-up you can forward to family, or REAL for the official contact.`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REAL", "REPORT"] };
+  }
+  if (verdict === "NOT_SURE") {
+    const next_step = `Don't tap links or send details yet. ${checkLine(brand)}`;
+    const why = (reasons[0] ?? "Something looks off").replace(/\.$/, "");
+    const reply = `🟡 NOT SURE: ${why}. ${next_step} Reply REAL for the official contact or REPORT to report it.`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["REAL", "REPORT"] };
+  }
+  const next_step = "If it asks for money or details, check with the sender another way first.";
+  const reply = `🟢 NICE: no red flags found. That's not a guarantee. ${next_step} Forward anything else weird anytime.`;
+  return { reply, next_step, actions: ["HELP"] };
+}
+
+function padReasons(reasons: string[], verdict: Verdict): [string, string, string] {
+  const fillers =
+    verdict === "NICE"
+      ? ["No pressure to act fast.", "No request for money, codes or card details.", "No lookalike links found."]
+      : ["Scammers copy real brands and use urgent wording.", "Never pay or log in through a link in a text.", "When in doubt, contact the company directly."];
+  const out = [...new Set(reasons)];
+  for (const f of fillers) if (out.length < 3) out.push(f);
+  return out.slice(0, 3) as [string, string, string];
+}
+
+// Follow-up keywords: WARN, REAL, REPORT, START/HELP.
+export function commandReply(text: string, ctx: CheckContext = {}): CheckResult | undefined {
+  const word = text.trim().toUpperCase().replace(/[^A-Z]/g, "");
+  const cmd: Command | undefined =
+    word === "WARN" ? "WARN" : word === "REAL" ? "REAL" : word === "REPORT" ? "REPORT" : word === "START" || word === "HELP" ? "HELP" : undefined;
+  if (!cmd) return undefined;
+
+  const last = ctx.last;
+  const brand = last?.brand;
+  const label = last && last.scam_type !== "none" ? LABELS[last.scam_type] : "scam texts";
+  let reply: string;
+  if (cmd === "WARN") {
+    reply = `Copy and forward this:\n"Heads up: I just got a ${label === "scam texts" ? "scam text" : label}${brand ? ` pretending to be ${BRANDS[brand].name}` : ""}. If you get one, don't tap the link or pay. Check in the official app instead. 🎄"`;
+  } else if (cmd === "REAL") {
+    reply = brand
+      ? `To check with ${BRANDS[brand].name}, use ${BRANDS[brand].official}. Type it in yourself; don't use links or numbers from the message.`
+      : "Search for the company yourself and use their official app or website. Don't use any number or link in the message.";
+  } else if (cmd === "REPORT") {
+    reply = "Report it at scamwatch.gov.au, and forward the scam text to 7226 (free, in Australia). Then delete it. If you paid or shared details, call your bank now.";
+  } else {
+    reply = "Hi! I'm Check Twice 🎅 Forward or paste any weird text and I'll check it twice.";
+  }
+  return {
+    verdict: last?.verdict ?? "NOT_SURE",
+    scam_type: last?.scam_type ?? "none",
+    reasons: padReasons([], last?.verdict ?? "NOT_SURE"),
+    next_step: reply,
+    reply,
+    actions: cmd === "HELP" ? [] : ["WARN", "REAL", "REPORT"].filter((a) => a !== cmd),
+    brand,
+    command: cmd,
+    source: "rules",
+  };
+}
+
+// Rule layer only: synchronous, no keys, no network.
+export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckResult {
+  const cmd = commandReply(text, ctx);
+  if (cmd) return cmd;
+
+  const { signals, brand } = collectSignals(text);
+  const score = signals.reduce((s, x) => s + x.weight, 0);
+  const verdict = verdictFromScore(score);
+  const scam_type = verdict === "NICE" ? "none" : pickType(signals);
+  const sorted = [...signals].sort((a, b) => b.weight - a.weight).map((s) => s.reason);
+  const reasons = padReasons(sorted, verdict);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand);
+  return { verdict, scam_type, reasons, next_step, reply, actions, brand, source: "rules" };
+}
