@@ -46,3 +46,34 @@ curl -s -X POST http://localhost:3000/api/brain \
   -d '{"text":"Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info"}'
 # {"verdict":"NAUGHTY","scam_type":"toll_fine","reasons":[...3 reasons...],"next_step":"..."}
 ```
+
+## Run it
+
+Everything runs locally with no keys (the rule layer needs none).
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # unit tests
+npm run eval     # precision and recall on data/eval.json
+npm run build
+```
+
+| Route | Method | What it does |
+| --- | --- | --- |
+| `/` | GET | Companion page: START button, Try it here box |
+| `/learned` | GET | Version timeline with the notes that drove each one |
+| `/api/health` | GET | `200 {"ok":true}`, no database call |
+| `/api/brain` | POST | `{"text":"..."}` in, verdict JSON out (no message is sent) |
+| `/api/linq/webhook` | POST | Linq inbound: verify, dedupe, verdict, reply |
+| `/api/turns` | GET | Last 5 turns, personal details removed |
+
+Going live with Linq and Vercel: [docs/SETUP.md](docs/SETUP.md). Keys go in `.env.local` and Vercel only (copy `.env.example`); never in the repo.
+
+## Privacy
+
+- Phone numbers are hashed before anything is stored or logged. Raw numbers and message text are never logged.
+- The public turns mirror removes phone numbers, emails and names.
+- Links in forwarded messages are read as text. They are never opened.
+
+Check Twice gives a second opinion, not a guarantee. If money has already moved, call your bank first.
