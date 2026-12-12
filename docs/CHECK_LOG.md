@@ -21,3 +21,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: a wax Seal (red NAUGHTY ✕, amber NOT SURE ?, green NICE ✓, word and icon on every seal) that drops, squashes and leaves a ring in about 400ms; people with reduced motion get a fade. NICE reads "No red flags found" and "Still check in the official app".
 - How to test: tap a sample on localhost:3000 and watch the stamp; turn on Reduce Motion (macOS: Accessibility > Display) and it fades instead. `npm test` checks no screen says "safe".
 - Which note drove it: own testing (PRD craft: "one moment a judge remembers").
+
+## 👪 Numbered follow-ups that finish the job
+- What changed: every NAUGHTY or NOT SURE reply ends with "Want a warning for your family group? Reply 1 (or YES). 2 Report it · 3 Find the real number". 1/YES gives a forwardable warning, 2 gives Scamwatch with a ready-to-paste summary plus 7226 and ReportCyber, 3 gives the official contact. START welcomes you with a link-free sample scam to try. WARN/REPORT/REAL still work.
+- How to test: `npm test` (tests/followups.test.ts), or POST /api/brain a scam then use the follow-up words once Linq is live.
+- Which note drove it: own testing (PRD judge test steps 3-4 and core flow step 5).

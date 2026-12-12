@@ -203,17 +203,23 @@ function checkLine(brand?: string, noLinks = false): string {
 
 const NO_SAFE = (s: string) => s.replace(/\bsafe(ly)?\b/gi, "fine");
 
+// Link-free sample for the welcome (the first message can't contain links).
+export const WELCOME_SAMPLE = "Hi Mum, I dropped my phone, this is my new number. Can you help me pay a bill today?";
+
+// Every flagged verdict ends by offering to finish the job.
+export const FOLLOW_UPS = "Want a warning for your family group? Reply 1 (or YES).\n2 Report it · 3 Find the real number";
+
 export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false): { reply: string; next_step: string; actions: string[] } {
   if (verdict === "NAUGHTY") {
     const next_step = `Don't tap the link or pay. ${checkLine(brand, noLinks)}`;
-    const reply = `🔴 NAUGHTY: ${LABELS[scamType]}. ${next_step} Reply WARN and I'll write a heads-up you can forward to family, or REAL for the official contact.`;
-    return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REAL", "REPORT"] };
+    const reply = `🔴 NAUGHTY: ${LABELS[scamType]}. ${next_step}\n\n${FOLLOW_UPS}`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REPORT", "REAL"] };
   }
   if (verdict === "NOT_SURE") {
     const next_step = `Don't tap links or send details yet. ${checkLine(brand, noLinks)}`;
     const why = (reasons[0] ?? "Something looks off").replace(/\.$/, "");
-    const reply = `🟡 NOT SURE: ${noLinks ? stripLinks(why) : why}. ${next_step} Reply REAL for the official contact or REPORT to report it.`;
-    return { reply: NO_SAFE(reply), next_step, actions: ["REAL", "REPORT"] };
+    const reply = `🟡 NOT SURE: ${noLinks ? stripLinks(why) : why}. ${next_step}\n\n${FOLLOW_UPS}`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REPORT", "REAL"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
   const reply = `🟢 NICE: no red flags found. That's not a guarantee. ${next_step} Forward anything else weird anytime.`;
@@ -230,11 +236,23 @@ function padReasons(reasons: string[], verdict: Verdict): [string, string, strin
   return out.slice(0, 3) as [string, string, string];
 }
 
-// Follow-up keywords: WARN, REAL, REPORT, START/HELP.
+// Follow-ups: 1 / YES / WARN, 2 / REPORT, 3 / REAL, and START / HELP.
+export function parseCommand(text: string, ctx: CheckContext = {}): Command | undefined {
+  const t = text.trim().toUpperCase();
+  const word = t.replace(/[^A-Z0-9]/g, "");
+  const flagged = ctx.last && ctx.last.verdict !== "NICE";
+  if (word === "WARN") return "WARN";
+  if (word === "REPORT") return "REPORT";
+  if (word === "REAL") return "REAL";
+  if (word === "START" || word === "HELP") return "HELP";
+  // Numbers and YES only mean something right after a check.
+  if (/^[123]$/.test(word)) return flagged ? (["WARN", "REPORT", "REAL"] as const)[Number(word) - 1] : "HELP";
+  if (flagged && /^(YES|Y|YEP|YEAH|OK|OKAY|PLEASE|YESPLEASE)$/.test(word)) return "WARN";
+  return undefined;
+}
+
 export function commandReply(text: string, ctx: CheckContext = {}): CheckResult | undefined {
-  const word = text.trim().toUpperCase().replace(/[^A-Z]/g, "");
-  const cmd: Command | undefined =
-    word === "WARN" ? "WARN" : word === "REAL" ? "REAL" : word === "REPORT" ? "REPORT" : word === "START" || word === "HELP" ? "HELP" : undefined;
+  const cmd = parseCommand(text, ctx);
   if (!cmd) return undefined;
 
   const last = ctx.last;
@@ -248,9 +266,12 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
       ? `To check with ${BRANDS[brand].name}, use ${ctx.noLinks ? BRANDS[brand].app : BRANDS[brand].official}. Type it in yourself; don't use links or numbers from the message.`
       : "Search for the company yourself and use their official app or website. Don't use any number or link in the message.";
   } else if (cmd === "REPORT") {
-    reply = "Report it at scamwatch.gov.au, and forward the scam text to 7226 (free, in Australia). Then delete it. If you paid or shared details, call your bank now.";
+    const what = `${label === "scam texts" ? "a scam text" : `a ${label} text`}${brand ? ` pretending to be ${BRANDS[brand].name}` : ""}`;
+    reply = `Report it at scamwatch.gov.au (Report a scam). Copy this in:\n"I received ${what}. I did not click the link or pay."\n\nThen forward the text to 7226 and delete it. Lost money or shared details? Call your bank now and report at cyber.gov.au.`;
   } else {
-    reply = "Hi! I'm Check Twice 🎅 Forward or paste any weird text and I'll check it twice.";
+    reply = ctx.last
+      ? "Forward or paste any weird text and I'll check it twice. After a check, reply 1 to warn family, 2 to report it, 3 for the real number."
+      : `Hi! I'm Check Twice 🎅 Forward or paste any weird text and I'll check it twice, in seconds. I never open links.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"`;
   }
   return {
     verdict: last?.verdict ?? "NOT_SURE",
