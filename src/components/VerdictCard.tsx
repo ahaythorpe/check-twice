@@ -1,85 +1,168 @@
-// The result card: the seal stamps REJECT, APPROVE or NOT SURE, then the message
+"use client";
+// The result, as the Naughty or Nice list: a parchment scroll that unfurls down,
+// with the reasons writing themselves in one by one.
+// The seal stamps REJECT, APPROVE or NOT SURE, then the message
 // with its red-flag words highlighted and numbered, the three matching "Why"
 // rows, and which Scam Squad villain uses the trick. Each verdict has a word and
 // an icon, never colour alone. NICE never says "safe".
+import { motion, useReducedMotion } from "motion/react";
 import type { CheckResult, Verdict } from "@/lib/brain";
 import { highlight } from "@/lib/highlight";
 import { SealStamp } from "./SealStamp";
 import { StopIt } from "./StopIt";
 
-export const VERDICT_STYLE: Record<Verdict, { stamp: string; ink: string; mark: string; headline: string }> = {
-  NAUGHTY: { stamp: "REJECT: NAUGHTY", ink: "text-naughty", mark: "bg-naughty/15 decoration-naughty", headline: "This is a scam. Don't click, don't pay." },
-  NOT_SURE: { stamp: "NOT SURE", ink: "text-unsure-ink", mark: "bg-unsure/25 decoration-unsure-ink", headline: "Can't tell. If in doubt, don't. Here's how to check." },
-  NICE: { stamp: "APPROVE: NICE", ink: "text-nice-ink", mark: "bg-nice/15 decoration-nice-ink", headline: "No red flags found. Still check in the official app." },
+export const VERDICT_STYLE: Record<
+  Verdict,
+  { stamp: string; ink: string; mark: string; headline: string }
+> = {
+  NAUGHTY: {
+    stamp: "REJECT: NAUGHTY",
+    ink: "text-naughty",
+    mark: "bg-naughty/15 decoration-naughty",
+    headline: "This is a scam. Don't click, don't pay.",
+  },
+  NOT_SURE: {
+    stamp: "NOT SURE",
+    ink: "text-unsure-ink",
+    mark: "bg-unsure/25 decoration-unsure-ink",
+    headline: "Can't tell. If in doubt, don't. Here's how to check.",
+  },
+  NICE: {
+    stamp: "APPROVE: NICE",
+    ink: "text-nice-ink",
+    mark: "bg-nice/15 decoration-nice-ink",
+    headline: "No red flags found. Still check in the official app.",
+  },
 };
 
 function Badge({ n, className = "" }: { n: number; className?: string }) {
   return (
-    <span aria-hidden className={`inline-grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-bold text-white ${className}`}>
+    <span
+      aria-hidden
+      className={`inline-grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-bold text-white ${className}`}
+    >
       {n}
     </span>
   );
 }
 
-export function VerdictCard({ result, message }: { result: CheckResult; message?: string }) {
+export function VerdictCard({
+  result,
+  message,
+}: {
+  result: CheckResult;
+  message?: string;
+}) {
   const s = VERDICT_STYLE[result.verdict];
-  const flags = result.flags?.length ? result.flags : result.reasons.map((reason, i) => ({ n: (i + 1) as 1 | 2 | 3, reason, quote: undefined }));
+  const flags = result.flags?.length
+    ? result.flags
+    : result.reasons.map((reason, i) => ({
+        n: (i + 1) as 1 | 2 | 3,
+        reason,
+        quote: undefined,
+      }));
   const pieces = message ? highlight(message, flags) : [];
   const flagged = pieces.some((p) => p.n);
+  const calm = useReducedMotion();
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 text-left" aria-live="polite">
-      <div className="flex items-center gap-4">
-        <SealStamp key={result.reply} verdict={result.verdict} size={96} />
-        <div>
-          <p className={`text-sm font-extrabold tracking-wide ${s.ink}`}>{s.stamp}</p>
-          <h3 className="display text-xl leading-tight font-semibold">{s.headline}</h3>
+    <motion.article
+      key={result.reply}
+      className="scroll text-left"
+      aria-live="polite"
+      // Unfurl from the top rod down (0.7 s). Reduced motion: it is simply there.
+      initial={calm ? false : { clipPath: "inset(-10px -14px 100% -14px)" }}
+      animate={{ clipPath: "inset(-10px -14px -24px -14px)" }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <span aria-hidden className="scroll-rod" />
+      <div className="scroll-paper flex flex-col gap-3">
+        <p className="text-center text-[11px] font-bold tracking-[0.25em] text-[#7a5a2b] uppercase">
+          The Naughty or Nice List
+        </p>
+        <div className="flex items-center gap-4">
+          <SealStamp key={result.reply} verdict={result.verdict} size={96} />
+          <div>
+            <p className={`text-sm font-extrabold tracking-wide ${s.ink}`}>
+              {s.stamp}
+            </p>
+            <h3 className="display text-xl leading-tight font-semibold">
+              {s.headline}
+            </h3>
+          </div>
         </div>
+
+        {flagged && (
+          <blockquote className="rounded-xl bg-white/60 p-3 text-[15px] leading-relaxed ring-1 ring-[#d9c08a]">
+            <span className="sr-only">
+              The message, with the red flags marked:{" "}
+            </span>
+            {pieces.map((p, i) =>
+              p.n ? (
+                <mark
+                  key={i}
+                  className={`rounded px-0.5 font-semibold text-ink underline decoration-2 underline-offset-2 ${s.mark}`}
+                >
+                  {p.text}
+                  <Badge n={p.n} className="ml-1 align-text-top" />
+                  <span className="sr-only"> (red flag {p.n})</span>
+                </mark>
+              ) : (
+                <span key={i}>{p.text}</span>
+              ),
+            )}
+          </blockquote>
+        )}
+
+        <div>
+          <h4 className="mb-1.5 text-xs font-bold tracking-wider text-muted uppercase">
+            Why
+          </h4>
+          <ol className="flex flex-col gap-1.5 text-[15px]">
+            {flags.map((f, i) => (
+              // Each reason writes in from left to right, one after the other.
+              <motion.li
+                key={f.reason}
+                className="flex items-start gap-2"
+                initial={
+                  calm ? false : { clipPath: "inset(0 100% 0 0)", opacity: 0.4 }
+                }
+                animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+                transition={{
+                  duration: 0.5,
+                  ease: "easeOut",
+                  delay: 0.75 + i * 0.4,
+                }}
+              >
+                <Badge n={f.n} className="mt-0.5" />
+                <span className="display text-[16px] leading-snug">
+                  {f.reason}
+                </span>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+
+        {result.villain && (
+          <p className="animate-pop self-start rounded-xl border-2 border-ink bg-gold px-3 py-1.5 text-sm font-bold text-ink shadow-[3px_3px_0_var(--ink)] [animation-delay:1.1s]">
+            {result.villain.trick}
+            {result.villain.excuse && (
+              <span className="block text-xs font-medium italic">
+                {result.villain.name}: “{result.villain.excuse}”
+              </span>
+            )}
+          </p>
+        )}
+
+        {result.verdict === "NICE" ? (
+          <p className="rounded-xl bg-white/60 p-3 text-[15px] ring-1 ring-[#d9c08a]">
+            <strong>What to do now: </strong>
+            {result.next_step}
+          </p>
+        ) : (
+          <StopIt key={result.reply} result={result} />
+        )}
       </div>
-
-      {flagged && (
-        <blockquote className="animate-rise rounded-xl bg-snow p-3 text-[15px] leading-relaxed ring-1 ring-line [animation-delay:0.35s]">
-          <span className="sr-only">The message, with the red flags marked: </span>
-          {pieces.map((p, i) =>
-            p.n ? (
-              <mark key={i} className={`rounded px-0.5 font-semibold text-ink underline decoration-2 underline-offset-2 ${s.mark}`}>
-                {p.text}
-                <Badge n={p.n} className="ml-1 align-text-top" />
-                <span className="sr-only"> (red flag {p.n})</span>
-              </mark>
-            ) : (
-              <span key={i}>{p.text}</span>
-            ),
-          )}
-        </blockquote>
-      )}
-
-      <div>
-        <h4 className="mb-1.5 text-xs font-bold tracking-wider text-muted uppercase">Why</h4>
-        <ol className="flex flex-col gap-1.5 text-[15px]">
-          {flags.map((f, i) => (
-            <li key={f.reason} className="animate-rise flex items-start gap-2" style={{ animationDelay: `${0.5 + i * 0.18}s` }}>
-              <Badge n={f.n} className="mt-0.5" />
-              <span>{f.reason}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {result.villain && (
-        <p className="animate-pop self-start rounded-xl border-2 border-ink bg-gold px-3 py-1.5 text-sm font-bold text-ink shadow-[3px_3px_0_var(--ink)] [animation-delay:1.1s]">
-          {result.villain.trick}
-          {result.villain.excuse && <span className="block text-xs font-medium italic">{result.villain.name}: “{result.villain.excuse}”</span>}
-        </p>
-      )}
-
-      {result.verdict === "NICE" ? (
-        <p className="rounded-xl bg-snow p-3 text-[15px] ring-1 ring-line">
-          <strong>What to do now: </strong>
-          {result.next_step}
-        </p>
-      ) : (
-        <StopIt key={result.reply} result={result} />
-      )}
-    </article>
+      <span aria-hidden className="scroll-rod" />
+    </motion.article>
   );
 }
