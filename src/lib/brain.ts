@@ -203,17 +203,20 @@ function checkLine(brand?: string, noLinks = false): string {
 
 const NO_SAFE = (s: string) => s.replace(/\bsafe(ly)?\b/gi, "fine");
 
+// Every flagged verdict ends by offering to finish the job.
+export const FOLLOW_UPS = "Want a warning for your family group? Reply 1 (or YES).\n2 Report it · 3 Find the real number";
+
 export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false): { reply: string; next_step: string; actions: string[] } {
   if (verdict === "NAUGHTY") {
     const next_step = `Don't tap the link or pay. ${checkLine(brand, noLinks)}`;
-    const reply = `🔴 NAUGHTY: ${LABELS[scamType]}. ${next_step} Reply WARN and I'll write a heads-up you can forward to family, or REAL for the official contact.`;
-    return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REAL", "REPORT"] };
+    const reply = `🔴 NAUGHTY: ${LABELS[scamType]}. ${next_step}\n\n${FOLLOW_UPS}`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REPORT", "REAL"] };
   }
   if (verdict === "NOT_SURE") {
     const next_step = `Don't tap links or send details yet. ${checkLine(brand, noLinks)}`;
     const why = (reasons[0] ?? "Something looks off").replace(/\.$/, "");
-    const reply = `🟡 NOT SURE: ${noLinks ? stripLinks(why) : why}. ${next_step} Reply REAL for the official contact or REPORT to report it.`;
-    return { reply: NO_SAFE(reply), next_step, actions: ["REAL", "REPORT"] };
+    const reply = `🟡 NOT SURE: ${noLinks ? stripLinks(why) : why}. ${next_step}\n\n${FOLLOW_UPS}`;
+    return { reply: NO_SAFE(reply), next_step, actions: ["WARN", "REPORT", "REAL"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
   const reply = `🟢 NICE: no red flags found. That's not a guarantee. ${next_step} Forward anything else weird anytime.`;
