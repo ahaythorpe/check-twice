@@ -70,6 +70,14 @@ npm run build
 
 Going live with Linq and Vercel: [docs/SETUP.md](docs/SETUP.md). Keys go in `.env.local` and Vercel only (copy `.env.example`); never in the repo.
 
+## Docs
+
+- [docs/PRD.md](docs/PRD.md): the plan, including the core scan flow and the Scam Squad vs Elf Crew
+- [docs/RELIABILITY.md](docs/RELIABILITY.md): rules every PR follows so the server stays up
+- [docs/design/design-prompts.md](docs/design/design-prompts.md): the look and image prompts 1–54
+- [docs/prompts/claude-code-ui-restyle-prompt.md](docs/prompts/claude-code-ui-restyle-prompt.md): the UI restyle brief
+- [public/art/README.md](public/art/README.md): the art made so far and which prompt made each image
+
 ## Privacy
 
 - Phone numbers are hashed before anything is stored or logged. Raw numbers and message text are never logged.
