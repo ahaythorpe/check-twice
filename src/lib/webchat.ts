@@ -4,6 +4,7 @@
 // order as src/lib/handle.ts: the words, the seal, the villain's sticker, then
 // Santa's pick.
 import { BRANDS, LABELS, checkMessageRules, type CheckContext, type CheckResult } from "./brain";
+import { isCountry } from "./country";
 
 type Last = NonNullable<CheckContext["last"]>;
 const VERDICTS = ["NAUGHTY", "NICE", "NOT_SURE"];
@@ -14,12 +15,12 @@ const SIGN = /^[\p{L}\p{N} ,'’()\/-]{1,60}$/u; // no dots: a sign is a plain l
 // produced is dropped, and the message is then checked as a fresh one.
 export function parseLast(input: unknown): Last | undefined {
   if (!input || typeof input !== "object") return undefined;
-  const { verdict, scam_type, brand, signs } = input as Record<string, unknown>;
+  const { verdict, scam_type, brand, signs, country } = input as Record<string, unknown>;
   if (typeof verdict !== "string" || !VERDICTS.includes(verdict)) return undefined;
   if (typeof scam_type !== "string" || !Object.hasOwn(LABELS, scam_type)) return undefined;
   if (brand !== undefined && (typeof brand !== "string" || !Object.hasOwn(BRANDS, brand))) return undefined;
   if (signs !== undefined && (!Array.isArray(signs) || signs.length > 5 || !signs.every((s) => typeof s === "string" && SIGN.test(s)))) return undefined;
-  return { verdict: verdict as Last["verdict"], scam_type: scam_type as Last["scam_type"], ...(brand ? { brand } : {}), ...(signs ? { signs: signs as string[] } : {}) };
+  return { verdict: verdict as Last["verdict"], scam_type: scam_type as Last["scam_type"], ...(brand ? { brand } : {}), ...(signs ? { signs: signs as string[] } : {}), ...(isCountry(country) ? { country } : {}) };
 }
 
 export type Bubble = { kind: "text"; text: string } | { kind: "image"; src: string; alt: string };
@@ -41,9 +42,9 @@ export function chatBubbles(result: Pick<CheckResult, "verdict" | "reply" | "com
 
 // What the browser should remember after a reply: a new verdict replaces the
 // note, a follow-up leaves it alone.
-export function nextLast(result: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "command">, last?: Last): Last | undefined {
+export function nextLast(result: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "command" | "country">, last?: Last): Last | undefined {
   if (result.command) return last;
-  return { verdict: result.verdict, scam_type: result.scam_type, ...(result.brand ? { brand: result.brand } : {}), ...(result.signs ? { signs: result.signs } : {}) };
+  return { verdict: result.verdict, scam_type: result.scam_type, ...(result.brand ? { brand: result.brand } : {}), ...(result.signs ? { signs: result.signs } : {}), ...(result.country ? { country: result.country } : {}) };
 }
 
 // The home page phone shows a real conversation, not a mock-up: these are the
