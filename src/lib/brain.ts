@@ -9,6 +9,7 @@ import scripts from "../../data/scripts.json";
 import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
+import { deLeet, lookalike, notReal, shortNameOk } from "./lookalike";
 export type Verdict = "NAUGHTY" | "NICE" | "NOT_SURE";
 export type Mode = "solo" | "family"; // family group-chat mode: no logic yet
 
@@ -98,13 +99,13 @@ export const LABELS: Record<ScamType, string> = {
 // Detective Elf: which official warning sign (data/red-flags.json) each reason is.
 // A reason with no rule here (our own checks, or an AI-written one) shows no source.
 const RULE_OF: [RegExp, string][] = [
-  [/imitates .+ but isn't|claims to be .+, but the link|sender says it is|Replies go to a different/, "R1"],
+  [/look-alike letters|imitates .+ but isn't|claims to be .+, but the link|sender says it is|Replies go to a different/, "R1"],
   [/subject line/, "R2"],
   [/open an attachment/, "R4"],
   [/act fast|rushes you/, "R2"],
   [/small, unexpected fee|couriers don't text/, "R10"],
   [/Toll companies/, "R3"],
-  [/update payment or account|code or password/, "R7"],
+  [/update payment or account|code or password|verify your identity/, "R7"],
   [/gift card, crypto or wire/, "R5"],
   [/New number|asks you for money|can't call their usual/, "R6"],
   [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money/, "R9"],
@@ -129,10 +130,6 @@ interface Signal {
 
 const URL_RE = /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?:\/[^\s]*)?/gi;
 
-// Undo common character swaps used in lookalike domains (netf1ix, c0mmbank).
-function deLeet(s: string): string {
-  return s.replace(/1/g, "l").replace(/0/g, "o").replace(/3/g, "e").replace(/5/g, "s").replace(/rn/g, "m");
-}
 
 function hostsIn(text: string): string[] {
   return [...text.matchAll(URL_RE)].map((m) => m[1].toLowerCase()).filter((h) => !/^\d+(\.\d+)+$/.test(h));
@@ -146,7 +143,7 @@ function isOfficial(host: string, brandKey: string): boolean {
 function brandInHost(host: string): string | undefined {
   const plain = deLeet(host);
   const tokens = plain.split(/[.-]/);
-  return Object.keys(BRANDS).find((k) => (k.length <= 4 ? tokens.includes(k) : plain.includes(k)));
+  return Object.keys(BRANDS).find((k) => (k.length <= 4 ? tokens.includes(k) && shortNameOk(k, tokens) : plain.includes(k)));
 }
 
 function brandInText(lower: string): string | undefined {
@@ -198,7 +195,11 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
     const hostBrand = brandInHost(host);
     if (hostBrand && !isOfficial(host, hostBrand)) {
       brand ??= hostBrand;
-      add(4, "suspicious_link", `The link (${host}) imitates ${BRANDS[hostBrand].name} but isn't their real website.`, host);
+      add(5, "suspicious_link", `${host} is not ${BRANDS[hostBrand].domains[0]}: the link imitates ${BRANDS[hostBrand].name} but isn't their real website.`, host);
+    } else if (lookalike(host)) {
+      // Brands outside the Australian list (USPS, Chase, Royal Mail...) and typos of any brand.
+      const l = lookalike(host)!;
+      add(5, "suspicious_link", l.brand ? `${notReal(l)}: the link imitates ${l.brand.name} but isn't their real website.` : `The link (${host}) uses look-alike letters to copy a real website's name.`, host);
     } else if (brand && !isOfficial(host, brand)) {
       add(3, "suspicious_link", `It claims to be ${BRANDS[brand].name}, but the link goes to ${host}, not their website.`, host);
     }
@@ -244,17 +245,28 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
     if (excuse) add(0, "family_impersonation", "It gives a reason why you can't call their usual number.", excuse);
   }
 
-  const CODE = /\b(verification|security|one[- ]time|otp|login|sms|\d[- ]digit) code\b|\b(card |bank(ing)? )?(password|pin|passcode)\b|\b(cvv|cvc)\b/i;
+  const CODE = /\b(verification|security|one[- ]time|otp|login|sms|\d[- ]digit) code\b|\b(card |bank(ing)? )?(password|pin|passcode)\b|\b(cvv|cvc|otp)\b|\b(card|credit card|debit card) (number|details)\b|\bexpiry( date)?\b/i;
   const warnsYou = /\b(never|don't|do not) (ask (you )?for|share)\b/i.test(text); // a real "never share this code" notice
   // Being asked to hand over, type in or "verify" a password, PIN or code is
   // enough on its own for NAUGHTY (tester note from @lyx, 13 Dec).
   const HAND_OVER = /\b(send|share|tell|reply|give|forward|verify|confirm|enter|provide|submit|supply|type in|re-?enter|validate)\b/i;
-  if (CODE.test(text) && HAND_OVER.test(text) && !warnsYou)
-    add(5, "code_theft", "It asks for a code or password. No real company will ever ask you for these.", hit(CODE));
+  // The asking words as written ("Verify your password and card PIN"), for the highlight.
+  const ASK = new RegExp(`${HAND_OVER.source}[^.!?\\n]{0,40}?(?:${CODE.source})(?: and (?:your |the )?(?:${CODE.source}))?`, "i");
+  const IDENTITY = /\b(verify|confirm|validate) (your |my )?identity\b/i;
+  // "Read me back the code we just sent you": the code is the key to your account.
+  const SENT_CODE = /\b(read|send|forward|tell|give|text)\b[^.!?\n]{0,20}\bcode (we|i|they)('ve| have)?( just)? (sent|texted)\b/i;
+  const household = /\bwi-?fi\b/i.test(text) && hosts.length === 0; // "what's the wifi password?" is family talk
+  if (SENT_CODE.test(text) && !warnsYou)
+    add(5, "code_theft", "It asks for a code or password. No real company will ever ask you for these.", hit(SENT_CODE));
+  else if (CODE.test(text) && HAND_OVER.test(text) && !warnsYou && !household)
+    add(5, "code_theft", "It asks for a code or password. No real company will ever ask you for these.", hit(ASK) ?? hit(CODE));
+  // "Verify your identity" through a link is the same trick without naming the password.
+  else if (hosts.length && IDENTITY.test(text) && !warnsYou)
+    add(5, "code_theft", "It asks you to verify your identity through a link. Real companies never ask for a code or password that way.", hit(IDENTITY));
 
   // A link that belongs to no company we know, dressed up in official-sounding words.
   const BAIT = ["secure", "security", "verify", "verification", "login", "signin", "account", "update", "bank", "banking", "support", "billing", "refund", "payment", "alert", "auth", "confirm"];
-  const dressedUp = hosts.find((h) => !brandInHost(h) && h.split(".").slice(0, -1).join("-").split("-").filter((w) => BAIT.some((b) => w.includes(b))).length >= 2);
+  const dressedUp = hosts.find((h) => !brandInHost(h) && !lookalike(h) && h.split(".").slice(0, -1).join("-").split("-").filter((w) => BAIT.some((b) => w.includes(b))).length >= 2);
   if (dressedUp && !(brand && isOfficial(dressedUp, brand)))
     add(3, "suspicious_link", "The link uses official-sounding words but belongs to no company it names.", dressedUp);
 
@@ -306,6 +318,16 @@ function pickType(signals: Signal[]): ScamType {
   return best;
 }
 
+// Which warning sign leads. A request for a password, PIN or code always comes
+// first, then a fake link, then everything else by weight (money before
+// pressure, pressure before tone), so "URGENT" never hides a stronger reason
+// (tester note from @lyx, 13 Dec).
+export function rank(s: Pick<Signal, "type" | "reason">): number {
+  if (s.type === "code_theft") return 0;
+  if (s.type === "suspicious_link" || /\.gov\.au/.test(s.reason)) return 1;
+  return 2;
+}
+
 export function verdictFromScore(score: number): Verdict {
   if (score >= 5) return "NAUGHTY";
   if (score >= 2) return "NOT_SURE";
@@ -342,7 +364,7 @@ export function santasPick(scamType: ScamType, brand?: string): string {
   return `🎅 Santa's pick: ${OPTIONS[best].pick}.\nOr ${others.join(", ")}, BLOCK for how to block.`;
 }
 // The report links are Australian. One line for everyone else (tester note from @lyx, 13 Dec).
-export const ABROAD = "Not in Australia? Report it to your own country's fraud line, and tell your bank.";
+export const ABROAD = "Not in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.";
 export const FAMILY_PROMPT = "Reply FAMILY and I'll write a warning for your group chat.";
 
 // A reason in a few words for a text reply. Never contains a link or domain,
@@ -366,7 +388,9 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/rushes you/, "rushes you so you can't check"],
   [/can't call their usual/, "an excuse so you can't call them"],
   [/guaranteed money/, "promises guaranteed money"],
-  [/code or password/, "asks for a code or password"],
+  [/verify your identity/, "asks you to verify your identity by link"],
+  [/code or password/, "asks for a password, PIN or code"],
+  [/look-alike letters/, "a link in look-alike letters"],
   [/job offers/, "big pay for little work"],
   [/WhatsApp or Telegram/, "moves you to WhatsApp or Telegram"],
   [/Government agencies never/, "government never texts refund links"],
@@ -552,7 +576,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const score = signals.reduce((s, x) => s + x.weight, 0);
   const verdict = verdictFromScore(score);
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
-  const sorted = [...signals].sort((a, b) => b.weight - a.weight).map((s) => s.reason);
+  const sorted = [...signals].sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
   const reasons = padReasons(sorted, verdict);
   const flags = toFlags(reasons, signals, text);
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;

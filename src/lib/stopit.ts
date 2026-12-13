@@ -64,7 +64,7 @@ export function stopSteps(about: About): StopStep[] {
     {
       key: "report",
       title: "Report it",
-      detail: "Paste this summary into the Scamwatch form. Not in Australia? Report it to your own country's fraud line, and tell your bank.",
+      detail: "Paste this summary into the Scamwatch form. Not in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.",
       elf: "Report Elf",
       links: [
         { label: "Scamwatch", href: SCAMWATCH },
