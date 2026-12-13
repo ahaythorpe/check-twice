@@ -1,5 +1,23 @@
 # Changelog
 
+## v2.1.1 "Lockdown" - 2026-12-13
+
+Driven by: @lyx (13 Dec 15:24) "I'd expect asking for a password/PIN to be flagged as NAUGHTY straight away." v2.1.0 made the verdict NAUGHTY; this finishes the note. (PRD v4 calls this version v2.1.0, but that tag was already published as "Seal Slam", so Lockdown is v2.1.1.)
+
+**Fixed** (`fix(lyx):`, #62)
+- 🔒 A request for a password, passcode, PIN, card number, CVV, expiry or one-time code is always NAUGHTY and always warning sign 1, with the asking words quoted ("Verify your password and card PIN"). "Read me back the code we just sent" and "verify your identity" through a link count too.
+- 🔗 Lookalike links are named against the real site ("anz-secure-login.com is not anz.com.au") for 42 brands in Australia, the US and the UK: extra words, a swapped ending, typos and digit swaps, the real address used as a prefix, and look-alike letters. A lookalike link is NAUGHTY on its own.
+- 🥇 Warning signs are ranked: the request first, then the fake link, then the rest. "URGENT" can no longer be the only reason shown when a stronger one exists. Same order in the first iMessage reply.
+
+**Added**
+- 🧪 Eval +11: @lyx's bank-lock text and ten rewordings (two US, two UK). All 11 are NAUGHTY. /trust now shows "Eval: 54/61 correct" (was 41/50 by the same strict count).
+- 🌏 Reporting outside Australia: US reportfraud.ftc.gov; UK forward the text to 7726 and report at reportfraud.police.uk. (The UK's NCSC now points to Report Fraud, which replaced Action Fraud, so we cite that.)
+- 🩺 /api/health reports the version. docs/FEEDBACK.md, docs/TRACKING.md and docs/PRD-v4.md added.
+
+**Numbers:** eval (rule layer, 61 messages: 42 scams, 19 genuine): every scam gets a warning, no genuine message is flagged, 35 of 42 scams stamped NAUGHTY outright (was 22 of 31).
+
+**Not done yet:** not tried on a real phone; before and after clips; publishing on Merry Shipmas with @lyx's note linked (Bella, by hand).
+
 ## v2.1.0 "Seal Slam" - 2026-12-13
 
 Built from tester feedback + studying Life RPG/Textmas. The first outside tester note (@lyx, a peer builder) is fixed in this version, and the rest came from Bella's own testing and from trying other builders' projects.
