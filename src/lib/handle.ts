@@ -88,7 +88,10 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   const result = await check(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks });
 
   await addTurn({ at: new Date(started).toISOString(), direction: "in", text: redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
-  if (!result.command) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs });
+  // A DEMO is a verdict on a demo scam: it gets the seal, Santa's pick and working
+  // follow-ups, but it is never counted as a real scam and gets no report page.
+  const verdict = !result.command || result.command === "DEMO";
+  if (verdict) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs });
 
   // Crowd signal: if other people sent this same scam today, say so. Counting
   // must never cost the reply, so any problem just means no extra line.
@@ -101,7 +104,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   await working; // capped at 2 s; the reply itself clears the typing bubble
   let sent = { ok: false, status: 0 };
   try {
-    const seal = !noLinks && !result.command ? sealUrl(result.verdict) : undefined;
+    const seal = !noLinks && verdict ? sealUrl(result.verdict) : undefined;
     const sticker = seal ? stickerUrl(result.villain) : undefined;
     const art = seal && sticker ? [seal, sticker] : seal;
     sent = await send(msg.chatId, result.reply, `reply-${msg.eventId}`, msg.service, art);
@@ -114,11 +117,11 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   // logged, never retried, and the person can still reply STOP IT.
   let santaSent = false;
   let santa = result.santa;
-  if (sent.ok && santa && !result.command) {
+  if (sent.ok && santa && verdict) {
     // After the first reply of a chat (which may carry no link), add the link to
     // the full report page. Saving it must never cost the message.
     const site = siteUrl();
-    if (!noLinks && site) {
+    if (!noLinks && site && !result.command) {
       const id = await saveResult(msg.text.slice(0, 2000), result).catch(() => undefined);
       if (id) santa = `${santa}\n${reportLine(site, id)}`;
     }

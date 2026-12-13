@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChatPreview } from "@/components/ChatPreview";
+import { DemoGallery } from "@/components/DemoGallery";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PasteHelp } from "@/components/PasteHelp";
@@ -36,7 +37,7 @@ export default function Home() {
           </ul>
         </header>
 
-        <div className="w-full max-w-xl lg:col-start-2 lg:row-span-3 lg:row-start-1">
+        <div id="scan-top" className="w-full max-w-xl scroll-mt-12 lg:col-start-2 lg:row-span-3 lg:row-start-1">
           <ScanBox canReadImages={canReadScreenshots()} />
         </div>
 
@@ -50,6 +51,8 @@ export default function Home() {
           <HowItWorks />
         </div>
       </div>
+
+      <DemoGallery />
 
       <section aria-labelledby="text-heading" className="mt-8 flex w-full flex-col items-center gap-3 text-center">
         <h2 id="text-heading" className="display text-[2rem] leading-[1.05] font-bold sm:text-5xl">
