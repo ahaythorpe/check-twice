@@ -296,3 +296,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: no product change. @elodie replied on Merry Shipmas at 18:48 on 13 Dec after trying v2.2.0: "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect." /progress shows the reply under v2.2.0 with the time and a picture; the journey video has a slide for it; docs/FEEDBACK.md has a "Tester confirmed" table.
 - How to test: open /progress, look under v2.2.0; play the video.
 - Which note drove it: Bella, 13 Dec, with a screenshot of the reply: "consider this as further feedback and tag it as more progress for my video".
+
+## 🧹 Version list tidied for the demo video
+- What changed: no product change and no git tag or GitHub release touched. On /progress, /learned and in the changelog each tester note now has one home: v2.1.0 "Seal Slam" is Bella's own-testing version, and all of @lyx's fix (including the first part, #59) is under v2.1.1 "Lockdown" with its picture. @elodie's reply is listed under v2.2.0 instead of as a separate version entry. The journey video has a "The versions" slide with the time of each tag.
+- How to test: open /progress and read down: Fewer Shrugs, Right Country, Lockdown, Seal Slam, Santa's Scam Desk, Show your working, first page.
+- Which note drove it: Bella, 14 Dec: "clean up the version please… for demo video", then "old versions only; love GitHub".
