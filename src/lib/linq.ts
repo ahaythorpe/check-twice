@@ -93,12 +93,13 @@ export const SEND_TIMEOUT_MS = 6000; // see AI_TIMEOUT_MS in llm.ts: 6 + 6 stays
 // `service` is how the person texted us. Someone who wrote by iMessage gets an
 // iMessage back: left to itself Linq can fall back to SMS, and an SMS from a US
 // number may never reach a phone overseas.
-// `mediaUrl` sends a picture (the verdict seal) as a second message, after the
-// words have gone. iMessage only. The picture is a bonus: it gets 3 s, and if it
-// fails the answer has already arrived, so nothing is retried.
+// `mediaUrl` sends a picture (the verdict seal, then the villain's sticker when
+// there is one) as its own message, after the words have gone. iMessage only.
+// The pictures are a bonus: they share 3 s, and if one fails the answer has
+// already arrived, so nothing is retried and no later picture is tried.
 export const SEAL_TIMEOUT_MS = 3000;
 
-export async function sendText(chatId: string, text: string, idempotencyKey: string, service?: Service, mediaUrl?: string): Promise<{ ok: boolean; status: number }> {
+export async function sendText(chatId: string, text: string, idempotencyKey: string, service?: Service, mediaUrl?: string | string[]): Promise<{ ok: boolean; status: number }> {
   const key = process.env.LINQ_API_KEY;
   if (!key) {
     // No key: never send anything, by any route. Just say what would have happened.
@@ -114,8 +115,16 @@ export async function sendText(chatId: string, text: string, idempotencyKey: str
     });
   const res = await post([{ type: "text", value: text }], idempotencyKey, SEND_TIMEOUT_MS);
   if (res.ok && mediaUrl && service === "iMessage") {
-    const seal = await post([{ type: "media", url: mediaUrl }], `${idempotencyKey}-seal`, SEAL_TIMEOUT_MS).catch(() => undefined);
-    if (!seal?.ok) console.log(JSON.stringify({ route: "linq", seal_sent: false, status: seal?.status ?? 0 }));
+    const deadline = Date.now() + SEAL_TIMEOUT_MS;
+    const names = ["seal", "sticker"];
+    for (const [i, url] of [mediaUrl].flat().slice(0, names.length).entries()) {
+      const left = deadline - Date.now();
+      const pic = left > 0 ? await post([{ type: "media", url }], `${idempotencyKey}-${names[i]}`, left).catch(() => undefined) : undefined;
+      if (!pic?.ok) {
+        console.log(JSON.stringify({ route: "linq", [`${names[i]}_sent`]: false, status: pic?.status ?? 0 }));
+        break;
+      }
+    }
   }
   return { ok: res.ok, status: res.status };
 }

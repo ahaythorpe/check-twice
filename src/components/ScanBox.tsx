@@ -3,7 +3,7 @@
 // screenshot, and the Elf checks it twice. Calls POST /api/brain; nothing is
 // sent to anyone else and nothing is kept.
 import { motion, useReducedMotion } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { SAMPLE_SCAMS } from "@/lib/samples";
 import { VerdictCard } from "./VerdictCard";
@@ -50,6 +50,11 @@ export function ScanBox({
   const calm = useReducedMotion();
   const fileInput = useRef<HTMLInputElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
+
+  // Fetch the stamping GIF ahead of the first check so it plays from frame one.
+  useEffect(() => {
+    new Image().src = "/art/gif/elf-stamp.gif";
+  }, []);
 
   async function scan(body: { text: string } | { image: string }) {
     setBusy(true);
@@ -156,30 +161,29 @@ export function ScanBox({
         }
         className={`elf-desk pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] sm:-top-16 sm:right-5 sm:h-32 ${busy ? "opacity-0" : ""}`}
       />
-      <motion.img
-        aria-hidden
-        src="/art/web/elf-detective.webp"
-        alt=""
-        className="pointer-events-none absolute -top-10 right-0 z-10 h-[6.75rem] w-auto origin-bottom drop-shadow-[0_6px_8px_rgb(0_0_0/0.35)] sm:-top-[4.5rem] sm:right-1 sm:h-36"
-        initial={false}
-        animate={
-          busy
-            ? calm
-              ? { opacity: 1 }
-              : {
-                  opacity: 1,
-                  y: [0, -12, -7, -12, -7],
-                  rotate: [0, -7, 5, -5, 3],
-                  scale: [1, 1.1, 1.08, 1.1, 1.08],
-                }
-            : { opacity: 0, y: 0, rotate: 0, scale: 1 }
-        }
-        transition={
-          busy
-            ? { duration: 1.4, ease: "easeInOut", opacity: { duration: 0.12 } }
-            : { duration: 0.12 }
-        }
-      />
+      {/* While a check runs: Bella's stamping GIF (inspect, gasp, raise, slam),
+          standing exactly where the Elf stands. Reduced motion keeps a still Elf. */}
+      {busy &&
+        (calm ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            aria-hidden
+            src="/art/web/elf-detective.webp"
+            alt=""
+            className="pointer-events-none absolute -top-10 right-0 z-10 h-[6.75rem] w-auto drop-shadow-[0_6px_8px_rgb(0_0_0/0.35)] sm:-top-[4.5rem] sm:right-1 sm:h-36"
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            aria-hidden
+            data-elf-stamp
+            src="/art/gif/elf-stamp.gif"
+            alt=""
+            width={266}
+            height={533}
+            className="pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] w-auto drop-shadow-[0_6px_8px_rgb(0_0_0/0.35)] sm:-top-16 sm:right-5 sm:h-32"
+          />
+        ))}
       <form
         onSubmit={(e) => {
           e.preventDefault();

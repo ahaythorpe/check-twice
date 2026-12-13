@@ -178,7 +178,7 @@ export function VerdictCard({
         {result.villain && (
           // The villain slides in from the side, caught: sticker, excuse, and the gold CAUGHT ONE seal.
           <motion.div
-            className="relative self-start"
+            className="relative flex items-end gap-2 self-start"
             initial={calm ? false : { x: "115%", rotate: 14, opacity: 0 }}
             animate={{ x: 0, rotate: -2, opacity: 1 }}
             transition={{
@@ -188,6 +188,16 @@ export function VerdictCard({
               delay: calm ? 0 : 2,
             }}
           >
+            {result.villain.sticker && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={`/art/sticker/${result.villain.sticker}`}
+                alt={`${result.villain.name}, caught`}
+                width={72}
+                height={72}
+                className="size-[72px] shrink-0 drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)]"
+              />
+            )}
             <p className="rounded-xl border-2 border-ink bg-gold py-1.5 pr-12 pl-3 text-sm font-bold text-ink shadow-[3px_3px_0_var(--ink)]">
               <span className="mr-1.5 rounded bg-naughty px-1.5 py-0.5 text-[10px] tracking-wider text-white uppercase">
                 Caught
