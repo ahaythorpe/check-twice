@@ -29,6 +29,26 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v2.3.0",
+    name: "Fewer Shrugs",
+    date: "2026-12-13",
+    shipped: [
+      "Ordinary messages come back NICE: words like “urgently”, “overdue” or “asap” on their own are no longer a warning sign",
+      "“Hello Dad, can you help me…” is no longer called a scam; it takes a new number or a broken phone plus a money ask",
+      "Every NOT SURE now says what would change the verdict",
+      "One question instead of a shrug: “Do you know who sent this?” The answer stamps the verdict again, on the page and in the chat (reply KNOWN or UNKNOWN)",
+      "20 everyday hand-written messages added to the test set; false alarms on them went from 5 to 0",
+    ],
+    drivenBy: "@conrs's note: the example buttons were easy, but a message they wrote themselves got NOT SURE.",
+    source: "peer builder",
+    noteAt: "13 Dec, 11:42 am",
+    shots: [
+      { what: "A hand-written message with “urgently” in it", before: "before-urgent.jpg", after: "after-urgent.jpg", beforeAt: "13 Dec, 6:07 pm", afterAt: "13 Dec, 6:18 pm" },
+      { what: "“Hello dad, can you help me with my tax return”", before: "before-dad.jpg", after: "after-dad.jpg", beforeAt: "13 Dec, 6:07 pm", afterAt: "13 Dec, 6:18 pm" },
+      { what: "When the Elf is still unsure, it asks", after: "after-ask.jpg", afterAt: "13 Dec, 6:18 pm" },
+    ],
+  },
+  {
     tag: "v2.2.0",
     name: "Right Country",
     date: "2026-12-13",
@@ -131,6 +151,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-13",
+    who: "@conrs",
+    source: "peer builder",
+    words: "Nothing",
+    change: "(That one word is all the inbox preview shows. The fuller note, as Bella passed it on: the examples were easy, but a message they wrote themselves got NOT SURE.) Ordinary hand-written messages now come back NICE, and when the Elf is still unsure it says what would change its mind and asks one question, then stamps again.",
+    pr: 65,
+  },
   {
     date: "2026-12-13",
     who: "@elodie",

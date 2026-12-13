@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.3.0 "Fewer Shrugs" - 2026-12-13
+
+Driven by: @conrs (13 Dec 11:42). The example buttons were easy, but a message they wrote themselves got NOT SURE.
+
+**Fixed** (`fix(conrs):`, #65)
+- 🙂 Ordinary messages come back NICE. Pressure words on their own ("urgently", "overdue", "asap", "locked") no longer count when there is no link, no brand and no ask for money, a code or a login.
+- 👨‍👧 "Hello dad, can you help me with my tax return" was stamped NAUGHTY. Now it takes a new number or a broken phone plus a money ask; a greeting plus a money ask from the usual number is NOT SURE with a question.
+- 🤔 A NOT SURE never ends in a shrug: it says "I'd say NAUGHTY if it asks for money, a code or a login. I'd say NICE if you know the sender and any link goes to the real site", then asks "Do you know who sent this?" Yes / No / Not sure on the page; KNOWN / UNKNOWN in the chat. The answer stamps the verdict again, seal included.
+
+**Numbers:** 20 everyday hand-written messages added to the eval. Flagged by mistake: 5 of 20 before (4 NOT SURE, 1 NAUGHTY), 0 of 20 after. No scam that was NAUGHTY dropped. Strict score 85/97 → 90/97 on the same 97 messages (AU 70/77 · US 10/10 · UK 10/10).
+
+**Different from the plan:** the chat uses the words KNOWN and UNKNOWN, not 1 / 2 / 3, because 1, 2 and 3 already mean report, real number and warn family.
+
+**Not done yet:** not tried on a real phone. @conrs's own message was not saved, so the test messages are ones written to be like it.
+
 ## v2.2.0 "Right Country" - 2026-12-13
 
 Driven by: @elodie (13 Dec 12:22). A USPS $1.99 text was NAUGHTY but cited Australia Post and Scamwatch, and the Bin Chicken joke only makes sense to Australians. Also finishes @lyx's note that the reporting steps were Australia-only.
