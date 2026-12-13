@@ -25,6 +25,20 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v2.0.0",
+    name: "Santa's Scam Desk",
+    date: "2026-12-13",
+    shipped: [
+      "Scan your own message: paste a text, an email or a link, or add a screenshot",
+      "Warning signs quoted from your message, each with its official source",
+      "Santa's pick: reply 1 for your Scamwatch report, 2 for the real number and what to say, 3 to warn family, BLOCK to block",
+      "Live in iMessage: typing bubble, verdict, animated wax seal",
+      "Night-desk look with the Elf, the unfurling scroll and the seal that stamps",
+    ],
+    drivenBy: "Bella's own review of version 1: the page was too plain, the demo could not check your own message, and the first iMessage reply listed reasons that were not in the message.",
+    source: "own testing",
+  },
+  {
     tag: "v1.1.0",
     name: "Show your working",
     date: "2026-12-13",
