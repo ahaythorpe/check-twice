@@ -91,6 +91,7 @@ export function ScanBox({
       if (data.scanned_text) setText(data.scanned_text);
       setScanned(data.scanned_text ?? ("text" in body ? body.text : ""));
       setResult(data);
+      window.dispatchEvent(new CustomEvent("elf:result", { detail: data.verdict })); // the guided tour listens
     } catch (e) {
       setResult(null);
       setError(

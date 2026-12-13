@@ -100,7 +100,7 @@ export function VerdictCard({
         <p className="text-center text-[11px] font-bold tracking-[0.25em] text-[#7a5a2b] uppercase">
           The Naughty or Nice List
         </p>
-        <div className="flex items-center gap-4">
+        <div data-guide="stamp" className="flex scroll-mt-24 items-center gap-4">
           <SealStamp
             key={result.reply}
             verdict={result.verdict}
@@ -140,7 +140,7 @@ export function VerdictCard({
           </blockquote>
         )}
 
-        <div>
+        <div data-guide="why" className="scroll-mt-24">
           <h4 className="mb-1.5 text-xs font-bold tracking-wider text-muted uppercase">
             Why
           </h4>

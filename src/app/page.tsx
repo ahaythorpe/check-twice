@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChatPreview } from "@/components/ChatPreview";
 import { DemoGallery } from "@/components/DemoGallery";
+import { GuideBar } from "@/components/GuideBar";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PasteHelp } from "@/components/PasteHelp";
@@ -13,7 +14,7 @@ import { canReadScreenshots } from "@/lib/llm";
 // iMessage mockup further down is decoration.
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-3.5 overflow-x-clip px-4 py-4 sm:py-8">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-3.5 overflow-x-clip px-4 pt-4 pb-24 sm:pt-8">
       <div className="grid w-full grid-cols-1 items-start justify-items-center gap-3.5 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-5">
         <header className="animate-rise flex flex-col items-center gap-2 text-center lg:col-start-1 lg:row-start-1 lg:items-start lg:pt-3 lg:text-left">
           <div className="flex items-center gap-2.5">
@@ -78,6 +79,7 @@ export default function Home() {
           What we learned
         </Link>
       </footer>
+      <GuideBar />
     </main>
   );
 }
