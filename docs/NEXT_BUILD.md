@@ -58,9 +58,9 @@ Same rules: small PRs, tests, RELIABILITY, CHECK_LOG, keep going without asking.
 
 **Batch 3: learned from testing other projects** (log each in CHECK_LOG as "learned from testing other projects")
 
-1. Try-before-trust: put the sample chips and "Try a real scam" demo right under the headline. The first check needs zero typing.
-2. One-line value under the logo: "Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free."
-3. Fear removers next to the buttons: "Free · No sign-up · Never opens links · Never stores your number".
+1. Try-before-trust: put the sample chips and "Try a real scam" demo right under the headline. The first check needs zero typing. *Done: chips in the scan box, gallery below it (PR #53).*
+2. One-line value under the logo: "Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free." *Done.*
+3. Fear removers next to the buttons: "Free · No sign-up · Never opens links · Never stores your number". *Done.*
 4. Tip the Elves only after a verdict, never before. Label it "Optional tip, the Elf works free".
 5. Magic scan screen: night-sky gradient, gold star in a dashed glowing ring, "Elf inspecting... 77%" progress bar.
 6. Scam Squad card collection: each scam type you catch unlocks that villain's card with a pack-opening animation (glow, card flip, sparkles). Show "3 / 5 villains caught".
