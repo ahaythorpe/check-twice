@@ -54,7 +54,7 @@ export default function Progress() {
           <source src="/progress/journey.mp4" type="video/mp4" />
         </video>
         <p id="journey-about" className="text-[14px] text-muted">
-          A silent 57-second slideshow: where it started, each tester&apos;s note with the time it arrived, the before and after picture for each fix, and the test score. Everything in it is also written out below.
+          A silent one-minute slideshow: where it started, each tester&apos;s note with the time it arrived, a tester&apos;s reply after trying the fix, the before and after picture for each fix, and the test score. Everything in it is also written out below.
         </p>
       </section>
 
@@ -84,6 +84,21 @@ export default function Progress() {
                 </div>
               </div>
             ))}
+            {v.confirmed && (
+              // The loop closed: the tester tried the fix and wrote back.
+              <figure data-confirmed className="flex flex-col gap-1.5 rounded-xl bg-nice-ink/10 p-3 ring-1 ring-nice-ink/30">
+                <figcaption className="text-[11px] font-bold tracking-wider text-nice-ink uppercase">
+                  ✓ Confirmed by {v.confirmed.who} · {v.confirmed.at}
+                </figcaption>
+                <blockquote className="display text-[17px] leading-snug">&ldquo;{v.confirmed.words}&rdquo;</blockquote>
+                {v.confirmed.shot && (
+                  <a href={`/progress/${v.tag}/${v.confirmed.shot}`} className="block overflow-hidden rounded-lg ring-1 ring-line">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/progress/${v.tag}/${v.confirmed.shot}`} alt={`${v.confirmed.who}'s reply on Merry Shipmas: ${v.confirmed.words}`} loading="lazy" className="w-full" />
+                  </a>
+                )}
+              </figure>
+            )}
             <ul className="list-disc space-y-1 pl-5 text-[15px]">
               {v.shipped.map((s) => (
                 <li key={s}>{s}</li>

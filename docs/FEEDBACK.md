@@ -20,4 +20,10 @@ Real notes from outside testers, newest fix first. Formats are explained in `doc
 | 13 Dec 12:22 | @elodie | "I pasted a fake USPS "$1.99 redelivery fee" text an…" (cut off in the inbox preview) | NAUGHTY, but citing Scamwatch and Australia Post, with the Bin Chicken | v2.2.0 "Right Country" (PR #64) | [v2.1.1...v2.2.0](https://github.com/ahaythorpe/check-twice/compare/v2.1.1...v2.2.0), `fix(elodie):` | NAUGHTY, citing FTC [1] and USPS Inspection Service [2], Porch Pirate, US reporting steps | `public/progress/v2.2.0/before-usps.jpg` (13 Dec 6:07 pm) | `public/progress/v2.2.0/after-usps.jpg` (13 Dec 6:15 pm) | 54/61 → 70/77 (US 10/10, UK 10/10) | |
 | 13 Dec 11:42 | @conrs | The inbox preview shows one word, "Nothing"; as Bella passed it on: the examples were "dead easy" but a message they wrote themselves got "Not sure" | NOT SURE on an ordinary message; NAUGHTY on "Hello dad, can you help me…" | v2.3.0 "Fewer Shrugs" (PR #65) | [v2.2.0...v2.3.0](https://github.com/ahaythorpe/check-twice/compare/v2.2.0...v2.3.0), `fix(conrs):` | NICE; and a real NOT SURE now asks "Do you know who sent this?" and stamps again | `public/progress/v2.3.0/before-urgent.jpg`, `before-dad.jpg` (13 Dec 6:07 pm) | `after-urgent.jpg`, `after-dad.jpg`, `after-ask.jpg` (13 Dec 6:18 pm) | 85/97 → 90/97; everyday false alarms 5/20 → 0/20 | |
 
+## Tester confirmed
+
+| Replied | Tester | Version tried | Their words | Picture |
+| --- | --- | --- | --- | --- |
+| 13 Dec 18:48 | @elodie | v2.2.0 (we replied 18:35) | "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect." | `public/progress/v2.2.0/elodie-reply.jpg` |
+
 Before screenshots for @lyx's message are in `docs/screens/v2.1.0` and on `/progress`. A before clip from the live site is no longer possible: the first fix went live on 13 Dec before PRD v4 asked for clips.
