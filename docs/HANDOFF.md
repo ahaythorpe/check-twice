@@ -1,5 +1,7 @@
 # Handoff: v1 done, v2 is yours
 
+**Read first: [docs/NEXT_BUILD.md](NEXT_BUILD.md)** (the current build list and what is done).
+
 From here you drive with Claude Code inside VS Code. Read `docs/PRD.md` (v2, Santa's Scam Desk) first; it's the source of truth.
 
 Before every PR, follow docs/RELIABILITY.md.
