@@ -1,0 +1,113 @@
+// /progress: how the product changed, version by version, with real before and
+// after screenshots and the note that drove each one. Static: the data lives in
+// src/lib/learned.ts and the pictures in public/progress. Nothing here is typed
+// in by hand that the repo does not back up.
+import type { Metadata } from "next";
+import Link from "next/link";
+import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
+
+export const metadata: Metadata = {
+  title: "Progress · Naughty or Nice?",
+  description: "Every version of Naughty or Nice? with before and after screenshots and what drove the change.",
+};
+
+function Shot({ src, label, alt }: { src: string; label: string; alt: string }) {
+  return (
+    <figure className="flex min-w-0 flex-1 flex-col gap-1">
+      <figcaption className="text-[11px] font-bold tracking-wider text-muted uppercase">{label}</figcaption>
+      <a href={src} className="block overflow-hidden rounded-xl ring-1 ring-line">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} loading="lazy" className="max-h-80 w-full object-cover object-top" />
+      </a>
+    </figure>
+  );
+}
+
+export default function Progress() {
+  return (
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-7 px-5 py-8 sm:py-14">
+      <header className="flex flex-col gap-2">
+        <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
+          ← Naughty or Nice?
+        </Link>
+        <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">Progress</h1>
+        <p className="text-base text-muted">How it changed, version by version. Every picture is a real screenshot of that version.</p>
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+          <span>
+            {VERSIONS.length} versions released
+          </span>
+          <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="underline underline-offset-4">
+            Every merged change ↗
+          </a>
+          <a href={`${REPO_URL}/blob/main/docs/CHECK_LOG.md`} className="underline underline-offset-4">
+            The check log ↗
+          </a>
+        </p>
+      </header>
+
+      <ol className="flex flex-col gap-5">
+        {VERSIONS.map((v, i) => (
+          <li key={v.tag} className="card flex flex-col gap-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h2 className="display text-2xl font-semibold">
+                {v.tag} <span className="text-muted">“{v.name}”</span>
+                {i === 0 && <span className="ml-2 rounded-full bg-nice/15 px-2 py-0.5 align-middle font-sans text-[11px] font-bold text-nice-ink">Latest</span>}
+              </h2>
+              <time dateTime={v.date} className="text-sm text-muted">
+                {day(v.date)}
+              </time>
+            </div>
+            <p className="rounded-xl bg-white p-3 text-[15px] ring-1 ring-line">
+              <strong>What drove it ({v.source}): </strong>
+              {v.drivenBy}
+            </p>
+            {v.shots?.map((s) => (
+              <div key={s.what} className="flex flex-col gap-1.5">
+                <h3 className="text-[15px] font-bold">{s.what}</h3>
+                <div className="flex gap-3">
+                  {s.before && <Shot src={`/progress/${v.tag}/${s.before}`} label="Before" alt={`${s.what} before ${v.tag}`} />}
+                  <Shot src={`/progress/${v.tag}/${s.after}`} label={s.before ? "After" : "This version"} alt={`${s.what} in ${v.tag}`} />
+                </div>
+              </div>
+            ))}
+            <ul className="list-disc space-y-1 pl-5 text-[15px]">
+              {v.shipped.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+            <a href={`${REPO_URL}/releases/tag/${v.tag}`} className="text-sm font-semibold underline underline-offset-4">
+              Release notes for {v.tag}
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      <section aria-labelledby="said-heading" className="flex flex-col gap-3">
+        <h2 id="said-heading" className="display text-2xl font-semibold">
+          What testers said
+        </h2>
+        {FEEDBACK.length === 0 ? (
+          <p className="card text-[15px]">No outside tester notes yet. So far every change came from Bella&apos;s own testing on her phone. The first real quotes will go here, word for word, with the fix they caused.</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {FEEDBACK.map((f) => (
+              <li key={`${f.pr}-${f.words}`} className="card flex flex-col gap-2 text-[15px]">
+                <p className="text-sm text-muted">
+                  <time dateTime={f.date}>{day(f.date)}</time> · {f.who} ({f.source})
+                </p>
+                <blockquote className="display text-lg leading-snug">“{f.words}”</blockquote>
+                <p>
+                  <strong>What we changed: </strong>
+                  {f.change}{" "}
+                  <a href={`${REPO_URL}/pull/${f.pr}`} className="font-semibold underline underline-offset-4">
+                    PR #{f.pr}
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </main>
+  );
+}

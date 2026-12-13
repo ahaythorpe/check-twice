@@ -9,6 +9,8 @@ export interface Version {
   shipped: string[];
   drivenBy: string; // the note behind the version, in plain words
   source: NoteSource;
+  // Real screenshots for /progress, in public/progress/<tag>/. Each pair is before then after.
+  shots?: { what: string; before?: string; after: string }[];
 }
 
 export interface FeedbackFix {
@@ -37,6 +39,10 @@ export const VERSIONS: Version[] = [
     ],
     drivenBy: "Bella's own review of version 1: the page was too plain, the demo could not check your own message, and the first iMessage reply listed reasons that were not in the message.",
     source: "own testing",
+    shots: [
+      { what: "Home page", before: "before-home.jpg", after: "after-home.jpg" },
+      { what: "A NAUGHTY result", before: "before-result.jpg", after: "after-result.jpg" },
+    ],
   },
   {
     tag: "v1.1.0",
@@ -63,6 +69,10 @@ export const VERSIONS: Version[] = [
     ],
     drivenBy: "No testers yet. Built from the brief so the first testers have something real to break.",
     source: "own testing",
+    shots: [
+      { what: "Home page", after: "home.jpg" },
+      { what: "A NAUGHTY result", after: "result.jpg" },
+    ],
   },
 ];
 

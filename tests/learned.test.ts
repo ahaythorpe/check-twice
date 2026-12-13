@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { FEEDBACK, VERSIONS, day } from "@/lib/learned";
 
 // /learned is proof for judges, so the data has to match what really shipped.
@@ -20,6 +20,12 @@ describe("/learned data", () => {
   it.each(VERSIONS)("$tag says what shipped and what drove it", (v) => {
     expect(v.shipped.length).toBeGreaterThanOrEqual(3);
     expect(v.drivenBy.trim().length).toBeGreaterThan(10);
+  });
+
+  it("every /progress screenshot is a real file in public/progress", () => {
+    const shots = VERSIONS.flatMap((v) => (v.shots ?? []).flatMap((s) => [s.before, s.after].filter(Boolean).map((f) => `public/progress/${v.tag}/${f}`)));
+    expect(shots.length).toBeGreaterThan(0);
+    for (const file of shots) expect(existsSync(file), file).toBe(true);
   });
 
   it("every feedback row has a name, real words, a change and a PR", () => {
