@@ -33,7 +33,8 @@ const SEAL = {
 
 export function chatBubbles(result: Pick<CheckResult, "verdict" | "reply" | "command" | "santa" | "villain">): Bubble[] {
   const bubbles: Bubble[] = [{ kind: "text", text: result.reply }];
-  if (result.command) return bubbles; // a follow-up is words only, as in iMessage
+  const restamped = result.command === "KNOWN" || result.command === "UNKNOWN"; // the answer to "Do you know who sent this?"
+  if (result.command && !restamped) return bubbles; // a follow-up is words only, as in iMessage
   bubbles.push({ kind: "image", src: `/art/gif/${SEAL[result.verdict].file}`, alt: SEAL[result.verdict].alt });
   if (result.villain?.sticker) bubbles.push({ kind: "image", src: `/art/sticker/${result.villain.sticker}`, alt: `${result.villain.name}, caught` });
   if (result.santa) bubbles.push({ kind: "text", text: result.santa });
@@ -43,6 +44,7 @@ export function chatBubbles(result: Pick<CheckResult, "verdict" | "reply" | "com
 // What the browser should remember after a reply: a new verdict replaces the
 // note, a follow-up leaves it alone.
 export function nextLast(result: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "command" | "country">, last?: Last): Last | undefined {
+  if (result.command === "KNOWN" || result.command === "UNKNOWN") return last && { ...last, verdict: result.verdict };
   if (result.command) return last;
   return { verdict: result.verdict, scam_type: result.scam_type, ...(result.brand ? { brand: result.brand } : {}), ...(result.signs ? { signs: result.signs } : {}), ...(result.country ? { country: result.country } : {}) };
 }

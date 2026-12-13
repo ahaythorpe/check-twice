@@ -96,7 +96,8 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   await addTurn({ at: new Date(started).toISOString(), direction: "in", text: redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
   // A DEMO is a verdict on a demo scam: it gets the seal, Santa's pick and working
   // follow-ups, but it is never counted as a real scam and gets no report page.
-  const verdict = !result.command || result.command === "DEMO";
+  // KNOWN / UNKNOWN answer "Do you know who sent this?": the verdict is stamped again, with its seal.
+  const verdict = !result.command || result.command === "DEMO" || result.command === "KNOWN" || result.command === "UNKNOWN";
   if (verdict) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs, country: result.country });
 
   // Crowd signal: if other people sent this same scam today, say so. Counting
