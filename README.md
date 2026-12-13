@@ -63,6 +63,8 @@ npm run build
 | --- | --- | --- |
 | `/` | GET | Companion page: START button, Try it here box |
 | `/learned` | GET | Version timeline with the notes that drove each one |
+| `/wall` | GET | The Naughty List: scams caught this week from real chats, and the latest chat, with no personal details |
+| `/r/[id]` | GET | One report, opened from the link the Elf sends; kept 7 days |
 | `/api/health` | GET | `200 {"ok":true}`, no database call |
 | `/api/brain` | POST | `{"text":"..."}` in, verdict JSON out (no message is sent) |
 | `/api/linq/webhook` | POST | Linq inbound: verify, dedupe, verdict, reply |

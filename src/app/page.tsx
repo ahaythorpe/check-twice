@@ -65,6 +65,9 @@ export default function Home() {
       </section>
 
       <footer className="mt-8 flex w-full max-w-xl flex-wrap justify-center gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-semibold">
+        <Link href="/wall" className="underline underline-offset-4">
+          The Naughty List
+        </Link>
         <Link href="/learned" className="underline underline-offset-4">
           What we learned
         </Link>

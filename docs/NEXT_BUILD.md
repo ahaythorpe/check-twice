@@ -17,7 +17,7 @@ When items 1 to 6 are done: stop, tag v2.0.0 and post it for feedback.
 | 7 | Elf images in replies | Seal GIF done in PR #45; web scanning GIF done. Villain sticker: the code is ready but switched off, because no Bin Chicken sticker has been drawn yet (design prompt 43). Add the picture to public/art/sticker/ and name it in src/lib/villains.ts to turn it on |
 | 8 | Web chat in an iPhone frame | Done: /chat, linked from the home page. Same brain and follow-ups as iMessage. The "full report" link (item 9) is not sent in the web chat yet |
 | 9 | Result pages with a rich preview card | Done: /r/[id], one-tap buttons, picture card. The link rides on Santa's pick; not yet seen on a real phone |
-| 10 | Crowd signals, Naughty List wall, savings counter, Scam of the day, live chat mirror | To do |
+| 10 | Crowd signals, Naughty List wall, savings counter, Scam of the day, live chat mirror | Done: /wall. The counter shows the money scams asked for, not money "saved", because that is what can honestly be counted |
 | – | "Try a real scam" demo gallery and the DEMO reply | Started: the 12 messages are written, the page is not built |
 
 ## The items, in Bella's words
@@ -41,3 +41,33 @@ When items 1 to 6 are done: stop, tag v2.0.0 and post it for feedback.
 - Screenshots are read with the free Tesseract reader, not a paid AI key.
 - Privacy for item 10: hashed ids only, never a phone number; message text expires after 7 days; keys only in Vercel; rate limits stay on.
 - Test with 10 real-style scams and 2 genuine messages, and show before/after replies.
+
+## Queued next (added 13 Dec 2026, in Bella's words)
+
+Same rules: small PRs, tests, RELIABILITY, CHECK_LOG, keep going without asking.
+
+**Batch 2: proof and polish**
+
+1. Merry Shipmas tracking snippet (once MS_INGEST_KEY is in Vercel). *Blocked until Bella adds the key and the /u.js snippet.*
+2. /progress timeline page: each version with before/after screenshots and tester quotes, like Ghost Fees.
+3. Judges' README: a table of every Linq requirement with a link proving it, the rubric mapped to features, and a 30-second "how to test" section.
+4. Tip the Elves: a Stripe Payment Link button in the footer (Bella creates the link), plus an /api/health status badge. *The button waits for Bella's link.*
+5. Accessibility pass (WCAG AA, keyboard, screen reader) and a Lighthouse 90+ pass on mobile.
+6. Expand the scam eval to 50 real-style AU messages and show the score on /trust.
+7. Then fix every item in CHECK_LOG marked as tester feedback, one PR each.
+
+**Batch 3: learned from testing other projects** (log each in CHECK_LOG as "learned from testing other projects")
+
+1. Try-before-trust: put the sample chips and "Try a real scam" demo right under the headline. The first check needs zero typing.
+2. One-line value under the logo: "Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free."
+3. Fear removers next to the buttons: "Free · No sign-up · Never opens links · Never stores your number".
+4. Tip the Elves only after a verdict, never before. Label it "Optional tip, the Elf works free".
+5. Magic scan screen: night-sky gradient, gold star in a dashed glowing ring, "Elf inspecting... 77%" progress bar.
+6. Scam Squad card collection: each scam type you catch unlocks that villain's card with a pack-opening animation (glow, card flip, sparkles). Show "3 / 5 villains caught".
+7. Elf rank and badges: Trainee, Detective, Head Elf; badges "First catch", "Saved Mum". Stored per browser, no login.
+
+All animations under 1.5 s and reduced-motion safe.
+
+## Two sessions, one repo
+
+On 13 Dec two Claude sessions worked on this repo at once and clashed in the same folder. Rule since then: each session works in its own git worktree (for example `git worktree add ../check-twice-wt2 -b my-branch origin/main`) and never switches branches in a folder another session is using. Both append to docs/CHECK_LOG.md, so on a conflict there, keep both entries.
