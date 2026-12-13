@@ -13,6 +13,8 @@ export interface Version {
   // beforeAt / afterAt: when each picture was taken (Melbourne time), so the order of events is on the page.
   shots?: { what: string; before?: string; after: string; beforeAt?: string; afterAt?: string }[];
   noteAt?: string; // when the tester's note arrived
+  // The tester came back and tried the fix: their own words, and a picture of the reply.
+  confirmed?: { who: string; at: string; words: string; shot?: string };
 }
 
 export interface FeedbackFix {
@@ -63,6 +65,7 @@ export const VERSIONS: Version[] = [
     drivenBy: "@elodie's note: a USPS text was stamped NAUGHTY but cited Australia Post and Scamwatch, and the Bin Chicken joke only makes sense to Australians. It also finishes @lyx's note that the reporting steps were Australia-only.",
     source: "peer builder",
     noteAt: "13 Dec, 12:22 pm",
+    confirmed: { who: "@elodie", at: "13 Dec, 6:48 pm", words: "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect.", shot: "elodie-reply.jpg" },
     shots: [{ what: "The same USPS text, before and after", before: "before-usps.jpg", after: "after-usps.jpg", beforeAt: "13 Dec, 6:07 pm", afterAt: "13 Dec, 6:15 pm" }],
   },
   {

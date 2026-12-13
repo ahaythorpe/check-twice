@@ -291,3 +291,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: a silent 57-second video at the top of /progress (public/progress/journey.mp4), made from the real before and after screenshots: v1.0.0, v2.0.0, then each tester note (@lyx, @elodie, @conrs) with the time it arrived, the before and after picture with the time each was taken, the Nerd Elf's sources, and the score after each version. The slide builder is kept in docs/journey-video.mjs.txt so it can be rebuilt after the next version.
 - How to test: open /progress and press play.
 - Which note drove it: Bella, 13 Dec: "use before/after shots and timestamps to make it easy for judges to see progress and make a progress 'my journey' video". It has no voice-over or phone footage; those are Bella's to record.
+
+## ✓ v2.3.1 Loop Closed: @elodie confirmed the fix
+- What changed: no product change. @elodie replied on Merry Shipmas at 18:48 on 13 Dec after trying v2.2.0: "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect." /progress shows the reply under v2.2.0 with the time and a picture; the journey video has a slide for it; docs/FEEDBACK.md has a "Tester confirmed" table.
+- How to test: open /progress, look under v2.2.0; play the video.
+- Which note drove it: Bella, 13 Dec, with a screenshot of the reply: "consider this as further feedback and tag it as more progress for my video".

@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.3.1 "Loop Closed" - 2026-12-13
+
+No product change. @elodie tried v2.2.0 and wrote back at 6:48 pm, 13 minutes after our reply: "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect."
+
+- ✓ /progress shows the reply under v2.2.0, with the time and a picture of it.
+- 🎬 The journey video has a new slide for it.
+- 📝 docs/FEEDBACK.md has a "Tester confirmed" column.
+
 ## v2.3.0 "Fewer Shrugs" - 2026-12-13
 
 Driven by: @conrs (13 Dec 11:42). The example buttons were easy, but a message they wrote themselves got NOT SURE.
