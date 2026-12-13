@@ -10,9 +10,22 @@ import { VerdictCard } from "./VerdictCard";
 
 type Scan = CheckResult & { scanned_text?: string };
 const NO_SCREENSHOTS =
-  "The Elf can't read screenshots just yet. Type or paste the words from it instead.";
+  "The Elf couldn't read the words in that picture. Type or paste them instead.";
 
 // Shrink a screenshot in the browser (longest side 1280px, JPEG) so the upload is small and quick.
+// The free screenshot reader (Tesseract). It runs in the person's own browser,
+// loaded only when a picture is added: the picture is never uploaded.
+async function readInBrowser(file: File): Promise<string> {
+  const { createWorker } = await import("tesseract.js");
+  const worker = await createWorker("eng");
+  try {
+    const { data } = await worker.recognize(file);
+    return data.text.replace(/[ \t]+\n/g, "\n").trim();
+  } finally {
+    await worker.terminate();
+  }
+}
+
 async function toDataUrl(file: File): Promise<string> {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, 1280 / Math.max(bitmap.width, bitmap.height));
@@ -82,10 +95,21 @@ export function ScanBox({
 
   async function addScreenshot(file: File | undefined) {
     if (!file || !file.type.startsWith("image/")) return;
-    if (!canReadImages) return setError(NO_SCREENSHOTS);
     try {
-      await scan({ image: await toDataUrl(file) });
+      if (canReadImages) return await scan({ image: await toDataUrl(file) });
+      // No AI key on the server: read the words here, then run the normal check on them.
+      setBusy(true);
+      setError(null);
+      setResult(null);
+      const words = (await readInBrowser(file)).slice(0, 2000);
+      if (words.replace(/\s/g, "").length < 12) {
+        setBusy(false);
+        return setError(NO_SCREENSHOTS);
+      }
+      setText(words);
+      await scan({ text: words });
     } catch {
+      setBusy(false);
       setError(
         "The Elf couldn't open that picture. Type or paste the words from it instead.",
       );
@@ -188,11 +212,7 @@ export function ScanBox({
             }}
             maxLength={2000}
             rows={2}
-            placeholder={
-              canReadImages
-                ? "A text, an email, a link, or drop a screenshot"
-                : "A text, an email or a link"
-            }
+            placeholder="A text, an email, a link, or a screenshot"
             className="block min-h-[4.75rem] w-full resize-none rounded-2xl border-2 border-dashed border-line bg-white p-3 text-[16px] placeholder:text-muted"
           />
           {/* Gold scan beam: two sweeps across the pasted text while the Elf inspects. */}
@@ -218,18 +238,16 @@ export function ScanBox({
             onClick={pasteFromClipboard}
             className="chip flex-1 justify-center border-ink bg-white"
           >
-            <span aria-hidden>📋</span> Paste what I copied
+            <span aria-hidden>📋</span> Paste
           </button>
-          {/* Only offered when the server can really read pictures: never a dead button. */}
-          {canReadImages && (
-            <button
-              type="button"
-              onClick={() => fileInput.current?.click()}
-              className="chip flex-1 justify-center border-ink bg-white"
-            >
-              <span aria-hidden>🖼</span> Upload a screenshot
-            </button>
-          )}
+          {/* Always works: the words are read in the browser, or by the server's AI when a key is set. */}
+          <button
+            type="button"
+            onClick={() => fileInput.current?.click()}
+            className="chip flex-1 justify-center border-ink bg-white"
+          >
+            <span aria-hidden>🖼</span> Screenshot
+          </button>
           <input
             ref={fileInput}
             type="file"
