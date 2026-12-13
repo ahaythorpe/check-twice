@@ -11,7 +11,7 @@ Built for [Merry Shipmas 2026](https://merryshipmas.com), Linq "One Text Away" c
 ## How it works
 
 1. Tap **Text START** on the page. iMessage opens with START typed in.
-2. Forward the weird message.
+2. Forward the weird message (or send DEMO to watch one get caught).
 3. Get a sealed verdict with the warning signs quoted from your message, each with its official source, and the one thing to do now. No links in the first reply.
 4. Santa's pick follows: reply **1** and the Report Elf writes your Scamwatch report, **2** for the real number and the words to say, **3** for a warning to forward to your family, **BLOCK** for how to block the sender. **STOP IT** lists every step.
 
@@ -19,29 +19,51 @@ On Android or a laptop, the **Try it here** box on the page gives the same verdi
 
 ## For judges
 
-Each row is something you can click or run. Rows marked ⏳ need the live deploy and are filled in as they land; nothing here is a mock-up.
+Live: **https://check-twice.vercel.app** · iMessage: tap **Text START** on that page. Nothing below is a mock-up; rows marked ⏳ are not done yet and say why.
 
-| Points | What to check | Where the proof is |
+### Test it in 30 seconds
+
+1. **0 to 5 s:** open https://check-twice.vercel.app. No login, no pop-up.
+2. **5 to 10 s:** on an iPhone, tap the red **Text START to the Elf** button. iMessage opens with START typed in. Send it.
+3. **10 to 25 s:** send `DEMO`, or forward any scam text. You get the verdict with the warning signs quoted, the wax seal, then Santa's pick. Reply `1` and the Report Elf writes your Scamwatch report.
+4. **25 to 30 s:** open [/wall](https://check-twice.vercel.app/wall) for the live, redacted chat, or [/api/turns](https://check-twice.vercel.app/api/turns) for the last 5 turns as JSON.
+
+No iPhone? Tap a sample on the home page, or use [/chat](https://check-twice.vercel.app/chat): same brain, same replies.
+
+### Every Linq requirement, with proof
+
+| Requirement | Proof you can click |
+| --- | --- |
+| Page opens with no sign-in; `/` and `/api/health` return 200 | [Home](https://check-twice.vercel.app) · [/api/health](https://check-twice.vercel.app/api/health) · [health route](https://github.com/ahaythorpe/check-twice/blob/main/src/app/api/health/route.ts) |
+| One-tap `sms:` START button above the fold | [StartButton.tsx](https://github.com/ahaythorpe/check-twice/blob/main/src/components/StartButton.tsx) · [home at 375px](https://github.com/ahaythorpe/check-twice/blob/main/docs/screens/v2.1.0/after-home-375.png) |
+| A real user finishes a task in iMessage, not an echo bot | Report, bank number with script, family warning, block steps: [follow-up tests](https://github.com/ahaythorpe/check-twice/blob/main/tests/followups.test.ts) · [contacts](https://github.com/ahaythorpe/check-twice/blob/main/data/contacts.json) |
+| Webhook: `whsec_` signature, 300 s replay guard, never 5xx | [linq.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/linq.ts) · [webhook.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/webhook.ts) · [tests](https://github.com/ahaythorpe/check-twice/blob/main/tests/linq.test.ts) |
+| Each event handled once; 200 at once, work after | [store.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/store.ts) (`markSeen`) · [reliability tests](https://github.com/ahaythorpe/check-twice/blob/main/tests/reliability.test.ts) |
+| Every reply under 15 s, with a fallback if anything fails | 6 s + 6 s budgets and the "fogged up" reply: [RELIABILITY.md](https://github.com/ahaythorpe/check-twice/blob/main/docs/RELIABILITY.md) |
+| No links or media in the first reply | [imessage tests](https://github.com/ahaythorpe/check-twice/blob/main/tests/imessage.test.ts) · [report tests](https://github.com/ahaythorpe/check-twice/blob/main/tests/report.test.ts) |
+| 5 live turns with no personal details | [/api/turns](https://check-twice.vercel.app/api/turns) · [redact.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/redact.ts) |
+| Sender ids are HMAC-SHA256 hashes (`u_` + 24 hex); raw numbers never stored | [hash.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/hash.ts) · [store tests](https://github.com/ahaythorpe/check-twice/blob/main/tests/store.test.ts) |
+| Replies can be tested online | `POST /api/brain` (example below) · [/chat](https://check-twice.vercel.app/chat) |
+| Merry Shipmas tracking (`hashed_person_id`) and `/u.js` | ⏳ Not built: waiting on the ingest key |
+
+### The rubric, mapped to what is here
+
+| Points | What earns them | Where to look |
 | --- | --- | --- |
-| **40 Progress** | Versions shipped | [Releases](https://github.com/ahaythorpe/check-twice/releases) · [CHANGELOG](CHANGELOG.md) |
-| | Small, readable PRs | [Merged PRs](https://github.com/ahaythorpe/check-twice/pulls?q=is%3Apr+is%3Amerged) · [commits](https://github.com/ahaythorpe/check-twice/commits/main) |
-| | One log entry per change: what changed, how to test, which note drove it | [docs/CHECK_LOG.md](docs/CHECK_LOG.md) |
-| | Each version tied to a tester's own words | `/learned` page ([data](src/lib/learned.ts)) |
-| **20 Works** | Page opens with no login; `/` and `/api/health` return 200 | ⏳ live link · [health route](src/app/api/health/route.ts) |
-| | One-tap `sms:` START button above the fold | ⏳ live number · [StartButton](src/components/StartButton.tsx) |
-| | Test the replies online | Try it here box · `POST /api/brain` (example below) |
-| | Webhook: `whsec_` signature, 300 s replay guard, handled once, 200 at once | [webhook.ts](src/lib/webhook.ts) · [tests](tests/linq.test.ts) |
-| | Finishes a job, not an echo: warn family, report, real number | [follow-up tests](tests/followups.test.ts) |
-| **20 Real users** | Last 5 live turns with phone numbers, emails and names removed | `GET /api/turns` · [redact.ts](src/lib/redact.ts) |
-| | Senders stored only as HMAC-SHA256 hashes (`u_` + 24 hex) | [hash.ts](src/lib/hash.ts) |
-| | Counts come from real texts only | ⏳ counters on the page once people text it |
-| **20 Memorable** | The wax seal stamps every verdict | Tap a sample in the Try it here box |
-| | "Don't click it. Text it." | First screen |
+| **40 Progress** | Four releases so far (v1.0.0 to v2.1.0), with before and after screenshots | [/progress](https://check-twice.vercel.app/progress) · [Releases](https://github.com/ahaythorpe/check-twice/releases) · [CHANGELOG](CHANGELOG.md) |
+| | More than 60 small merged PRs, one log entry each: what changed, how to test, which note drove it | [Merged PRs](https://github.com/ahaythorpe/check-twice/pulls?q=is%3Apr+is%3Amerged) · [CHECK_LOG](docs/CHECK_LOG.md) |
+| | A version tied to a tester's own words | [/learned](https://check-twice.vercel.app/learned): @lyx's note and [the fix](https://github.com/ahaythorpe/check-twice/pull/59) |
+| **20 Works** | Scan a text, email, link or screenshot; warning signs quoted with official sources | Home page · [red-flags.json](https://github.com/ahaythorpe/check-twice/blob/main/data/red-flags.json) |
+| | Santa's pick and replies 1, 2, 3, BLOCK; full report page from the chat | [/r/ report page](https://github.com/ahaythorpe/check-twice/blob/main/docs/screens/report-onetap-375.png) |
+| | How good is it? 50 labelled messages, score worked out at build | [/trust](https://check-twice.vercel.app/trust) · `npm run eval` |
+| **20 Real users** | Counts from real iMessage checks only, hashed ids, honest zeros | [/wall](https://check-twice.vercel.app/wall) · [crowd.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/crowd.ts) |
+| **20 Memorable** | The wax seal that slams with a sparkle burst; "Don't click it. Text it." | Tap **Parcel fee** on the home page |
+| | Guided first run, the demo gallery, the Elf chat in an iPhone frame | **Lead me ▸** on the home page · [/chat](https://check-twice.vercel.app/chat) |
 
 **How good is the checker?** `npm run eval` scores it on 50 labelled Australian messages (31 scams, 19 genuine). Rule layer today: every scam gets a warning (NAUGHTY or NOT SURE), no genuine message is flagged, and 67.7% of scams are stamped NAUGHTY outright with no false NAUGHTY. The live number and its limits are on the `/trust` page.
 
 ```bash
-curl -s -X POST http://localhost:3000/api/brain \
+curl -s -X POST https://check-twice.vercel.app/api/brain \
   -H 'content-type: application/json' \
   -d '{"text":"Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info"}'
 # {"verdict":"NAUGHTY","scam_type":"toll_fine","reasons":[...3 reasons...],"next_step":"..."}

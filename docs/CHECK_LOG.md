@@ -261,3 +261,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: version 2.1.0 is tagged and released. The CHANGELOG lists what shipped with PR numbers and says where it came from: the first outside tester note (@lyx), Bella's own testing, and studying Life RPG and Textmas. /learned and /progress show the new version with before and after screenshots from the live site (docs/screens/v2.1.0). Bella asked for this to be tagged v2.0.0, but that tag already existed from this morning, so this is v2.1.0.
 - How to test: open /progress on the live site: v2.1.0 is at the top with @lyx's message stamped NAUGHTY. `npm test` (tests/learned.test.ts).
 - Which note drove it: Bella: "Then tag... with before/after screenshots and a CHANGELOG note 'Built from tester feedback + studying Life RPG/Textmas'".
+
+## 🧑‍⚖️ README for judges: every requirement with proof
+- What changed: the README's judges section now opens with the live link and a 30-second test (open the page, tap START, send DEMO, reply 1, open the live chat). Under it are two tables: every Linq requirement with a link that proves it (the live page, the code, or the test), and the 100 rubric points mapped to what is in the product. The one thing not built, Merry Shipmas tracking, is marked ⏳ with the reason. The curl example now points at the live site.
+- How to test: open the README on GitHub and click each link in both tables.
+- Which note drove it: Bella: "Judges' README: a table of every Linq requirement with a link proving it, the rubric mapped to features, and a 30-second how to test section" (batch 2 item 3).
