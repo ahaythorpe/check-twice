@@ -5,6 +5,7 @@
 // with its red-flag words highlighted and numbered, the three matching "Why"
 // rows, and which Scam Squad villain uses the trick. Each verdict has a word and
 // an icon, never colour alone. NICE never says "safe".
+import { useState } from "react";
 import { bibliography } from "@/lib/country";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
 import type { CheckResult, Verdict } from "@/lib/brain";
@@ -50,10 +51,14 @@ function Badge({ n, className = "" }: { n: number; className?: string }) {
 export function VerdictCard({
   result,
   message,
+  onAnswer,
 }: {
   result: CheckResult;
   message?: string;
+  // Given on the scan page: answers "Do you know who sent this?" and stamps the verdict again.
+  onAnswer?: (answer: "KNOWN" | "UNKNOWN") => void;
 }) {
+  const [shrug, setShrug] = useState(false);
   const s = VERDICT_STYLE[result.verdict];
   const flags = result.flags?.length
     ? result.flags
@@ -204,6 +209,41 @@ export function VerdictCard({
             </details>
           )}
         </div>
+
+        {result.followup && (
+          <p data-followup role="status" className="rounded-xl bg-white/80 px-3 py-2 text-[15px] font-semibold ring-1 ring-line">
+            {result.followup}
+          </p>
+        )}
+        {result.verdict === "NOT_SURE" && result.ask && (
+          // Never a shrug: what would change the verdict, and the one question that settles it.
+          <section data-ask aria-labelledby="ask-heading" className="flex flex-col gap-2 rounded-xl bg-white/80 px-3 py-2.5 ring-1 ring-line">
+            {result.change && <p className="text-[14px] text-muted">{result.change}</p>}
+            {onAnswer && (
+              <>
+                <h3 id="ask-heading" className="text-[16px] font-bold">
+                  <span aria-hidden>🤔</span> {result.ask}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" className="chip bg-white" onClick={() => onAnswer("KNOWN")}>
+                    Yes
+                  </button>
+                  <button type="button" className="chip bg-white" onClick={() => onAnswer("UNKNOWN")}>
+                    No
+                  </button>
+                  <button type="button" className="chip bg-white" aria-pressed={shrug} onClick={() => setShrug(true)}>
+                    Not sure
+                  </button>
+                </div>
+                {shrug && (
+                  <p role="status" className="text-[14px]">
+                    Then find out before you do anything it asks: call or message them on a number you already have, not this one.
+                  </p>
+                )}
+              </>
+            )}
+          </section>
+        )}
 
         {result.villain && (
           // The villain slides in from the side, caught: sticker, excuse, and the gold CAUGHT ONE seal.

@@ -2,6 +2,7 @@
 // The scan box: THE product. Paste a text, an email or a link, or add a
 // screenshot, and the Elf checks it twice. Calls POST /api/brain; nothing is
 // sent to anyone else and nothing is kept.
+import { nextLast } from "@/lib/webchat";
 import { CountryPill, savedCountry } from "./CountryPill";
 import { localeCountry } from "@/lib/country";
 import { motion, useReducedMotion } from "motion/react";
@@ -69,6 +70,25 @@ export function ScanBox({
     window.addEventListener("elf:scan", onDemo);
     return () => window.removeEventListener("elf:scan", onDemo);
   });
+
+  // "Do you know who sent this?" The answer goes to the same brain as the chat,
+  // and the card is stamped again with the new verdict.
+  async function answer(reply: "KNOWN" | "UNKNOWN") {
+    if (!result) return;
+    try {
+      const res = await fetch("/api/brain", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: reply, last: nextLast(result), country: savedCountry() }),
+      });
+      const next = await res.json();
+      if (!res.ok || !next.verdict) return;
+      setResult({ ...result, verdict: next.verdict, scam_type: next.verdict === "NICE" ? "none" : result.scam_type, villain: undefined, ask: undefined, change: undefined, followup: next.reply });
+      window.dispatchEvent(new CustomEvent("elf:result", { detail: next.verdict }));
+    } catch {
+      // the question stays up; nothing is lost
+    }
+  }
 
   async function scan(body: { text: string } | { image: string }) {
     setBusy(true);
@@ -321,7 +341,7 @@ export function ScanBox({
           {error}
         </p>
       )}
-      {result && <VerdictCard result={result} message={scanned} />}
+      {result && <VerdictCard result={result} message={scanned} onAnswer={answer} />}
     </section>
   );
 }
