@@ -1,8 +1,8 @@
 "use client";
 // The stamp moment. The seal drops from above, squashes on impact, shakes and
 // leaves an ink ring in the verdict's colour: red for NAUGHTY, green for NICE,
-// amber for NOT SURE. `onImpact` fires as it lands, so the card can thud.
-// About 0.9 s in all. People who prefer reduced motion get a simple fade.
+// amber for NOT SURE, with a burst of gold sparkles. `onImpact` fires as it
+// lands, so the card can thud. About 0.85 s in all, well under 1.2 s. People who prefer reduced motion get a simple fade.
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect } from "react";
 import type { Verdict } from "@/lib/brain";
@@ -14,6 +14,7 @@ const INK: Record<Verdict, string> = {
   NOT_SURE: "#e0a100",
 };
 const DROP_S = 0.28; // time from release to impact
+const SPARKS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 export function SealStamp({
   verdict,
@@ -72,6 +73,25 @@ export function SealStamp({
         animate={{ scale: 1.7, opacity: [0, 0.8, 0] }}
         transition={{ delay: delay + DROP_S, duration: 0.45, ease: "easeOut" }}
       />
+      {/* Sparkle burst: eight gold sparkles fly out from the seal as it lands. */}
+      {SPARKS.map((k) => {
+        const angle = (Math.PI / 4) * k + Math.PI / 8;
+        const reach = size * (k % 2 ? 0.78 : 0.95);
+        return (
+          <motion.span
+            key={k}
+            aria-hidden
+            data-seal-spark
+            className="pointer-events-none absolute z-10 text-[#e0a100] drop-shadow-[0_0_2px_rgb(255_255_255/0.95)]"
+            style={{ fontSize: size * (k % 2 ? 0.14 : 0.2), lineHeight: 1 }}
+            initial={{ x: 0, y: 0, scale: 0, opacity: 0 }}
+            animate={{ x: Math.cos(angle) * reach, y: Math.sin(angle) * reach, scale: [0, 1.2, 0.6], opacity: [0, 1, 0], rotate: 90 }}
+            transition={{ delay: delay + DROP_S, duration: 0.55, ease: "easeOut" }}
+          >
+            ✦
+          </motion.span>
+        );
+      })}
       {/* Drop, squash on impact, bounce back. */}
       <motion.div
         style={{ originY: 1 }}
