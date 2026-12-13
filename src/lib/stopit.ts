@@ -3,6 +3,7 @@
 // the Elf Crew. Shared by the web card and the iMessage STOP IT reply.
 import scripts from "../../data/scripts.json";
 import { BRANDS, type CheckResult, type ScamType } from "./brain";
+import { REPORT_PLACE } from "./country";
 
 // The scam type in plain words, to slot into "a fake ___ text".
 export const SCAM_WORDS: Record<ScamType, string> = {
@@ -24,7 +25,7 @@ export const REPORTCYBER = "https://www.cyber.gov.au";
 export const IDCARE = "https://www.idcare.org";
 export const IDCARE_PHONE = "1800 595 160";
 
-type About = Pick<CheckResult, "verdict" | "scam_type" | "brand">;
+type About = Pick<CheckResult, "verdict" | "scam_type" | "brand" | "country">;
 
 // Messenger Elf: the PRD's "Warn my family" line, word for word.
 export function familyWarning(about: Pick<About, "scam_type">): string {
@@ -50,7 +51,9 @@ export interface StopStep {
 export function stopSteps(about: About): StopStep[] {
   if (about.verdict === "NICE") return [];
   const brand = about.brand ? BRANDS[about.brand] : undefined;
-  return [
+  const country = about.country ?? "AU";
+  const place = REPORT_PLACE[country];
+  const steps: StopStep[] = [
     { key: "dont", title: "Don't tap the link or reply", detail: "Replying tells the sender your number is live." },
     {
       key: "block",
@@ -94,4 +97,13 @@ export function stopSteps(about: About): StopStep[] {
       copy: { label: "Copy the warning", text: familyWarning(about) },
     },
   ];
+  if (country === "AU") return steps;
+  // Outside Australia: that country's own reporting place and bank advice.
+  return steps.map((s) =>
+    s.key === "report"
+      ? { ...s, detail: `Forward the text to ${place.forward}, then paste this summary into the form at ${place.site}.`, links: [{ label: place.name.replace(/^the /, ""), href: place.url }] }
+      : s.key === "paid"
+        ? { ...s, detail: place.paid!, links: undefined }
+        : s,
+  );
 }
