@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { EVAL_ITEMS, evalSummary } from "../src/lib/evalscore";
 
 // The score shown on /trust. These are floors: a change that drops below them fails.
-describe("the 50-message eval", () => {
+describe("the labelled eval set", () => {
   const s = evalSummary();
-  it("has 50 labelled messages with unique ids and no real contact details", () => {
-    expect(s.total).toBe(50);
-    expect(s.scams).toBe(31);
-    expect(new Set(EVAL_ITEMS.map((m) => m.id)).size).toBe(50);
+  it("has 61 labelled messages with unique ids and no real contact details", () => {
+    expect(s.total).toBe(61);
+    expect(s.scams).toBe(42);
+    expect(new Set(EVAL_ITEMS.map((m) => m.id)).size).toBe(61);
     expect(JSON.stringify(EVAL_ITEMS)).not.toMatch(/@[a-z]+\.(com|au)/i);
   });
   it("never calls a genuine message NAUGHTY", () => {

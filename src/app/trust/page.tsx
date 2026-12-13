@@ -39,8 +39,11 @@ export default function Trust() {
         <h2 id="score-heading" className="display text-2xl font-semibold">
           The score
         </h2>
+        <p className="text-[15px] font-semibold" data-eval-line>
+          Eval: {s.correct}/{s.total} correct (updated {s.updated})
+        </p>
         <p className="text-[15px]">
-          We test the Elf on {s.total} messages written to look like real Australian texts: {s.scams} scams and {s.real} genuine ones.
+          We test the Elf on {s.total} messages written to look like real texts, mostly Australian with some from the US and UK: {s.scams} scams and {s.real} genuine ones. &ldquo;Correct&rdquo; is the strict count: a scam stamped NAUGHTY, or a genuine message stamped NICE.
         </p>
         <dl className="grid grid-cols-2 gap-3 text-center">
           <div className="rounded-xl bg-white p-3 ring-1 ring-line">

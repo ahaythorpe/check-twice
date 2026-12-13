@@ -1,0 +1,467 @@
+{
+ "about": "Real website addresses for brands scammers copy most (AU, US, UK). The first domain is the one we name in a warning. Used by src/lib/lookalike.ts.",
+ "brands": [
+  {
+   "country": "AU",
+   "name": "ANZ",
+   "names": [
+    "anz"
+   ],
+   "domains": [
+    "anz.com.au",
+    "anz.com"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "CommBank",
+   "names": [
+    "commbank",
+    "commonwealthbank"
+   ],
+   "domains": [
+    "commbank.com.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Westpac",
+   "names": [
+    "westpac"
+   ],
+   "domains": [
+    "westpac.com.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "NAB",
+   "names": [
+    "nab"
+   ],
+   "domains": [
+    "nab.com.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "St.George",
+   "names": [
+    "stgeorge"
+   ],
+   "domains": [
+    "stgeorge.com.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Bendigo Bank",
+   "names": [
+    "bendigobank",
+    "bendigo"
+   ],
+   "domains": [
+    "bendigobank.com.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Suncorp",
+   "names": [
+    "suncorp"
+   ],
+   "domains": [
+    "suncorp.com.au",
+    "suncorpbank.com.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Macquarie",
+   "names": [
+    "macquarie"
+   ],
+   "domains": [
+    "macquarie.com.au",
+    "macquarie.com"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Australia Post",
+   "names": [
+    "auspost",
+    "australiapost"
+   ],
+   "domains": [
+    "auspost.com.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "myGov",
+   "names": [
+    "mygov"
+   ],
+   "domains": [
+    "my.gov.au",
+    "gov.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "the ATO",
+   "names": [
+    "ato"
+   ],
+   "domains": [
+    "ato.gov.au",
+    "gov.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Medicare",
+   "names": [
+    "medicare"
+   ],
+   "domains": [
+    "servicesaustralia.gov.au",
+    "gov.au",
+    "medicare.gov"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Centrelink",
+   "names": [
+    "centrelink"
+   ],
+   "domains": [
+    "servicesaustralia.gov.au",
+    "gov.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Linkt",
+   "names": [
+    "linkt"
+   ],
+   "domains": [
+    "linkt.com.au"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Telstra",
+   "names": [
+    "telstra"
+   ],
+   "domains": [
+    "telstra.com.au",
+    "telstra.com"
+   ]
+  },
+  {
+   "country": "AU",
+   "name": "Optus",
+   "names": [
+    "optus"
+   ],
+   "domains": [
+    "optus.com.au"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "USPS",
+   "names": [
+    "usps"
+   ],
+   "domains": [
+    "usps.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "UPS",
+   "names": [
+    "ups"
+   ],
+   "domains": [
+    "ups.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "FedEx",
+   "names": [
+    "fedex"
+   ],
+   "domains": [
+    "fedex.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "the IRS",
+   "names": [
+    "irs"
+   ],
+   "domains": [
+    "irs.gov"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "Chase",
+   "names": [
+    "chase"
+   ],
+   "domains": [
+    "chase.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "Bank of America",
+   "names": [
+    "bankofamerica",
+    "bofa"
+   ],
+   "domains": [
+    "bankofamerica.com",
+    "bofa.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "Wells Fargo",
+   "names": [
+    "wellsfargo"
+   ],
+   "domains": [
+    "wellsfargo.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "Capital One",
+   "names": [
+    "capitalone"
+   ],
+   "domains": [
+    "capitalone.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "Venmo",
+   "names": [
+    "venmo"
+   ],
+   "domains": [
+    "venmo.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "Zelle",
+   "names": [
+    "zelle"
+   ],
+   "domains": [
+    "zellepay.com",
+    "zelle.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "Apple",
+   "names": [
+    "apple",
+    "icloud",
+    "appleid"
+   ],
+   "domains": [
+    "apple.com",
+    "icloud.com"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "Amazon",
+   "names": [
+    "amazon"
+   ],
+   "domains": [
+    "amazon.com",
+    "amazon.com.au",
+    "amazon.co.uk",
+    "amazon.ca",
+    "amazon.de",
+    "amazon.in",
+    "amazon.co.jp",
+    "amazon.fr",
+    "amazon.es",
+    "amazon.it",
+    "amazon.sg"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "PayPal",
+   "names": [
+    "paypal"
+   ],
+   "domains": [
+    "paypal.com",
+    "paypal.me"
+   ]
+  },
+  {
+   "country": "US",
+   "name": "Netflix",
+   "names": [
+    "netflix"
+   ],
+   "domains": [
+    "netflix.com"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "Royal Mail",
+   "names": [
+    "royalmail"
+   ],
+   "domains": [
+    "royalmail.com"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "Evri",
+   "names": [
+    "evri"
+   ],
+   "domains": [
+    "evri.com"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "DPD",
+   "names": [
+    "dpd"
+   ],
+   "domains": [
+    "dpd.co.uk",
+    "dpd.com",
+    "dpd.com.au"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "the DVLA",
+   "names": [
+    "dvla"
+   ],
+   "domains": [
+    "gov.uk"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "HMRC",
+   "names": [
+    "hmrc"
+   ],
+   "domains": [
+    "gov.uk"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "Barclays",
+   "names": [
+    "barclays"
+   ],
+   "domains": [
+    "barclays.co.uk",
+    "barclays.com"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "HSBC",
+   "names": [
+    "hsbc"
+   ],
+   "domains": [
+    "hsbc.co.uk",
+    "hsbc.com",
+    "hsbc.com.au"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "Lloyds Bank",
+   "names": [
+    "lloydsbank",
+    "lloyds"
+   ],
+   "domains": [
+    "lloydsbank.com",
+    "lloydsbank.co.uk"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "Monzo",
+   "names": [
+    "monzo"
+   ],
+   "domains": [
+    "monzo.com",
+    "monzo.me"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "NatWest",
+   "names": [
+    "natwest"
+   ],
+   "domains": [
+    "natwest.com"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "Santander",
+   "names": [
+    "santander"
+   ],
+   "domains": [
+    "santander.co.uk",
+    "santander.com",
+    "santander.com.au"
+   ]
+  },
+  {
+   "country": "UK",
+   "name": "DHL",
+   "names": [
+    "dhl"
+   ],
+   "domains": [
+    "dhl.com",
+    "dhl.com.au",
+    "dhl.co.uk",
+    "dhl.de"
+   ]
+  }
+ ]
+}

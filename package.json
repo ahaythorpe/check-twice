@@ -1,6 +1,6 @@
 {
   "name": "check-twice",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "eval": "tsx scripts/eval.ts"
+    "eval": "tsx scripts/eval.ts",
+    "log:commits": "git log --date=format:\"%d %b %H:%M\" --pretty=\"%ad  %h  %s\" --since"
   },
   "dependencies": {
     "@upstash/redis": "1.41.1",

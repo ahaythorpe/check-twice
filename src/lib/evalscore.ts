@@ -41,7 +41,10 @@ export function score(positive: (verdict: string) => boolean, items: EvalItem[] 
 
 export function evalSummary(items: EvalItem[] = EVAL_ITEMS) {
   const scams = items.filter((m) => m.label === "scam").length;
-  return { total: items.length, scams, real: items.length - scams, caught: score((v) => v === "NAUGHTY", items), flagged: score((v) => v !== "NICE", items) };
+  const caught = score((v) => v === "NAUGHTY", items);
+  const flagged = score((v) => v !== "NICE", items);
+  // "Correct" is the strict reading: a scam stamped NAUGHTY, a real message stamped NICE.
+  return { total: items.length, scams, real: items.length - scams, caught, flagged, correct: caught.tp + flagged.tn, updated: evalSet.updated };
 }
 
 export const pct = (x: number) => `${(x * 100).toFixed(1)}%`;

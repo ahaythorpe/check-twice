@@ -12,3 +12,4 @@ for (const [name, r] of [
   for (const m of r.misses) console.log(`  ${m.kind} #${m.id} (${m.verdict}): ${m.text.slice(0, 70)}`);
   console.log();
 }
+console.log(`Eval: ${s.correct}/${s.total} correct (scam stamped NAUGHTY, real stamped NICE). Updated ${s.updated}.`);
