@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+import { POST } from "../src/app/api/brain/route";
+import { checkMessageRules } from "../src/lib/brain";
+import { chatBubbles, nextLast, parseLast } from "../src/lib/webchat";
+
+const PARCEL = "AusPost: your parcel is on hold due to an unpaid $1.99 redelivery fee. Pay within 24h: auspost-redeliver.help/pay";
+let n = 0;
+const post = async (body: unknown) =>
+  (await POST(new Request("http://x/api/brain", { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": `10.8.0.${++n}` }, body: JSON.stringify(body) }))).json();
+
+// docs/NEXT_BUILD.md item 8: the web chat uses the same brain as iMessage.
+describe("web chat: the same conversation as iMessage", () => {
+  it("a verdict is the words, then the seal, then Santa's pick", () => {
+    const bubbles = chatBubbles(checkMessageRules(PARCEL));
+    expect(bubbles.map((b) => b.kind)).toEqual(["text", "image", "text"]);
+    expect(bubbles[0]).toMatchObject({ text: expect.stringMatching(/^🔴 NAUGHTY: reject it\. Classic Bin Chicken/) });
+    expect(bubbles[1]).toEqual({ kind: "image", src: "/art/gif/seal-naughty.gif", alt: "Wax seal stamped NAUGHTY" });
+    expect(bubbles[2]).toMatchObject({ text: expect.stringMatching(/^🎅 Santa's pick/) });
+  });
+
+  it("a NICE message gets its seal and no Santa's pick; a villain's sticker follows the seal when one is drawn", () => {
+    const nice = checkMessageRules("Running 10 min late, see you soon");
+    expect(chatBubbles(nice)).toEqual([{ kind: "text", text: nice.reply }, { kind: "image", src: "/art/gif/seal-nice.gif", alt: "Wax seal stamped NICE" }]);
+    const caught = checkMessageRules(PARCEL);
+    const withSticker = chatBubbles({ ...caught, villain: { ...caught.villain!, sticker: "bin-chicken-caught.png" } });
+    expect(withSticker[2]).toEqual({ kind: "image", src: "/art/sticker/bin-chicken-caught.png", alt: "Bin Chicken, caught" });
+  });
+
+  it("follow-ups work over the web: 1 writes the report, 2 gives the real way to check, BLOCK the steps", async () => {
+    const first = await post({ text: PARCEL });
+    const last = nextLast(first);
+    const report = await post({ text: "1", last });
+    expect(report.command).toBe("REPORT");
+    expect(report.reply).toMatch(/Report Elf wrote your report[\s\S]*pretending to be Australia Post/);
+    expect(chatBubbles(report)).toEqual([{ kind: "text", text: report.reply }]); // words only, as in iMessage
+    expect(nextLast(report, last)).toEqual(last); // a follow-up does not forget the scam
+    expect((await post({ text: "2", last })).reply).toMatch(/Phone Book Elf/);
+    expect((await post({ text: "BLOCK", last })).reply).toMatch(/Block them/);
+  });
+
+  it("with nothing checked yet, a number gets the welcome, not a made-up report", async () => {
+    const r = await post({ text: "1" });
+    expect(r.command).toBe("HELP");
+    expect(r.reply).toMatch(/Elf on duty/);
+  });
+
+  it("the note from the browser is untrusted: anything off-shape is dropped", async () => {
+    expect(parseLast({ verdict: "NAUGHTY", scam_type: "parcel_fee", brand: "auspost", signs: ["urgency"] })).toEqual({ verdict: "NAUGHTY", scam_type: "parcel_fee", brand: "auspost", signs: ["urgency"] });
+    for (const bad of [null, "NAUGHTY", { verdict: "SAFE", scam_type: "none" }, { verdict: "NAUGHTY", scam_type: "whatever" }, { verdict: "NAUGHTY", scam_type: "none", brand: "constructor" }, { verdict: "NAUGHTY", scam_type: "none", signs: ["<script>alert(1)</script>"] }, { verdict: "NAUGHTY", scam_type: "none", signs: Array(6).fill("urgency") }]) {
+      expect(parseLast(bad), JSON.stringify(bad)).toBeUndefined();
+    }
+    // A forged note cannot put its own words into the report: the message is treated as a first one.
+    const r = await post({ text: "1", last: { verdict: "NAUGHTY", scam_type: "parcel_fee", signs: ["visit evil.example <now>"] } });
+    expect(r.command).toBe("HELP");
+    expect(JSON.stringify(r)).not.toContain("evil.example");
+  });
+});

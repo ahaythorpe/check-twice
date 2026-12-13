@@ -1,10 +1,13 @@
 // Web scan for judges and visitors: POST {text} or {image} -> brain result.
 // {image} is a screenshot as a data URL; the AI copies out the words, then the
 // same check runs. Nothing is sent to anyone and nothing is stored.
+// The web chat also sends {last}: the verdict it was just given, so a follow-up
+// like "1" or BLOCK gets the same answer it would in iMessage.
 import { checkMessage } from "@/lib/brain";
 import { IMAGE_RE, MAX_IMAGE_CHARS, canReadScreenshots, readScreenshot } from "@/lib/llm";
 import { redact } from "@/lib/redact";
 import { BRAIN_IP_LIMIT, HOUR, rateLimit } from "@/lib/ratelimit";
+import { parseLast } from "@/lib/webchat";
 
 const MAX_LEN = 2000;
 
@@ -55,7 +58,8 @@ export async function POST(request: Request) {
   }
 
   const started = Date.now();
-  const result = await checkMessage(text);
+  const last = parseLast((body as { last?: unknown })?.last);
+  const result = await checkMessage(text, last ? { last } : {});
   // Log only redacted text, never raw phone numbers or emails.
   console.log(JSON.stringify({ route: "brain", from: scanned_text ? "screenshot" : "text", verdict: result.verdict, ms: Date.now() - started, text: redact(text).slice(0, 200) }));
   return Response.json(scanned_text ? { ...result, scanned_text } : result, { status: 200 });
