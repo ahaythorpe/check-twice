@@ -27,7 +27,7 @@ export type ScamType =
   | "suspicious_link"
   | "none";
 
-export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY";
+export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY" | "KNOWN" | "UNKNOWN";
 
 export interface CheckResult {
   verdict: Verdict;
@@ -42,6 +42,9 @@ export interface CheckResult {
   actions: string[];
   brand?: string; // claimed sender, if we recognised one
   command?: Command; // set when the text was a follow-up keyword
+  ask?: string; // one question that would settle a NOT SURE ("Do you know who sent this?")
+  followup?: string; // the Elf's words after the person answered the question (web card)
+  change?: string; // what would change the verdict, in one line (NOT SURE only)
   santa?: string; // Santa's pick: the recommended next step and the numbered options (flagged verdicts only)
   signs?: string[]; // the official warning signs found, in plain words, for the report
   source: "rules" | "rules+llm";
@@ -247,7 +250,13 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   if (/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i.test(text) || /\bnew (phone )?number\b/i.test(text)) {
     const asksMoney = /\b(pay|bill|money|transfer|send|help|bank|urgent|zelle|venmo|cash ?app|wire|lend|rent)\b/i.test(text);
     const newNumber = /\bnew (phone )?number\b/i.test(text);
-    add(asksMoney ? 5 : newNumber ? 2 : 1, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.", hit(/\bnew (phone )?number\b/i) ?? hit(/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i));
+    // "New number" plus a money ask is the scam. A greeting plus a money ask, from
+    // the usual number, is often just family: NOT SURE and we ask who sent it. A
+    // greeting plus "help" with no money in it is ordinary (tester note from @conrs, 13 Dec).
+    const money = /\b(pay|bill|money|transfer|send|bank|zelle|venmo|cash ?app|wire|lend|rent)\b|[$£]\s?\d/i.test(text);
+    // "My phone broke, I'm on a friend's" is the same story as "new number".
+    const otherPhone = /\bmy phone (broke|died|is broken|got stolen)\b|\b(dropped|broke|lost|smashed) my phone\b|\busing (a|my) (friend|mate|colleague)'?s?\b|\bborrow(ed|ing) a phone\b/i.test(text);
+    add(newNumber || otherPhone ? (asksMoney ? 5 : 2) : money ? 3 : 1, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.", hit(/\bnew (phone )?number\b/i) ?? hit(/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i));
     // The other warning signs in the same message. Weight 0: they explain the
     // verdict with the person's own words, they never change it.
     const ask = hit(/\b(help me pay( (a|the|my|this) \w+)?|pay (a|the|my|this) \w+|send (me )?(some )?money|lend me[^.?!,]{0,15}|transfer[^.?!,]{0,15})/i);
@@ -324,6 +333,11 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   const PRIZE = /\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i;
   if (PRIZE.test(text)) add(2, "prize", "It says you've won or been selected for something you didn't apply for.", hit(PRIZE));
 
+  // Pressure words on their own ("urgently", "overdue", "asap") are how people
+  // really write. With no link, no brand, no money, code or login ask, that is
+  // not a warning sign (tester note from @conrs, 13 Dec).
+  if (!hosts.length && !brand && signals.length && signals.every((s) => /act fast/.test(s.reason))) return { signals: [], brand };
+
   return { signals, brand };
 }
 
@@ -386,6 +400,11 @@ export function santasPick(scamType: ScamType, brand?: string, country: Country 
 }
 // The report links are Australian. One line for everyone else (tester note from @lyx, 13 Dec).
 export const ABROAD = "Not in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.";
+// A NOT SURE never ends in a shrug (tester note from @conrs, 13 Dec): it says
+// what would change the verdict and asks the one question that settles it.
+export const WHAT_CHANGES = "I'd say NAUGHTY if it asks for money, a code or a login. I'd say NICE if you know the sender and any link goes to the real site.";
+export const ASK_SENDER = "Do you know who sent this?";
+export const ASK_SENDER_CHAT = `🤔 ${ASK_SENDER} Reply KNOWN or UNKNOWN and I'll stamp it again.`;
 export const FAMILY_PROMPT = "Reply FAMILY and I'll write a warning for your group chat.";
 
 // A reason in a few words for a text reply. Never contains a link or domain,
@@ -464,7 +483,7 @@ export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string
   }
   if (verdict === "NOT_SURE") {
     const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🟡 NOT SURE: if in doubt, don't.\n${signsBlock(flags)}Do this now: ${next_step}`;
+    const reply = `🟡 NOT SURE: if in doubt, don't.\n${signsBlock(flags)}Do this now: ${next_step}\n${WHAT_CHANGES}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
@@ -508,6 +527,11 @@ export function parseCommand(text: string, ctx: CheckContext = {}): Command | un
   if (word === "BLOCK" || word === "BLOCKIT") return "BLOCK";
   if (word === "DEMO") return "DEMO";
   if (countryWord(word)) return "COUNTRY";
+  // The answer to "Do you know who sent this?" after a NOT SURE.
+  if (ctx.last?.verdict === "NOT_SURE") {
+    if (/^(KNOWN|K|IKNOWTHEM|YESIKNOWTHEM|IKNOWTHESENDER)$/.test(word)) return "KNOWN";
+    if (/^(UNKNOWN|U|STRANGER|IDONTKNOWTHEM|DONTKNOW|NOIDONT)$/.test(word)) return "UNKNOWN";
+  }
   if (word === "START" || word === "HELP") return "HELP";
   // Numbers and YES only mean something right after a check.
   if (/^[123]$/.test(word)) return flagged ? (["REPORT", "REAL", "WARN"] as const)[Number(word) - 1] : "HELP";
@@ -561,7 +585,21 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   const place = REPORT_PLACE[country];
   let picked: Country | undefined;
   let reply: string;
-  if (cmd === "COUNTRY") {
+  let restamp: Verdict | undefined;
+  if (cmd === "KNOWN" || cmd === "UNKNOWN") {
+    // One answer instead of a shrug: the verdict is stamped again.
+    const personal = last!.scam_type === "none" || last!.scam_type === "family_impersonation";
+    if (cmd === "UNKNOWN") {
+      restamp = "NAUGHTY";
+      reply = "🔴 NAUGHTY: you don't know the sender, so treat it as a scam. Don't reply, tap or pay. If it matters, the real person or company will reach you another way.";
+    } else if (personal) {
+      restamp = "NICE";
+      reply = "🟢 NICE: you know the sender and I found nothing else. One habit worth keeping: if they ever ask for money from a new number, call their old one first.";
+    } else {
+      restamp = "NOT_SURE";
+      reply = "🟡 Still NOT SURE: even from someone you know, an account can be taken over. Don't use the link or number in the message. Ask them another way, or open the real app yourself.";
+    }
+  } else if (cmd === "COUNTRY") {
     picked = countryWord(text.trim())!;
     reply = `🌏 Got it: ${COUNTRY_NAME[picked]}. From now on I'll name ${picked === "AU" ? "Australian" : picked} sources and tell you where to report there (${REPORT_PLACE[picked].name}). Forward me any weird text.`;
   } else if (cmd === "STOP" && country !== "AU") {
@@ -585,8 +623,8 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
       : `🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"\n\nOr reply DEMO to see a real scam caught.`;
   }
   return {
-    verdict: last?.verdict ?? "NOT_SURE",
-    scam_type: last?.scam_type ?? "none",
+    verdict: restamp ?? last?.verdict ?? "NOT_SURE",
+    scam_type: restamp === "NICE" ? "none" : (last?.scam_type ?? "none"),
     reasons: padReasons([], last?.verdict ?? "NOT_SURE"),
     flags: [],
     next_step: reply,
@@ -602,8 +640,9 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
 // Santa's pick and the warning signs in plain words, kept for the follow-ups.
 function extras(verdict: Verdict, scamType: ScamType, brand: string | undefined, flags: Flag[], country: Country = "AU"): Pick<CheckResult, "santa" | "signs"> {
   if (verdict === "NICE") return {};
+  const unsure = verdict === "NOT_SURE" ? { ask: ASK_SENDER, change: WHAT_CHANGES } : {};
   const signs = [...new Set(flags.map((f) => (f.rule ? RULES.get(f.rule)?.label.toLowerCase() : undefined)).filter((x): x is string => Boolean(x)))];
-  return { santa: santasPick(scamType, brand, country), signs };
+  return { santa: verdict === "NOT_SURE" ? `${ASK_SENDER_CHAT}\n${santasPick(scamType, brand, country)}` : santasPick(scamType, brand, country), signs, ...unsure };
 }
 
 // Rule layer only: synchronous, no keys, no network.
