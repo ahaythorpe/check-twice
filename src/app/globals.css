@@ -442,3 +442,11 @@ body {
     display: none;
   }
 }
+
+/* Guided tour: the thing "Lead me" points at glows gold for a moment. */
+.guide-glow {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 1rem;
+  transition: outline-color 0.3s;
+}
