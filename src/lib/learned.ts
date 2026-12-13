@@ -73,6 +73,7 @@ export const VERSIONS: Version[] = [
     name: "Lockdown",
     date: "2026-12-13",
     shipped: [
+      "@lyx's own message now comes back NAUGHTY (the first part of this fix went live at 5:40 pm, the rest at 5:53 pm)",
       "A request for a password, PIN, one-time code or card details is always NAUGHTY and always the first warning sign",
       "Fake links are named against the real one: “anz-secure-login.com is not anz.com.au”, for 42 brands in Australia, the US and the UK",
       "“URGENT” never hides a stronger reason: the request leads, then the link, then the rest",
@@ -82,24 +83,25 @@ export const VERSIONS: Version[] = [
     drivenBy: "@lyx's note: a bank-lock text asking for a password and card PIN at a lookalike address got only NOT SURE, with just “URGENT” flagged.",
     source: "peer builder",
     noteAt: "13 Dec, 3:24 pm",
-    shots: [{ what: "A bank text with a lookalike link: the PIN request leads and the fake site is named", after: "after-anz.jpg", afterAt: "13 Dec, 6:15 pm" }],
+    shots: [
+      { what: "@lyx's message, now NAUGHTY", after: "after-lyx.jpg", afterAt: "13 Dec, 5:40 pm" },
+      { what: "A bank text with a lookalike link: the PIN request leads and the fake site is named", after: "after-anz.jpg", afterAt: "13 Dec, 6:15 pm" },
+    ],
   },
   {
     tag: "v2.1.0",
     name: "Seal Slam",
     date: "2026-12-13",
     shipped: [
-      "A request for a password or PIN is NAUGHTY straight away (from @lyx's test)",
       "The seal lands with a sparkle burst, on the page and in iMessage",
       "A guided first run: “Lead me” through five steps",
       "Try a real scam: 12 demo messages, and DEMO in the chat",
       "Full report pages, the Naughty List, a web chat, and a Trust page with the score",
     ],
-    drivenBy: "The first outside tester, @lyx, pasted their own scam text and got NOT SURE where it should have been NAUGHTY. The rest came from Bella's testing and from studying two other builders' projects, Life RPG and Textmas.",
-    source: "peer builder",
+    drivenBy: "Bella's own testing, and studying two other builders' projects, Life RPG and Textmas.",
+    source: "own testing",
     shots: [
       { what: "Home page", before: "before-home.jpg", after: "after-home.jpg" },
-      { what: "@lyx's message, now NAUGHTY", after: "after-result.jpg" },
     ],
   },
   {

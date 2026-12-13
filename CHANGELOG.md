@@ -1,12 +1,6 @@
 # Changelog
 
-## v2.3.1 "Loop Closed" - 2026-12-13
-
-No product change. @elodie tried v2.2.0 and wrote back at 6:48 pm, 13 minutes after our reply: "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect."
-
-- ✓ /progress shows the reply under v2.2.0, with the time and a picture of it.
-- 🎬 The journey video has a new slide for it.
-- 📝 docs/FEEDBACK.md has a "Tester confirmed" column.
+The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
 ## v2.3.0 "Fewer Shrugs" - 2026-12-13
 
@@ -39,13 +33,15 @@ Driven by: @elodie (13 Dec 12:22). A USPS $1.99 text was NAUGHTY but cited Austr
 - 🧪 Eval +16: eight US and eight UK messages. Strict score 54/61 → 70/77; /trust shows AU 50/57 · US 10/10 · UK 10/10.
 - 🕰 /progress shows when each before and after picture was taken and when the note arrived.
 
+**Confirmed by the tester:** @elodie tried it and replied at 6:48 pm the same day: "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect." (Recorded as tag v2.3.1, which changes nothing in the product.)
+
 **Sources we could not confirm and so do not cite:** IRS and HMRC "never text" wording (their pages do not say that), Royal Mail's scam page and identitytheft.gov (would not load for checking).
 
 **Not done yet:** not tried on a real phone; the cleanup and Lighthouse pass from the plan is not in this version.
 
 ## v2.1.1 "Lockdown" - 2026-12-13
 
-Driven by: @lyx (13 Dec 15:24) "I'd expect asking for a password/PIN to be flagged as NAUGHTY straight away." v2.1.0 made the verdict NAUGHTY; this finishes the note. (PRD v4 calls this version v2.1.0, but that tag was already published as "Seal Slam", so Lockdown is v2.1.1.)
+Driven by: @lyx (13 Dec 15:24) "I'd expect asking for a password/PIN to be flagged as NAUGHTY straight away." This is the whole of @lyx's fix. The first part (the verdict itself, #59) went live 13 minutes earlier inside the v2.1.0 build; it is listed here so the note has one home.
 
 **Fixed** (`fix(lyx):`, #62)
 - 🔒 A request for a password, passcode, PIN, card number, CVV, expiry or one-time code is always NAUGHTY and always warning sign 1, with the asking words quoted ("Verify your password and card PIN"). "Read me back the code we just sent" and "verify your identity" through a link count too.
@@ -63,10 +59,9 @@ Driven by: @lyx (13 Dec 15:24) "I'd expect asking for a password/PIN to be flagg
 
 ## v2.1.0 "Seal Slam" - 2026-12-13
 
-Built from tester feedback + studying Life RPG/Textmas. The first outside tester note (@lyx, a peer builder) is fixed in this version, and the rest came from Bella's own testing and from trying other builders' projects.
+Built from tester feedback + studying Life RPG/Textmas: Bella's own testing and trying other builders' projects. (The first part of @lyx's fix, #59, also shipped in this build; it is written up under v2.1.1 "Lockdown".)
 
 **Shipped**
-- 🔑 Tester feedback (@lyx): a message asking you to verify a password or PIN is NAUGHTY straight away, a dressed-up link is its own red flag, and the report steps add a line for people outside Australia (#59)
 - ✨ Seal slam: the wax seal throws a gold sparkle burst as it lands, on the web and in the iMessage GIF, settled in under 1.2 s (#57)
 - 🧭 Guided first run: "NEXT · 1/5 · Lead me ▸" leads a new visitor through five steps, saved per browser (#58)
 - 🎬 "Try a real scam" gallery of 12 demo messages, and DEMO in the chat (#53)
