@@ -43,7 +43,7 @@ export default function Home() {
         <div className="flex w-full max-w-xl flex-col items-center gap-1.5 lg:col-start-1 lg:row-start-2 lg:items-start">
           <StartButton />
           <p className="text-[13px] text-muted">On your iPhone, one tap opens iMessage with START typed in.</p>
-          <PasteHelp canReadImages={canReadScreenshots()} />
+          <PasteHelp />
         </div>
 
         <div className="w-full max-w-xl lg:col-start-1 lg:row-start-3">

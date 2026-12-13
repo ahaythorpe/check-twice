@@ -39,7 +39,7 @@ export async function POST(request: Request) {
       return Response.json({ error: "That screenshot is too big. Crop it to just the message and try again." }, { status: 413 });
     }
     if (!canReadScreenshots()) {
-      return Response.json({ error: "The Elf can't read screenshots just yet. Type or paste the words from it instead." }, { status: 503 });
+      return Response.json({ error: "The Elf couldn't read the words in that picture. Type or paste them instead." }, { status: 503 });
     }
     scanned_text = await readScreenshot(image);
     if (!scanned_text) {

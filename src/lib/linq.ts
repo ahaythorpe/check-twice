@@ -42,7 +42,8 @@ export interface Inbound {
   eventId: string;
   chatId: string;
   sender: string; // raw handle: hash it straight away, never store or log it
-  text: string;
+  text: string; // empty when they sent only a picture or a file
+  media?: boolean; // the message carried a picture or file
   isGroup: boolean;
   service?: Service; // how they reached us, so we can answer the same way
 }
@@ -67,10 +68,11 @@ export function parseInbound(payload: unknown): Inbound | undefined {
   const isMe = Boolean(senderHandle?.is_me ?? d.is_from_me);
   const parts: Part[] = (v2026 ? d.parts : d.message?.parts) ?? [];
   const text = parts.filter((x) => x?.type === "text" && typeof x.value === "string").map((x) => x.value).join("\n").trim();
-  if (isMe || typeof chatId !== "string" || typeof sender !== "string" || !text) return undefined;
+  const media = parts.some((x) => x && x.type !== "text");
+  if (isMe || typeof chatId !== "string" || typeof sender !== "string" || (!text && !media)) return undefined;
   if (v2026 && d.direction && d.direction !== "inbound") return undefined;
   const service = asService(d.service ?? d.message?.service ?? senderHandle?.service);
-  return { eventId: p.event_id, chatId, sender, text, isGroup: Boolean(v2026 ? d.chat?.is_group : d.is_group), ...(service ? { service } : {}) };
+  return { eventId: p.event_id, chatId, sender, text, ...(media ? { media } : {}), isGroup: Boolean(v2026 ? d.chat?.is_group : d.is_group), ...(service ? { service } : {}) };
 }
 
 // "Elf inspecting...": mark the chat as read and show the typing bubble the

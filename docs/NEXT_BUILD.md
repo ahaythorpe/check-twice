@@ -13,7 +13,7 @@ When items 1 to 6 are done: stop, tag v2.0.0 and post it for feedback.
 | 3 | Santa's pick | Done, PR #45 |
 | 4 | Phone Book Elf, Report Elf, Messenger Elf | Done, PR #45 |
 | 5 | iMessage reply format | Done, PR #45 |
-| 6 | Email scams and screenshots | Next |
+| 6 | Email scams and screenshots | Done (emails and web screenshots). A picture sent in iMessage gets a "paste the words" reply; reading it there is not built |
 | 7 | Elf images in replies | Seal GIF done in PR #45; villain sticker and the web scanning GIF to do |
 | 8 | Web chat in an iPhone frame | To do |
 | 9 | Result pages with a rich preview card | To do |

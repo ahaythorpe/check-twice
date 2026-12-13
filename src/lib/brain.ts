@@ -96,7 +96,9 @@ const LABELS: Record<ScamType, string> = {
 // Detective Elf: which official warning sign (data/red-flags.json) each reason is.
 // A reason with no rule here (our own checks, or an AI-written one) shows no source.
 const RULE_OF: [RegExp, string][] = [
-  [/imitates .+ but isn't|claims to be .+, but the link/, "R1"],
+  [/imitates .+ but isn't|claims to be .+, but the link|sender says it is|Replies go to a different/, "R1"],
+  [/subject line/, "R2"],
+  [/open an attachment/, "R4"],
   [/act fast|rushes you/, "R2"],
   [/small, unexpected fee|couriers don't text/, "R10"],
   [/Toll companies/, "R3"],
@@ -164,8 +166,29 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   // First match of a pattern, as written in the message.
   const hit = (re: RegExp) => text.match(re)?.[0];
 
-  const hosts = hostsIn(text);
+  let hosts = hostsIn(text);
   let brand = brandInText(lower);
+
+  // Pasted emails: the From, Reply-To and Subject lines carry their own warning signs.
+  const ADDRESS = /[\w.+-]+@((?:[a-z0-9-]+\.)+[a-z]{2,})/i;
+  const fromLine = text.match(/^\s*from:\s*(.+)$/im)?.[1];
+  const from = fromLine?.match(ADDRESS);
+  const replyTo = text.match(/^\s*reply-to:\s*(.+)$/im)?.[1].match(ADDRESS);
+  const subject = text.match(/^\s*subject:\s*(.+)$/im)?.[1].trim();
+  if (from) {
+    const fromHost = from[1].toLowerCase();
+    const claimed = brandInText(fromLine!.replace(from[0], "").toLowerCase()) ?? brandInHost(fromHost);
+    if (claimed && !isOfficial(fromHost, claimed)) {
+      brand ??= claimed;
+      add(4, "suspicious_link", `The sender says it is ${BRANDS[claimed].name}, but the address ends in ${fromHost}, which isn't theirs.`, from[0]);
+      hosts = hosts.filter((h) => h !== fromHost); // already counted: don't flag it again as a link
+    }
+    if (replyTo && replyTo[1].toLowerCase() !== fromHost) {
+      const replyHost = replyTo[1].toLowerCase();
+      add(3, "suspicious_link", `Replies go to a different address (${replyHost}) than the one it came from.`, replyTo[0]);
+      hosts = hosts.filter((h) => h !== replyHost);
+    }
+  }
 
   // Lookalike or mismatched links.
   for (const host of hosts) {
@@ -180,6 +203,14 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
 
   const URGENT = /\b(urgent|immediately|asap|final (notice|warning)|overdue|suspend(ed)?|locked|expires?|within \d+ ?(h|hrs?|hours?|days?)|\d+ ?h\b|avoid (a|an)\b.*\b(fine|penalty|fee)|legal action|arrest)/i;
   if (URGENT.test(text)) add(2, "none", "It pushes you to act fast, a classic pressure tactic.", hit(URGENT));
+  const SUBJECT_PUSH = /\b(action required|final (reminder|notice)|urgent|security alert|unusual (activity|sign[- ]in)|verify|confirm your|account (suspended|locked|on hold))\b/i;
+  if (subject && SUBJECT_PUSH.test(subject) && !URGENT.test(subject)) add(2, "none", "The subject line is written to alarm you into acting.", subject.match(SUBJECT_PUSH)![0]);
+
+  // Attachment bait: risky file types score on their own; "see attached" only adds to other signs.
+  const RISKY_FILE = /\b[\w-]+\.(zip|html?|exe|iso|docm|xlsm|scr|js)\b/i;
+  const ATTACH = /\b(open|see|view|download) (the |your )?attach(ed|ment)\b[^.\n]{0,25}|\battached (invoice|receipt|statement|document|file|pdf|form)\b/i;
+  if (RISKY_FILE.test(text) && !hosts.some((h) => RISKY_FILE.test(h))) add(3, "suspicious_link", "It wants you to open an attachment of a kind used to hide malware or fake login pages.", hit(RISKY_FILE));
+  else if (ATTACH.test(text)) add(1, "none", "It pushes you to open an attachment you didn't expect.", hit(ATTACH));
 
   if (/\$\s?\d{1,2}(\.\d{2})?\b/.test(text) && /\b(fee|redeliver\w*|delivery|unpaid|customs|toll|postage|shipping)\b/i.test(text))
     add(3, /toll/i.test(text) ? "toll_fine" : "parcel_fee", "It asks for a small, unexpected fee, which is how card details get stolen.", hit(/\$\s?\d{1,2}(\.\d{2})?\b/));
@@ -298,6 +329,10 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/Toll companies/, "toll companies don't text fines"],
   [/update payment or account/, "asks for card or account details"],
   [/gift card, crypto or wire/, "wants payment you can't get back"],
+  [/sender says it is (.+?), but/, (m) => `the sender's address isn't ${m[1].replace(/^the /, "")}'s`],
+  [/Replies go to a different/, "replies go to a different address"],
+  [/subject line/, "an alarming subject line"],
+  [/open an attachment/, "wants you to open an attachment"],
   [/New number/, "an unknown number claiming to be family"],
   [/asks you for money/, "asks you for money"],
   [/rushes you/, "rushes you so you can't check"],
@@ -430,7 +465,6 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
 
   const last = ctx.last;
   const brand = last?.brand;
-  const label = last && last.scam_type !== "none" ? LABELS[last.scam_type] : "scam texts";
   let reply: string;
   if (cmd === "STOP") {
     const real = brand ? `Check with the real ${BRANDS[brand].name.replace(/^the /, "")}: ${BRANDS[brand].official}.` : "Call the real company on a number you find yourself, never one from the message.";
