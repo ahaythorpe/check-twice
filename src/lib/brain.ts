@@ -4,6 +4,7 @@
 
 import contactsData from "../../data/contacts.json";
 import redFlags from "../../data/red-flags.json";
+import { chatDemo } from "./demo";
 import scripts from "../../data/scripts.json";
 import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
@@ -24,7 +25,7 @@ export type ScamType =
   | "suspicious_link"
   | "none";
 
-export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP";
+export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO";
 
 export interface CheckResult {
   verdict: Verdict;
@@ -54,6 +55,7 @@ export interface Flag {
 
 export interface CheckContext {
   noLinks?: boolean; // first reply in a chat: Linq allows no links or domains
+  demoTurn?: number; // which demo scam to show (tests); otherwise it changes each minute
   mode?: Mode;
   last?: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs">; // previous check in this chat
 }
@@ -429,6 +431,7 @@ export function parseCommand(text: string, ctx: CheckContext = {}): Command | un
   if (word === "REPORT") return "REPORT";
   if (word === "REAL") return "REAL";
   if (word === "BLOCK" || word === "BLOCKIT") return "BLOCK";
+  if (word === "DEMO") return "DEMO";
   if (word === "START" || word === "HELP") return "HELP";
   // Numbers and YES only mean something right after a check.
   if (/^[123]$/.test(word)) return flagged ? (["REPORT", "REAL", "WARN"] as const)[Number(word) - 1] : "HELP";
@@ -480,7 +483,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   } else {
     reply = ctx.last
       ? "Forward or paste any weird text and I'll check it twice. After a check, reply STOP IT for the steps or FAMILY for a warning to forward."
-      : `🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"`;
+      : `🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"\n\nOr reply DEMO to see a real scam caught.`;
   }
   return {
     verdict: last?.verdict ?? "NOT_SURE",
@@ -505,6 +508,13 @@ function extras(verdict: Verdict, scamType: ScamType, brand: string | undefined,
 
 // Rule layer only: synchronous, no keys, no network.
 export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckResult {
+  // DEMO: show a scam being caught. The demo message has no link in it, and the
+  // result is a normal verdict, so Santa's pick and the follow-ups work on it.
+  if (parseCommand(text, ctx) === "DEMO") {
+    const d = chatDemo(ctx.demoTurn);
+    const r = checkMessageRules(d.text, { noLinks: ctx.noLinks });
+    return { ...r, command: "DEMO", reply: `🎬 Demo. Here is one like the scams ${d.based_on} warns about:\n"${d.text}"\n\n${r.reply}` };
+  }
   const cmd = commandReply(text, ctx);
   if (cmd) return withLinkRule(cmd, ctx);
 
