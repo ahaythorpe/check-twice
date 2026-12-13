@@ -5,6 +5,7 @@
 // with its red-flag words highlighted and numbered, the three matching "Why"
 // rows, and which Scam Squad villain uses the trick. Each verdict has a word and
 // an icon, never colour alone. NICE never says "safe".
+import { bibliography } from "@/lib/country";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
 import type { CheckResult, Verdict } from "@/lib/brain";
 import { highlight } from "@/lib/highlight";
@@ -62,6 +63,7 @@ export function VerdictCard({
         quote: undefined,
       }));
   const pieces = message ? highlight(message, flags) : [];
+  const biblio = bibliography(flags as Parameters<typeof bibliography>[0]);
   const flagged = pieces.some((p) => p.n);
   const calm = useReducedMotion();
   const paper = useAnimationControls();
@@ -165,14 +167,42 @@ export function VerdictCard({
                   {f.reason}
                   {/* Who names this warning sign (data/red-flags.json). */}
                   {"source" in f && f.source && (
-                    <span className="ml-1.5 rounded-full bg-ink/10 px-1.5 py-0.5 align-middle font-sans text-[11px] font-bold whitespace-nowrap text-ink">
+                    <a
+                      href={biblio.of[i] ? `#source-${biblio.of[i]}` : undefined}
+                      data-cite={biblio.of[i]}
+                      className="ml-1.5 rounded-full bg-ink/10 px-1.5 py-0.5 align-middle font-sans text-[11px] font-bold whitespace-nowrap text-ink no-underline"
+                    >
                       {f.source}
-                    </span>
+                      {biblio.of[i] ? <span aria-label={`source ${biblio.of[i]}`}> [{biblio.of[i]}]</span> : null}
+                    </a>
                   )}
                 </span>
               </motion.li>
             ))}
           </ol>
+          {biblio.cites.length > 0 && (
+            // Nerd Elf's sources: every reason above points at the official page that says so.
+            <details data-sources className="mt-3 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-line" open>
+              <summary className="cursor-pointer text-[13px] font-bold">
+                <span aria-hidden>🤓</span> Nerd Elf&apos;s sources
+              </summary>
+              <ol className="mt-1.5 flex flex-col gap-1.5 text-[13px] leading-snug">
+                {biblio.cites.map((c) => (
+                  <li key={c.n} id={`source-${c.n}`} className="flex gap-1.5">
+                    <span className="font-bold">[{c.n}]</span>
+                    <span>
+                      <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+                        {c.source}: {c.title}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                      {c.says && <span className="block text-muted">{c.says}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-1.5 text-[12px] text-muted">The Elf only flags warning signs an official body has published. Tap a source to read it yourself.</p>
+            </details>
+          )}
         </div>
 
         {result.villain && (

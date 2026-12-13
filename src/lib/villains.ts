@@ -4,7 +4,7 @@
 import type { ScamType } from "./brain";
 
 export interface Villain {
-  key: "bin_chicken" | "dodgy_galah" | "drop_bear" | "cane_toad";
+  key: "bin_chicken" | "dodgy_galah" | "drop_bear" | "cane_toad" | "porch_pirate" | "fake_banker" | "taxman_impostor" | "wrong_number_friend";
   name: string;
   trick: string; // "Classic Bin Chicken trick"
   excuse: string; // what they say when caught (web only)
@@ -58,7 +58,16 @@ export const SCAM_SQUAD: SquadMember[] = [
   },
 ];
 
-export function villainFor(type: ScamType): Villain | undefined {
-  const v = SCAM_SQUAD.find((m) => m.live && m.types.includes(type));
+// Outside Australia a Bin Chicken means nothing (tester note from @elodie, 13 Dec).
+// The US and UK get a line-up whose jokes need no Aussie slang.
+export const ABROAD_SQUAD: SquadMember[] = [
+  { key: "porch_pirate", name: "Porch Pirate", trick: "Classic Porch Pirate trick", excuse: "It was just sitting there.", types: ["parcel_fee", "toll_fine"], joins: "v2.2.0", live: true },
+  { key: "fake_banker", name: "Fake Banker", trick: "Classic Fake Banker trick", excuse: "Just your PIN. For security.", types: ["account_phishing", "code_theft"], joins: "v2.2.0", live: true },
+  { key: "taxman_impostor", name: "Taxman Impostor", trick: "Classic Taxman Impostor trick", excuse: "The refund is real. Probably.", types: ["gov_impersonation"], joins: "v2.2.0", live: true },
+  { key: "wrong_number_friend", name: "Wrong-Number Friend", trick: "Classic Wrong-Number Friend trick", excuse: "New phone! Anyway, about that money.", types: ["family_impersonation"], joins: "v2.2.0", live: true },
+];
+
+export function villainFor(type: ScamType, country: "AU" | "US" | "UK" = "AU"): Villain | undefined {
+  const v = (country === "AU" ? SCAM_SQUAD : ABROAD_SQUAD).find((m) => m.live && m.types.includes(type));
   return v && { key: v.key, name: v.name, trick: v.trick, excuse: v.excuse, ...(v.sticker ? { sticker: v.sticker } : {}) };
 }

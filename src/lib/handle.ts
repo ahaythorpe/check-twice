@@ -3,7 +3,8 @@ import { checkMessage } from "./brain";
 import { hashSender } from "./hash";
 import { redactForPublic } from "./redact";
 import { crowdLine, recordCheck } from "./crowd";
-import { addTurn, getLast, isFirstContact, setLast, saveResult } from "./store";
+import { addTurn, getLast, getPrefs, isFirstContact, setLast, setPrefs, saveResult } from "./store";
+import { phoneCountry } from "./country";
 import { sendText, showWorking, type Inbound, type Service } from "./linq";
 import type { Villain } from "./villains";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
@@ -59,8 +60,11 @@ export async function handleInbound(msg: Inbound, send: Sender = sendText, check
   }
 }
 
+export const ASK_COUNTRY = "🌏 Not in Australia? Reply US or UK and I'll point you to the right place to report.";
+
 async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal) {
   const started = Date.now();
+  const hint = phoneCountry(msg.sender); // two letters (AU, US or UK) from the prefix, nothing more
   const who = hashSender(msg.sender); // raw number goes no further than this line
   const limit = await rateLimit(`sender:${who}`, SENDER_LIMIT, HOUR);
   if (!limit.ok) {
@@ -85,13 +89,15 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   const working = signal(msg.chatId, msg.service).catch(() => undefined);
   const last = await getLast(who);
   const noLinks = await isFirstContact(who); // Linq: no links or domains in a first message
-  const result = await check(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks });
+  const prefs = await getPrefs(who);
+  const result = await check(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks, country: prefs.country, hint });
+  if (result.command === "COUNTRY" && result.country) await setPrefs(who, { ...prefs, country: result.country });
 
   await addTurn({ at: new Date(started).toISOString(), direction: "in", text: redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
   // A DEMO is a verdict on a demo scam: it gets the seal, Santa's pick and working
   // follow-ups, but it is never counted as a real scam and gets no report page.
   const verdict = !result.command || result.command === "DEMO";
-  if (verdict) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs });
+  if (verdict) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs, country: result.country });
 
   // Crowd signal: if other people sent this same scam today, say so. Counting
   // must never cost the reply, so any problem just means no extra line.
@@ -124,6 +130,11 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
     if (!noLinks && site && !result.command) {
       const id = await saveResult(msg.text.slice(0, 2000), result).catch(() => undefined);
       if (id) santa = `${santa}\n${reportLine(site, id)}`;
+    }
+    // Nothing told us where they are: ask once, then never again.
+    if (result.ask_country && !prefs.asked && !result.command) {
+      santa = `${santa}\n${ASK_COUNTRY}`;
+      await setPrefs(who, { ...prefs, asked: true }).catch(() => undefined);
     }
     santaSent = await send(msg.chatId, santa, `santa-${msg.eventId}`, msg.service).then((r) => r.ok).catch(() => false);
   }

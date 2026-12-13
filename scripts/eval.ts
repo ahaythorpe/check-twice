@@ -13,3 +13,4 @@ for (const [name, r] of [
   console.log();
 }
 console.log(`Eval: ${s.correct}/${s.total} correct (scam stamped NAUGHTY, real stamped NICE). Updated ${s.updated}.`);
+console.log(s.byCountry.map((c) => `${c.country} ${c.correct}/${c.total}`).join(" · "));

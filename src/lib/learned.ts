@@ -10,7 +10,9 @@ export interface Version {
   drivenBy: string; // the note behind the version, in plain words
   source: NoteSource;
   // Real screenshots for /progress, in public/progress/<tag>/. Each pair is before then after.
-  shots?: { what: string; before?: string; after: string }[];
+  // beforeAt / afterAt: when each picture was taken (Melbourne time), so the order of events is on the page.
+  shots?: { what: string; before?: string; after: string; beforeAt?: string; afterAt?: string }[];
+  noteAt?: string; // when the tester's note arrived
 }
 
 export interface FeedbackFix {
@@ -27,6 +29,23 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v2.2.0",
+    name: "Right Country",
+    date: "2026-12-13",
+    shipped: [
+      "Sources match the brand's country: a USPS text cites the FTC and the USPS Inspection Service, a Royal Mail text the UK's NCSC",
+      "Nerd Elf's sources: every reason has a numbered citation, and a list underneath names the page, what it says, and links to it",
+      "US and UK villains whose jokes need no Aussie slang: Porch Pirate, Fake Banker, Taxman Impostor, Wrong-Number Friend",
+      "“Where are you?” under the scan box, and reply US, UK or AU in the chat; otherwise the Elf works it out from the message",
+      "Reporting steps for where you are: the FTC and 7726 in the US; 7726, Report Fraud and the 159 bank line in the UK",
+      "16 US and UK messages added to the test set; the Trust page shows the score for each country",
+    ],
+    drivenBy: "@elodie's note: a USPS text was stamped NAUGHTY but cited Australia Post and Scamwatch, and the Bin Chicken joke only makes sense to Australians. It also finishes @lyx's note that the reporting steps were Australia-only.",
+    source: "peer builder",
+    noteAt: "13 Dec, 12:22 pm",
+    shots: [{ what: "The same USPS text, before and after", before: "before-usps.jpg", after: "after-usps.jpg", beforeAt: "13 Dec, 6:07 pm", afterAt: "13 Dec, 6:15 pm" }],
+  },
+  {
     tag: "v2.1.1",
     name: "Lockdown",
     date: "2026-12-13",
@@ -39,6 +58,8 @@ export const VERSIONS: Version[] = [
     ],
     drivenBy: "@lyx's note: a bank-lock text asking for a password and card PIN at a lookalike address got only NOT SURE, with just “URGENT” flagged.",
     source: "peer builder",
+    noteAt: "13 Dec, 3:24 pm",
+    shots: [{ what: "A bank text with a lookalike link: the PIN request leads and the fake site is named", after: "after-anz.jpg", afterAt: "13 Dec, 6:15 pm" }],
   },
   {
     tag: "v2.1.0",
@@ -110,6 +131,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-13",
+    who: "@elodie",
+    source: "peer builder",
+    words: "I pasted a fake USPS \"$1.99 redelivery fee\" text an…",
+    change: "(The note is cut off in the inbox preview; this is as much as was copied.) A USPS text now cites the FTC and the USPS Inspection Service instead of Australia Post and Scamwatch, the villain is the Porch Pirate instead of the Bin Chicken, and the reporting steps are the US ones. You can also tell the Elf where you are.",
+    pr: 64,
+  },
   {
     date: "2026-12-13",
     who: "@lyx",

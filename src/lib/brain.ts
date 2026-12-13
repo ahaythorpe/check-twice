@@ -10,6 +10,7 @@ import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
 import { deLeet, lookalike, notReal, shortNameOk } from "./lookalike";
+import { brandOf, COUNTRY_NAME, REPORT_PLACE, sourceAbroad, whereFor, type Country } from "./country";
 export type Verdict = "NAUGHTY" | "NICE" | "NOT_SURE";
 export type Mode = "solo" | "family"; // family group-chat mode: no logic yet
 
@@ -26,7 +27,7 @@ export type ScamType =
   | "suspicious_link"
   | "none";
 
-export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO";
+export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY";
 
 export interface CheckResult {
   verdict: Verdict;
@@ -44,6 +45,8 @@ export interface CheckResult {
   santa?: string; // Santa's pick: the recommended next step and the numbered options (flagged verdicts only)
   signs?: string[]; // the official warning signs found, in plain words, for the report
   source: "rules" | "rules+llm";
+  country?: Country; // whose reporting steps these are (AU unless the message or the person says otherwise)
+  ask_country?: boolean; // true when we had nothing to go on and fell back to Australia
 }
 
 export interface Flag {
@@ -52,13 +55,18 @@ export interface Flag {
   quote?: string; // copied from the message, never invented
   rule?: string; // the official warning sign this is, e.g. "R2" (data/red-flags.json)
   source?: string; // who names that warning sign, e.g. "Scamwatch"
+  url?: string; // the page that says so, for the Nerd Elf's source list
+  title?: string; // that page's name
+  says?: string; // what the source says, in one line
 }
 
 export interface CheckContext {
   noLinks?: boolean; // first reply in a chat: Linq allows no links or domains
   demoTurn?: number; // which demo scam to show (tests); otherwise it changes each minute
   mode?: Mode;
-  last?: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs">; // previous check in this chat
+  last?: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "country">; // previous check in this chat
+  country?: Country; // the person told us where they are
+  hint?: Country; // a soft guess: phone prefix or browser language
 }
 
 // Common Australian brands and where to check them yourself.
@@ -109,16 +117,21 @@ const RULE_OF: [RegExp, string][] = [
   [/gift card, crypto or wire/, "R5"],
   [/New number|asks you for money|can't call their usual/, "R6"],
   [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money/, "R9"],
-  [/Government agencies never|not a real \.gov\.au/, "R8"],
+  [/Government agencies never|not a real \.gov\.au|government agency texting/, "R8"],
   [/pay into a new bank account/, "R5"],
   [/shortened link|official-sounding words/, "R4"],
 ];
 const RULES = new Map(redFlags.rules.map((r) => [r.id, r]));
 
-export function ruleFor(reason: string): { rule: string; source: string } | undefined {
+// The source matches the brand's country: a USPS text cites the USPS Inspection
+// Service and the FTC, never Australia Post (tester note from @elodie, 13 Dec).
+export function ruleFor(reason: string, country: Country = "AU", brandName?: string): { rule: string; source: string; url: string; title: string; says: string } | undefined {
   const id = RULE_OF.find(([re]) => re.test(reason))?.[1];
   const rule = id ? RULES.get(id) : undefined;
-  return rule ? { rule: rule.id, source: rule.source } : undefined;
+  if (!rule) return undefined;
+  if (country === "AU") return { rule: rule.id, source: rule.source, url: rule.url, title: rule.label, says: rule.line };
+  const s = sourceAbroad(rule.id, country, brandName);
+  return { rule: rule.id, source: s.source, url: s.url, title: s.title, says: s.says };
 }
 
 interface Signal {
@@ -216,8 +229,8 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   if (RISKY_FILE.test(text) && !hosts.some((h) => RISKY_FILE.test(h))) add(3, "suspicious_link", "It wants you to open an attachment of a kind used to hide malware or fake login pages.", hit(RISKY_FILE));
   else if (ATTACH.test(text)) add(1, "none", "It pushes you to open an attachment you didn't expect.", hit(ATTACH));
 
-  if (/\$\s?\d{1,2}(\.\d{2})?\b/.test(text) && /\b(fee|redeliver\w*|delivery|unpaid|customs|toll|postage|shipping)\b/i.test(text))
-    add(3, /toll/i.test(text) ? "toll_fine" : "parcel_fee", "It asks for a small, unexpected fee, which is how card details get stolen.", hit(/\$\s?\d{1,2}(\.\d{2})?\b/));
+  if (/[$£]\s?\d{1,2}(\.\d{2})?\b/.test(text) && /\b(fee|redeliver\w*|delivery|unpaid|customs|toll|postage|shipping)\b/i.test(text))
+    add(3, /toll/i.test(text) ? "toll_fine" : "parcel_fee", "It asks for a small, unexpected fee, which is how card details get stolen.", hit(/[$£]\s?\d{1,2}(\.\d{2})?\b/));
 
   if (/\b(parcel|package|delivery|redeliver\w*)\b/i.test(text) && /\b(on hold|held|failed|unpaid|missed)\b/i.test(text))
     add(2, "parcel_fee", "Real couriers don't text you a link to pay to release a parcel.", hit(/\b(on hold|held|failed|unpaid|missed)\b/i));
@@ -232,7 +245,7 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   if (UNTRACEABLE.test(text)) add(4, "gift_card_or_crypto", "It asks for payment by gift card, crypto or wire, which can't be traced or refunded.", hit(UNTRACEABLE));
 
   if (/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i.test(text) || /\bnew (phone )?number\b/i.test(text)) {
-    const asksMoney = /\b(pay|bill|money|transfer|send|help|bank|urgent)\b/i.test(text);
+    const asksMoney = /\b(pay|bill|money|transfer|send|help|bank|urgent|zelle|venmo|cash ?app|wire|lend|rent)\b/i.test(text);
     const newNumber = /\bnew (phone )?number\b/i.test(text);
     add(asksMoney ? 5 : newNumber ? 2 : 1, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.", hit(/\bnew (phone )?number\b/i) ?? hit(/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i));
     // The other warning signs in the same message. Weight 0: they explain the
@@ -288,6 +301,12 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
     add(5, "gov_impersonation", "Government agencies never text a link to claim a refund or pay a debt. Real ones only use .gov.au and myGov.", hosts.find((h) => !(h === "gov.au" || h.endsWith(".gov.au"))));
 
   // A link dressed up as government ("-gov.com") that is not a real .gov.au address.
+  // The same trick in the US and UK: a tax office "refund" through a link that is not a government site.
+  const taxOffice = /\b(IRS|HMRC|DVLA)\b|\b(internal revenue|hm revenue)\b/.test(text);
+  const notGovSite = hosts.find((h) => !/(^|\.)gov(\.uk|\.au)?$/.test(h));
+  if (taxOffice && notGovSite && /\b(refund|rebate|debt|owe|owing|overpaid|tax return|payment|claim|fine|penalty)\b/i.test(text) && !signals.some((x) => x.type === "gov_impersonation"))
+    add(5, "gov_impersonation", "A government agency texting a link to claim a refund or pay a debt is a known scam. Go to the real government site yourself.", notGovSite);
+
   const fakeGov = hosts.find((h) => h.split(/[.-]/).includes("gov") && !(h === "gov.au" || h.endsWith(".gov.au")));
   if (fakeGov && !signals.some((x) => x.type === "gov_impersonation"))
     add(5, "gov_impersonation", "The link has \"gov\" in it but is not a real .gov.au address. Government sites always end in .gov.au.", fakeGov);
@@ -334,7 +353,8 @@ export function verdictFromScore(score: number): Verdict {
   return "NICE";
 }
 
-function checkLine(brand?: string, noLinks = false): string {
+function checkLine(brand?: string, noLinks = false, other?: string): string {
+  if (!brand && other) return `Check with the real ${other.replace(/^the /, "")} yourself, in their own app or on a number you already have.`;
   return brand ? `Open ${noLinks ? BRANDS[brand].app : BRANDS[brand].official} yourself to check.` : "Contact the company or person another way, not using anything in the message.";
 }
 
@@ -358,10 +378,11 @@ const OPTIONS = {
   3: { pick: "reply 3 and I'll write a warning for your family", other: "3 to warn family" },
 } as const;
 
-export function santasPick(scamType: ScamType, brand?: string): string {
+export function santasPick(scamType: ScamType, brand?: string, country: Country = "AU"): string {
   const best: 1 | 2 | 3 = scamType === "family_impersonation" ? 3 : contactFor(brand)?.bank || scamType === "code_theft" ? 2 : 1;
   const others = ([1, 2, 3] as const).filter((n) => n !== best).map((n) => OPTIONS[n].other);
-  return `🎅 Santa's pick: ${OPTIONS[best].pick}.\nOr ${others.join(", ")}, BLOCK for how to block.`;
+  // "your Scamwatch report" becomes "your FTC report" or "your fraud report" outside Australia.
+  return `🎅 Santa's pick: ${OPTIONS[best].pick}.\nOr ${others.join(", ")}, BLOCK for how to block.`.replace("Scamwatch report", REPORT_PLACE[country].report);
 }
 // The report links are Australian. One line for everyone else (tester note from @lyx, 13 Dec).
 export const ABROAD = "Not in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.";
@@ -393,7 +414,7 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/look-alike letters/, "a link in look-alike letters"],
   [/job offers/, "big pay for little work"],
   [/WhatsApp or Telegram/, "moves you to WhatsApp or Telegram"],
-  [/Government agencies never/, "government never texts refund links"],
+  [/Government agencies never|government agency texting/, "government never texts refund links"],
   [/not a real \.gov\.au/, "a fake government link"],
   [/pay into a new bank account/, "asks you to pay a new bank account"],
   [/shortened link/, "short link hides where it goes"],
@@ -435,14 +456,14 @@ const DO_NOW: Partial<Record<ScamType, string>> = {
 
 // The first reply: verdict, whose trick it is, the warning signs in the person's
 // own words, and the one thing to do now. No links.
-export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) }))): { reply: string; next_step: string; actions: string[] } {
+export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) })), other?: string): { reply: string; next_step: string; actions: string[] } {
   if (verdict === "NAUGHTY") {
-    const next_step = DO_NOW[scamType] ?? `Don't tap the link or pay. ${checkLine(brand, noLinks)}`;
+    const next_step = DO_NOW[scamType] ?? `Don't tap the link or pay. ${checkLine(brand, noLinks, other)}`;
     const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n${signsBlock(flags)}Do this now: ${next_step}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   if (verdict === "NOT_SURE") {
-    const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks)}`;
+    const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks, other)}`;
     const reply = `🟡 NOT SURE: if in doubt, don't.\n${signsBlock(flags)}Do this now: ${next_step}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
@@ -463,13 +484,13 @@ function padReasons(reasons: string[], verdict: Verdict): [string, string, strin
 
 // Number the final reasons and attach the words that triggered each one.
 // The quote must really be in the message, so nothing is ever highlighted by guesswork.
-function toFlags(reasons: string[], signals: Signal[], text: string): Flag[] {
+function toFlags(reasons: string[], signals: Signal[], text: string, country: Country = "AU", brandName?: string): Flag[] {
   const lower = text.toLowerCase();
   return reasons.slice(0, 3).map((reason, i) => {
     const quote = signals.find((s) => s.reason === reason)?.quote;
     // Only a reason that came from a real signal names an official source; filler rows never do.
     const found = signals.some((s) => s.reason === reason);
-    return { n: (i + 1) as Flag["n"], reason, ...(quote && lower.includes(quote.toLowerCase()) ? { quote } : {}), ...(found ? ruleFor(reason) : {}) };
+    return { n: (i + 1) as Flag["n"], reason, ...(quote && lower.includes(quote.toLowerCase()) ? { quote } : {}), ...(found ? ruleFor(reason, country, brandName) : {}) };
   });
 }
 
@@ -486,10 +507,20 @@ export function parseCommand(text: string, ctx: CheckContext = {}): Command | un
   if (word === "REAL") return "REAL";
   if (word === "BLOCK" || word === "BLOCKIT") return "BLOCK";
   if (word === "DEMO") return "DEMO";
+  if (countryWord(word)) return "COUNTRY";
   if (word === "START" || word === "HELP") return "HELP";
   // Numbers and YES only mean something right after a check.
   if (/^[123]$/.test(word)) return flagged ? (["REPORT", "REAL", "WARN"] as const)[Number(word) - 1] : "HELP";
   if (flagged && /^(YES|Y|YEP|YEAH|OK|OKAY|PLEASE|YESPLEASE)$/.test(word)) return "STOP";
+  return undefined;
+}
+
+// "US", "UK" or "AU" on its own: the person is telling us where they are.
+export function countryWord(word: string): Country | undefined {
+  const w = word.toUpperCase().replace(/[^A-Z]/g, "");
+  if (["US", "USA", "AMERICA", "UNITEDSTATES"].includes(w)) return "US";
+  if (["UK", "GB", "BRITAIN", "ENGLAND", "UNITEDKINGDOM"].includes(w)) return "UK";
+  if (["AU", "AUS", "AUSTRALIA"].includes(w)) return "AU";
   return undefined;
 }
 
@@ -503,7 +534,11 @@ export function reportText(last: CheckContext["last"], today = new Date()): stri
 }
 
 // Phone Book Elf: the verified number (or scam address) and the exact words to say.
-export function realNumberReply(brand?: string): string {
+export function realNumberReply(brand?: string, country: Country = "AU"): string {
+  if (country !== "AU" && !contactFor(brand)) {
+    const paid = `If you paid or gave details: ${REPORT_PLACE[country].paid}\nSay: "${scripts.bank_paid.replace("{brand}", "a company")}"`;
+    return `📞 Phone Book Elf: find the company's number yourself, on a bill, in their app or on the back of your card. Never use a number or link from the message.\n${paid}`;
+  }
   const c = contactFor(brand);
   const who = brand ? BRANDS[brand].name : "the company";
   const paid = `If you paid or gave details, call your bank${c?.bank ? "" : " on the number on the back of your card"} and say:\n"${scripts.bank_paid.replace("{brand}", who)}"`;
@@ -522,14 +557,24 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
 
   const last = ctx.last;
   const brand = last?.brand;
+  const country: Country = ctx.country ?? last?.country ?? ctx.hint ?? "AU";
+  const place = REPORT_PLACE[country];
+  let picked: Country | undefined;
   let reply: string;
-  if (cmd === "STOP") {
+  if (cmd === "COUNTRY") {
+    picked = countryWord(text.trim())!;
+    reply = `🌏 Got it: ${COUNTRY_NAME[picked]}. From now on I'll name ${picked === "AU" ? "Australian" : picked} sources and tell you where to report there (${REPORT_PLACE[picked].name}). Forward me any weird text.`;
+  } else if (cmd === "STOP" && country !== "AU") {
+    reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: forward the text to ${place.forward}, then ${place.site}\n4) Call the real company on a number you find yourself, never one from the message.\n5) Already paid or shared details? ${place.paid}\n\n${FAMILY_PROMPT}`;
+  } else if (cmd === "REPORT" && country !== "AU") {
+    reply = `📝 Report Elf wrote your report. Forward the scam text to ${place.forward}, then copy this into the form at ${place.site}:\n"${reportText(last)}"\nChange the last sentence if you clicked or paid. Lost money? ${place.paid}`;
+  } else if (cmd === "STOP") {
     const real = brand ? `Check with the real ${BRANDS[brand].name.replace(/^the /, "")}: ${BRANDS[brand].official}.` : "Call the real company on a number you find yourself, never one from the message.";
     reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) ${real}\n5) Already paid or shared details? Call your bank now. IDCARE: ${IDCARE_PHONE}.\n${ABROAD}\n\n${FAMILY_PROMPT}`;
   } else if (cmd === "WARN") {
     reply = `Copy and forward this:\n"${familyWarning({ scam_type: last?.scam_type ?? "none" })}"`;
   } else if (cmd === "REAL") {
-    reply = realNumberReply(brand);
+    reply = realNumberReply(brand, country);
   } else if (cmd === "REPORT") {
     reply = `📝 Report Elf wrote your report. Copy it into the form at scamwatch.gov.au (Report a scam):\n"${reportText(last)}"\nChange the last sentence if you clicked or paid. Lost money? Call your bank first, then report at cyber.gov.au. ${ABROAD}`;
   } else if (cmd === "BLOCK") {
@@ -550,14 +595,15 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     brand,
     command: cmd,
     source: "rules",
+    country: picked ?? country,
   };
 }
 
 // Santa's pick and the warning signs in plain words, kept for the follow-ups.
-function extras(verdict: Verdict, scamType: ScamType, brand: string | undefined, flags: Flag[]): Pick<CheckResult, "santa" | "signs"> {
+function extras(verdict: Verdict, scamType: ScamType, brand: string | undefined, flags: Flag[], country: Country = "AU"): Pick<CheckResult, "santa" | "signs"> {
   if (verdict === "NICE") return {};
   const signs = [...new Set(flags.map((f) => (f.rule ? RULES.get(f.rule)?.label.toLowerCase() : undefined)).filter((x): x is string => Boolean(x)))];
-  return { santa: santasPick(scamType, brand), signs };
+  return { santa: santasPick(scamType, brand, country), signs };
 }
 
 // Rule layer only: synchronous, no keys, no network.
@@ -578,10 +624,13 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
   const sorted = [...signals].sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
   const reasons = padReasons(sorted, verdict);
-  const flags = toFlags(reasons, signals, text);
-  const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags);
-  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", ...extras(verdict, scam_type, brand, flags) }, ctx);
+  // Where the brand is from decides the sources and the villain; where the person is decides the reporting steps.
+  const where = whereFor(text, ctx.country, ctx.hint);
+  const other = brand ? undefined : brandOf(text)?.name;
+  const flags = toFlags(reasons, signals, text, where.about, other);
+  const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other);
+  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", country: where.country, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
@@ -602,9 +651,10 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const reasons = padReasons([...llm.reasons.map(NO_SAFE), ...merged], verdict);
   // The AI's own reasons carry no quote; any rule reason that survives keeps its highlight.
   const flags = reasons.map((reason, i) => ({ ...(rules.flags.find((f) => f.reason === reason) ?? { reason }), n: (i + 1) as Flag["n"] }));
-  const villain = verdict === "NAUGHTY" ? villainFor(scam_type) : undefined;
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags);
-  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", ...extras(verdict, scam_type, rules.brand, flags) }, ctx);
+  const where = whereFor(text, ctx.country, ctx.hint);
+  const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags, rules.brand ? undefined : brandOf(text)?.name);
+  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
 }
 
 // Linq go-live rule: no links or domains in the first message of a conversation.

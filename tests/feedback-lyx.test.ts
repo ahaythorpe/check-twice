@@ -93,8 +93,8 @@ describe("@lyx: lookalike links are named against the real site", () => {
 describe("@lyx: the eval has the bank-lock variants and all are NAUGHTY", () => {
   it("11 added, none missed, no real message flagged", () => {
     const s = evalSummary();
-    expect(s.total).toBe(61);
-    expect(s.caught.misses.filter((m) => m.id > 50)).toEqual([]);
+    expect(s.total).toBeGreaterThanOrEqual(61);
+    expect(s.caught.misses.filter((m) => m.id > 50 && m.id < 62)).toEqual([]);
     expect(s.flagged.fp).toBe(0);
     expect(s.correct).toBe(s.caught.tp + s.flagged.tn);
   });

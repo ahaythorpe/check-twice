@@ -60,13 +60,14 @@ export default function Progress() {
             <p className="rounded-xl bg-white p-3 text-[15px] ring-1 ring-line">
               <strong>What drove it ({v.source}): </strong>
               {v.drivenBy}
+              {v.noteAt && <span className="text-muted"> Note received {v.noteAt}.</span>}
             </p>
             {v.shots?.map((s) => (
               <div key={s.what} className="flex flex-col gap-1.5">
                 <h3 className="text-[15px] font-bold">{s.what}</h3>
                 <div className="flex gap-3">
-                  {s.before && <Shot src={`/progress/${v.tag}/${s.before}`} label="Before" alt={`${s.what} before ${v.tag}`} />}
-                  <Shot src={`/progress/${v.tag}/${s.after}`} label={s.before ? "After" : "This version"} alt={`${s.what} in ${v.tag}`} />
+                  {s.before && <Shot src={`/progress/${v.tag}/${s.before}`} label={`Before${s.beforeAt ? ` · ${s.beforeAt}` : ""}`} alt={`${s.what} before ${v.tag}`} />}
+                  <Shot src={`/progress/${v.tag}/${s.after}`} label={`${s.before ? "After" : "This version"}${s.afterAt ? ` · ${s.afterAt}` : ""}`} alt={`${s.what} in ${v.tag}`} />
                 </div>
               </div>
             ))}

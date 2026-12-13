@@ -2,6 +2,8 @@
 // The scan box: THE product. Paste a text, an email or a link, or add a
 // screenshot, and the Elf checks it twice. Calls POST /api/brain; nothing is
 // sent to anyone else and nothing is kept.
+import { CountryPill, savedCountry } from "./CountryPill";
+import { localeCountry } from "@/lib/country";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { CheckResult } from "@/lib/brain";
@@ -79,7 +81,7 @@ export function ScanBox({
         fetch("/api/brain", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify(body),
+          body: JSON.stringify({ ...body, country: savedCountry(), hint: localeCountry(navigator.language) }),
         }),
         show,
       ]);
@@ -273,6 +275,7 @@ export function ScanBox({
             onChange={(e) => addScreenshot(e.target.files?.[0])}
           />
         </div>
+        <CountryPill />
         <p className="-mb-1 text-[13px] font-semibold text-muted">
           Nothing to paste? Try a sample (10 seconds):
         </p>

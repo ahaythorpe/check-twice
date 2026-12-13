@@ -3,6 +3,7 @@
 // same check runs. Nothing is sent to anyone and nothing is stored.
 // The web chat also sends {last}: the verdict it was just given, so a follow-up
 // like "1" or BLOCK gets the same answer it would in iMessage.
+import { isCountry } from "@/lib/country";
 import { checkMessage } from "@/lib/brain";
 import { IMAGE_RE, MAX_IMAGE_CHARS, canReadScreenshots, readScreenshot } from "@/lib/llm";
 import { redact } from "@/lib/redact";
@@ -59,7 +60,9 @@ export async function POST(request: Request) {
 
   const started = Date.now();
   const last = parseLast((body as { last?: unknown })?.last);
-  const result = await checkMessage(text, last ? { last } : {});
+  // Where the person is: their own pick, or a soft hint from the browser's language.
+  const { country, hint } = body as { country?: unknown; hint?: unknown };
+  const result = await checkMessage(text, { ...(last ? { last } : {}), ...(isCountry(country) ? { country } : {}), ...(isCountry(hint) ? { hint } : {}) });
   // Log only redacted text, never raw phone numbers or emails.
   console.log(JSON.stringify({ route: "brain", from: scanned_text ? "screenshot" : "text", verdict: result.verdict, ms: Date.now() - started, text: redact(text).slice(0, 200) }));
   return Response.json(scanned_text ? { ...result, scanned_text } : result, { status: 200 });

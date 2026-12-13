@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.2.0 "Right Country" - 2026-12-13
+
+Driven by: @elodie (13 Dec 12:22). A USPS $1.99 text was NAUGHTY but cited Australia Post and Scamwatch, and the Bin Chicken joke only makes sense to Australians. Also finishes @lyx's note that the reporting steps were Australia-only.
+
+**Fixed** (`fix(elodie):`, #64)
+- 🌏 Sources match the brand's country. USPS → FTC and USPS Inspection Service; Royal Mail, Evri, HMRC, Barclays → the UK's NCSC; Australian brands unchanged. An Australian source is never cited for a non-Australian brand.
+- 🤓 Nerd Elf's sources: each reason carries a numbered citation, and a list under the reasons names the page, says in one line what it says, and links to it.
+- 🏴‍☠️ US and UK villains: Porch Pirate, Fake Banker, Taxman Impostor, Wrong-Number Friend. The Aussie Scam Squad stays for Australia.
+- 📍 "Where are you?" under the scan box (kept in your browser only), and reply US, UK or AU in the chat (two letters kept against the hashed id). Otherwise: the brand in the message, then phone prefix or browser language, then Australia. In iMessage the Elf asks once if it has nothing to go on.
+- 📣 Reporting steps for where you are, on the page and in STOP IT, 1 and 2: US forward to 7726 and reportfraud.ftc.gov; UK forward to 7726, reportfraud.police.uk, and 159 to reach your bank.
+- £ fees and US/UK tax-office refund links are recognised.
+
+**Added**
+- 🧪 Eval +16: eight US and eight UK messages. Strict score 54/61 → 70/77; /trust shows AU 50/57 · US 10/10 · UK 10/10.
+- 🕰 /progress shows when each before and after picture was taken and when the note arrived.
+
+**Sources we could not confirm and so do not cite:** IRS and HMRC "never text" wording (their pages do not say that), Royal Mail's scam page and identitytheft.gov (would not load for checking).
+
+**Not done yet:** not tried on a real phone; the cleanup and Lighthouse pass from the plan is not in this version.
+
 ## v2.1.1 "Lockdown" - 2026-12-13
 
 Driven by: @lyx (13 Dec 15:24) "I'd expect asking for a password/PIN to be flagged as NAUGHTY straight away." v2.1.0 made the verdict NAUGHTY; this finishes the note. (PRD v4 calls this version v2.1.0, but that tag was already published as "Seal Slam", so Lockdown is v2.1.1.)

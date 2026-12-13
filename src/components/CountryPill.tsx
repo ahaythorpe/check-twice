@@ -1,0 +1,55 @@
+"use client";
+// "Where are you?" asked once, under the scan box (tester note from @elodie,
+// 13 Dec). The pick is kept in this browser only and sent with each scan, so
+// the sources and reporting steps match your country. No pick = work it out
+// from the message, then the browser's language, then Australia.
+import { useSyncExternalStore } from "react";
+import { COUNTRIES, isCountry, type Country } from "@/lib/country";
+
+export const COUNTRY_KEY = "nn-country";
+const FLAG: Record<Country, string> = { AU: "🇦🇺", US: "🇺🇸", UK: "🇬🇧" };
+const listeners = new Set<() => void>();
+const subscribe = (fn: () => void) => {
+  listeners.add(fn);
+  window.addEventListener("storage", fn);
+  return () => {
+    listeners.delete(fn);
+    window.removeEventListener("storage", fn);
+  };
+};
+export function savedCountry(): Country | undefined {
+  try {
+    const v = localStorage.getItem(COUNTRY_KEY);
+    return isCountry(v) ? v : undefined;
+  } catch {
+    return undefined;
+  }
+}
+export function saveCountry(c: Country | undefined) {
+  try {
+    if (c) localStorage.setItem(COUNTRY_KEY, c);
+    else localStorage.removeItem(COUNTRY_KEY);
+  } catch {}
+  listeners.forEach((fn) => fn());
+}
+
+export function CountryPill() {
+  const picked = useSyncExternalStore(subscribe, savedCountry, () => undefined);
+  return (
+    <div role="group" aria-label="Where are you?" data-country-pill className="flex flex-wrap items-center gap-1.5 text-[13px]">
+      <span className="font-semibold text-muted">Where are you?</span>
+      {COUNTRIES.map((c) => (
+        <button
+          key={c}
+          type="button"
+          aria-pressed={picked === c}
+          onClick={() => saveCountry(picked === c ? undefined : c)}
+          className={`rounded-full border px-2.5 py-1 font-bold ${picked === c ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"}`}
+        >
+          <span aria-hidden>{FLAG[c]}</span> {c}
+        </button>
+      ))}
+      <span className="text-muted">{picked ? "Sources and reporting steps for here." : "Not picked: the Elf works it out from the message."}</span>
+    </div>
+  );
+}

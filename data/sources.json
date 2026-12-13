@@ -1,0 +1,60 @@
+{
+  "note": "Who we cite outside Australia, and where to report. Every address here was opened and read on the date below. Australia's sources are in data/red-flags.json.",
+  "checked": "2026-12-13",
+  "US": {
+    "default": {
+      "source": "FTC",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+      "title": "How to Recognize and Report Spam Text Messages",
+      "says": "The FTC says scam texts try to trick you into giving up things like your password or account number, and that you should forward them to 7726 and report them."
+    },
+    "R6": {
+      "source": "FTC",
+      "url": "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money",
+      "title": "Scammers Use Fake Emergencies To Steal Your Money",
+      "says": "The FTC describes this scam: someone contacts you saying they're a family member or close friend who needs money now."
+    },
+    "R10": {
+      "source": "USPS Inspection Service",
+      "url": "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams",
+      "brands": [
+        "USPS"
+      ],
+      "title": "Smishing: Package Tracking Text Scams",
+      "says": "\"USPS will not send customers text messages or e-mails without a customer first requesting the service.\""
+    }
+  },
+  "UK": {
+    "default": {
+      "source": "NCSC",
+      "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams",
+      "title": "How to spot a scam email, text message or call",
+      "says": "The NCSC's checks: is it claiming to be from someone official, and are you told you have a limited time to respond?"
+    }
+  },
+  "report": {
+    "AU": {
+      "name": "Scamwatch",
+      "report": "Scamwatch report",
+      "site": "scamwatch.gov.au",
+      "url": "https://www.scamwatch.gov.au"
+    },
+    "US": {
+      "name": "the FTC",
+      "report": "FTC report",
+      "site": "reportfraud.ftc.gov",
+      "url": "https://reportfraud.ftc.gov/",
+      "forward": "7726 (SPAM)",
+      "paid": "Call your bank or card company now, on the number on your card."
+    },
+    "UK": {
+      "name": "Report Fraud",
+      "report": "fraud report",
+      "site": "reportfraud.police.uk",
+      "url": "https://www.reportfraud.police.uk/",
+      "forward": "7726",
+      "paid": "Call your bank now: dial 159, or the number on your card.",
+      "bank_line": "https://stopscamsuk.org.uk/159"
+    }
+  }
+}

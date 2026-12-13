@@ -3,6 +3,8 @@
 // same brain as iMessage (POST /api/brain) and sends the same things in the same
 // order: the verdict, the seal, then Santa's pick. The conversation lives in
 // this tab only and is gone when it closes.
+import { saveCountry, savedCountry } from "./CountryPill";
+import { localeCountry } from "@/lib/country";
 import { useEffect, useRef, useState } from "react";
 import type { CheckContext, CheckResult } from "@/lib/brain";
 import { SAMPLE_SCAMS } from "@/lib/samples";
@@ -51,12 +53,13 @@ export function ElfChat({ welcome }: { welcome: string }) {
     let bubbles: Bubble[];
     try {
       const [res] = await Promise.all([
-        fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(last ? { text, last } : { text }) }),
+        fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, ...(last ? { last } : {}), country: savedCountry(), hint: localeCountry(navigator.language) }) }),
         wait(calm.current ? 0 : 900), // long enough to see the Elf typing
       ]);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       const result = data as CheckResult;
+      if (result.command === "COUNTRY" && result.country) saveCountry(result.country); // "US" typed in the chat is remembered
       bubbles = chatBubbles(result);
       setLast((before) => nextLast(result, before));
     } catch (e) {

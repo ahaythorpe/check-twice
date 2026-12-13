@@ -75,7 +75,7 @@ export async function getLast(sender: string): Promise<Last | undefined> {
 
 export async function setLast(sender: string, last: Last) {
   mem.chats.set(sender, last); // memory too, so a Redis blip mid-chat still finds it
-  await tryKv((r) => r.set(`last:${sender}`, { verdict: last.verdict, scam_type: last.scam_type, brand: last.brand, signs: last.signs }, { ex: LAST_TTL_S }));
+  await tryKv((r) => r.set(`last:${sender}`, { verdict: last.verdict, scam_type: last.scam_type, brand: last.brand, signs: last.signs, country: last.country }, { ex: LAST_TTL_S }));
 }
 
 export async function addTurn(turn: Turn) {
@@ -128,4 +128,21 @@ export function resetStore() {
   mem.chats.clear();
   mem.turns.length = 0;
   mem.known.clear();
+}
+
+// Where the person said they are ("US", "UK" or "AU"), and whether we have
+// already asked. Two letters against the hashed id; nothing else is kept.
+export interface Prefs {
+  country?: "AU" | "US" | "UK";
+  asked?: boolean;
+}
+const prefsMem = new Map<string, Prefs>();
+const PREFS_TTL_S = 30 * 24 * 60 * 60;
+export async function getPrefs(sender: string): Promise<Prefs> {
+  const shared = await tryKv((r) => r.get<Prefs>(`prefs:${sender}`));
+  return (shared.ok ? shared.value : undefined) ?? prefsMem.get(sender) ?? {};
+}
+export async function setPrefs(sender: string, prefs: Prefs) {
+  prefsMem.set(sender, prefs);
+  await tryKv((r) => r.set(`prefs:${sender}`, prefs, { ex: PREFS_TTL_S }));
 }
