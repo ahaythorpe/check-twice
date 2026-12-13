@@ -2,6 +2,7 @@
 import { checkMessage } from "./brain";
 import { hashSender } from "./hash";
 import { redactForPublic } from "./redact";
+import { crowdLine, recordCheck } from "./crowd";
 import { addTurn, getLast, isFirstContact, setLast, saveResult } from "./store";
 import { sendText, showWorking, type Inbound, type Service } from "./linq";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
@@ -82,6 +83,14 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
 
   await addTurn({ at: new Date(started).toISOString(), direction: "in", text: redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
   if (!result.command) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs });
+
+  // Crowd signal: if other people sent this same scam today, say so. Counting
+  // must never cost the reply, so any problem just means no extra line.
+  if (!result.command && result.verdict !== "NICE") {
+    const crowd = await recordCheck(who, msg.text, result).catch(() => undefined);
+    const line = crowd && crowdLine(crowd.people, crowd.fp);
+    if (line) result.reply = `${result.reply}\n${line}`;
+  }
 
   await working; // capped at 2 s; the reply itself clears the typing bubble
   let sent = { ok: false, status: 0 };
