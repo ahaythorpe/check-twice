@@ -1,5 +1,28 @@
 # Changelog
 
+## v2.0.0 "Santa's Scam Desk" - 2026-12-13
+
+The real product: scan your own message on the page or in iMessage, see exactly which words gave it away and who says so, and let Santa do the next step. Linq is live.
+
+**Shipped**
+- 🌙 Night-desk look with snow, Bella's Elf and wax seal art, and the new name "Naughty or Nice?" (#12 to #14, #30, #33)
+- 🔍 The scan box comes first: paste a text, email or link, or add a screenshot (#24, #28, #47)
+- 🔎 Detective Elf: warning signs quoted from your message, each tied to an official source (Scamwatch, ACMA, myGov, Services Australia, Australia Post) (#25, #44)
+- 📧 Email checks: sender name vs address, reply-to mismatch, alarming subject, risky attachments (#47)
+- 🎅 Santa's pick: reply 1 for your Scamwatch report, 2 for the real number and what to say, 3 to warn family, BLOCK to block (#45)
+- 📞 Phone book and scripts read on each organisation's own page; ANZ number corrected (#45)
+- 💬 Live in iMessage through Linq: typing bubble at once, verdict, animated seal, Santa's pick; an iMessage always gets an iMessage back (#27, #29, #32, #35, #36, #45)
+- 🎞 The result animates: scan beam, unfurling scroll, seal thud, caught villain, action buttons (#37, #38, #41 to #43)
+- 🛡 Reliability: fogged-up fallback, every reply under 15 s, quiet 401s, turns never 500, shared storage in Redis (#20 to #23, #31, #34)
+
+**Numbers:** 227 tests passing. Eval (rule layer, 30 messages): caught 100% precision / 77.8% recall; flagged 94.4% / 94.4%. A 12-message demo set (10 scams, 2 genuine) all get the expected verdict.
+
+**Checks passed on production:** / 200, /learned 200, /api/health 200, /api/turns 200 and clean, POST /api/brain returns a verdict, a forged webhook request gets 401, START above the fold at 375px.
+
+**Not done yet:** Merry Shipmas tracking and /u.js (needs MS_INGEST_KEY), reading pictures inside iMessage, result pages, the web chat, the Naughty List wall. Today's iMessage changes (three messages, replies 1, 2, 3 and BLOCK) are tested in code but not yet on a real phone.
+
+**Before and after:** [docs/screens/v2.0.0](docs/screens/v2.0.0).
+
 ## v1.1.0 "Show your working" - 2026-12-13
 
 The two v1 leftovers, so judges and testers can see the proof before v2 changes the look.
