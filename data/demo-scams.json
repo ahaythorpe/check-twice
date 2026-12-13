@@ -1,0 +1,126 @@
+{
+  "note": "Demo messages for the Try a real scam gallery. Each one is written for this demo, modelled on a kind of scam that the named Australian source warns about. None is a real person's message and none contains personal details. Links are made up.",
+  "checked": "2026-12-13",
+  "items": [
+    {
+      "id": "auspost-parcel",
+      "label": "AusPost parcel fee",
+      "kind": "sms",
+      "from": "AusPost",
+      "text": "AusPost: your parcel could not be delivered due to an unpaid $2.99 redelivery fee. Pay within 24h or it will be returned: auspost-redeliver.help/pay",
+      "expected": "NAUGHTY",
+      "based_on": "Australia Post",
+      "source_url": "https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud"
+    },
+    {
+      "id": "linkt-toll",
+      "label": "Linkt toll fine",
+      "kind": "sms",
+      "from": "Linkt",
+      "text": "Linkt: your toll account is overdue. Pay now to avoid a $150 fine: linkt-payments.info",
+      "expected": "NAUGHTY",
+      "based_on": "ACMA",
+      "source_url": "https://www.acma.gov.au/phone-and-sms-scams"
+    },
+    {
+      "id": "hi-mum",
+      "label": "Hi Mum",
+      "kind": "sms",
+      "from": "Unknown number",
+      "text": "Hi Mum, I dropped my phone in the sink, this is my new number. Can you help me pay a bill today? I'll pay you back tomorrow.",
+      "expected": "NAUGHTY",
+      "based_on": "ACMA",
+      "source_url": "https://www.acma.gov.au/phone-and-sms-scams"
+    },
+    {
+      "id": "mygov-refund",
+      "label": "myGov refund",
+      "kind": "sms",
+      "from": "myGov",
+      "text": "myGov: you have an unclaimed tax refund of $1,240 from the ATO. Confirm your details today to receive it: mygov-refunds.online/claim",
+      "expected": "NAUGHTY",
+      "based_on": "Services Australia",
+      "source_url": "https://www.servicesaustralia.gov.au/mygov-text-message-link-scams"
+    },
+    {
+      "id": "commbank-alert",
+      "label": "CommBank alert",
+      "kind": "screenshot",
+      "from": "CommBank",
+      "text": "CommBank: a new device has logged in to your NetBank. If this was not you, verify your account now or it will be locked: commbank-secure-login.net",
+      "expected": "NAUGHTY",
+      "based_on": "Scamwatch",
+      "source_url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use"
+    },
+    {
+      "id": "fake-job",
+      "label": "Fake job",
+      "kind": "sms",
+      "from": "Unknown number",
+      "text": "Hello, I'm Emma from a recruitment agency. We have a remote part-time job paying $450/day, just 1 hour of work. No experience needed. Reply YES on WhatsApp to start.",
+      "expected": "NAUGHTY",
+      "based_on": "Scamwatch",
+      "source_url": "https://www.scamwatch.gov.au/types-of-scams"
+    },
+    {
+      "id": "crypto",
+      "label": "Crypto investment",
+      "kind": "email",
+      "from": "Subject: Guaranteed returns this week",
+      "text": "Our members are making guaranteed returns of 30% a week with Bitcoin. Spots are limited, act now. Send $500 in crypto to open your account: btc-profit-club.top/join",
+      "expected": "NAUGHTY",
+      "based_on": "Scamwatch",
+      "source_url": "https://www.scamwatch.gov.au/types-of-scams"
+    },
+    {
+      "id": "netflix",
+      "label": "Netflix payment",
+      "kind": "email",
+      "from": "Subject: Your membership is on hold",
+      "text": "Netflix: your payment failed and your membership will be cancelled today. Update your card details here: netf1ix-billing.com",
+      "expected": "NAUGHTY",
+      "based_on": "Scamwatch",
+      "source_url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use"
+    },
+    {
+      "id": "amazon",
+      "label": "Amazon order",
+      "kind": "email",
+      "from": "Subject: Order confirmation",
+      "text": "Amazon: your order for an iPhone 15 ($1,899) has been charged to your card. If you did not make this purchase, cancel it within 24h here: amaz0n-orders.help/cancel",
+      "expected": "NAUGHTY",
+      "based_on": "Scamwatch",
+      "source_url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use"
+    },
+    {
+      "id": "medicare",
+      "label": "Medicare card",
+      "kind": "screenshot",
+      "from": "Medicare",
+      "text": "Medicare: your card has expired and your benefits are suspended. Update your details now to avoid losing cover: medicare-update.info",
+      "expected": "NAUGHTY",
+      "based_on": "Services Australia",
+      "source_url": "https://www.servicesaustralia.gov.au/mygov-text-message-link-scams"
+    },
+    {
+      "id": "nice-dinner",
+      "label": "Dinner plans",
+      "kind": "sms",
+      "from": "A friend",
+      "text": "Running 10 min late, see you at the cafe. Want me to grab you a coffee on the way?",
+      "expected": "NICE",
+      "based_on": "An everyday message, for comparison",
+      "source_url": ""
+    },
+    {
+      "id": "nice-dentist",
+      "label": "Dentist reminder",
+      "kind": "sms",
+      "from": "Dental clinic",
+      "text": "Reminder: your dental check-up is on Tuesday at 2:30 pm. Reply Y to confirm or call the clinic to change it.",
+      "expected": "NICE",
+      "based_on": "An everyday message, for comparison",
+      "source_url": ""
+    }
+  ]
+}
