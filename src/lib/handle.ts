@@ -23,6 +23,9 @@ export function sealUrl(verdict: keyof typeof SEAL_FILE): string | undefined {
   return host ? `https://${host}/art/gif/${SEAL_FILE[verdict]}` : undefined;
 }
 
+// No link: this can be the first reply in a chat.
+export const PICTURE_ONLY = "🖼 I can't read pictures in iMessage yet. Press and hold the message, tap Copy, and paste the words here. I'll check them twice.";
+
 type Check = typeof checkMessage;
 type Signal = (chatId: string, service?: Service) => Promise<void>;
 
@@ -53,6 +56,16 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
     if (warned.ok) await send(msg.chatId, SLOW_DOWN, `slow-${msg.eventId}`, msg.service).catch(() => undefined);
     console.log(JSON.stringify({ route: "linq", who, rate_limited: true }));
     return { who, limited: true as const };
+  }
+
+  // A picture with no words: say so kindly instead of staying silent. The free
+  // screenshot reader runs on the web page, in the person's own browser.
+  if (!msg.text.trim()) {
+    const sent = await send(msg.chatId, PICTURE_ONLY, `picture-${msg.eventId}`, msg.service).catch(() => ({ ok: false, status: 0 }));
+    await addTurn({ at: new Date(started).toISOString(), direction: "in", text: "[picture]" });
+    await addTurn({ at: new Date().toISOString(), direction: "out", text: PICTURE_ONLY, latency_ms: Date.now() - started });
+    console.log(JSON.stringify({ route: "linq", who, picture_only: true, sent: sent.ok }));
+    return { who, picture: true as const, sent };
   }
 
   // Read receipt and typing bubble go out at once, while the check runs.
