@@ -8,6 +8,9 @@ export interface Villain {
   name: string;
   trick: string; // "Classic Bin Chicken trick"
   excuse: string; // what they say when caught (web only)
+  // The "caught" sticker: a file in public/art/sticker/. Left out until Bella has
+  // drawn it, and then nothing is shown or sent for that villain.
+  sticker?: string;
 }
 
 interface SquadMember extends Villain {
@@ -57,5 +60,5 @@ export const SCAM_SQUAD: SquadMember[] = [
 
 export function villainFor(type: ScamType): Villain | undefined {
   const v = SCAM_SQUAD.find((m) => m.live && m.types.includes(type));
-  return v && { key: v.key, name: v.name, trick: v.trick, excuse: v.excuse };
+  return v && { key: v.key, name: v.name, trick: v.trick, excuse: v.excuse, ...(v.sticker ? { sticker: v.sticker } : {}) };
 }

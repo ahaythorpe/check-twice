@@ -4,6 +4,7 @@ import { hashSender } from "./hash";
 import { redactForPublic } from "./redact";
 import { addTurn, getLast, isFirstContact, setLast } from "./store";
 import { sendText, showWorking, type Inbound, type Service } from "./linq";
+import type { Villain } from "./villains";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
 
 export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little while and send it again. If something looks urgent, don't tap anything and call the company using their official app.";
@@ -11,16 +12,22 @@ export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little wh
 // Sent when anything at all goes wrong, so nobody is left waiting. PRD Update 3, "Error" line.
 export const FOGGED = "My magnifying glass fogged up. Send it again?";
 
-export type Sender = (chatId: string, text: string, idempotencyKey: string, service?: Service, mediaUrl?: string) => Promise<{ ok: boolean; status: number }>;
+export type Sender = (chatId: string, text: string, idempotencyKey: string, service?: Service, mediaUrl?: string | string[]) => Promise<{ ok: boolean; status: number }>;
 
 // Bella's wax seals, sent as a second message after each text verdict. Never
 // after the first reply of a chat (Linq allows no links or media there) and
 // never with a follow-up like STOP IT. Needs the live site address to point at.
 const SEAL_FILE = { NAUGHTY: "seal-naughty.gif", NICE: "seal-nice.gif", NOT_SURE: "seal-not-sure.gif" } as const;
+// Vercel sets the first; the second covers production if that variable is ever missing.
+const liveHost = () => process.env.VERCEL_PROJECT_PRODUCTION_URL ?? (process.env.VERCEL_ENV === "production" ? "check-twice.vercel.app" : undefined);
 export function sealUrl(verdict: keyof typeof SEAL_FILE): string | undefined {
-  // Vercel sets the first; the second covers production if that variable is ever missing.
-  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? (process.env.VERCEL_ENV === "production" ? "check-twice.vercel.app" : undefined);
+  const host = liveHost();
   return host ? `https://${host}/art/gif/${SEAL_FILE[verdict]}` : undefined;
+}
+// The caught villain's sticker follows the seal, when that villain has one drawn.
+export function stickerUrl(villain?: Villain): string | undefined {
+  const host = liveHost();
+  return host && villain?.sticker ? `https://${host}/art/sticker/${villain.sticker}` : undefined;
 }
 
 // No link: this can be the first reply in a chat.
@@ -80,7 +87,9 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   await working; // capped at 2 s; the reply itself clears the typing bubble
   let sent = { ok: false, status: 0 };
   try {
-    const art = !noLinks && !result.command ? sealUrl(result.verdict) : undefined;
+    const seal = !noLinks && !result.command ? sealUrl(result.verdict) : undefined;
+    const sticker = seal ? stickerUrl(result.villain) : undefined;
+    const art = seal && sticker ? [seal, sticker] : seal;
     sent = await send(msg.chatId, result.reply, `reply-${msg.eventId}`, msg.service, art);
   } catch {
     // network error or timeout: logged below, never with the message text
