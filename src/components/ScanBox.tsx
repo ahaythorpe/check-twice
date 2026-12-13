@@ -56,6 +56,18 @@ export function ScanBox({
     new Image().src = "/art/gif/elf-stamp.gif";
   }, []);
 
+  // A demo card elsewhere on the page asks for a check: same flow as a sample chip.
+  useEffect(() => {
+    const onDemo = (e: Event) => {
+      const message = String((e as CustomEvent<string>).detail ?? "").slice(0, 2000);
+      if (!message.trim()) return;
+      setText(message);
+      scan({ text: message });
+    };
+    window.addEventListener("elf:scan", onDemo);
+    return () => window.removeEventListener("elf:scan", onDemo);
+  });
+
   async function scan(body: { text: string } | { image: string }) {
     setBusy(true);
     setError(null);
