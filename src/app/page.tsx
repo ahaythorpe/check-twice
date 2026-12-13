@@ -59,6 +59,9 @@ export default function Home() {
         <PhoneStage>
           <ChatPreview />
         </PhoneStage>
+        <Link href="/chat" data-chat-link className="chip mt-7 border-gold bg-gold/15 text-[15px]">
+          <span aria-hidden>💬</span> No iPhone? Chat with the Elf here
+        </Link>
       </section>
 
       <footer className="mt-8 flex w-full max-w-xl flex-wrap justify-center gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-semibold">
