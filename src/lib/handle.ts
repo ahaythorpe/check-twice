@@ -2,7 +2,7 @@
 import { checkMessage } from "./brain";
 import { hashSender } from "./hash";
 import { redactForPublic } from "./redact";
-import { addTurn, getLast, isFirstContact, setLast } from "./store";
+import { addTurn, getLast, isFirstContact, setLast, saveResult } from "./store";
 import { sendText, showWorking, type Inbound, type Service } from "./linq";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
 
@@ -17,11 +17,17 @@ export type Sender = (chatId: string, text: string, idempotencyKey: string, serv
 // after the first reply of a chat (Linq allows no links or media there) and
 // never with a follow-up like STOP IT. Needs the live site address to point at.
 const SEAL_FILE = { NAUGHTY: "seal-naughty.gif", NICE: "seal-nice.gif", NOT_SURE: "seal-not-sure.gif" } as const;
-export function sealUrl(verdict: keyof typeof SEAL_FILE): string | undefined {
+// The live site, for the seal picture and report links. Undefined in local dev.
+export function siteUrl(): string | undefined {
   // Vercel sets the first; the second covers production if that variable is ever missing.
   const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? (process.env.VERCEL_ENV === "production" ? "check-twice.vercel.app" : undefined);
-  return host ? `https://${host}/art/gif/${SEAL_FILE[verdict]}` : undefined;
+  return host ? `https://${host}` : undefined;
 }
+export function sealUrl(verdict: keyof typeof SEAL_FILE): string | undefined {
+  const site = siteUrl();
+  return site ? `${site}/art/gif/${SEAL_FILE[verdict]}` : undefined;
+}
+export const reportLine = (site: string, id: string) => `📜 Your full report, with one-tap buttons: ${site}/r/${id}`;
 
 // No link: this can be the first reply in a chat.
 export const PICTURE_ONLY = "🖼 I can't read pictures in iMessage yet. Press and hold the message, tap Copy, and paste the words here. I'll check them twice.";
@@ -90,11 +96,19 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   // numbered options. The verdict above is the answer; if this one fails it is
   // logged, never retried, and the person can still reply STOP IT.
   let santaSent = false;
-  if (sent.ok && result.santa && !result.command) {
-    santaSent = await send(msg.chatId, result.santa, `santa-${msg.eventId}`, msg.service).then((r) => r.ok).catch(() => false);
+  let santa = result.santa;
+  if (sent.ok && santa && !result.command) {
+    // After the first reply of a chat (which may carry no link), add the link to
+    // the full report page. Saving it must never cost the message.
+    const site = siteUrl();
+    if (!noLinks && site) {
+      const id = await saveResult(msg.text.slice(0, 2000), result).catch(() => undefined);
+      if (id) santa = `${santa}\n${reportLine(site, id)}`;
+    }
+    santaSent = await send(msg.chatId, santa, `santa-${msg.eventId}`, msg.service).then((r) => r.ok).catch(() => false);
   }
   // Our own replies are redacted for the public mirror too: the Stop it steps include a helpline number.
-  await addTurn({ at: new Date().toISOString(), direction: "out", text: redactForPublic(santaSent ? `${result.reply}\n${result.santa}` : result.reply), latency_ms });
+  await addTurn({ at: new Date().toISOString(), direction: "out", text: redactForPublic(santaSent ? `${result.reply}\n${result.santa}` : result.reply) /* the private report link is never mirrored */, latency_ms });
   console.log(JSON.stringify({ route: "linq", who, verdict: result.verdict, command: result.command, sent: sent.ok, status: sent.status, santa: santaSent, latency_ms }));
   return { who, result, sent, latency_ms };
 }
