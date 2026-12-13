@@ -1,22 +1,23 @@
 "use client";
-// iMessage mockup in a phone frame. It plays the real flow on a loop: START,
-// a forwarded scam, the Elf typing, then a reply where the NAUGHTY seal stamps
-// in before the words appear. Loops every 8 s, pauses off-screen, and stays on
-// the finished conversation for people who prefer reduced motion.
+// iMessage preview in a phone frame. It plays the real conversation on a loop:
+// START, the Elf's welcome, a forwarded scam, then the verdict, the seal and
+// Santa's pick, one bubble at a time with the typing dots between, exactly as
+// in the chat. The lines come from the brain (previewScript), so the words and
+// line breaks are the ones people really get. Older bubbles scroll up out of
+// view as in Messages. Pauses off-screen; people who prefer reduced motion see
+// the finished conversation.
 import { useEffect, useRef, useState } from "react";
-import { SealFace } from "./Seal";
+import type { PreviewLine } from "@/lib/webchat";
 
-const SCAM = "AusPost: your parcel is on hold. Pay the $1.99 redelivery fee within 24h: auspost-redeliver.help/pay";
-const REPLY = "Fake parcel fee. Don't tap or pay. Check in the AusPost app.";
+const ME_MS = 900; // a bubble you send
+const TYPING_MS = 800; // the Elf typing before each of its bubbles
+const READ_MS = 1500; // time to read an Elf bubble
+const HOLD_MS = 6000; // rest on the finished chat before it starts again
 
-// When each step starts, in ms from the top of the loop.
-const STEPS = [0, 700, 1700, 3000] as const; // START, scam, typing, stamped reply
-const LOOP_MS = 8000;
-const DONE = STEPS.length; // every bubble showing
-
-export function ChatPreview() {
+export function ChatPreview({ lines }: { lines: PreviewLine[] }) {
   const ref = useRef<HTMLElement>(null);
-  const [step, setStep] = useState<number>(DONE);
+  const [shown, setShown] = useState(lines.length);
+  const [typing, setTyping] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -26,18 +27,32 @@ export function ChatPreview() {
       timers.forEach(clearTimeout);
       timers = [];
     };
+    const at = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
     const play = () => {
       stop();
-      setStep(0);
-      STEPS.forEach((at, i) => timers.push(window.setTimeout(() => setStep(i + 1), at + 250)));
-      timers.push(window.setTimeout(play, LOOP_MS));
+      setShown(0);
+      setTyping(false);
+      let t = 300;
+      lines.forEach((line, i) => {
+        if (line.from === "elf") {
+          at(t, () => setTyping(true));
+          t += TYPING_MS;
+        }
+        at(t, () => {
+          setTyping(false);
+          setShown(i + 1);
+        });
+        t += line.from === "me" ? ME_MS : line.kind === "image" ? ME_MS : READ_MS;
+      });
+      at(t + HOLD_MS, play);
     };
     // Only animate while the phone is on screen.
     const io = new IntersectionObserver(
       ([entry]) => {
         stop();
-        if (entry.isIntersecting) timers.push(window.setTimeout(play, 2200));
-        else setStep(DONE);
+        setTyping(false);
+        if (entry.isIntersecting) at(2200, play);
+        else setShown(lines.length);
       },
       { threshold: 0.35 },
     );
@@ -46,40 +61,36 @@ export function ChatPreview() {
       io.disconnect();
       stop();
     };
-  }, []);
+  }, [lines]);
 
   return (
     <figure ref={ref} className="phone w-full text-left">
       <figcaption className="sr-only">
-        Example chat. You text START, then forward a parcel fee text. The Elf replies: NAUGHTY. {REPLY}
+        A real chat with the Elf.{" "}
+        {lines.map((l) => `${l.from === "me" ? "You" : "Elf"}: ${l.kind === "text" ? l.text : l.alt}.`).join(" ")}
       </figcaption>
       <div aria-hidden className="phone-screen">
         <div className="flex items-center justify-center gap-2 border-b border-black/10 bg-white/80 py-1.5 text-[11px] font-semibold text-[#111]">
           <span className="grid size-5 place-items-center rounded-full bg-nice-ink text-[10px] text-white">🧝</span>
           Detective Elf
         </div>
-        <div className="flex h-[12.25rem] flex-col justify-end gap-1.5 px-2.5 py-2 text-[13px] leading-snug sm:h-[13.5rem] sm:text-[14px]">
-          {step >= 1 && <p className="bubble-me animate-pop">START</p>}
-          {step >= 2 && <p className="bubble-me animate-pop">{SCAM}</p>}
-          {step === 3 && (
-            <p className="bubble-us animate-pop flex w-14 items-center justify-center gap-1 py-2.5" data-typing>
+        <div data-preview-chat className="flex h-[21rem] flex-col justify-end gap-1.5 overflow-hidden px-2.5 py-2 text-[13px] max-sm:pb-14 leading-snug sm:h-[23rem] sm:text-[14px]">
+          {lines.slice(0, shown).map((line, i) =>
+            line.kind === "image" ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={i} src={line.src} alt="" width={96} height={96} className="animate-pop size-24 shrink-0 self-start" />
+            ) : (
+              <p key={i} className={`${line.from === "me" ? "bubble-me" : "bubble-us"} animate-rise shrink-0 break-words whitespace-pre-wrap`}>
+                {line.text}
+              </p>
+            ),
+          )}
+          {typing && (
+            <p className="bubble-us animate-pop flex w-14 shrink-0 items-center justify-center gap-1 py-2.5" data-typing>
               <i className="typing-dot" />
               <i className="typing-dot [animation-delay:0.15s]" />
               <i className="typing-dot [animation-delay:0.3s]" />
             </p>
-          )}
-          {step >= 4 && (
-            <div className="bubble-us flex items-center gap-2">
-              <span className="relative grid shrink-0 place-items-center">
-                <span className="animate-ink-ring absolute inset-0 rounded-full border-[3px] border-naughty [animation-delay:0.25s]" />
-                <span className="animate-seal-stamp">
-                  <SealFace verdict="NAUGHTY" size={38} />
-                </span>
-              </span>
-              <span className="animate-rise [animation-delay:0.45s]">
-                <strong className="text-naughty">NAUGHTY.</strong> {REPLY}
-              </span>
-            </div>
           )}
         </div>
       </div>

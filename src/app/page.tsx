@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChatPreview } from "@/components/ChatPreview";
+import { previewScript } from "@/lib/webchat";
 import { DemoGallery } from "@/components/DemoGallery";
 import { GuideBar } from "@/components/GuideBar";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
@@ -58,7 +59,7 @@ export default function Home() {
         </h2>
         <p className="max-w-md text-base text-muted sm:text-lg">Forward any weird text in iMessage. The Elf stamps it in seconds. No app, no login.</p>
         <PhoneStage>
-          <ChatPreview />
+          <ChatPreview lines={previewScript()} />
         </PhoneStage>
         <Link href="/chat" data-chat-link className="chip mt-7 border-gold bg-gold/15 text-[15px]">
           <span aria-hidden>💬</span> No iPhone? Chat with the Elf here

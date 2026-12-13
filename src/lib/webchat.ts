@@ -3,7 +3,7 @@
 // message, and turn a brain result into the bubbles the Elf sends, in the same
 // order as src/lib/handle.ts: the words, the seal, the villain's sticker, then
 // Santa's pick.
-import { BRANDS, LABELS, type CheckContext, type CheckResult } from "./brain";
+import { BRANDS, LABELS, checkMessageRules, type CheckContext, type CheckResult } from "./brain";
 
 type Last = NonNullable<CheckContext["last"]>;
 const VERDICTS = ["NAUGHTY", "NICE", "NOT_SURE"];
@@ -44,4 +44,19 @@ export function chatBubbles(result: Pick<CheckResult, "verdict" | "reply" | "com
 export function nextLast(result: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "command">, last?: Last): Last | undefined {
   if (result.command) return last;
   return { verdict: result.verdict, scam_type: result.scam_type, ...(result.brand ? { brand: result.brand } : {}), ...(result.signs ? { signs: result.signs } : {}) };
+}
+
+// The home page phone shows a real conversation, not a mock-up: these are the
+// exact bubbles the Elf sends for START and then a forwarded parcel-fee text,
+// worked out by the same brain, so the preview can never drift from the chat.
+export const PREVIEW_SCAM = "AusPost: your parcel is on hold. Pay the $1.99 redelivery fee within 24h: auspost-redeliver.help/pay";
+export type PreviewLine = Bubble & { from: "me" | "elf" };
+export function previewScript(): PreviewLine[] {
+  const elf = (b: Bubble): PreviewLine => ({ ...b, from: "elf" });
+  return [
+    { from: "me", kind: "text", text: "START" },
+    ...chatBubbles(checkMessageRules("START", { noLinks: true })).map(elf), // first reply in a chat: no links
+    { from: "me", kind: "text", text: PREVIEW_SCAM },
+    ...chatBubbles(checkMessageRules(PREVIEW_SCAM)).map(elf),
+  ];
 }
