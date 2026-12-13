@@ -19,7 +19,7 @@ const PROMISES: { title: string; detail: string; proof: string; href: string }[]
   { title: "Only real Linq messages get an answer", detail: "Every incoming message is checked for Linq's signature and its age, and each one is handled once.", proof: "webhook tests", href: "/blob/main/tests/linq.test.ts" },
   { title: "Nothing is sent for you", detail: "The Elf writes the report or the warning. You press send, call or submit yourself.", proof: "OneTap.tsx", href: "/blob/main/src/components/OneTap.tsx" },
   { title: "Screenshots stay on your device", detail: "The words in a screenshot are read in your own browser. The picture is not uploaded.", proof: "ScanBox.tsx", href: "/blob/main/src/components/ScanBox.tsx" },
-  { title: "Official sources only", detail: "Every warning sign comes from a list published by Scamwatch, the ACMA, myGov, Services Australia or Australia Post. Bank numbers were read on each bank's own site.", proof: "red-flags.json", href: "/blob/main/data/red-flags.json" },
+  { title: "Official sources only", detail: "Every warning sign comes from a list published by an official body: in Australia Scamwatch, the ACMA, myGov, Services Australia and Australia Post; in the US the FTC and the USPS Inspection Service; in the UK the NCSC. The card cites the one that matches the message. Bank numbers were read on each bank's own site.", proof: "red-flags.json", href: "/blob/main/data/red-flags.json" },
 ];
 
 export default function Trust() {
@@ -41,6 +41,15 @@ export default function Trust() {
         </h2>
         <p className="text-[15px] font-semibold" data-eval-line>
           Eval: {s.correct}/{s.total} correct (updated {s.updated})
+        </p>
+        <p className="text-[14px]" data-eval-countries>
+          By country:{" "}
+          {s.byCountry.map((c, i) => (
+            <span key={c.country}>
+              {i > 0 && " · "}
+              {c.country} {c.correct}/{c.total}
+            </span>
+          ))}
         </p>
         <p className="text-[15px]">
           We test the Elf on {s.total} messages written to look like real texts, mostly Australian with some from the US and UK: {s.scams} scams and {s.real} genuine ones. &ldquo;Correct&rdquo; is the strict count: a scam stamped NAUGHTY, or a genuine message stamped NICE.

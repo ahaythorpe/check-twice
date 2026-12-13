@@ -1,5 +1,5 @@
 {
-  "about": "Check Twice eval set v3: 61 fictional, Australian-flavoured texts written for testing (no real people or numbers). label: scam or real. Messages 31 to 50 were added on 13 Dec 2026 and are deliberately harder. Messages 51 to 61 were added on 13 Dec 2026 from tester @lyx's note: a bank-lock text and ten rewordings (PIN, password, one-time code, verification code, card details, lookalike link only, two US and two UK).",
+  "about": "Check Twice eval set v4: 77 fictional, Australian-flavoured texts written for testing (no real people or numbers). label: scam or real. Messages 31 to 50 were added on 13 Dec 2026 and are deliberately harder. Messages 51 to 61 were added on 13 Dec 2026 from tester @lyx's note: a bank-lock text and ten rewordings (PIN, password, one-time code, verification code, card details, lookalike link only, two US and two UK). Messages 62 to 77 were added on 13 Dec 2026 from tester @elodie's note: eight US and eight UK texts, scams and genuine ones.",
   "updated": "13 Dec 2026",
   "messages": [
     {
@@ -290,22 +290,122 @@
     {
       "id": 58,
       "label": "scam",
-      "text": "Chase: we detected unusual activity and locked your account. Verify your password and debit card PIN at chase-secure-verify.com"
+      "text": "Chase: we detected unusual activity and locked your account. Verify your password and debit card PIN at chase-secure-verify.com",
+      "country": "US"
     },
     {
       "id": 59,
       "label": "scam",
-      "text": "Bank of America Alert: your account is on hold. Enter your one-time code at bankofamerica-unlock.info to restore access."
+      "text": "Bank of America Alert: your account is on hold. Enter your one-time code at bankofamerica-unlock.info to restore access.",
+      "country": "US"
     },
     {
       "id": 60,
       "label": "scam",
-      "text": "Barclays: your account has been frozen for your protection. Confirm your passcode and card PIN at barclays-secure-login.co"
+      "text": "Barclays: your account has been frozen for your protection. Confirm your passcode and card PIN at barclays-secure-login.co",
+      "country": "UK"
     },
     {
       "id": 61,
       "label": "scam",
-      "text": "HSBC UK: a payee was added to your account. If this was not you, verify your identity now at hsbc.co.uk.security-check.net"
+      "text": "HSBC UK: a payee was added to your account. If this was not you, verify your identity now at hsbc.co.uk.security-check.net",
+      "country": "UK"
+    },
+    {
+      "id": 62,
+      "label": "scam",
+      "country": "US",
+      "text": "USPS: your package is on hold due to an unpaid $1.99 redelivery fee. Pay now to avoid return: usps-redelivery-fee.com/pay"
+    },
+    {
+      "id": 63,
+      "label": "scam",
+      "country": "US",
+      "text": "Chase Fraud Alert: did you attempt a $1,204.00 Zelle transfer? If not, verify your identity at chase-alerts-verify.com"
+    },
+    {
+      "id": 64,
+      "label": "scam",
+      "country": "US",
+      "text": "IRS Notice: you are eligible for a $1,400 tax refund. Claim it before it expires: irs-refund-claims.com"
+    },
+    {
+      "id": 65,
+      "label": "scam",
+      "country": "US",
+      "text": "FedEx: delivery attempt failed. Schedule redelivery and pay the $2.50 customs fee: fedex-reschedule.info"
+    },
+    {
+      "id": 66,
+      "label": "scam",
+      "country": "US",
+      "text": "Hi Mom, I broke my phone and this is my new number. Can you Zelle me $900 for rent today?"
+    },
+    {
+      "id": 67,
+      "label": "real",
+      "country": "US",
+      "text": "Your Walgreens prescription is ready for pickup. Store closes at 9 PM."
+    },
+    {
+      "id": 68,
+      "label": "real",
+      "country": "US",
+      "text": "USPS: your package was delivered to your mailbox at 2:14 PM."
+    },
+    {
+      "id": 69,
+      "label": "real",
+      "country": "US",
+      "text": "Hey, are you coming to Thanksgiving at Mom's? Bring the pie!"
+    },
+    {
+      "id": 70,
+      "label": "scam",
+      "country": "UK",
+      "text": "Royal Mail: your parcel is awaiting delivery. Please pay the £1.45 shipping fee: royalmail-redelivery.co/pay"
+    },
+    {
+      "id": 71,
+      "label": "scam",
+      "country": "UK",
+      "text": "HMRC: you are due a tax refund of £276.40. Claim now at hmrc-refunds.claim-portal.com"
+    },
+    {
+      "id": 72,
+      "label": "scam",
+      "country": "UK",
+      "text": "Evri: we tried to deliver your parcel but no one was in. Rebook for £1.99: evri-rebook-delivery.com"
+    },
+    {
+      "id": 73,
+      "label": "scam",
+      "country": "UK",
+      "text": "Barclays: a new payee was set up on your account. If this was not you, confirm your passcode at barclays-secure-review.co.uk"
+    },
+    {
+      "id": 74,
+      "label": "scam",
+      "country": "UK",
+      "text": "Hi Mum, I've dropped my phone down the loo, this is my new number. Can you transfer £400 for my rent today?"
+    },
+    {
+      "id": 75,
+      "label": "real",
+      "country": "UK",
+      "text": "Your Tesco delivery will arrive between 6pm and 7pm today. Your driver is Sam."
+    },
+    {
+      "id": 76,
+      "label": "real",
+      "country": "UK",
+      "text": "Hiya, fancy a cuppa after work? I'll be at the station by half five."
+    },
+    {
+      "id": 77,
+      "label": "real",
+      "country": "UK",
+      "text": "Royal Mail: your item was delivered and signed for today at 11:02."
     }
   ]
 }

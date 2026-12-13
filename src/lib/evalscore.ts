@@ -8,6 +8,7 @@ export interface EvalItem {
   id: number;
   label: "scam" | "real";
   text: string;
+  country?: "US" | "UK"; // Australian unless marked
 }
 export interface Score {
   tp: number;
@@ -44,7 +45,12 @@ export function evalSummary(items: EvalItem[] = EVAL_ITEMS) {
   const caught = score((v) => v === "NAUGHTY", items);
   const flagged = score((v) => v !== "NICE", items);
   // "Correct" is the strict reading: a scam stamped NAUGHTY, a real message stamped NICE.
-  return { total: items.length, scams, real: items.length - scams, caught, flagged, correct: caught.tp + flagged.tn, updated: evalSet.updated };
+  // The same strict count for each country's messages (tester note from @elodie, 13 Dec).
+  const byCountry = (["AU", "US", "UK"] as const).map((country) => {
+    const mine = items.filter((m) => (m.country ?? "AU") === country);
+    return { country, total: mine.length, correct: score((v) => v === "NAUGHTY", mine).tp + score((v) => v !== "NICE", mine).tn };
+  });
+  return { total: items.length, scams, real: items.length - scams, caught, flagged, correct: caught.tp + flagged.tn, updated: evalSet.updated, byCountry };
 }
 
 export const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
