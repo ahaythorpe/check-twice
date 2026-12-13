@@ -76,8 +76,25 @@ export const VERSIONS: Version[] = [
   },
 ];
 
-// Newest first. Empty until a real tester says something.
-export const FEEDBACK: FeedbackFix[] = [];
+// Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
+export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-13",
+    who: "@lyx",
+    source: "peer builder",
+    words: "I pasted my own text saying my bank account would be locked today and asking me to verify my password and card PIN at a lookalike domain, but the verdict was only NOT SURE and the single highlighted red flag was the word 'URGENT'. I'd expect asking for a password/PIN to be flagged as NAUGHTY straight away.",
+    change: "Any message asking you to verify, confirm or enter a password, PIN or card code is now NAUGHTY on its own, and a link dressed up with words like “secure” and “login” is highlighted as its own red flag.",
+    pr: 59,
+  },
+  {
+    date: "2026-12-13",
+    who: "@lyx",
+    source: "peer builder",
+    words: "The reporting steps point to Scamwatch / IDCARE, which may not help users outside Australia — a small note on that",
+    change: "The report step, on the page and in the chat, now adds: “Not in Australia? Report it to your own country's fraud line, and tell your bank.”",
+    pr: 59,
+  },
+];
 
 const DAY = new Intl.DateTimeFormat("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 // "2026-12-13" -> "Sun 13 Dec"

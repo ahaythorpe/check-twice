@@ -110,7 +110,7 @@ const RULE_OF: [RegExp, string][] = [
   [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money/, "R9"],
   [/Government agencies never|not a real \.gov\.au/, "R8"],
   [/pay into a new bank account/, "R5"],
-  [/shortened link/, "R4"],
+  [/shortened link|official-sounding words/, "R4"],
 ];
 const RULES = new Map(redFlags.rules.map((r) => [r.id, r]));
 
@@ -244,10 +244,19 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
     if (excuse) add(0, "family_impersonation", "It gives a reason why you can't call their usual number.", excuse);
   }
 
-  const CODE = /\b(verification|security|one[- ]time|otp|login|sms|\d[- ]digit) code\b|\bpassword\b|\bpin\b|\bpasscode\b/i;
+  const CODE = /\b(verification|security|one[- ]time|otp|login|sms|\d[- ]digit) code\b|\b(card |bank(ing)? )?(password|pin|passcode)\b|\b(cvv|cvc)\b/i;
   const warnsYou = /\b(never|don't|do not) (ask (you )?for|share)\b/i.test(text); // a real "never share this code" notice
-  if (CODE.test(text) && /\b(send|share|tell|reply|give|forward)\b/i.test(text) && !warnsYou)
-    add(4, "code_theft", "It asks for a code or password. No real company will ever ask you for these.", hit(CODE));
+  // Being asked to hand over, type in or "verify" a password, PIN or code is
+  // enough on its own for NAUGHTY (tester note from @lyx, 13 Dec).
+  const HAND_OVER = /\b(send|share|tell|reply|give|forward|verify|confirm|enter|provide|submit|supply|type in|re-?enter|validate)\b/i;
+  if (CODE.test(text) && HAND_OVER.test(text) && !warnsYou)
+    add(5, "code_theft", "It asks for a code or password. No real company will ever ask you for these.", hit(CODE));
+
+  // A link that belongs to no company we know, dressed up in official-sounding words.
+  const BAIT = ["secure", "security", "verify", "verification", "login", "signin", "account", "update", "bank", "banking", "support", "billing", "refund", "payment", "alert", "auth", "confirm"];
+  const dressedUp = hosts.find((h) => !brandInHost(h) && h.split(".").slice(0, -1).join("-").split("-").filter((w) => BAIT.some((b) => w.includes(b))).length >= 2);
+  if (dressedUp && !(brand && isOfficial(dressedUp, brand)))
+    add(3, "suspicious_link", "The link uses official-sounding words but belongs to no company it names.", dressedUp);
 
   // "Pay into my new account": invoices and rent redirected to a scammer's bank.
   const NEW_ACCOUNT = /\b(changed|new|updated|different) (bank(s)?|bank account|account|bank details|payment details)\b/i;
@@ -332,6 +341,8 @@ export function santasPick(scamType: ScamType, brand?: string): string {
   const others = ([1, 2, 3] as const).filter((n) => n !== best).map((n) => OPTIONS[n].other);
   return `🎅 Santa's pick: ${OPTIONS[best].pick}.\nOr ${others.join(", ")}, BLOCK for how to block.`;
 }
+// The report links are Australian. One line for everyone else (tester note from @lyx, 13 Dec).
+export const ABROAD = "Not in Australia? Report it to your own country's fraud line, and tell your bank.";
 export const FAMILY_PROMPT = "Reply FAMILY and I'll write a warning for your group chat.";
 
 // A reason in a few words for a text reply. Never contains a link or domain,
@@ -347,6 +358,7 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/gift card, crypto or wire/, "wants payment you can't get back"],
   [/sender says it is (.+?), but/, (m) => `the sender's address isn't ${m[1].replace(/^the /, "")}'s`],
   [/Replies go to a different/, "replies go to a different address"],
+  [/official-sounding words/, "a link dressed up to look official"],
   [/subject line/, "an alarming subject line"],
   [/open an attachment/, "wants you to open an attachment"],
   [/New number/, "an unknown number claiming to be family"],
@@ -431,7 +443,9 @@ function toFlags(reasons: string[], signals: Signal[], text: string): Flag[] {
   const lower = text.toLowerCase();
   return reasons.slice(0, 3).map((reason, i) => {
     const quote = signals.find((s) => s.reason === reason)?.quote;
-    return { n: (i + 1) as Flag["n"], reason, ...(quote && lower.includes(quote.toLowerCase()) ? { quote } : {}), ...ruleFor(reason) };
+    // Only a reason that came from a real signal names an official source; filler rows never do.
+    const found = signals.some((s) => s.reason === reason);
+    return { n: (i + 1) as Flag["n"], reason, ...(quote && lower.includes(quote.toLowerCase()) ? { quote } : {}), ...(found ? ruleFor(reason) : {}) };
   });
 }
 
@@ -487,13 +501,13 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   let reply: string;
   if (cmd === "STOP") {
     const real = brand ? `Check with the real ${BRANDS[brand].name.replace(/^the /, "")}: ${BRANDS[brand].official}.` : "Call the real company on a number you find yourself, never one from the message.";
-    reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) ${real}\n5) Already paid or shared details? Call your bank now. IDCARE: ${IDCARE_PHONE}.\n\n${FAMILY_PROMPT}`;
+    reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) ${real}\n5) Already paid or shared details? Call your bank now. IDCARE: ${IDCARE_PHONE}.\n${ABROAD}\n\n${FAMILY_PROMPT}`;
   } else if (cmd === "WARN") {
     reply = `Copy and forward this:\n"${familyWarning({ scam_type: last?.scam_type ?? "none" })}"`;
   } else if (cmd === "REAL") {
     reply = realNumberReply(brand);
   } else if (cmd === "REPORT") {
-    reply = `📝 Report Elf wrote your report. Copy it into the form at scamwatch.gov.au (Report a scam):\n"${reportText(last)}"\nChange the last sentence if you clicked or paid. Lost money? Call your bank first, then report at cyber.gov.au.`;
+    reply = `📝 Report Elf wrote your report. Copy it into the form at scamwatch.gov.au (Report a scam):\n"${reportText(last)}"\nChange the last sentence if you clicked or paid. Lost money? Call your bank first, then report at cyber.gov.au. ${ABROAD}`;
   } else if (cmd === "BLOCK") {
     reply = `🚫 Block them:\niPhone: ${scripts.block.iphone.steps}\nAndroid: ${scripts.block.android.steps}\nThen delete the message.`;
   } else {
