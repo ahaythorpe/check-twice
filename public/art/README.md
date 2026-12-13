@@ -27,3 +27,7 @@ Looping animations in `gif/`, cut from the sprites above with a clean 1-bit alph
 | gif/seal-not-sure.gif | seals-4.png | 7 (60 ms stamp, held 1.2 s), 256x256 | 142 KB | NOT SURE verdict stamp |
 | gif/seal-caught-one.gif | seals-4.png | 7 (60 ms stamp, held 1.2 s), 256x256 | 145 KB | "I caught one" share card and the Naughty List |
 | gif/krampus-sack.gif | krampus-sack-sprite.png | 3 (350 ms each), 512x512 | 327 KB | Savings counter (Nordic theme) |
+
+## Villain stickers
+
+`sticker/` holds one "caught" sticker per Scam Squad villain (transparent PNG, about 512x512, from design prompts 43 to 47). None is drawn yet, so the folder is empty and nothing is sent or shown. To turn one on, add the file here and set `sticker: "<file name>"` on that villain in `src/lib/villains.ts`: it then follows the seal in iMessage and sits beside the "Caught" line on the web result. A test fails if a villain names a file that is not here.

@@ -14,8 +14,8 @@ When items 1 to 6 are done: stop, tag v2.0.0 and post it for feedback.
 | 4 | Phone Book Elf, Report Elf, Messenger Elf | Done, PR #45 |
 | 5 | iMessage reply format | Done, PR #45 |
 | 6 | Email scams and screenshots | Done (emails and web screenshots). A picture sent in iMessage gets a "paste the words" reply; reading it there is not built |
-| 7 | Elf images in replies | Seal GIF done in PR #45; villain sticker and the web scanning GIF to do |
-| 8 | Web chat in an iPhone frame | To do |
+| 7 | Elf images in replies | Seal GIF done in PR #45; web scanning GIF done. Villain sticker: the code is ready but switched off, because no Bin Chicken sticker has been drawn yet (design prompt 43). Add the picture to public/art/sticker/ and name it in src/lib/villains.ts to turn it on |
+| 8 | Web chat in an iPhone frame | Done: /chat, linked from the home page. Same brain and follow-ups as iMessage. The "full report" link (item 9) is not sent in the web chat yet |
 | 9 | Result pages with a rich preview card | Done: /r/[id], one-tap buttons, picture card. The link rides on Santa's pick; not yet seen on a real phone |
 | 10 | Crowd signals, Naughty List wall, savings counter, Scam of the day, live chat mirror | Done: /wall. The counter shows the money scams asked for, not money "saved", because that is what can honestly be counted |
 | – | "Try a real scam" demo gallery and the DEMO reply | Started: the 12 messages are written, the page is not built |

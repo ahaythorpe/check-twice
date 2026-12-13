@@ -1,9 +1,11 @@
+import { existsSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { checkMessageRules, hasLink, shortReason } from "../src/lib/brain";
-import { handleInbound, sealUrl } from "../src/lib/handle";
+import { checkMessage, checkMessageRules, hasLink, shortReason } from "../src/lib/brain";
+import { handleInbound, sealUrl, stickerUrl } from "../src/lib/handle";
 import { sendText } from "../src/lib/linq";
 import { SAMPLE_SCAMS } from "../src/lib/samples";
 import { lastTurns, resetStore } from "../src/lib/store";
+import { SCAM_SQUAD } from "../src/lib/villains";
 
 process.env.HASH_SECRET = "test-hash-secret";
 const PARCEL = "AusPost: your parcel is on hold due to an unpaid $1.99 redelivery fee. Pay within 24h: auspost-redeliver.help/pay";
@@ -114,8 +116,8 @@ describe("Bella's seal art in the chat", () => {
   });
 
   it("never after the first reply of a chat, then after every verdict, never with a follow-up", async () => {
-    const art: (string | undefined)[] = [];
-    const send = async (_c: string, _t: string, _k: string, _s?: string, mediaUrl?: string) => (art.push(mediaUrl), { ok: true, status: 202 });
+    const art: (string | string[] | undefined)[] = [];
+    const send = async (_c: string, _t: string, _k: string, _s?: string, mediaUrl?: string | string[]) => (art.push(mediaUrl), { ok: true, status: 202 });
     await handleInbound(imsg("START", "a1"), send, undefined, quiet); // first reply: words only
     await handleInbound(imsg(PARCEL, "a2"), send, undefined, quiet);
     await handleInbound(imsg("STOP IT", "a3"), send, undefined, quiet);
@@ -134,6 +136,45 @@ describe("Bella's seal art in the chat", () => {
     sent.length = 0;
     await sendText("c", "words", "k2", "SMS", "https://example.test/art/gif/seal-naughty.gif");
     expect(sent.map((m) => m.parts.map((p) => p.type))).toEqual([["text"]]);
+  });
+
+  it("a caught villain's sticker follows the seal, and only when that villain has one drawn", async () => {
+    expect(stickerUrl({ key: "bin_chicken", name: "Bin Chicken", trick: "", excuse: "", sticker: "bin-chicken-caught.png" })).toBe("https://example.test/art/sticker/bin-chicken-caught.png");
+    expect(stickerUrl({ key: "bin_chicken", name: "Bin Chicken", trick: "", excuse: "" })).toBeUndefined();
+    expect(stickerUrl(undefined)).toBeUndefined();
+
+    const art: (string | string[] | undefined)[] = [];
+    const send = async (_c: string, _t: string, _k: string, _s?: string, mediaUrl?: string | string[]) => (art.push(mediaUrl), { ok: true, status: 202 });
+    const withSticker: typeof checkMessage = async (text, ctx) => {
+      const r = await checkMessage(text, ctx);
+      return r.villain ? { ...r, villain: { ...r.villain, sticker: "bin-chicken-caught.png" } } : r;
+    };
+    await handleInbound(imsg("START", "s1"), send, withSticker, quiet);
+    await handleInbound(imsg(PARCEL, "s2"), send, withSticker, quiet);
+    await handleInbound(imsg("Running late, see you soon", "s3"), send, withSticker, quiet);
+    // START, the verdict (seal then sticker), Santa's pick, a NICE verdict (seal only: nobody was caught)
+    expect(art).toEqual([undefined, ["https://example.test/art/gif/seal-naughty.gif", "https://example.test/art/sticker/bin-chicken-caught.png"], undefined, "https://example.test/art/gif/seal-nice.gif"]);
+  });
+
+  it("sends the seal and the sticker as two messages after the words, and stops at the first that fails", async () => {
+    process.env.LINQ_API_KEY = "test-key";
+    const keys: string[] = [];
+    let failSeal = false;
+    vi.stubGlobal("fetch", vi.fn(async (_u: unknown, init?: RequestInit) => {
+      const key: string = JSON.parse(String(init?.body)).message.idempotency_key;
+      keys.push(key);
+      return new Response("{}", { status: failSeal && key.endsWith("-seal") ? 500 : 202 });
+    }));
+    expect(await sendText("c", "words", "k1", "iMessage", ["https://example.test/a.gif", "https://example.test/b.png"])).toEqual({ ok: true, status: 202 });
+    expect(keys).toEqual(["k1", "k1-seal", "k1-sticker"]);
+    keys.length = 0;
+    failSeal = true;
+    expect(await sendText("c", "words", "k2", "iMessage", ["https://example.test/a.gif", "https://example.test/b.png"])).toEqual({ ok: true, status: 202 });
+    expect(keys).toEqual(["k2", "k2-seal"]);
+  });
+
+  it("every sticker a villain names is a real file, so no broken picture is ever sent or shown", () => {
+    for (const v of SCAM_SQUAD.filter((m) => m.sticker)) expect(existsSync(`public/art/sticker/${v.sticker}`), v.name).toBe(true);
   });
 
   it("a failed seal never changes the result: the words already arrived", async () => {
