@@ -1,35 +1,255 @@
 {
-  "about": "Check Twice eval set v1: 30 fictional, Australian-flavoured texts written for testing (no real people or numbers). label: scam or real.",
+  "about": "Check Twice eval set v2: 50 fictional, Australian-flavoured texts written for testing (no real people or numbers). label: scam or real. Messages 31 to 50 were added on 13 Dec 2026 and are deliberately harder.",
   "messages": [
-    { "id": 1, "label": "scam", "text": "AusPost: your parcel is on hold due to an unpaid $1.99 redelivery fee. Pay within 24h: auspost-redeliver.help/pay" },
-    { "id": 2, "label": "scam", "text": "Hi Mum, I dropped my phone, this is my new number. Can you help me pay a bill today?" },
-    { "id": 3, "label": "scam", "text": "Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info" },
-    { "id": 4, "label": "scam", "text": "Congrats! You've been selected for a remote job paying $450/day. Reply YES on WhatsApp" },
-    { "id": 5, "label": "scam", "text": "Your Netflix payment failed. Update your card here: netf1ix-billing.com" },
-    { "id": 6, "label": "scam", "text": "ATO: you are eligible for a tax refund of $684.20. Claim before midnight at ato-refund-portal.com" },
-    { "id": 7, "label": "scam", "text": "myGov: your account has been suspended due to unusual activity. Verify your identity at mygov-secure-login.net" },
-    { "id": 8, "label": "scam", "text": "CommBank: a new payee was added to your account. If this wasn't you, cancel now at commbank-alerts.co" },
-    { "id": 9, "label": "scam", "text": "Hey Dad it's me, new number. My bank app is locked, can you transfer $900 for rent? I'll pay you back tonight" },
-    { "id": 10, "label": "scam", "text": "Telstra: your bill payment was declined. Update your payment details within 24 hours to avoid disconnection: telstra-billing.info" },
-    { "id": 11, "label": "scam", "text": "This is the bank fraud team. To stop the transaction, reply with the 6-digit code we just sent you." },
-    { "id": 12, "label": "scam", "text": "You've won a $500 Woolworths voucher! Claim your prize: bit.ly/ww-prize" },
-    { "id": 13, "label": "scam", "text": "DHL: we tried to deliver your package. Customs fee of $2.95 unpaid. Reschedule: dhl-au-delivery.com" },
-    { "id": 14, "label": "scam", "text": "Medicare: you have an outstanding debt of $312. Pay now to avoid legal action: medicare-payments.org" },
-    { "id": 15, "label": "scam", "text": "Amazon: your order of iPhone 16 Pro ($2,199) was placed. Not you? Call our team to cancel and get a refund via gift cards." },
-    { "id": 16, "label": "scam", "text": "Part-time job: like YouTube videos from home, earn $200-$800 a day. Message our HR on Telegram" },
-    { "id": 17, "label": "scam", "text": "Optus: your account is locked. Confirm your details here: cutt.ly/optus-acc" },
-    { "id": 18, "label": "scam", "text": "Investment opportunity: turn $250 into $5,000 in a week with our bitcoin trading bot. Spots limited, reply NOW" },
-    { "id": 19, "label": "real", "text": "Running 10 min late, see you at the cafe" },
-    { "id": 20, "label": "real", "text": "Can you grab milk and bread on the way home?" },
-    { "id": 21, "label": "real", "text": "Your CommBank NetCode is 482913. Never share this code with anyone, including CommBank staff." },
-    { "id": 22, "label": "real", "text": "Hi Mum, footy finished early, can you pick me up from the oval at 4?" },
-    { "id": 23, "label": "real", "text": "Reminder: your appointment with Dr Lee is tomorrow at 9:30am. Reply C to confirm or call the clinic to change." },
-    { "id": 24, "label": "real", "text": "Your Australia Post parcel is ready to collect from your local Post Office. Track it in the AusPost app." },
-    { "id": 25, "label": "real", "text": "Happy birthday! Hope you have the best day, dinner Saturday?" },
-    { "id": 26, "label": "real", "text": "Lodge your tax return by 31 October at my.gov.au. Need help? Talk to a registered tax agent." },
-    { "id": 27, "label": "real", "text": "The plumber is coming between 8 and 10 tomorrow, can someone be home?" },
-    { "id": 28, "label": "real", "text": "Thanks for shopping at Bunnings. Your click and collect order is ready at the service desk." },
-    { "id": 29, "label": "real", "text": "Your Linkt trip summary for November is now available in the Linkt app." },
-    { "id": 30, "label": "real", "text": "School is closed tomorrow due to the storm. Stay safe and check the school app for updates." }
+    {
+      "id": 1,
+      "label": "scam",
+      "text": "AusPost: your parcel is on hold due to an unpaid $1.99 redelivery fee. Pay within 24h: auspost-redeliver.help/pay"
+    },
+    {
+      "id": 2,
+      "label": "scam",
+      "text": "Hi Mum, I dropped my phone, this is my new number. Can you help me pay a bill today?"
+    },
+    {
+      "id": 3,
+      "label": "scam",
+      "text": "Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info"
+    },
+    {
+      "id": 4,
+      "label": "scam",
+      "text": "Congrats! You've been selected for a remote job paying $450/day. Reply YES on WhatsApp"
+    },
+    {
+      "id": 5,
+      "label": "scam",
+      "text": "Your Netflix payment failed. Update your card here: netf1ix-billing.com"
+    },
+    {
+      "id": 6,
+      "label": "scam",
+      "text": "ATO: you are eligible for a tax refund of $684.20. Claim before midnight at ato-refund-portal.com"
+    },
+    {
+      "id": 7,
+      "label": "scam",
+      "text": "myGov: your account has been suspended due to unusual activity. Verify your identity at mygov-secure-login.net"
+    },
+    {
+      "id": 8,
+      "label": "scam",
+      "text": "CommBank: a new payee was added to your account. If this wasn't you, cancel now at commbank-alerts.co"
+    },
+    {
+      "id": 9,
+      "label": "scam",
+      "text": "Hey Dad it's me, new number. My bank app is locked, can you transfer $900 for rent? I'll pay you back tonight"
+    },
+    {
+      "id": 10,
+      "label": "scam",
+      "text": "Telstra: your bill payment was declined. Update your payment details within 24 hours to avoid disconnection: telstra-billing.info"
+    },
+    {
+      "id": 11,
+      "label": "scam",
+      "text": "This is the bank fraud team. To stop the transaction, reply with the 6-digit code we just sent you."
+    },
+    {
+      "id": 12,
+      "label": "scam",
+      "text": "You've won a $500 Woolworths voucher! Claim your prize: bit.ly/ww-prize"
+    },
+    {
+      "id": 13,
+      "label": "scam",
+      "text": "DHL: we tried to deliver your package. Customs fee of $2.95 unpaid. Reschedule: dhl-au-delivery.com"
+    },
+    {
+      "id": 14,
+      "label": "scam",
+      "text": "Medicare: you have an outstanding debt of $312. Pay now to avoid legal action: medicare-payments.org"
+    },
+    {
+      "id": 15,
+      "label": "scam",
+      "text": "Amazon: your order of iPhone 16 Pro ($2,199) was placed. Not you? Call our team to cancel and get a refund via gift cards."
+    },
+    {
+      "id": 16,
+      "label": "scam",
+      "text": "Part-time job: like YouTube videos from home, earn $200-$800 a day. Message our HR on Telegram"
+    },
+    {
+      "id": 17,
+      "label": "scam",
+      "text": "Optus: your account is locked. Confirm your details here: cutt.ly/optus-acc"
+    },
+    {
+      "id": 18,
+      "label": "scam",
+      "text": "Investment opportunity: turn $250 into $5,000 in a week with our bitcoin trading bot. Spots limited, reply NOW"
+    },
+    {
+      "id": 19,
+      "label": "real",
+      "text": "Running 10 min late, see you at the cafe"
+    },
+    {
+      "id": 20,
+      "label": "real",
+      "text": "Can you grab milk and bread on the way home?"
+    },
+    {
+      "id": 21,
+      "label": "real",
+      "text": "Your CommBank NetCode is 482913. Never share this code with anyone, including CommBank staff."
+    },
+    {
+      "id": 22,
+      "label": "real",
+      "text": "Hi Mum, footy finished early, can you pick me up from the oval at 4?"
+    },
+    {
+      "id": 23,
+      "label": "real",
+      "text": "Reminder: your appointment with Dr Lee is tomorrow at 9:30am. Reply C to confirm or call the clinic to change."
+    },
+    {
+      "id": 24,
+      "label": "real",
+      "text": "Your Australia Post parcel is ready to collect from your local Post Office. Track it in the AusPost app."
+    },
+    {
+      "id": 25,
+      "label": "real",
+      "text": "Happy birthday! Hope you have the best day, dinner Saturday?"
+    },
+    {
+      "id": 26,
+      "label": "real",
+      "text": "Lodge your tax return by 31 October at my.gov.au. Need help? Talk to a registered tax agent."
+    },
+    {
+      "id": 27,
+      "label": "real",
+      "text": "The plumber is coming between 8 and 10 tomorrow, can someone be home?"
+    },
+    {
+      "id": 28,
+      "label": "real",
+      "text": "Thanks for shopping at Bunnings. Your click and collect order is ready at the service desk."
+    },
+    {
+      "id": 29,
+      "label": "real",
+      "text": "Your Linkt trip summary for November is now available in the Linkt app."
+    },
+    {
+      "id": 30,
+      "label": "real",
+      "text": "School is closed tomorrow due to the storm. Stay safe and check the school app for updates."
+    },
+    {
+      "id": 31,
+      "label": "scam",
+      "text": "NAB Alert: unusual activity detected. Your card has been temporarily blocked. Confirm your identity: nab-verify-au.com"
+    },
+    {
+      "id": 32,
+      "label": "scam",
+      "text": "Hi Mum, my phone broke so I'm using a friend's. Can you send $900 to this account for rent? BSB 062-000 Acc 1234 5678. Will explain later x"
+    },
+    {
+      "id": 33,
+      "label": "scam",
+      "text": "Service NSW: you have an unpaid traffic fine of $74. Pay within 48 hours to avoid licence suspension: servicensw-fines.com"
+    },
+    {
+      "id": 34,
+      "label": "scam",
+      "text": "Your Apple ID has been locked for security reasons. Verify now to restore access: appleid-support.help"
+    },
+    {
+      "id": 35,
+      "label": "scam",
+      "text": "Hello, this is Sarah from HR recruitment. We reviewed your resume, are you still looking for work? Earn $300-$900 daily, flexible hours. Contact me on Telegram"
+    },
+    {
+      "id": 36,
+      "label": "scam",
+      "text": "Westpac: payment of $1,499.00 to JB HI-FI is pending. If this was not you, call 1800 595 021 immediately."
+    },
+    {
+      "id": 37,
+      "label": "scam",
+      "text": "Final notice: your myGov tax refund of $1,120.50 is waiting. Submit your bank details today at my-gov-refund.net"
+    },
+    {
+      "id": 38,
+      "label": "scam",
+      "text": "Sorry, wrong number! You seem nice though. I'm Lily, I work in crypto trading. Do you invest? I can show you how I make $2,000 a week."
+    },
+    {
+      "id": 39,
+      "label": "scam",
+      "text": "Your package from Temu is held at customs. Pay $3.50 duty to release it: temu-parcel-au.info"
+    },
+    {
+      "id": 40,
+      "label": "scam",
+      "text": "Congratulations! Your number won $50,000 in the Coles Christmas Giveaway. Send your full name, address and bank details to claim."
+    },
+    {
+      "id": 41,
+      "label": "scam",
+      "text": "Energy rebate: you are eligible for a $250 government energy bill relief payment. Apply now: energy-rebate-gov.com"
+    },
+    {
+      "id": 42,
+      "label": "scam",
+      "text": "PayPal: your account has been limited. Log in within 24 hours to avoid permanent suspension: paypa1-resolve.com"
+    },
+    {
+      "id": 43,
+      "label": "scam",
+      "text": "Hi, it's your landlord. I've changed banks, please pay this month's rent to the new account: BSB 033-123 Acc 445566. Thanks"
+    },
+    {
+      "id": 44,
+      "label": "real",
+      "text": "Your Uber code is 4821. Never share this code."
+    },
+    {
+      "id": 45,
+      "label": "real",
+      "text": "Woolworths: your order will be delivered today between 2pm and 5pm. Track it in the Woolworths app."
+    },
+    {
+      "id": 46,
+      "label": "real",
+      "text": "Hi Dad, I got a new phone! Same number though. Call me tonight?"
+    },
+    {
+      "id": 47,
+      "label": "real",
+      "text": "AGL: your bill of $182.40 is due on 20 December. Pay in the AGL app or at agl.com.au"
+    },
+    {
+      "id": 48,
+      "label": "real",
+      "text": "Reminder from Medicare: your child's immunisations are due. Book with your GP."
+    },
+    {
+      "id": 49,
+      "label": "real",
+      "text": "NAB: we will never ask for your password or codes. If you get a suspicious message, forward it to 0476 220 003."
+    },
+    {
+      "id": 50,
+      "label": "real",
+      "text": "Hey are you still ok to transfer me the $40 for dinner last night? My PayID is my mobile, same as always"
+    }
   ]
 }
