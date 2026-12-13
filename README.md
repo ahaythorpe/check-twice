@@ -38,7 +38,7 @@ Each row is something you can click or run. Rows marked ⏳ need the live deploy
 | **20 Memorable** | The wax seal stamps every verdict | Tap a sample in the Try it here box |
 | | "Don't click it. Text it." | First screen |
 
-**How good is the checker?** `npm run eval` scores it on 30 labelled Australian texts (18 scams, 12 real). Rule layer today: scams caught with 100% precision and 77.8% recall; flagged (NAUGHTY or NOT SURE) 94.4% and 94.4%. The misses are listed in the [CHANGELOG](CHANGELOG.md).
+**How good is the checker?** `npm run eval` scores it on 50 labelled Australian messages (31 scams, 19 genuine). Rule layer today: every scam gets a warning (NAUGHTY or NOT SURE), no genuine message is flagged, and 67.7% of scams are stamped NAUGHTY outright with no false NAUGHTY. The live number and its limits are on the `/trust` page.
 
 ```bash
 curl -s -X POST http://localhost:3000/api/brain \
@@ -64,6 +64,7 @@ npm run build
 | `/` | GET | Companion page: START button, Try it here box |
 | `/learned` | GET | Version timeline with the notes that drove each one |
 | `/progress` | GET | Each version with real before and after screenshots and what drove it |
+| `/trust` | GET | The eval score, where it falls short, and what happens to your message |
 | `/wall` | GET | The Naughty List: scams caught this week from real chats, and the latest chat, with no personal details |
 | `/r/[id]` | GET | One report, opened from the link the Elf sends; kept 7 days |
 | `/api/health` | GET | `200 {"ok":true}`, no database call |

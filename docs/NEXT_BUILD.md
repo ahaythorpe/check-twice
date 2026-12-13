@@ -53,7 +53,7 @@ Same rules: small PRs, tests, RELIABILITY, CHECK_LOG, keep going without asking.
 3. Judges' README: a table of every Linq requirement with a link proving it, the rubric mapped to features, and a 30-second "how to test" section.
 4. Tip the Elves: a Stripe Payment Link button in the footer (Bella creates the link), plus an /api/health status badge. *The button waits for Bella's link.*
 5. Accessibility pass (WCAG AA, keyboard, screen reader) and a Lighthouse 90+ pass on mobile.
-6. Expand the scam eval to 50 real-style AU messages and show the score on /trust.
+6. Expand the scam eval to 50 real-style AU messages and show the score on /trust. *Done: /trust.*
 7. Then fix every item in CHECK_LOG marked as tester feedback, one PR each.
 
 **Batch 3: learned from testing other projects** (log each in CHECK_LOG as "learned from testing other projects")

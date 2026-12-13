@@ -68,6 +68,9 @@ export default function Home() {
         <Link href="/wall" className="underline underline-offset-4">
           The Naughty List
         </Link>
+        <Link href="/trust" className="underline underline-offset-4">
+          Trust
+        </Link>
         <Link href="/progress" className="underline underline-offset-4">
           Progress
         </Link>

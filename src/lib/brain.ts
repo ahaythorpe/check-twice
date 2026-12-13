@@ -108,7 +108,8 @@ const RULE_OF: [RegExp, string][] = [
   [/gift card, crypto or wire/, "R5"],
   [/New number|asks you for money|can't call their usual/, "R6"],
   [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money/, "R9"],
-  [/Government agencies never/, "R8"],
+  [/Government agencies never|not a real \.gov\.au/, "R8"],
+  [/pay into a new bank account/, "R5"],
   [/shortened link/, "R4"],
 ];
 const RULES = new Map(redFlags.rules.map((r) => [r.id, r]));
@@ -231,7 +232,8 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
 
   if (/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i.test(text) || /\bnew (phone )?number\b/i.test(text)) {
     const asksMoney = /\b(pay|bill|money|transfer|send|help|bank|urgent)\b/i.test(text);
-    add(asksMoney ? 5 : 2, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.", hit(/\bnew (phone )?number\b/i) ?? hit(/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i));
+    const newNumber = /\bnew (phone )?number\b/i.test(text);
+    add(asksMoney ? 5 : newNumber ? 2 : 1, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.", hit(/\bnew (phone )?number\b/i) ?? hit(/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i));
     // The other warning signs in the same message. Weight 0: they explain the
     // verdict with the person's own words, they never change it.
     const ask = hit(/\b(help me pay( (a|the|my|this) \w+)?|pay (a|the|my|this) \w+|send (me )?(some )?money|lend me[^.?!,]{0,15}|transfer[^.?!,]{0,15})/i);
@@ -242,8 +244,15 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
     if (excuse) add(0, "family_impersonation", "It gives a reason why you can't call their usual number.", excuse);
   }
 
-  if (/\b(verification|security|one[- ]time|otp|login|sms) code\b|\bpassword\b|\bpin\b|\bpasscode\b/i.test(text) && /\b(send|share|tell|reply|give|forward)\b/i.test(text))
-    add(4, "code_theft", "It asks for a code or password. No real company will ever ask you for these.", hit(/\b(verification|security|one[- ]time|otp|login|sms) code\b|\bpassword\b|\bpin\b|\bpasscode\b/i));
+  const CODE = /\b(verification|security|one[- ]time|otp|login|sms|\d[- ]digit) code\b|\bpassword\b|\bpin\b|\bpasscode\b/i;
+  const warnsYou = /\b(never|don't|do not) (ask (you )?for|share)\b/i.test(text); // a real "never share this code" notice
+  if (CODE.test(text) && /\b(send|share|tell|reply|give|forward)\b/i.test(text) && !warnsYou)
+    add(4, "code_theft", "It asks for a code or password. No real company will ever ask you for these.", hit(CODE));
+
+  // "Pay into my new account": invoices and rent redirected to a scammer's bank.
+  const NEW_ACCOUNT = /\b(changed|new|updated|different) (bank(s)?|bank account|account|bank details|payment details)\b/i;
+  if (NEW_ACCOUNT.test(text) && /\b(pay|payment|rent|invoice|transfer|deposit|bsb)\b/i.test(text))
+    add(3, "account_phishing", "It asks you to pay into a new bank account. Check by calling a number you already have.", hit(NEW_ACCOUNT));
 
   const JOB = /\$\s?\d{3,}\s*(\/|per|a)\s*(day|hour|hr)\b|\b(remote|work from home|part[- ]time) job\b|\bjob offer\b/i;
   if (JOB.test(text)) add(4, "job_scam", "Unrequested job offers with high pay for little work are a known scam.", hit(JOB));
@@ -256,6 +265,11 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   const nonGovLink = hosts.some((h) => !(h === "gov.au" || h.endsWith(".gov.au")));
   if (govClaim && nonGovLink && /\b(refund|rebate|debt|owe|owing|overpaid|tax return|payment|claim|verify|suspend\w*|fine|penalty)\b/i.test(text))
     add(5, "gov_impersonation", "Government agencies never text a link to claim a refund or pay a debt. Real ones only use .gov.au and myGov.", hosts.find((h) => !(h === "gov.au" || h.endsWith(".gov.au"))));
+
+  // A link dressed up as government ("-gov.com") that is not a real .gov.au address.
+  const fakeGov = hosts.find((h) => h.split(/[.-]/).includes("gov") && !(h === "gov.au" || h.endsWith(".gov.au")));
+  if (fakeGov && !signals.some((x) => x.type === "gov_impersonation"))
+    add(5, "gov_impersonation", "The link has \"gov\" in it but is not a real .gov.au address. Government sites always end in .gov.au.", fakeGov);
 
   const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "cutt.ly", "rebrand.ly", "is.gd", "ow.ly", "goo.gl", "shorturl.at", "rb.gy", "tiny.cc", "t.ly", "s.id", "buff.ly", "lnkd.in", "bl.ink", "short.io"];
   const short = hosts.find((h) => SHORTENERS.includes(h.replace(/^www\./, "")));
@@ -344,6 +358,8 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/job offers/, "big pay for little work"],
   [/WhatsApp or Telegram/, "moves you to WhatsApp or Telegram"],
   [/Government agencies never/, "government never texts refund links"],
+  [/not a real \.gov\.au/, "a fake government link"],
+  [/pay into a new bank account/, "asks you to pay a new bank account"],
   [/shortened link/, "short link hides where it goes"],
   [/aimed at scam checkers/, "tries to give the checker orders"],
   [/won or been selected/, "a prize you never entered"],
