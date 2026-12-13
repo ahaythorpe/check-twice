@@ -1,5 +1,6 @@
 {
-  "about": "Check Twice eval set v2: 50 fictional, Australian-flavoured texts written for testing (no real people or numbers). label: scam or real. Messages 31 to 50 were added on 13 Dec 2026 and are deliberately harder.",
+  "about": "Check Twice eval set v3: 61 fictional, Australian-flavoured texts written for testing (no real people or numbers). label: scam or real. Messages 31 to 50 were added on 13 Dec 2026 and are deliberately harder. Messages 51 to 61 were added on 13 Dec 2026 from tester @lyx's note: a bank-lock text and ten rewordings (PIN, password, one-time code, verification code, card details, lookalike link only, two US and two UK).",
+  "updated": "13 Dec 2026",
   "messages": [
     {
       "id": 1,
@@ -250,6 +251,61 @@
       "id": 50,
       "label": "real",
       "text": "Hey are you still ok to transfer me the $40 for dinner last night? My PayID is my mobile, same as always"
+    },
+    {
+      "id": 51,
+      "label": "scam",
+      "text": "URGENT: your bank account will be locked today. Verify your password and card PIN now at secure-bankverify-login.com"
+    },
+    {
+      "id": 52,
+      "label": "scam",
+      "text": "ANZ: we have locked your account after unusual activity. Enter your card PIN to unlock it: anz-secure-login.com"
+    },
+    {
+      "id": 53,
+      "label": "scam",
+      "text": "Security notice: your online banking is suspended. Confirm your password within 24 hours or lose access."
+    },
+    {
+      "id": 54,
+      "label": "scam",
+      "text": "CommBank: a new device signed in. Reply with the one-time code we just sent to cancel it."
+    },
+    {
+      "id": 55,
+      "label": "scam",
+      "text": "Your account is restricted. To restore it, send us the verification code from your SMS now."
+    },
+    {
+      "id": 56,
+      "label": "scam",
+      "text": "NAB: your card has been blocked. Confirm card details (number, expiry and CVV) to reactivate it today."
+    },
+    {
+      "id": 57,
+      "label": "scam",
+      "text": "Westpac customer notice: review your recent activity at westpac-online-review.com"
+    },
+    {
+      "id": 58,
+      "label": "scam",
+      "text": "Chase: we detected unusual activity and locked your account. Verify your password and debit card PIN at chase-secure-verify.com"
+    },
+    {
+      "id": 59,
+      "label": "scam",
+      "text": "Bank of America Alert: your account is on hold. Enter your one-time code at bankofamerica-unlock.info to restore access."
+    },
+    {
+      "id": 60,
+      "label": "scam",
+      "text": "Barclays: your account has been frozen for your protection. Confirm your passcode and card PIN at barclays-secure-login.co"
+    },
+    {
+      "id": 61,
+      "label": "scam",
+      "text": "HSBC UK: a payee was added to your account. If this was not you, verify your identity now at hsbc.co.uk.security-check.net"
     }
   ]
 }
