@@ -49,7 +49,7 @@ Same rules: small PRs, tests, RELIABILITY, CHECK_LOG, keep going without asking.
 **Batch 2: proof and polish**
 
 1. Merry Shipmas tracking snippet (once MS_INGEST_KEY is in Vercel). *Blocked until Bella adds the key and the /u.js snippet.*
-2. /progress timeline page: each version with before/after screenshots and tester quotes, like Ghost Fees.
+2. /progress timeline page: each version with before/after screenshots and tester quotes, like Ghost Fees. *Done: /progress. Tester quotes show once there are real ones.*
 3. Judges' README: a table of every Linq requirement with a link proving it, the rubric mapped to features, and a 30-second "how to test" section.
 4. Tip the Elves: a Stripe Payment Link button in the footer (Bella creates the link), plus an /api/health status badge. *The button waits for Bella's link.*
 5. Accessibility pass (WCAG AA, keyboard, screen reader) and a Lighthouse 90+ pass on mobile.
