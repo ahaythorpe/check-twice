@@ -79,7 +79,7 @@ export const BRANDS: Record<string, { name: string; domains: string[]; official:
   dhl: { name: "DHL", domains: ["dhl.com", "dhl.com.au"], official: "dhl.com.au", app: "the DHL app" },
 };
 
-const LABELS: Record<ScamType, string> = {
+export const LABELS: Record<ScamType, string> = {
   parcel_fee: "fake parcel fee",
   toll_fine: "fake toll or fine",
   family_impersonation: "\"Hi Mum/Dad, new number\" scam",

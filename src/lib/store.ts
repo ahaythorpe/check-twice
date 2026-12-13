@@ -4,7 +4,8 @@
 // not configured (local dev, tests) or not answering.
 // Nothing here ever holds a raw phone number: senders are hashed ids and turn
 // text is already redacted.
-import type { CheckContext } from "./brain";
+import type { CheckContext, CheckResult } from "./brain";
+import { redactForPublic } from "./redact";
 import { tryKv } from "./redis";
 
 export interface Turn {
@@ -25,10 +26,23 @@ interface Mem {
   chats: Map<string, NonNullable<CheckContext["last"]>>;
   turns: Turn[];
   known: Set<string>;
+  results: Map<string, StoredResult>;
 }
+
+// A finished check, kept for 7 days so its report page can be opened from the
+// chat. It holds no phone number and no sender id: only the message with
+// personal details removed, and what the Elf found.
+export interface StoredResult {
+  id: string;
+  at: string; // ISO time of the check
+  text: string; // the message, redacted
+  result: CheckResult;
+}
+export const RESULT_TTL_S = 7 * 24 * 60 * 60;
 const g = globalThis as unknown as { __ct?: Mem };
-const mem: Mem = (g.__ct ??= { seen: new Map(), chats: new Map(), turns: [], known: new Set() });
+const mem: Mem = (g.__ct ??= { seen: new Map(), chats: new Map(), turns: [], known: new Set(), results: new Map() });
 mem.known ??= new Set(); // survives a hot reload of an older shape
+mem.results ??= new Map();
 
 // Returns true the first time an id is seen, false for duplicates.
 export async function markSeen(id: string): Promise<boolean> {
@@ -61,7 +75,7 @@ export async function getLast(sender: string): Promise<Last | undefined> {
 
 export async function setLast(sender: string, last: Last) {
   mem.chats.set(sender, last); // memory too, so a Redis blip mid-chat still finds it
-  await tryKv((r) => r.set(`last:${sender}`, { verdict: last.verdict, scam_type: last.scam_type, brand: last.brand }, { ex: LAST_TTL_S }));
+  await tryKv((r) => r.set(`last:${sender}`, { verdict: last.verdict, scam_type: last.scam_type, brand: last.brand, signs: last.signs }, { ex: LAST_TTL_S }));
 }
 
 export async function addTurn(turn: Turn) {
@@ -81,7 +95,35 @@ export async function lastTurns(): Promise<Turn[]> {
   return [...mem.turns];
 }
 
+// Save a check for its report page. Returns the id for /r/[id], or undefined if
+// it could not be saved (then no link is sent). The id is random and long
+// enough that it cannot be guessed.
+export async function saveResult(text: string, result: CheckResult, now = new Date()): Promise<string | undefined> {
+  const id = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  const clean = (s: string) => redactForPublic(s);
+  const stored: StoredResult = {
+    id,
+    at: now.toISOString(),
+    text: clean(text).slice(0, 2000),
+    result: { ...result, reasons: result.reasons.map(clean) as CheckResult["reasons"], flags: result.flags.map((f) => ({ ...f, reason: clean(f.reason), ...(f.quote ? { quote: clean(f.quote) } : {}) })) },
+  };
+  const shared = await tryKv((r) => r.set(`r:${id}`, stored, { ex: RESULT_TTL_S }));
+  if (shared.ok) return id;
+  if (process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL) return undefined; // Redis is set up but down: a link would not open on another instance
+  mem.results.set(id, stored);
+  return id;
+}
+
+export async function getResult(id: string): Promise<StoredResult | undefined> {
+  if (!/^[a-f0-9]{16}$/.test(id)) return undefined;
+  const shared = await tryKv((r) => r.get<StoredResult>(`r:${id}`));
+  const found = shared.ok ? (shared.value ?? undefined) : mem.results.get(id);
+  if (!found || Date.now() - Date.parse(found.at) > RESULT_TTL_S * 1000) return undefined;
+  return found;
+}
+
 export function resetStore() {
+  mem.results.clear();
   mem.seen.clear();
   mem.chats.clear();
   mem.turns.length = 0;
