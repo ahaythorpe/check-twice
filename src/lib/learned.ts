@@ -27,6 +27,20 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v2.1.1",
+    name: "Lockdown",
+    date: "2026-12-13",
+    shipped: [
+      "A request for a password, PIN, one-time code or card details is always NAUGHTY and always the first warning sign",
+      "Fake links are named against the real one: “anz-secure-login.com is not anz.com.au”, for 42 brands in Australia, the US and the UK",
+      "“URGENT” never hides a stronger reason: the request leads, then the link, then the rest",
+      "11 bank-lock messages added to the test set; the score is on the Trust page",
+      "Reporting places for the US and UK",
+    ],
+    drivenBy: "@lyx's note: a bank-lock text asking for a password and card PIN at a lookalike address got only NOT SURE, with just “URGENT” flagged.",
+    source: "peer builder",
+  },
+  {
     tag: "v2.1.0",
     name: "Seal Slam",
     date: "2026-12-13",
@@ -100,6 +114,14 @@ export const FEEDBACK: FeedbackFix[] = [
     date: "2026-12-13",
     who: "@lyx",
     source: "peer builder",
+    words: "I'd expect asking for a password/PIN to be flagged as NAUGHTY straight away.",
+    change: "Second pass on the same note. The request is now always warning sign 1 with the asking words quoted, card details and one-time codes count too, and a link that copies a brand is named against the real site. 11 rewordings of this text are in the test set and all come back NAUGHTY.",
+    pr: 62,
+  },
+  {
+    date: "2026-12-13",
+    who: "@lyx",
+    source: "peer builder",
     words: "I pasted my own text saying my bank account would be locked today and asking me to verify my password and card PIN at a lookalike domain, but the verdict was only NOT SURE and the single highlighted red flag was the word 'URGENT'. I'd expect asking for a password/PIN to be flagged as NAUGHTY straight away.",
     change: "Any message asking you to verify, confirm or enter a password, PIN or card code is now NAUGHTY on its own, and a link dressed up with words like “secure” and “login” is highlighted as its own red flag.",
     pr: 59,
@@ -109,7 +131,7 @@ export const FEEDBACK: FeedbackFix[] = [
     who: "@lyx",
     source: "peer builder",
     words: "The reporting steps point to Scamwatch / IDCARE, which may not help users outside Australia — a small note on that",
-    change: "The report step, on the page and in the chat, now adds: “Not in Australia? Report it to your own country's fraud line, and tell your bank.”",
+    change: "The report step, on the page and in the chat, now names where to report in the US (reportfraud.ftc.gov) and the UK (forward the text to 7726, then reportfraud.police.uk).",
     pr: 59,
   },
 ];
