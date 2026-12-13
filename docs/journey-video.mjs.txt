@@ -1,0 +1,40 @@
+// Builds the slides for the journey video from the real screenshots in public/progress.
+import puppeteer from "puppeteer-core";
+import { readFileSync } from "node:fs";
+const ROOT = "/Users/bella/Projects/check-twice-wt2/public/progress/";
+const OUT = "/private/tmp/claude-501/s/915970946417/scratchpad/shot/video/";
+const img = (p) => `data:image/jpeg;base64,${readFileSync(ROOT + p).toString("base64")}`;
+const shot = (p, label, pos = "top") => `<figure><figcaption>${label}</figcaption><div class="pic" style="background-image:url(${img(p)});background-position:center ${pos}"></div></figure>`;
+const slide = (kicker, title, body, foot = "") => `<section><p class="kicker">${kicker}</p><h1>${title}</h1><div class="body">${body}</div><p class="foot">${foot}</p></section>`;
+const slides = [
+  `<section class="center"><p class="kicker">Naughty or Nice? · Santa's Scam Desk</p><h1 class="big">Don't click it. Text it.</h1><p class="lead">My journey: seven versions in one day, each one driven by a real note.</p><p class="foot">Sunday 13 December 2026 · check-twice.vercel.app</p></section>`,
+  slide("8:37 am · v1.0.0", "Where it started", `<div class="row">${shot("v1.0.0/home.jpg", "Home page")}${shot("v1.0.0/result.jpg", "A result")}</div>`, "A plain page that could stamp a message NAUGHTY or NICE."),
+  slide("11:20 am · v2.0.0 “Santa's Scam Desk”", "The real product", `<div class="row">${shot("v2.0.0/before-home.jpg", "Before")}${shot("v2.0.0/after-home.jpg", "After")}</div>`, "Scan your own message, see the exact words that gave it away, and what to do next."),
+  slide("Note from tester @lyx · 3:24 pm", "“I'd expect asking for a password/PIN to be flagged as NAUGHTY straight away.”", `<div class="row"><div class="said"><b>Before</b><br>A bank text asking for a password and card PIN got only NOT SURE. The single red flag was the word “URGENT”.<br><br><b>After · v2.1.0 at 5:40 pm, v2.1.1 at 5:53 pm</b><br>Any password, PIN or code request is NAUGHTY and is warning sign 1. Fake links are named against the real site.</div>${shot("v2.1.1/after-anz.jpg", "After · 6:15 pm", "8%")}</div>`, "v2.1.1 “Lockdown”"),
+  slide("Note from tester @elodie · 12:22 pm", "A USPS text cited Australia Post, with an Aussie joke", `<div class="row">${shot("v2.2.0/before-usps.jpg", "Before · 6:07 pm · Scamwatch, Australia Post, Bin Chicken", "44%")}${shot("v2.2.0/after-usps.jpg", "After · 6:15 pm · FTC, USPS Inspection Service, Porch Pirate", "40%")}</div>`, "v2.2.0 “Right Country” · sources, villains and reporting steps match the country"),
+  slide("Asked for while building v2.2.0", "Nerd Elf's sources", `<div class="row">${shot("v2.2.0/after-usps.jpg", "Every reason has a numbered citation and the page that says so", "58%")}<div class="said">Each warning sign points to an official page: what it is called, what it says, and a link to read it yourself.<br><br>Australia: Scamwatch, ACMA, myGov, Australia Post.<br>United States: FTC, USPS Inspection Service.<br>United Kingdom: NCSC.</div></div>`, "Only sources we opened and read are cited."),
+  slide("Note from tester @conrs · 11:42 am", "A message they wrote themselves got “Not sure”", `<div class="row">${shot("v2.3.0/before-urgent.jpg", "Before · 6:07 pm · NOT SURE", "top")}${shot("v2.3.0/after-urgent.jpg", "After · 6:18 pm · NICE", "top")}</div>`, "v2.3.0 “Fewer Shrugs” · everyday messages wrongly flagged: 5 of 20 → 0 of 20"),
+  slide("v2.3.0 “Fewer Shrugs”", "When the Elf is unsure, it asks", `<div class="row">${shot("v2.3.0/after-ask.jpg", "After · 6:18 pm", "62%")}<div class="said">“I'd say NAUGHTY if it asks for money, a code or a login. I'd say NICE if you know the sender and any link goes to the real site.”<br><br><b>Do you know who sent this?</b><br>Yes → stamped NICE.<br>No → stamped NAUGHTY.</div></div>`, "One question instead of a shrug."),
+  slide("The score, public on /trust", "Every fix went into the test set", `<div class="bars">${[["Before the notes", 41, 50], ["v2.1.1 · @lyx", 54, 61], ["v2.2.0 · @elodie", 70, 77], ["v2.3.0 · @conrs", 90, 97]].map(([l, a, b]) => `<div class="bar"><span>${l}</span><i style="width:${(a / b) * 55}%"></i><b>${a} of ${b} · ${Math.round((a / b) * 100)}%</b></div>`).join("")}</div>`, "Bars show the share correct; the test set grew with every note. Strict count: a scam stamped NAUGHTY, a genuine message stamped NICE. No genuine message is stamped NAUGHTY. 358 automated tests pass."),
+  `<section class="center"><p class="kicker">Thank you @lyx, @elodie and @conrs</p><h1 class="big">Don't click it. Text it.</h1><p class="lead">Three notes in, three versions out, same day.</p><p class="foot">check-twice.vercel.app · /progress · /trust</p></section>`,
+];
+const css = `*{box-sizing:border-box;margin:0}body{width:1280px;height:720px;background:#12281f;color:#f7f1e3;font-family:-apple-system,"Helvetica Neue",sans-serif}
+section{width:1280px;height:720px;padding:44px 64px;display:flex;flex-direction:column;gap:14px}
+.center{align-items:center;justify-content:center;text-align:center;gap:22px}
+.kicker{color:#f2c14e;font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:40px;line-height:1.12}.big{font-size:84px}.lead{font-size:28px;color:#d9e4dc;max-width:900px}
+.body{flex:1;min-height:0;display:flex}.row{display:flex;gap:28px;flex:1;min-height:0;width:100%}
+figure{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}figcaption{font-size:19px;font-weight:700;color:#f2c14e}
+.pic{flex:1;border-radius:18px;background-size:cover;background-repeat:no-repeat;box-shadow:0 0 0 2px rgba(242,193,78,.5)}
+.said{flex:1;background:#f7f1e3;color:#1b1b1b;border-radius:18px;padding:26px;font-size:24px;line-height:1.35;align-self:stretch}
+.foot{font-size:22px;color:#c9d6cd}.bars{display:flex;flex-direction:column;gap:22px;justify-content:center;width:100%}
+.bar{display:flex;align-items:center;gap:16px;font-size:24px}.bar span{width:250px;color:#d9e4dc}.bar i{display:block;height:44px;border-radius:10px;background:#f2c14e}.bar b{font-size:26px}`;
+const b = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new" });
+const p = await b.newPage();
+await p.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1.5 });
+for (const [i, s] of slides.entries()) {
+  await p.setContent(`<style>${css}</style>${s}`);
+  await p.screenshot({ path: `${OUT}s${String(i).padStart(2, "0")}.png` });
+}
+await b.close();
+console.log(slides.length);

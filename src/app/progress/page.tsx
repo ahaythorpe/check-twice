@@ -45,6 +45,19 @@ export default function Progress() {
         </p>
       </header>
 
+      <section aria-labelledby="journey-heading" className="flex flex-col gap-2">
+        <h2 id="journey-heading" className="display text-2xl font-semibold">
+          The journey in one minute
+        </h2>
+        {/* Built from the same screenshots as the list below. No sound, so no captions track is needed. */}
+        <video controls preload="none" playsInline poster="/progress/journey-poster.jpg" className="w-full rounded-xl ring-1 ring-line" aria-describedby="journey-about">
+          <source src="/progress/journey.mp4" type="video/mp4" />
+        </video>
+        <p id="journey-about" className="text-[14px] text-muted">
+          A silent 57-second slideshow: where it started, each tester&apos;s note with the time it arrived, the before and after picture for each fix, and the test score. Everything in it is also written out below.
+        </p>
+      </section>
+
       <ol className="flex flex-col gap-5">
         {VERSIONS.map((v, i) => (
           <li key={v.tag} className="card flex flex-col gap-3">
