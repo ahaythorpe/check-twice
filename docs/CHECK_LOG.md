@@ -286,3 +286,8 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: pressure words alone no longer flag a message with no link, brand or ask. A family greeting needs a new number or broken phone plus a money ask to be NAUGHTY. Every NOT SURE shows what would change the verdict and asks "Do you know who sent this?"; the answer (Yes / No on the page, KNOWN / UNKNOWN in the chat) stamps it again. 20 everyday messages added to the eval: 5 wrongly flagged before, 0 after; strict score 85/97 → 90/97; no NAUGHTY scam dropped.
 - How to test: paste "Can you call me urgently when you get this? Nothing bad, just need the car keys." → NICE. Paste "Hey its Sam, got a new number, save this one!" → NOT SURE with the question; tap Yes → NICE, or scan again and tap No → NAUGHTY. In /chat send the Sam message, then KNOWN. `npm run eval`; tests/feedback-conrs.test.ts.
 - Which note drove it: @conrs, 13 Dec 11:42 (outside tester), PRD v4 section 3.4. Not tried on a real phone.
+
+## 🎬 Journey video on /progress
+- What changed: a silent 57-second video at the top of /progress (public/progress/journey.mp4), made from the real before and after screenshots: v1.0.0, v2.0.0, then each tester note (@lyx, @elodie, @conrs) with the time it arrived, the before and after picture with the time each was taken, the Nerd Elf's sources, and the score after each version. The slide builder is kept in docs/journey-video.mjs.txt so it can be rebuilt after the next version.
+- How to test: open /progress and press play.
+- Which note drove it: Bella, 13 Dec: "use before/after shots and timestamps to make it easy for judges to see progress and make a progress 'my journey' video". It has no voice-over or phone footage; those are Bella's to record.
