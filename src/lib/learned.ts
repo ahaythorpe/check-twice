@@ -27,6 +27,24 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v2.1.0",
+    name: "Seal Slam",
+    date: "2026-12-13",
+    shipped: [
+      "A request for a password or PIN is NAUGHTY straight away (from @lyx's test)",
+      "The seal lands with a sparkle burst, on the page and in iMessage",
+      "A guided first run: “Lead me” through five steps",
+      "Try a real scam: 12 demo messages, and DEMO in the chat",
+      "Full report pages, the Naughty List, a web chat, and a Trust page with the score",
+    ],
+    drivenBy: "The first outside tester, @lyx, pasted their own scam text and got NOT SURE where it should have been NAUGHTY. The rest came from Bella's testing and from studying two other builders' projects, Life RPG and Textmas.",
+    source: "peer builder",
+    shots: [
+      { what: "Home page", before: "before-home.jpg", after: "after-home.jpg" },
+      { what: "@lyx's message, now NAUGHTY", after: "after-result.jpg" },
+    ],
+  },
+  {
     tag: "v2.0.0",
     name: "Santa's Scam Desk",
     date: "2026-12-13",

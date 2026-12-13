@@ -1,5 +1,28 @@
 # Changelog
 
+## v2.1.0 "Seal Slam" - 2026-12-13
+
+Built from tester feedback + studying Life RPG/Textmas. The first outside tester note (@lyx, a peer builder) is fixed in this version, and the rest came from Bella's own testing and from trying other builders' projects.
+
+**Shipped**
+- 🔑 Tester feedback (@lyx): a message asking you to verify a password or PIN is NAUGHTY straight away, a dressed-up link is its own red flag, and the report steps add a line for people outside Australia (#59)
+- ✨ Seal slam: the wax seal throws a gold sparkle burst as it lands, on the web and in the iMessage GIF, settled in under 1.2 s (#57)
+- 🧭 Guided first run: "NEXT · 1/5 · Lead me ▸" leads a new visitor through five steps, saved per browser (#58)
+- 🎬 "Try a real scam" gallery of 12 demo messages, and DEMO in the chat (#53)
+- 📜 Report pages: a link in the chat to /r/[id] with one-tap buttons and a picture card (#50)
+- 👥 "N people sent me this same scam today", and /wall, the Naughty List (#51)
+- 💬 /chat: the Elf in an iPhone frame for people without iPhones; the Elf stamps while it checks (#49, #52)
+- 🛡 /trust with the 50-message score, and /progress with before and after screenshots (#55, #56)
+- 💬 Value line and fear removers on the home page (#54)
+
+**Numbers:** 289 tests passing. Eval (rule layer, 50 messages: 31 scams, 19 genuine): every scam gets a warning, no genuine message is flagged, 22 of 31 scams (71.0%) are stamped NAUGHTY outright with zero false NAUGHTY.
+
+**Checks passed on production:** / 200, /api/health 200, /api/turns 200 and clean, /wall, /chat, /trust, /progress, /learned 200, a forged webhook request gets 401, START above the fold at 375px, and @lyx's exact message returns NAUGHTY.
+
+**Not done yet:** Merry Shipmas tracking and /u.js (needs MS_INGEST_KEY), Tip the Elves (needs the Stripe link), reading pictures inside iMessage, the accessibility and Lighthouse pass. Today's iMessage changes are tested in code but not yet on a real phone.
+
+**Before and after:** [docs/screens/v2.1.0](docs/screens/v2.1.0).
+
 ## v2.0.0 "Santa's Scam Desk" - 2026-12-13
 
 The real product: scan your own message on the page or in iMessage, see exactly which words gave it away and who says so, and let Santa do the next step. Linq is live.
