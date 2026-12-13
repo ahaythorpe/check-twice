@@ -11,7 +11,7 @@ const inbound = (text: string, eventId: string) => ({ eventId, chatId: "chat_i",
 
 // docs/PRD.md, "iMessage version of the same flow".
 describe("reply 1: verdict and why, no links", () => {
-  it("reads verdict, whose trick it is, the warning signs with their sources, one action, then the STOP IT offer", () => {
+  it("reads verdict, whose trick it is, the warning signs with their sources, then the one thing to do", () => {
     expect(checkMessageRules(PARCEL, { noLinks: true }).reply).toBe(
       [
         "🔴 NAUGHTY: reject it. Classic Bin Chicken: fake parcel fee.",
@@ -20,7 +20,6 @@ describe("reply 1: verdict and why, no links", () => {
         '2) "$1.99": asks for a small fee (Australia Post)',
         '3) "within 24h": pushes you to act fast (Scamwatch)',
         "Do this now: Don't tap the link or pay. Open the AusPost app yourself to check.",
-        "Reply STOP IT for the steps.",
       ].join("\n"),
     );
   });
@@ -28,7 +27,9 @@ describe("reply 1: verdict and why, no links", () => {
   it.each(SAMPLE_SCAMS)("$label: verdict first, numbered warning signs, one action, no link", (s) => {
     const r = checkMessageRules(s.text, { noLinks: true });
     expect(r.reply).toMatch(/^(🔴 NAUGHTY: reject it\.|🟡 NOT SURE: if in doubt, don't\.)/);
-    expect(r.reply).toMatch(/\nWarning signs:\n1\) .+\n(2\) .+\n)?(3\) .+\n)?Do this now: .+\nReply STOP IT for the steps\.$/);
+    expect(r.reply).toMatch(/\nWarning signs:\n1\) .+\n(2\) .+\n)?(3\) .+\n)?Do this now: .+$/);
+    expect(r.santa).toMatch(/^🎅 Santa's pick: reply [123] .+\nOr .+, BLOCK for how to block\.$/);
+    expect(hasLink(r.santa!)).toBe(false);
     expect(hasLink(r.reply)).toBe(false);
     expect(r.reply.length).toBeLessThanOrEqual(480);
     expect(r.reply).not.toMatch(/\bsafe(ly)?\b/i);
@@ -58,11 +59,12 @@ describe("reply 2: STOP IT sends the steps", () => {
     await handleInbound(inbound("FAMILY", "i3"), send);
 
     expect(hasLink(sent[0])).toBe(false);
-    expect(sent[1]).toBe(
+    expect(sent[1]).toBe("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\nOr 2 for the real number and what to say, 3 to warn family, BLOCK for how to block.");
+    expect(sent[2]).toBe(
       "🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) Check with the real Australia Post: the AusPost app or auspost.com.au.\n5) Already paid or shared details? Call your bank now. IDCARE: 1800 595 160.\n\nReply FAMILY and I'll write a warning for your group chat.",
     );
-    expect(sent[2]).toContain("📌 Family heads-up from the Elf: a fake parcel fee text is going around.");
-    expect(sent).toHaveLength(3);
+    expect(sent[3]).toContain("📌 Family heads-up from the Elf: a fake parcel fee text is going around.");
+    expect(sent).toHaveLength(4);
   });
 
   it("the public mirror never shows a phone number, not even the helpline in our own reply", async () => {
@@ -103,10 +105,10 @@ describe("Bella's seal art in the chat", () => {
   const quiet = async () => undefined;
   const imsg = (text: string, eventId: string) => ({ ...inbound(text, eventId), service: "iMessage" as const });
 
-  it("points at a PNG on the live site, one per verdict", () => {
-    expect(sealUrl("NAUGHTY")).toBe("https://example.test/art/chat/seal-naughty.png");
-    expect(sealUrl("NICE")).toBe("https://example.test/art/chat/seal-nice.png");
-    expect(sealUrl("NOT_SURE")).toBe("https://example.test/art/chat/seal-not-sure.png");
+  it("points at an animated GIF on the live site, one per verdict", () => {
+    expect(sealUrl("NAUGHTY")).toBe("https://example.test/art/gif/seal-naughty.gif");
+    expect(sealUrl("NICE")).toBe("https://example.test/art/gif/seal-nice.gif");
+    expect(sealUrl("NOT_SURE")).toBe("https://example.test/art/gif/seal-not-sure.gif");
     delete process.env.VERCEL_PROJECT_PRODUCTION_URL; // local dev: no live site to point at, so no picture
     expect(sealUrl("NAUGHTY")).toBeUndefined();
   });
@@ -118,18 +120,19 @@ describe("Bella's seal art in the chat", () => {
     await handleInbound(imsg(PARCEL, "a2"), send, undefined, quiet);
     await handleInbound(imsg("STOP IT", "a3"), send, undefined, quiet);
     await handleInbound(imsg("Running late, see you soon", "a4"), send, undefined, quiet);
-    expect(art).toEqual([undefined, "https://example.test/art/chat/seal-naughty.png", undefined, "https://example.test/art/chat/seal-nice.png"]);
+    // START, the verdict (with its seal), Santa's pick, STOP IT, a NICE verdict (with its seal)
+    expect(art).toEqual([undefined, "https://example.test/art/gif/seal-naughty.gif", undefined, undefined, "https://example.test/art/gif/seal-nice.gif"]);
   });
 
   it("sends the words first, then the seal as a second message, over iMessage only", async () => {
     process.env.LINQ_API_KEY = "test-key";
     const sent: { parts: { type: string }[]; idempotency_key: string }[] = [];
     vi.stubGlobal("fetch", vi.fn(async (_u: unknown, init?: RequestInit) => (sent.push(JSON.parse(String(init?.body)).message), new Response("{}", { status: 202 }))));
-    await sendText("c", "words", "k1", "iMessage", "https://example.test/art/chat/seal-naughty.png");
+    await sendText("c", "words", "k1", "iMessage", "https://example.test/art/gif/seal-naughty.gif");
     expect(sent.map((m) => m.parts.map((p) => p.type))).toEqual([["text"], ["media"]]);
     expect(sent.map((m) => m.idempotency_key)).toEqual(["k1", "k1-seal"]);
     sent.length = 0;
-    await sendText("c", "words", "k2", "SMS", "https://example.test/art/chat/seal-naughty.png");
+    await sendText("c", "words", "k2", "SMS", "https://example.test/art/gif/seal-naughty.gif");
     expect(sent.map((m) => m.parts.map((p) => p.type))).toEqual([["text"]]);
   });
 

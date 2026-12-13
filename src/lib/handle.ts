@@ -16,11 +16,11 @@ export type Sender = (chatId: string, text: string, idempotencyKey: string, serv
 // Bella's wax seals, sent as a second message after each text verdict. Never
 // after the first reply of a chat (Linq allows no links or media there) and
 // never with a follow-up like STOP IT. Needs the live site address to point at.
-const SEAL_FILE = { NAUGHTY: "seal-naughty.png", NICE: "seal-nice.png", NOT_SURE: "seal-not-sure.png" } as const;
+const SEAL_FILE = { NAUGHTY: "seal-naughty.gif", NICE: "seal-nice.gif", NOT_SURE: "seal-not-sure.gif" } as const;
 export function sealUrl(verdict: keyof typeof SEAL_FILE): string | undefined {
   // Vercel sets the first; the second covers production if that variable is ever missing.
   const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? (process.env.VERCEL_ENV === "production" ? "check-twice.vercel.app" : undefined);
-  return host ? `https://${host}/art/chat/${SEAL_FILE[verdict]}` : undefined;
+  return host ? `https://${host}/art/gif/${SEAL_FILE[verdict]}` : undefined;
 }
 
 type Check = typeof checkMessage;
@@ -62,7 +62,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   const result = await check(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks });
 
   await addTurn({ at: new Date(started).toISOString(), direction: "in", text: redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
-  if (!result.command) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand });
+  if (!result.command) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs });
 
   await working; // capped at 2 s; the reply itself clears the typing bubble
   let sent = { ok: false, status: 0 };
@@ -73,8 +73,15 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
     // network error or timeout: logged below, never with the message text
   }
   const latency_ms = Date.now() - started;
+  // Santa's pick follows as its own message: the recommended next step and the
+  // numbered options. The verdict above is the answer; if this one fails it is
+  // logged, never retried, and the person can still reply STOP IT.
+  let santaSent = false;
+  if (sent.ok && result.santa && !result.command) {
+    santaSent = await send(msg.chatId, result.santa, `santa-${msg.eventId}`, msg.service).then((r) => r.ok).catch(() => false);
+  }
   // Our own replies are redacted for the public mirror too: the Stop it steps include a helpline number.
-  await addTurn({ at: new Date().toISOString(), direction: "out", text: redactForPublic(result.reply), latency_ms });
-  console.log(JSON.stringify({ route: "linq", who, verdict: result.verdict, command: result.command, sent: sent.ok, status: sent.status, latency_ms }));
+  await addTurn({ at: new Date().toISOString(), direction: "out", text: redactForPublic(santaSent ? `${result.reply}\n${result.santa}` : result.reply), latency_ms });
+  console.log(JSON.stringify({ route: "linq", who, verdict: result.verdict, command: result.command, sent: sent.ok, status: sent.status, santa: santaSent, latency_ms }));
   return { who, result, sent, latency_ms };
 }

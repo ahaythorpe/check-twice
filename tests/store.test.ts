@@ -86,7 +86,8 @@ describe("shared store (Redis)", () => {
     await handleInbound(from("AusPost: your parcel is on hold. Pay the $1.99 fee: auspost-redeliver.help/pay", "s1"), send, undefined, async () => undefined);
     resetStore();
     await handleInbound(from("STOP IT", "s2"), send, undefined, async () => undefined);
-    expect(sent[1]).toContain("Check with the real Australia Post");
+    expect(sent[1]).toContain("Santa's pick");
+    expect(sent[2]).toContain("Check with the real Australia Post");
   });
 
   it("never stores a raw phone number", async () => {

@@ -1,0 +1,12 @@
+{
+  "note": "Santa's scripts: fixed words written once (docs/PRD.md, Santa's scripts), never made up per message. {brand}, {date}, {what}, {signs} are filled in from the check.",
+  "checked": "2026-12-13",
+  "bank_clicked": "I clicked a link in a scam message pretending to be {brand}. I didn't enter any details. Can you check my account and tell me if I should change anything?",
+  "bank_paid": "Hi, I think I've been scammed. I paid or gave my details to someone pretending to be {brand}. Please freeze my card, stop or recall the payment if you can, and check my account for anything else. Can I have a reference number?",
+  "idcare": "My details were taken in a scam today. I'd like help with an identity response plan.",
+  "report": "On {date} I got a message{who}. It was a {what}. Warning signs: {signs}. I did not click the link or pay.",
+  "block": {
+    "iphone": { "steps": "Open the conversation, tap the contact at the top, scroll down, then tap Block Caller.", "source": "Apple", "url": "https://support.apple.com/en-gb/HT202747" },
+    "android": { "steps": "Touch and hold the conversation, tap Block, then Report spam, then OK.", "source": "Google", "url": "https://support.google.com/messages/answer/9061432" }
+  }
+}

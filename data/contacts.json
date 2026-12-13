@@ -1,0 +1,16 @@
+{
+  "note": "Phone Book Elf. Every detail here was read on the organisation's own page (url) on the date in checked. Nothing is shown to a person unless it is in this file.",
+  "checked": "2026-12-13",
+  "contacts": [
+    { "id": "commbank", "name": "CommBank", "bank": true, "call": "13 2221", "email": "hoax@cba.com.au", "url": "https://www.commbank.com.au/support/security/how-to-report-a-scam.html" },
+    { "id": "westpac", "name": "Westpac", "bank": true, "call": "132 032", "sms": "0497 132 032", "email": "hoax@westpac.com.au", "url": "https://www.westpac.com.au/security/how-to-report/" },
+    { "id": "nab", "name": "NAB", "bank": true, "call": "13 22 65", "call_note": "choose option 3", "sms": "0476 220 003", "email": "phish@nab.com.au", "url": "https://www.nab.com.au/securityalerts" },
+    { "id": "anz", "name": "ANZ", "bank": true, "call": "13 22 73", "call_note": "cards; Internet Banking is 13 33 50", "email": "hoax@cybersecurity.anz.com", "url": "https://www.anz.com.au/security/report-fraud/" },
+    { "id": "auspost", "name": "Australia Post", "email": "scams@auspost.com.au", "url": "https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud" },
+    { "id": "mygov", "name": "myGov", "email": "reportascam@servicesaustralia.gov.au", "url": "https://my.gov.au/en/about/privacy-and-security/security/mygov-scams/how-to-spot-a-mygov-scam" },
+    { "id": "medicare", "name": "Medicare", "email": "reportascam@servicesaustralia.gov.au", "url": "https://my.gov.au/en/about/privacy-and-security/security/mygov-scams/how-to-spot-a-mygov-scam" },
+    { "id": "centrelink", "name": "Centrelink", "email": "reportascam@servicesaustralia.gov.au", "url": "https://my.gov.au/en/about/privacy-and-security/security/mygov-scams/how-to-spot-a-mygov-scam" },
+    { "id": "telstra", "name": "Telstra", "sms": "7226", "url": "https://www.telstra.com.au/exchange/snitch-a-scammer--our-new-reporting-number-to-help-customers-fig" }
+  ],
+  "idcare": { "name": "IDCARE", "call": "1800 595 160", "url": "https://www.idcare.org/" }
+}

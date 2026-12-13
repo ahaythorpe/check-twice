@@ -39,7 +39,7 @@ describe("rule layer", () => {
     const last = checkMessageRules(SCAMS[0]);
     expect(checkMessageRules("REAL", { last }).reply).toContain("auspost.com.au");
     expect(checkMessageRules("warn", { last }).reply).toContain("Family heads-up from the Elf: a fake parcel fee text");
-    expect(checkMessageRules("REPORT").reply).toContain("7226");
+    expect(checkMessageRules("REPORT").reply).toContain("scamwatch.gov.au");
     expect(checkMessageRules("START").reply).toContain("check it twice");
   });
 });
