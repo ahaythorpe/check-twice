@@ -5,6 +5,7 @@
 // with its red-flag words highlighted and numbered, the three matching "Why"
 // rows, and which Scam Squad villain uses the trick. Each verdict has a word and
 // an icon, never colour alone. NICE never says "safe".
+import { NERD_ELF_SRC } from "@/lib/art";
 import { useState } from "react";
 import { bibliography } from "@/lib/country";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
@@ -188,8 +189,10 @@ export function VerdictCard({
           {biblio.cites.length > 0 && (
             // Nerd Elf's sources: every reason above points at the official page that says so.
             <details data-sources className="mt-3 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-line" open>
-              <summary className="cursor-pointer text-[13px] font-bold">
-                <span aria-hidden>🤓</span> Nerd Elf&apos;s sources
+              <summary className="flex cursor-pointer items-center gap-2 text-[14px] font-bold">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={NERD_ELF_SRC} alt="" width={40} height={40} data-nerd-elf className="size-10 rounded-full bg-nice-ink/10 object-cover object-top" />
+                Nerd Elf&apos;s sources
               </summary>
               <ol className="mt-1.5 flex flex-col gap-1.5 text-[13px] leading-snug">
                 {biblio.cites.map((c) => (

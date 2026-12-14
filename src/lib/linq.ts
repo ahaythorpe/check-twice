@@ -44,6 +44,8 @@ export interface Inbound {
   sender: string; // raw handle: hash it straight away, never store or log it
   text: string; // empty when they sent only a picture or a file
   media?: boolean; // the message carried a picture or file
+  images?: InboundImage[]; // the pictures in it, for the image reader
+  shape?: string[]; // part types and mime types only, for the log ("text", "media:image/jpeg")
   isGroup: boolean;
   service?: Service; // how they reached us, so we can answer the same way
 }
@@ -51,7 +53,20 @@ export interface Inbound {
 export type Service = "iMessage" | "SMS" | "RCS";
 const asService = (v: unknown): Service | undefined => (v === "iMessage" || v === "SMS" || v === "RCS" ? v : undefined);
 
-interface Part { type?: string; value?: string }
+interface Part { type?: string; value?: string; url?: string; mime_type?: string; filename?: string; size_bytes?: number }
+export interface InboundImage { url: string; mime: string }
+
+// Linq sends a picture as a part of type "media" with a url and a mime_type
+// (docs: channel/imessage/guides/messaging/attachments, read 14 Dec 2026).
+// A part with no mime_type is judged by its file name.
+const IMAGE_NAME = /\.(jpe?g|png|webp|heic|heif|gif)(\?|$)/i;
+function imageOf(part: Part): InboundImage | undefined {
+  if (!part || part.type === "text" || typeof part.url !== "string" || !part.url.startsWith("https://")) return undefined;
+  const mime = typeof part.mime_type === "string" ? part.mime_type.toLowerCase() : "";
+  const named = IMAGE_NAME.test(part.filename ?? "") || IMAGE_NAME.test(part.url);
+  if (mime ? !mime.startsWith("image/") : !named) return undefined;
+  return { url: part.url, mime: mime || "image/jpeg" };
+}
 
 // Accepts message.received in both webhook versions (2026-02-03 and 2025-01-01).
 // Returns undefined for anything we don't reply to.
@@ -69,10 +84,12 @@ export function parseInbound(payload: unknown): Inbound | undefined {
   const parts: Part[] = (v2026 ? d.parts : d.message?.parts) ?? [];
   const text = parts.filter((x) => x?.type === "text" && typeof x.value === "string").map((x) => x.value).join("\n").trim();
   const media = parts.some((x) => x && x.type !== "text");
+  const images = parts.map(imageOf).filter((x): x is InboundImage => Boolean(x));
+  const shape = parts.filter(Boolean).map((x) => (x.type === "text" ? "text" : `${String(x.type ?? "unknown").slice(0, 20)}:${String(x.mime_type ?? "?").slice(0, 40)}`));
   if (isMe || typeof chatId !== "string" || typeof sender !== "string" || (!text && !media)) return undefined;
   if (v2026 && d.direction && d.direction !== "inbound") return undefined;
   const service = asService(d.service ?? d.message?.service ?? senderHandle?.service);
-  return { eventId: p.event_id, chatId, sender, text, ...(media ? { media } : {}), isGroup: Boolean(v2026 ? d.chat?.is_group : d.is_group), ...(service ? { service } : {}) };
+  return { eventId: p.event_id, chatId, sender, text, ...(media ? { media } : {}), ...(images.length ? { images } : {}), shape, isGroup: Boolean(v2026 ? d.chat?.is_group : d.is_group), ...(service ? { service } : {}) };
 }
 
 // "Elf inspecting...": mark the chat as read and show the typing bubble the
@@ -127,4 +144,32 @@ export async function sendText(chatId: string, text: string, idempotencyKey: str
     }
   }
   return { ok: res.ok, status: res.status };
+}
+
+// Downloads a picture someone sent. Only from Linq's own servers, capped in
+// size and time. Linq's file links are long lived. If one asks who we are we
+// try once more with our key. Never throws. The link is never logged.
+export const IMAGE_FETCH_TIMEOUT_MS = 4000;
+export const MAX_INBOUND_IMAGE_BYTES = 8 * 1024 * 1024;
+export function isLinqUrl(url: string): boolean {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && (u.hostname === "linqapp.com" || u.hostname.endsWith(".linqapp.com"));
+  } catch {
+    return false;
+  }
+}
+export async function fetchInboundImage(image: InboundImage, timeoutMs = IMAGE_FETCH_TIMEOUT_MS): Promise<Buffer | undefined> {
+  if (!isLinqUrl(image.url)) return undefined;
+  const get = (headers?: Record<string, string>) => fetch(image.url, { headers, redirect: "error", signal: AbortSignal.timeout(timeoutMs) });
+  try {
+    let res = await get();
+    const key = process.env.LINQ_API_KEY;
+    if ((res.status === 401 || res.status === 403) && key) res = await get({ authorization: `Bearer ${key}` });
+    if (!res.ok || Number(res.headers.get("content-length") ?? 0) > MAX_INBOUND_IMAGE_BYTES) return undefined;
+    const bytes = Buffer.from(await res.arrayBuffer());
+    return bytes.length && bytes.length <= MAX_INBOUND_IMAGE_BYTES ? bytes : undefined;
+  } catch {
+    return undefined;
+  }
 }

@@ -2,7 +2,9 @@
 // from @elodie, 13 Dec 2026: a USPS text cited Australia Post and Scamwatch).
 // Order: what the person picked, then the brand in the message, then a soft
 // hint (phone prefix or browser language), then Australia.
-import data from "../../data/sources.json";
+import au from "../../data/sources/au.json";
+import us from "../../data/sources/us.json";
+import uk from "../../data/sources/uk.json";
 import { BRAND_LIST, lookalike, type Brand } from "./lookalike";
 
 export const COUNTRIES = ["AU", "US", "UK"] as const;
@@ -71,16 +73,25 @@ export function whereFor(text: string, pick?: Country, hint?: Country): Where {
   return { country, about: brand ?? country, known: Boolean(pick ?? brand ?? hint) };
 }
 
-type Src = { source: string; url: string; title: string; says: string; brands?: string[] };
-const SOURCES = data as unknown as Record<"US" | "UK", Record<string, Src>>;
-// Who names this warning sign in that country. Australia's are in data/red-flags.json.
+// One file of official pages per country: data/sources/au.json, us.json, uk.json.
+// Each source has a name, the exact url, the date we read it and the rules it backs.
+export interface Source { name: string; url: string; checked: string; rules: string[]; title?: string; says?: string; brands?: string[] }
+export const SOURCES: Record<Country, Source[]> = { AU: au.sources, US: us.sources, UK: uk.sources };
+type Src = { source: string; url: string; title: string; says: string };
+// Who names this warning sign in the US or UK. A case there never gets an Australian source.
 export function sourceAbroad(rule: string, country: "US" | "UK", brandName?: string): Src {
-  const s = SOURCES[country][rule];
-  return s && (!s.brands || (brandName !== undefined && s.brands.includes(brandName))) ? s : SOURCES[country].default;
+  const list = SOURCES[country];
+  const s = list.find((x) => x.rules.includes(rule) && (!x.brands || (brandName !== undefined && x.brands.includes(brandName)))) ?? list.find((x) => x.rules.includes("default"))!;
+  return { source: s.name, url: s.url, title: s.title ?? s.name, says: s.says ?? "" };
+}
+// Australia: the page that backs a rule. What the rule says is in data/red-flags.json.
+export function sourceAu(rule: string): { source: string; url: string } | undefined {
+  const s = SOURCES.AU.find((x) => x.rules.includes(rule));
+  return s && { source: s.name, url: s.url };
 }
 
 export interface ReportPlace { name: string; report: string; site: string; url: string; forward?: string; paid?: string }
-export const REPORT_PLACE = data.report as Record<Country, ReportPlace>;
+export const REPORT_PLACE: Record<Country, ReportPlace> = { AU: au.report, US: us.report, UK: uk.report };
 
 // Nerd Elf's source list: each page cited once, numbered in the order the
 // warning signs appear, so the card can show [1], [2] next to each reason.

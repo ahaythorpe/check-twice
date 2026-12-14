@@ -1,0 +1,17 @@
+{
+  "_note": "Redacted Linq message.received payload (webhook version 2026-02-03) holding one image part. Shape from the Linq attachments docs read on 14 Dec 2026. The number, ids and link are made up.",
+  "api_version": "v3",
+  "webhook_version": "2026-02-03",
+  "event_type": "message.received",
+  "event_id": "evt_fixture_image_1",
+  "data": {
+    "id": "msg_fixture_1",
+    "direction": "inbound",
+    "service": "iMessage",
+    "chat": { "id": "chat_fixture_1", "is_group": false },
+    "sender_handle": { "handle": "+10000000000", "is_me": false, "service": "iMessage" },
+    "parts": [
+      { "type": "media", "id": "00000000-0000-4000-8000-000000000001", "filename": "IMG_0001.jpg", "mime_type": "image/jpeg", "size_bytes": 245678, "url": "https://cdn.linqapp.com/attachments/partners/redacted/00000000-0000-4000-8000-000000000001/IMG_0001.jpg" }
+    ]
+  }
+}

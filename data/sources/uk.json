@@ -1,0 +1,25 @@
+{
+  "country": "UK",
+  "note": "Official pages the Elf cites for the United Kingdom. Every url was opened and read on its checked date. Add a source only after confirming the page on the official site.",
+  "sources": [
+    {
+      "name": "NCSC",
+      "title": "How to spot a scam email, text message or call",
+      "url": "https://www.ncsc.gov.uk/collection/phishing-scams/spot-scams",
+      "checked": "2026-12-13",
+      "says": "The NCSC's checks: is it claiming to be from someone official, and are you told you have a limited time to respond?",
+      "rules": [
+        "default"
+      ]
+    }
+  ],
+  "report": {
+    "name": "Report Fraud",
+    "report": "fraud report",
+    "site": "reportfraud.police.uk",
+    "url": "https://www.reportfraud.police.uk/",
+    "forward": "7726",
+    "paid": "Call your bank now: dial 159, or the number on your card.",
+    "bank_line": "https://stopscamsuk.org.uk/159"
+  }
+}

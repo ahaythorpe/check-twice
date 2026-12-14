@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.0.0 "It Works" - 2026-12-14
+
+Driven by: Jay's phone test, 13 to 14 Dec. "The message server can no longer read my photo upload. Where is the upload photo and the other pre scam options on the web chat?"
+
+- 📷 A photo sent in iMessage is read and checked (`fix(jay):`). Holding reply when the read is slow. Fallback reply on any error.
+- 🧠 One shared Elf brain for iMessage and the web chat (`feat(chat):`).
+- 💬 Web chat: quick replies 1 2 3 BLOCK DEMO. Upload a photo. Try a real scam chips.
+- 📚 Sources in one file per country. Every source is a link to the exact official page. Nerd Elf picture slot (waiting on art).
+
+Found on the way: iMessage never read pictures before this version. Not yet tried with a real iPhone photo through Linq. Proof: docs/proof/v3.0.md.
+
 ## v2.3.0 "Fewer Shrugs" - 2026-12-13
 
 Driven by: @conrs (13 Dec 11:42). The example buttons were easy, but a message they wrote themselves got NOT SURE.

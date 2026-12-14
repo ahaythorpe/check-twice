@@ -1,0 +1,64 @@
+{
+  "country": "AU",
+  "note": "Official pages the Elf cites for Australia. Every url was opened and read on its checked date. Add a source only after confirming the page on the official site. What each rule says is in data/red-flags.json.",
+  "sources": [
+    {
+      "name": "Scamwatch",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use",
+      "checked": "2026-12-13",
+      "rules": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "name": "ACMA",
+      "url": "https://www.acma.gov.au/phone-and-sms-scams",
+      "checked": "2026-12-13",
+      "rules": [
+        "R6"
+      ]
+    },
+    {
+      "name": "myGov",
+      "url": "https://my.gov.au/en/about/privacy-and-security/security/mygov-scams/how-to-spot-a-mygov-scam",
+      "checked": "2026-12-13",
+      "rules": [
+        "R7"
+      ]
+    },
+    {
+      "name": "Services Australia",
+      "url": "https://www.servicesaustralia.gov.au/mygov-text-message-link-scams",
+      "checked": "2026-12-13",
+      "rules": [
+        "R8"
+      ]
+    },
+    {
+      "name": "Scamwatch",
+      "url": "https://www.scamwatch.gov.au/types-of-scams",
+      "checked": "2026-12-13",
+      "rules": [
+        "R9"
+      ]
+    },
+    {
+      "name": "Australia Post",
+      "url": "https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud",
+      "checked": "2026-12-13",
+      "rules": [
+        "R10"
+      ]
+    }
+  ],
+  "report": {
+    "name": "Scamwatch",
+    "report": "Scamwatch report",
+    "site": "scamwatch.gov.au",
+    "url": "https://www.scamwatch.gov.au"
+  }
+}

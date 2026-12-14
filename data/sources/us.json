@@ -1,0 +1,47 @@
+{
+  "country": "US",
+  "note": "Official pages the Elf cites for the United States. Every url was opened and read on its checked date. Add a source only after confirming the page on the official site.",
+  "sources": [
+    {
+      "name": "FTC",
+      "title": "How to Recognize and Report Spam Text Messages",
+      "url": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+      "checked": "2026-12-13",
+      "says": "The FTC says scam texts try to trick you into giving up things like your password or account number, and that you should forward them to 7726 and report them.",
+      "rules": [
+        "default"
+      ]
+    },
+    {
+      "name": "FTC",
+      "title": "Scammers Use Fake Emergencies To Steal Your Money",
+      "url": "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money",
+      "checked": "2026-12-13",
+      "says": "The FTC describes this scam: someone contacts you saying they're a family member or close friend who needs money now.",
+      "rules": [
+        "R6"
+      ]
+    },
+    {
+      "name": "USPS Inspection Service",
+      "title": "Smishing: Package Tracking Text Scams",
+      "url": "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams",
+      "checked": "2026-12-13",
+      "says": "\"USPS will not send customers text messages or e-mails without a customer first requesting the service.\"",
+      "rules": [
+        "R10"
+      ],
+      "brands": [
+        "USPS"
+      ]
+    }
+  ],
+  "report": {
+    "name": "the FTC",
+    "report": "FTC report",
+    "site": "reportfraud.ftc.gov",
+    "url": "https://reportfraud.ftc.gov/",
+    "forward": "7726 (SPAM)",
+    "paid": "Call your bank or card company now, on the number on your card."
+  }
+}

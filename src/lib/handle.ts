@@ -5,7 +5,9 @@ import { redactForPublic } from "./redact";
 import { crowdLine, recordCheck } from "./crowd";
 import { addTurn, getLast, getPrefs, isFirstContact, setLast, setPrefs, saveResult } from "./store";
 import { phoneCountry } from "./country";
-import { sendText, showWorking, type Inbound, type Service } from "./linq";
+import { fetchInboundImage, sendText, showWorking, type Inbound, type InboundImage, type Service } from "./linq";
+import { readImage } from "./ocr";
+import { elfPlan, isVerdict } from "./elf-replies";
 import type { Villain } from "./villains";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
 
@@ -38,16 +40,30 @@ export function stickerUrl(villain?: Villain): string | undefined {
 }
 
 // No link: this can be the first reply in a chat.
-export const PICTURE_ONLY = "🖼 I can't read pictures in iMessage yet. Press and hold the message, tap Copy, and paste the words here. I'll check them twice.";
+// A picture the Elf could not read (or a file that is not a picture). Plain words: no commas and no dashes.
+export const PICTURE_ONLY = "I could not read that picture. Press and hold the message. Tap Copy. Paste the words here and I will check them twice.";
+// Sent only when the reading is slow so nobody stares at a silent chat.
+export const HOLDING = "Got your screenshot. The Elf is reading it.";
+export const HOLD_AFTER_MS = 3000; // say "reading it" if the words are not out by now
+export const READ_CAP_MS = 8500; // download plus reading. Leaves time to send the verdict inside 15 s
+
+// Download the picture from Linq and read the words in it. Never throws.
+export type Reader = (image: InboundImage) => Promise<string | undefined>;
+export const readInboundImage: Reader = async (image) => {
+  const started = Date.now();
+  const bytes = await fetchInboundImage(image);
+  if (!bytes) return undefined;
+  return readImage(bytes, image.mime, READ_CAP_MS - (Date.now() - started));
+};
 
 type Check = typeof checkMessage;
 type Signal = (chatId: string, service?: Service) => Promise<void>;
 
 // Never throws. If the check or the store fails, the texter still gets one short
 // reply asking them to send it again (no message text is logged).
-export async function handleInbound(msg: Inbound, send: Sender = sendText, check: Check = checkMessage, signal: Signal = showWorking) {
+export async function handleInbound(msg: Inbound, send: Sender = sendText, check: Check = checkMessage, signal: Signal = showWorking, read: Reader = readInboundImage) {
   try {
-    return await inspect(msg, send, check, signal);
+    return await inspect(msg, send, check, signal, read);
   } catch {
     let sent = { ok: false, status: 0 };
     try {
@@ -62,7 +78,7 @@ export async function handleInbound(msg: Inbound, send: Sender = sendText, check
 
 export const ASK_COUNTRY = "🌏 Not in Australia? Reply US or UK and I'll point you to the right place to report.";
 
-async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal) {
+async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal, read: Reader) {
   const started = Date.now();
   const hint = phoneCountry(msg.sender); // two letters (AU, US or UK) from the prefix, nothing more
   const who = hashSender(msg.sender); // raw number goes no further than this line
@@ -75,8 +91,30 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
     return { who, limited: true as const };
   }
 
-  // A picture with no words: say so kindly instead of staying silent. The free
-  // screenshot reader runs on the web page, in the person's own browser.
+  // The shape of what arrived: part types and mime types only. Never the words, the link or the number.
+  if (msg.media) console.log(JSON.stringify({ route: "linq", who, parts: msg.shape ?? [], images: msg.images?.length ?? 0 }));
+
+  // A screenshot with no words typed: read the words in the picture, then check
+  // them like any other message. If the reading is slow a short holding reply
+  // goes first. If it fails the person is told how to paste the words instead.
+  let fromPicture = false;
+  if (!msg.text.trim() && msg.images?.length) {
+    void signal(msg.chatId, msg.service).catch(() => undefined);
+    const reading = read(msg.images[0]).catch(() => undefined);
+    const cap = new Promise<undefined>((done) => setTimeout(() => done(undefined), READ_CAP_MS));
+    const SLOW = Symbol("slow");
+    const first = await Promise.race([reading, new Promise<typeof SLOW>((done) => setTimeout(() => done(SLOW), HOLD_AFTER_MS))]);
+    let held = false;
+    if (first === SLOW) held = await send(msg.chatId, HOLDING, `hold-${msg.eventId}`, msg.service).then((r) => r.ok).catch(() => false);
+    const words = first === SLOW ? await Promise.race([reading, cap]) : first;
+    console.log(JSON.stringify({ route: "linq", who, picture_read: Boolean(words), held, read_ms: Date.now() - started }));
+    if (words) {
+      msg = { ...msg, text: words };
+      fromPicture = true;
+    }
+  }
+
+  // Still no words (a picture that could not be read, or a file): say so kindly instead of staying silent.
   if (!msg.text.trim()) {
     const sent = await send(msg.chatId, PICTURE_ONLY, `picture-${msg.eventId}`, msg.service).catch(() => ({ ok: false, status: 0 }));
     await addTurn({ at: new Date(started).toISOString(), direction: "in", text: "[picture]" });
@@ -93,11 +131,12 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   const result = await check(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks, country: prefs.country, hint });
   if (result.command === "COUNTRY" && result.country) await setPrefs(who, { ...prefs, country: result.country });
 
-  await addTurn({ at: new Date(started).toISOString(), direction: "in", text: redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
+  await addTurn({ at: new Date(started).toISOString(), direction: "in", text: fromPicture ? "[picture]" : redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
   // A DEMO is a verdict on a demo scam: it gets the seal, Santa's pick and working
   // follow-ups, but it is never counted as a real scam and gets no report page.
   // KNOWN / UNKNOWN answer "Do you know who sent this?": the verdict is stamped again, with its seal.
-  const verdict = !result.command || result.command === "DEMO" || result.command === "KNOWN" || result.command === "UNKNOWN";
+  const verdict = isVerdict(result);
+  const plan = elfPlan(result);
   if (verdict) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs, country: result.country });
 
   // Crowd signal: if other people sent this same scam today, say so. Counting
@@ -111,8 +150,11 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   await working; // capped at 2 s; the reply itself clears the typing bubble
   let sent = { ok: false, status: 0 };
   try {
-    const seal = !noLinks && verdict ? sealUrl(result.verdict) : undefined;
-    const sticker = seal ? stickerUrl(result.villain) : undefined;
+    // What to send and in what order comes from the shared Elf brain (elf-replies.ts).
+    // This channel only adds its own rules: full links and no media in a first reply.
+    const site = siteUrl();
+    const seal = !noLinks && site && plan.seal ? `${site}${plan.seal.src}` : undefined;
+    const sticker = seal && plan.sticker ? `${site}${plan.sticker.src}` : undefined;
     const art = seal && sticker ? [seal, sticker] : seal;
     sent = await send(msg.chatId, result.reply, `reply-${msg.eventId}`, msg.service, art);
   } catch {
@@ -123,7 +165,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal)
   // numbered options. The verdict above is the answer; if this one fails it is
   // logged, never retried, and the person can still reply STOP IT.
   let santaSent = false;
-  let santa = result.santa;
+  let santa = plan.santa;
   if (sent.ok && santa && verdict) {
     // After the first reply of a chat (which may carry no link), add the link to
     // the full report page. Saving it must never cost the message.
