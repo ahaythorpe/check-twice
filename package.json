@@ -9,7 +9,10 @@
     "lint": "eslint",
     "test": "vitest run",
     "eval": "tsx scripts/eval.ts",
-    "log:commits": "git log --date=format:\"%d %b %H:%M\" --pretty=\"%ad  %h  %s\" --since"
+    "log:commits": "git log --date=format:\"%d %b %H:%M\" --pretty=\"%ad  %h  %s\" --since",
+    "art": "node scripts/art-manifest.mjs",
+    "prebuild": "node scripts/art-manifest.mjs",
+    "predev": "node scripts/art-manifest.mjs"
   },
   "dependencies": {
     "@upstash/redis": "1.41.1",

@@ -6,7 +6,7 @@ import { elfMessages, elfPlan, QUICK_REPLIES } from "../src/lib/elf-replies";
 import { handleInbound, HOLDING, PICTURE_ONLY } from "../src/lib/handle";
 import { fetchInboundImage, isLinqUrl, parseInbound } from "../src/lib/linq";
 import { tidy } from "../src/lib/ocr";
-import { NERD_ELF_ART, NERD_ELF_SRC } from "../src/lib/art";
+import { characterArt, NERD_ELF_SRC } from "../src/lib/art";
 import { SOURCES } from "../src/lib/country";
 import { EVAL_ITEMS } from "../src/lib/evalscore";
 import { lastTurns, resetStore } from "../src/lib/store";
@@ -140,7 +140,7 @@ describe("3. the web chat has the same options as iMessage", () => {
 
 describe("4. Nerd Elf and clickable sources", () => {
   it("uses the Nerd Elf art when the file is in the repo, the Detective Elf until then", () => {
-    expect(NERD_ELF_SRC).toBe(existsSync(`public${NERD_ELF_ART}`) ? NERD_ELF_ART : "/art/elf-detective.png");
+    expect(NERD_ELF_SRC).toBe(characterArt("nerd-elf") ?? "/art/elf-detective.png");
     expect(existsSync(`public${NERD_ELF_SRC}`)).toBe(true);
   });
   it("the sources panel shows a picture, never an emoji, and every source is a link that opens in a new tab", () => {
