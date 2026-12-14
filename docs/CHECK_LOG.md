@@ -372,3 +372,36 @@ DoD v3.0.1
 - What changed: real visits now count on Merry Shipmas. Every page loads the Merry Shipmas visitor script (/u.js) with this project's id, so an outside visitor to the website is counted (a random id kept in their browser, nothing else). When a real person texts the Elf, their hashed id (u_ plus 24 letters and digits, never the phone number or the message) is sent once a day on the `linq` channel, after the reply has gone, with a 3 second cap. Texting only counts once `MS_INGEST_KEY` is set in Vercel: without it nothing is sent and replies are unchanged. RELIABILITY.md rule 5 gap 7 is closed.
 - How to test: `npm test` (tests/track.test.ts). Open the live site in a private window, then look at "Visitors outside your team" on the Merry Shipmas submit page.
 - Which note drove it: Bella, 14 Dec: Merry Shipmas showed "0 outside users · 0 repeat" and the Linq challenge asks for "1+ verified user ping … via X-MS-Ingest-Key". Not checked yet: a real text arriving with the key set.
+
+## v3.1.0 Right Country · @elodie: "USPS $1.99 text cited Australia Post and Scamwatch. Bin Chicken is too Aussie."
+- [x] 1. Country agents: `data/agents/au.json`, `us.json`, `uk.json`, `other.json`. Detect from brand then +1 +44 +61 then ask once (shipped in v2.2.0). `55c7200`
+- [~] 1. The table in PRD v5.1 §2: that PRD is not in the repo so the files follow PRD v6 only.
+- [x] 2. US villain Porch Pirate (v2.2.0). US and UK sample chips never mention AusPost. `50fe7c3`
+- [~] 2. "The 10 US eval cases in v5.1 §2": not available. The eval already has 10 US and 10 UK cases and both score 10 of 10.
+- [x] 3. Every phone number on the web checklist is a tel link. 7726 is an sms link. In iMessage numbers are written plain. `50fe7c3`
+- [x] 4. Report buttons open the form itself. AU: the Scamwatch form and the ReportCyber report page. US: reportfraud.ftc.gov and 7726. UK: Report Fraud and 7726. Each says "Report it today." `0c6a72c`
+- [~] 4. "It takes about 10 minutes" is left out. No official page gave a time. UK uses Report Fraud, which replaced Action Fraud.
+- [x] 5. Bank steps: AU CommBank Westpac NAB ANZ. UK Barclays HSBC NatWest. US Chase Wells Fargo. Each with its fraud number and the bank's own page saved next to it. `55c7200`
+- [~] 5. Left out because their own pages could not be confirmed: Lloyds, Bank of America, Citi. They get the Other bank steps. Freeze in app steps are shown only for the three UK banks whose pages say how.
+- [~] 6. Other bank lookup agent: not built. It needs an AI key with web search and the site has none. Other bank shows "Call the number on the back of your card."
+- [x] 7. Already paid path. Web: pick your bank on the checklist. Chat: reply PAID then the bank's name. Then report and family warning. `0c6a72c` `50fe7c3`
+- [~] Usage before and after: only Jay can run `/usage`.
+
+How to test: paste the Royal Mail sample. Scroll to "Already paid or shared details?" and tap NatWest. Tap the number. In /chat send the same text then PAID then NatWest.
+Which note drove it: @elodie, 13 Dec 12:22. Jay's "go" on 14 Dec.
+
+```
+DoD v3.1
+✅ npm test passes (431 tests)
+✅ npm run build passes. Zero console errors from our code at 375 (the Merry Shipmas visitor script logs a 403 on localhost only)
+✅ Plain Words: new copy has no commas or dashes (tested). The whole app test is a v3.2 item
+✅ Cut-off check at 375 (paid path screenshot)
+✅ Linq: webhook untouched. First reply still has no link. START above fold
+✅ No secrets or phone numbers of people in code logs /api/turns or commits (bank lines are public numbers)
+✅ No new animation
+✅ Every new number or URL has a source URL saved next to it (data/agents/*.json)
+❌ Usage before and after written down: only Jay can run /usage
+✅ CHECK_LOG ticked with commit hashes
+✅ docs/proof/v3.1.md
+✅ Tag v3.1.0 created
+```

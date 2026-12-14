@@ -31,6 +31,21 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.1.0",
+    name: "Right Country",
+    date: "2026-12-14",
+    shipped: [
+      "Already paid? Pick your bank and tap its own fraud line. Australia, the UK and the US",
+      "In the chat: reply PAID, then your bank's name",
+      "Report buttons open the report form itself",
+      "Every phone number on the checklist is a tap to call link",
+      "US and UK visitors get US and UK sample scams",
+    ],
+    drivenBy: "@elodie's note again: the first fix (v2.2.0) matched sources and villains to the country. This one matches what to do next.",
+    source: "peer builder",
+    shots: [{ what: "Already paid, on a UK scam", before: "before-paid.jpg", after: "after-paid.jpg", beforeAt: "14 Dec", afterAt: "14 Dec" }],
+  },
+  {
     tag: "v3.0.1",
     name: "Use My Art",
     date: "2026-12-14",
