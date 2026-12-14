@@ -509,3 +509,8 @@ Which note drove it: Bella: "the us, uk and au will have the own elves and jokes
 - Which of Bella's two mock-ups: the straight-on one. The words stay readable and it can be built exactly. The tilted one is a marketing picture: a chat people type in cannot be tilted. The mock-ups' words (subscriptions) were made up by the image tool and are not used.
 - How to test: open /chat on a phone and on a laptop. Watch the light cross the screen once. Tap Parcel fee. Screenshots: docs/proof/v3.3/silver-chat-390.jpg and silver-chat-desktop.jpg.
 - Which note drove it: Bella, 14 Dec: two mock-ups and "decide which better and manage the screen shimmer".
+
+## 📱 Home page phone matches the silver one
+- What changed: the phone under "Don't click it. Text it." now uses the same silver frame. status bar. green and gold banner. parchment bubbles and single sweep of light as /chat. The wax seal beside it moved up so it no longer covers the clock. The "Where are you?" row is shorter so the START button sits higher on a phone (its bottom edge is at 658 px of 812).
+- How to test: open / and scroll to the phone.
+- Which note drove it: Bella, 14 Dec: "good go implement it" after the silver chat.
