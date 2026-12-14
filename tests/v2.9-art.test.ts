@@ -72,7 +72,7 @@ describe("art: every picture the app asks for exists, and missing characters get
       const src = characterArt(slug);
       if (src) expect(existsSync(`public${src}`)).toBe(true);
     }
-    for (const f of ["ChatPreview", "StopIt", "OneTap", "VerdictCard", "VillainCaught", "ElfChat"]) expect(read(`src/components/${f}.tsx`)).not.toMatch(/[🧝🎅🤔🤓]/u);
+    for (const f of ["StopIt", "OneTap", "VerdictCard", "VillainCaught", "ElfChat"]) expect(read(`src/components/${f}.tsx`)).not.toMatch(/[🧝🎅🤔🤓]/u);
   });
   it("every missing character has a ready to paste prompt with its file name", () => {
     const asks = read("docs/art-requests.md");

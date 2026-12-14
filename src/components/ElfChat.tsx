@@ -33,7 +33,8 @@ const NOT_A_PICTURE = "That file is not a picture I can open. Try a screenshot o
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
-export function ElfChat({ welcome }: { welcome: string }) {
+// `home` is the same live chat in the phone on the home page: no back arrow and the home page phone size.
+export function ElfChat({ welcome, home = false }: { welcome: string; home?: boolean }) {
   const [lines, setLines] = useState<Line[]>([{ id: 0, from: "elf", kind: "text", text: welcome }]);
   const [typing, setTyping] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -117,12 +118,12 @@ export function ElfChat({ welcome }: { welcome: string }) {
   const flagged = last && last.verdict !== "NICE";
 
   return (
-    <div data-elf-phone className="phone-silver phone-silver-chat">
+    <div data-elf-phone className={`phone-silver text-left ${home ? "" : "phone-silver-chat"}`}>
       <div className="phone-silver-screen relative flex h-[min(42rem,calc(100dvh-15rem))] min-h-[24rem] flex-col text-[#1b1b1b]">
         {/* Glass: one soft sweep of light when the chat opens. then a faint still highlight. It never covers taps. */}
         <span aria-hidden className="phone-shimmer" />
         {/* Status bar and Dynamic Island. like a real phone. Decoration only. */}
-        <div aria-hidden className="relative flex h-10 shrink-0 items-end justify-between bg-white px-7 pb-1 text-[13px] font-semibold text-black">
+        <div aria-hidden className="relative flex h-10 shrink-0 items-end justify-between bg-[#236b50] px-8 pb-1 text-[13px] font-semibold text-white">
           <span>9:41</span>
           <span className="absolute top-2.5 left-1/2 h-[1.35rem] w-[5.5rem] -translate-x-1/2 rounded-full bg-black" />
           <svg viewBox="0 0 60 14" className="h-3.5 w-[3.75rem]" fill="currentColor">
@@ -137,9 +138,11 @@ export function ElfChat({ welcome }: { welcome: string }) {
           </svg>
         </div>
         <div className="elf-banner flex shrink-0 items-center gap-2.5 px-3 py-2">
-          <Link href="/" aria-label="Back to the home page" className="grid size-8 shrink-0 place-items-center rounded-full text-2xl leading-none font-bold text-white/90 no-underline">
-            ‹
-          </Link>
+          {!home && (
+            <Link href="/" aria-label="Back to the home page" className="grid size-8 shrink-0 place-items-center rounded-full text-2xl leading-none font-bold text-white/90 no-underline">
+              ‹
+            </Link>
+          )}
           <span role="img" aria-label={`The ${elf.name}`} className="elf-face size-12 shrink-0 ring-2 ring-[#f2c14e]" style={{ backgroundImage: `url(${face})` }} />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="display truncate text-[19px] font-bold text-white">The {elf.name}</span>
@@ -224,7 +227,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
             }}
             rows={1}
             maxLength={2000}
-            placeholder="Paste a weird message"
+            placeholder={home ? "Paste a message" : "Paste a weird message"}
             className="max-h-24 min-h-10 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
           />
           <button type="submit" disabled={busy || !draft.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">

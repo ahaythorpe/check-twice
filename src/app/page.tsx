@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { ChatPreview } from "@/components/ChatPreview";
 import { CountryNav } from "@/components/CountryNav";
 import { DemoGallery } from "@/components/DemoGallery";
+import { ElfChat } from "@/components/ElfChat";
 import { GuideBar } from "@/components/GuideBar";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
 import { HeroScene } from "@/components/HeroScene";
@@ -14,7 +14,7 @@ import { StartButton } from "@/components/StartButton";
 import { VillainRow } from "@/components/VillainRow";
 import { safeWall } from "@/lib/crowd";
 import { canReadScreenshots } from "@/lib/llm";
-import { previewScript } from "@/lib/webchat";
+import { checkMessageRules } from "@/lib/brain";
 
 // The layout of Bella's regional themes canvas (14 Dec): pick your country.
 // the Christmas scene with what this is and the START button. what it looks
@@ -89,12 +89,13 @@ export default function Home() {
         <h2 id="text-heading" className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           Don&apos;t click it. Text it.
         </h2>
-        <p className="max-w-md text-base text-muted sm:text-lg">What it looks like in iMessage. The Elf stamps it in seconds. No app. No login.</p>
+        <p className="max-w-md text-base text-muted sm:text-lg">This phone is live. Paste a weird message and the Elf answers. Same Elf as iMessage.</p>
         <PhoneStage>
-          <ChatPreview lines={previewScript()} />
+          {/* The real chat. not a recording: it talks to the same brain as iMessage and opens with the reply START gets there. */}
+          <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
         </PhoneStage>
         <Link href="/chat" data-chat-link className="chip mt-7 border-gold bg-gold/15 text-[15px]">
-          <span aria-hidden>💬</span> No iPhone? Chat with the Elf here
+          <span aria-hidden>💬</span> Open the chat on its own page
         </Link>
       </section>
 
