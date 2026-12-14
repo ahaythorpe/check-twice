@@ -43,7 +43,7 @@ export function useCountry(): Country | undefined {
 export function CountryPill() {
   const picked = useSyncExternalStore(subscribe, savedCountry, () => undefined);
   return (
-    <div role="group" aria-label="Where are you?" data-country-pill className="flex flex-wrap items-center gap-1.5 text-[13px]">
+    <div role="group" aria-label="Where are you?" data-country-pill className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px]">
       <span className="font-semibold text-muted">Where are you?</span>
       {COUNTRIES.map((c) => (
         <button
@@ -51,12 +51,13 @@ export function CountryPill() {
           type="button"
           aria-pressed={picked === c}
           onClick={() => saveCountry(picked === c ? undefined : c)}
-          className={`rounded-full border px-2.5 py-1 font-bold ${picked === c ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"}`}
+          className={`rounded-full border px-2 py-1 font-bold ${picked === c ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"}`}
         >
           <span aria-hidden>{FLAG[c]}</span> {LABEL[c]}
         </button>
       ))}
-      <span className="text-muted">{picked ? "Sources and reporting steps for here." : "Not picked: the Elf works it out from the message."}</span>
+      {/* Said only once you pick. so the row stays short and the START button stays high on a phone. */}
+      {picked && <span className="text-muted">Sources and reporting steps for here.</span>}
     </div>
   );
 }
