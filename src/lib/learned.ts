@@ -31,6 +31,21 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.5.0",
+    name: "Home Scenes",
+    date: "2026-12-14",
+    shipped: [
+      "A drawn Christmas scene for each country at the top of the home page",
+      "Pick your country with four buttons at the very top",
+      "The START button is inside the scene and higher on a phone",
+      "A new section shows the villains the Elf is after in your country",
+      "Krampus's sack shows the real total scams asked for. or nothing",
+    ],
+    drivenBy: "Bella's regional themes canvas: the page layout. not just the colours.",
+    source: "own testing",
+    shots: [{ what: "The top of the home page in four countries", before: "before.jpg", after: "after-scenes.jpg", beforeAt: "14 Dec", afterAt: "14 Dec" }],
+  },
+  {
     tag: "v3.4.0",
     name: "Four Skies",
     date: "2026-12-14",

@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.5.0 "Home Scenes" - 2026-12-14
+
+- 🏔 The home page follows Bella's regional themes canvas: country pills at the top. a drawn Christmas scene per theme. then iMessage. try it here. the villains. the Naughty List.
+- 🎄 Scenes: a blue winter day with a cabin and tree (USA). dusk with a post box (UK). a beach Christmas (Australia). a night globe with a sleigh (World).
+- ▶️ START sits inside the scene and higher on a phone. Krampus's sack shows the real total or nothing.
+- 🔢 Fixed how-to step numbers that all read 0.
+
 ## v3.4.0 "Four Skies" - 2026-12-14
 
 - 🌈 A skin per country from Bella's design canvas: sunny Australia. snowy USA. cosy UK. night-sky World. Each with its own colours. heading face and sky. The whole page changes when you pick a country.
