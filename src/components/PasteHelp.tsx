@@ -6,10 +6,10 @@ export function PasteHelp() {
       <ol className="mt-2 list-decimal space-y-1 pl-5">
         <li>Open the weird text or email. Don&apos;t tap any link in it.</li>
         <li>
-          Press and hold the message, then tap <strong>Copy</strong>.
+          Press and hold the message. Then tap <strong>Copy</strong>.
         </li>
         <li>
-          Come back here, tap <strong>Paste</strong>, then <strong>Check it twice</strong>.
+          Come back here. Tap <strong>Paste</strong>. Then tap <strong>Check it twice</strong>.
         </li>
         <li>
           Or take a screenshot of it and tap <strong>Screenshot</strong>. The words are read on your own device.

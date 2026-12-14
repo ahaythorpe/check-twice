@@ -11,15 +11,16 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Naughty or Nice? · Santa's Scam Desk: don't click it, text it",
-  description: "Forward any weird text to Santa's Scam Desk. An Elf checks it twice and stamps it NAUGHTY or NICE in seconds. No app, no login.",
+  description: "Forward any weird text to Santa's Scam Desk. An Elf checks it twice and stamps it NAUGHTY or NICE in seconds. No app. No login.",
 };
 
-export const viewport: Viewport = { themeColor: "#0b2a20" };
+export const viewport: Viewport = { themeColor: "#0b2a20", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-AU" className={`${fraunces.variable} ${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <div aria-hidden className="status-shade" />
         <Snow />
         <div className="relative z-10 flex flex-1 flex-col">{children}</div>
         {/* Merry Shipmas visitor count: a random id kept in this browser, the project id and "web". No message text, no phone number. */}

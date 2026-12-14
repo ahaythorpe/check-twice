@@ -4,6 +4,7 @@
 import scripts from "../../data/scripts.json";
 import { BRANDS, type CheckResult, type ScamType } from "./brain";
 import { REPORT_PLACE } from "./country";
+import { plainWords } from "./plain-words";
 import { agentFor, type Bank } from "./agents";
 
 // The scam type in plain words, to slot into "a fake ___ text".
@@ -51,6 +52,9 @@ export interface StopStep {
   unconfirmed?: string[]; // banks we could not confirm: they get the Other steps
   copy?: { label: string; text: string };
 }
+
+// Plain Words for every step: no commas and no dashes in what we wrote.
+const plainStep = (s: StopStep): StopStep => ({ ...s, title: plainWords(s.title), detail: plainWords(s.detail), ...(s.how ? { how: { iphone: plainWords(s.how.iphone), android: plainWords(s.how.android) } } : {}) });
 
 export function stopSteps(about: About): StopStep[] {
   if (about.verdict === "NICE") return [];
@@ -103,7 +107,7 @@ export function stopSteps(about: About): StopStep[] {
       copy: { label: "Copy the warning", text: familyWarning(about) },
     },
   ];
-  if (country === "AU") return steps;
+  if (country === "AU") return steps.map(plainStep);
   // Outside Australia: that country's own reporting place and bank advice.
   return steps.map((s) =>
     s.key === "report"
@@ -111,5 +115,5 @@ export function stopSteps(about: About): StopStep[] {
       : s.key === "paid"
         ? { ...s, detail: place.paid!, links: undefined }
         : s,
-  );
+  ).map(plainStep);
 }

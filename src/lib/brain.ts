@@ -10,6 +10,7 @@ import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
 import { deLeet, lookalike, notReal, shortNameOk } from "./lookalike";
+import { plainWords } from "./plain-words";
 import { bankNamed, bankReply, unconfirmedBankNamed, whichBankReply } from "./agents";
 import { brandOf, COUNTRY_NAME, REPORT_PLACE, sourceAbroad, sourceAu, whereFor, type Country } from "./country";
 export type Verdict = "NAUGHTY" | "NICE" | "NOT_SURE";
@@ -403,7 +404,7 @@ export function santasPick(scamType: ScamType, brand?: string, country: Country 
 export const ABROAD = "Not in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.";
 // A NOT SURE never ends in a shrug (tester note from @conrs, 13 Dec): it says
 // what would change the verdict and asks the one question that settles it.
-export const WHAT_CHANGES = "I'd say NAUGHTY if it asks for money, a code or a login. I'd say NICE if you know the sender and any link goes to the real site.";
+export const WHAT_CHANGES = "I'd say NAUGHTY if it asks for money or a code or a login. I'd say NICE if you know the sender and any link goes to the real site.";
 export const ASK_SENDER = "Do you know who sent this?";
 export const ASK_SENDER_CHAT = `🤔 ${ASK_SENDER} Reply KNOWN or UNKNOWN and I'll stamp it again.`;
 export const FAMILY_PROMPT = "Reply FAMILY and I'll write a warning for your group chat.";
@@ -430,7 +431,7 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/can't call their usual/, "an excuse so you can't call them"],
   [/guaranteed money/, "promises guaranteed money"],
   [/verify your identity/, "asks you to verify your identity by link"],
-  [/code or password/, "asks for a password, PIN or code"],
+  [/code or password/, "asks for a password or PIN or code"],
   [/look-alike letters/, "a link in look-alike letters"],
   [/job offers/, "big pay for little work"],
   [/WhatsApp or Telegram/, "moves you to WhatsApp or Telegram"],
@@ -718,7 +719,19 @@ export function hasLink(text: string): boolean {
   return new RegExp(URL_RE.source, "i").test(text);
 }
 
+// Every reply leaves through here. First the Linq rule (no links in a first
+// reply) and then Plain Words: no commas and no dashes in anything we wrote.
+// Words quoted from the message or from a source stay exactly as written.
 function withLinkRule(r: CheckResult, ctx: CheckContext): CheckResult {
-  if (!ctx.noLinks) return r;
-  return { ...r, reply: stripLinks(r.reply), next_step: stripLinks(r.next_step) };
+  const linked = ctx.noLinks ? { ...r, reply: stripLinks(r.reply), next_step: stripLinks(r.next_step) } : r;
+  const p = <T extends string | undefined>(t: T): T => (t === undefined ? t : (plainWords(t) as T));
+  return {
+    ...linked,
+    reply: p(linked.reply),
+    next_step: p(linked.next_step),
+    santa: p(linked.santa),
+    change: p(linked.change),
+    reasons: linked.reasons.map((x) => plainWords(x)) as CheckResult["reasons"],
+    flags: linked.flags.map((f) => ({ ...f, reason: plainWords(f.reason), ...(f.says ? { says: plainWords(f.says) } : {}) })),
+  };
 }

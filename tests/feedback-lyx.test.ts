@@ -59,7 +59,7 @@ describe("@lyx: hard rules always lead and always mean NAUGHTY", () => {
   });
   it("the first chat reply leads with the password request, not URGENT", () => {
     const reply = checkMessageRules(LYX, { noLinks: true }).reply;
-    expect(reply).toContain('1) "Verify your password and card PIN": asks for a password, PIN or code');
+    expect(reply).toContain('1) "Verify your password and card PIN": asks for a password or PIN or code');
     expect(reply.indexOf("URGENT")).toBeGreaterThan(reply.indexOf("1) "));
   });
   it("family talk about a wifi password stays NICE", () => {

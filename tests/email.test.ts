@@ -1,3 +1,4 @@
+import { plainWords as pw } from "../src/lib/plain-words";
 import { beforeEach, describe, expect, it } from "vitest";
 import demo from "../data/demo-scams.json";
 import { checkMessageRules } from "../src/lib/brain";
@@ -30,7 +31,7 @@ describe("email scams", () => {
   it("the sender's name says Netflix but the address is not theirs", () => {
     const sender = r.flags.find((f) => f.quote === "billing@netf1ix-support.com")!;
     expect(sender).toMatchObject({ rule: "R1", source: "Scamwatch" });
-    expect(sender.reason).toBe("The sender says it is Netflix, but the address ends in netf1ix-support.com, which isn't theirs.");
+    expect(sender.reason).toBe(pw("The sender says it is Netflix, but the address ends in netf1ix-support.com, which isn't theirs."));
   });
 
   it("spots the reply-to mismatch, the alarming subject and the attachment bait", () => {

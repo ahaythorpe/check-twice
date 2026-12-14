@@ -99,14 +99,14 @@ async function Wall() {
         ) : (
           <p className="mt-2 text-[15px]">Nobody on the Naughty List yet. The Scam Squad is suspiciously quiet.</p>
         )}
-        <p className="mt-2 text-[12px] text-muted">Links are shown broken up, like [.] this, so nobody can tap them. No message text, names or numbers are kept here.</p>
+        <p className="mt-2 text-[12px] text-muted">Links are shown broken up like [.] this so nobody can tap them. No message text or names or numbers are kept here.</p>
       </section>
 
       <section aria-labelledby="live-heading" className="flex w-full flex-col items-center gap-2">
         <h2 id="live-heading" className="display text-2xl font-semibold">
           Live from iMessage
         </h2>
-        <p className="text-center text-sm text-muted">The latest real chat with the Elf. Phone numbers, emails and names are removed.</p>
+        <p className="text-center text-sm text-muted">The latest real chat with the Elf. Phone numbers and emails and names are removed.</p>
         <div className="w-full max-w-[21rem] rounded-[2.6rem] bg-[linear-gradient(145deg,#d9dde1,#8d949b_45%,#e8eaed)] p-[5px] shadow-[0_18px_40px_rgb(0_0_0/0.5)]">
           <div className="rounded-[2.3rem] bg-black p-2">
             <div className="flex min-h-[22rem] flex-col gap-2 rounded-[1.9rem] bg-white px-3 pt-9 pb-4 text-ink">

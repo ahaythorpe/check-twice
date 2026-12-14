@@ -1,3 +1,4 @@
+import { plainWords as pw } from "../src/lib/plain-words";
 import { describe, expect, it } from "vitest";
 import { checkMessageRules, countryWord } from "../src/lib/brain";
 import { bibliography, brandCountry, localeCountry, phoneCountry, whereFor } from "../src/lib/country";
@@ -96,7 +97,7 @@ describe("@elodie and @lyx: reporting steps for where you are", () => {
       const reply = checkMessageRules(cmd, { last: us }).reply;
       for (const au of ["scamwatch", "cyber.gov.au", "IDCARE", "Not in Australia"]) expect(reply).not.toContain(au);
     }
-    expect(checkMessageRules("STOP IT", { last: us }).reply).toContain("forward the text to 7726 (SPAM), then reportfraud.ftc.gov");
+    expect(checkMessageRules("STOP IT", { last: us }).reply).toContain(pw("forward the text to 7726 (SPAM), then reportfraud.ftc.gov"));
     expect(checkMessageRules("1", { last: us }).reply).toContain("reportfraud.ftc.gov");
   });
   it("the UK gets 7726, Report Fraud and the 159 bank line", () => {

@@ -55,7 +55,7 @@ export function DemoGallery() {
         ))}
       </ul>
       <p className="max-w-xl text-center text-[12px] text-muted">
-        Written for this demo, based on the kinds of scam that Scamwatch, the ACMA, Services Australia and Australia Post warn about. They are not real people&apos;s messages, and the links in them are made up.
+        Written for this demo. They are based on the kinds of scam that Scamwatch and the ACMA and Services Australia and Australia Post warn about. They are not real people&apos;s messages and the links in them are made up.
       </p>
     </section>
   );

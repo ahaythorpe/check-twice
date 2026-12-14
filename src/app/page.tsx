@@ -42,7 +42,7 @@ export default function Home() {
           <StartButton />
           {/* Fear removers, right beside the buttons. Each one is true of the code: see README, Privacy. */}
           <p data-promises className="text-center text-[13px] font-semibold text-snow lg:text-left">Free · No sign-up · Never opens links · Never stores your number</p>
-          <p className="text-[13px] text-muted">On your iPhone, one tap opens iMessage with START typed in.</p>
+          <p className="text-[13px] text-muted">On your iPhone one tap opens iMessage with START typed in.</p>
           <PasteHelp />
         </div>
 
@@ -57,7 +57,7 @@ export default function Home() {
         <h2 id="text-heading" className="display text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           Don&apos;t click it. Text it.
         </h2>
-        <p className="max-w-md text-base text-muted sm:text-lg">Forward any weird text in iMessage. The Elf stamps it in seconds. No app, no login.</p>
+        <p className="max-w-md text-base text-muted sm:text-lg">Forward any weird text in iMessage. The Elf stamps it in seconds. No app. No login.</p>
         <PhoneStage>
           <ChatPreview lines={previewScript()} />
         </PhoneStage>
