@@ -2,6 +2,10 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.3.1 "The Duel" - 2026-12-14
+
+- 🎬 The caught card is an animated duel: the villain slides in and is stamped CAUGHT. It makes its excuse in a speech bubble. That country's Santa strides in and answers. Under 2 s. Tap to skip. Still for reduced motion.
+
 ## v3.3.0 "Good vs Bad" - 2026-12-14
 
 Driven by: Bella. Each country gets its own Christmas cast. and the rest of the world gets its own mode.

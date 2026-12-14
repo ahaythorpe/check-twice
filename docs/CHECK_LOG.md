@@ -498,3 +498,8 @@ Audit first (14 Dec): the rest of the world got Australia's sources. reporting s
 
 How to test: tap AU under the scan box and paste a bank scam: Cane Toad with his picture and Aussie Santa's comeback. Tap US: Card Shark. Tap Other: Password Goblin and no agency named. Scan twice: the joke changes.
 Which note drove it: Bella: "the us, uk and au will have the own elves and jokes for good versus bad christmas themes like the bin chicken" and "add other for everywhere else in the world".
+
+## v3.3.1 The Duel · the caught card is animated
+- What changed: the caught card is now a short duel made in code from Bella's still pictures. The villain slides in. The gold CAUGHT stamp lands and the villain hops with fright. Its excuse pops up as a speech bubble. That country's Santa strides in. swings his stamp and answers in his own bubble. Under 2 s. A tap skips to the end. Nothing loops after. With Reduce Motion on everything is in place with one fade.
+- How to test: tap a sample and Check it twice. Scroll to the yellow card and watch. Scan again: a different excuse and comeback. Frames: docs/proof/v3.3/duel-frames.jpg.
+- Which note drove it: Bella, 14 Dec: "animate them". This is the villain duel from PRD v6 (v3.2 item 4).

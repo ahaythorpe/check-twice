@@ -505,3 +505,24 @@ body {
   background: #0b2a20;
   pointer-events: none;
 }
+
+/* Speech bubbles for the villain's excuse and Santa's comeback. */
+.speech {
+  position: relative;
+  max-width: 13.5rem;
+  border-radius: 14px;
+  background: #fffaf0;
+  padding: 0.45rem 0.65rem;
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.speech::after {
+  content: "";
+  position: absolute;
+  bottom: 9px;
+  width: 10px;
+  height: 10px;
+  background: #fffaf0;
+  box-shadow: -1.5px 1.5px 0 0 var(--ink);
+}
+.speech-left::after { left: -5px; transform: rotate(45deg); }
+.speech-right::after { right: -5px; transform: rotate(225deg); }
