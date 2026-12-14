@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.0.1 "Use My Art" - 2026-12-14
+
+Driven by: Jay, 14 Dec. "the UI is not using my generated images". (Planned as v2.9.0. Numbered 3.0.1 because v3.0.0 was already out.)
+
+- 🎞 The seal, the CAUGHT stamp and the Elf use Bella's GIFs. Each plays once. Reduced motion gets a still.
+- ⏱ Seal stamp, villain CAUGHT and Elf peek follow the timings in docs/design/motion-notes.html.
+- 🖼 Elf pictures replace emoji avatars. Characters with no picture yet show an "Art coming" card. Prompts in docs/art-requests.md.
+- Not done: the ChatGPT pictures are not in the repo. The Elf's arm wave needs its own art. UI and art only: nothing under /api, Linq or detection changed.
+
 ## v3.0.0 "It Works" - 2026-12-14
 
 Driven by: Jay's phone test, 13 to 14 Dec. "The message server can no longer read my photo upload. Where is the upload photo and the other pre scam options on the web chat?"

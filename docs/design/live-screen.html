@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check Twice, live motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#F2C14E}a:hover{color:#FAF7F2}
+@keyframes peek{from{transform:translate(60%,60%) rotate(-12deg)}to{transform:none}}
+@keyframes haloIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes rock{0%{transform:rotate(0)}20%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(6deg)}100%{transform:rotate(0)}}
+@keyframes marks{0%{opacity:0}20%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes tilt{0%{transform:rotate(0)}50%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes flash{0%{opacity:0}10%{opacity:1}90%{opacity:1}100%{opacity:0}}
+@keyframes bounce{0%{transform:none}50%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes beam{0%{opacity:0;transform:translateY(0)}10.7%{opacity:1;transform:translateY(0)}82%{opacity:1;transform:translateY(146px)}100%{opacity:0;transform:translateY(146px)}}
+@keyframes glass{0%{transform:translateY(0) rotate(0)}15%{transform:translateY(0) rotate(-4deg)}86%{transform:translateY(146px) rotate(4deg)}100%{transform:translateY(146px) rotate(0)}}
+@keyframes hit{from{background:rgba(255,226,163,0)}to{background:#FFE2A3}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes roller{from{transform:translateY(-232px)}to{transform:none}}
+@keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:none}}
+@keyframes squash{0%{transform:none}35%{transform:scale(1.18,.82)}70%{transform:scale(.96,1.04)}100%{transform:none}}
+@keyframes dust{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+@keyframes thud{0%{transform:none}33%{transform:translateY(3px)}66%{transform:translateY(-1px)}100%{transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(120%) rotate(12deg)}to{opacity:1;transform:rotate(-4deg)}}
+@keyframes wobble{from{transform:none}to{transform:rotate(2deg)}}
+@keyframes jolt{0%{transform:none}40%{transform:translateY(2px)}100%{transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,193,78,0);transform:none}50%{box-shadow:0 0 0 10px rgba(242,193,78,.45);transform:scale(1.04)}100%{box-shadow:0 0 0 0 rgba(242,193,78,0);transform:none}}
+.ease-soft{animation-timing-function:cubic-bezier(.22,1,.36,1)}
+.elfPeek{animation:peek .45s cubic-bezier(.22,1,.36,1) .2s both}
+.elfHalo{animation:haloIn .5s cubic-bezier(.22,1,.36,1) .5s both}
+.elfRock{transform-origin:50% 100%;animation:rock .6s cubic-bezier(.65,0,.35,1) .65s both}
+.waveMarks{opacity:0;animation:marks .6s linear .65s both}
+.elfTilt{transform-origin:50% 70%;animation:tilt .25s ease-out 1.25s both}
+.b1{transform-origin:100% 100%;animation:rise .28s cubic-bezier(.22,1,.36,1) .4s both}
+.b2{transform-origin:0 100%;animation:rise .28s cubic-bezier(.22,1,.36,1) 1s both}
+.b3{transform-origin:0 100%;animation:rise .28s cubic-bezier(.22,1,.36,1) 1.55s both}
+.dots{opacity:0}
+.dots1{animation:flash .3s linear .7s both}
+.dots2{animation:flash .25s linear 1.3s both}
+.dot{animation:bounce .3s ease-in-out 3}
+.beam{opacity:0;animation:beam 1.4s cubic-bezier(.65,0,.35,1) both}
+.glass.scanning{animation:glass 1.4s cubic-bezier(.65,0,.35,1) .06s both}
+.risk{border-radius:4px;padding:0 2px}
+.checked{box-shadow:inset 0 0 0 2px #F2C14E}
+.risk.hit{background:#FFE2A3;animation:hit .15s linear both}
+.listIn{animation:fadeIn .2s linear 1.12s both}
+.unroll{animation:unroll .55s cubic-bezier(.22,1,.36,1) 1.32s both}
+.roller{animation:roller .55s cubic-bezier(.22,1,.36,1) 1.32s both}
+.flagDraw{stroke-dasharray:60;animation:draw .3s linear both}
+.flagText{animation:reveal .3s linear both}
+.sealFall{animation:fall .18s cubic-bezier(.55,0,1,.45) .12s both}
+.sealSquash{transform-origin:50% 90%;animation:squash .28s cubic-bezier(.34,1.56,.64,1) .3s both}
+.speck{position:absolute;left:50%;bottom:18px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#D8C9A6;opacity:0;animation:dust .42s cubic-bezier(.22,1,.36,1) .3s both}
+.d1{--dx:-44px;--dy:-6px}.d2{--dx:-30px;--dy:-22px}.d3{--dx:-12px;--dy:-30px}.d4{--dx:14px;--dy:-30px}.d5{--dx:32px;--dy:-20px}.d6{--dx:44px;--dy:-4px}.d7{--dx:0px;--dy:-36px}
+.thud .content{animation:thud .18s ease-out 2.58s both}
+.vSlide{animation:slideIn .45s cubic-bezier(.22,1,.36,1) 2.856s both}
+.vWobble{animation:wobble .15s ease-out 3.306s both}
+.vJolt{animation:jolt .15s ease-out 3.876s both}
+.pop1{animation:pop .3s cubic-bezier(.34,1.56,.64,1) 3.792s both}
+.pop2{animation:pop .3s cubic-bezier(.34,1.56,.64,1) 3.872s both}
+.pop3{animation:pop .3s cubic-bezier(.34,1.56,.64,1) 3.952s both}
+.pulse{animation:pulse .7s cubic-bezier(.65,0,.35,1) 4.392s both}
+.skip *{animation:none !important}
+.rm *{animation:none !important}
+.rm .rmFade{animation:fadeIn .2s linear both !important}
+.btn:focus-visible{outline:3px solid #F2C14E;outline-offset:2px}
+</style>
+</helmet>
+<div class="{{pageClass}}" style="width: 390px; height: 2100px; overflow: hidden; background: #0B2A20; font-family: Inter, system-ui, sans-serif; color: #FAF7F2">
+<div class="content" style="height: 100%; display: flex; flex-direction: column; gap: 24px; padding-bottom: 32px; box-sizing: border-box">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; background: #061A13; border-bottom: 1px solid rgba(242,193,78,0.3)">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9FB5A8">Demo</span>
+<div style="display: flex; align-items: center; gap: 14px">
+<button class="btn" onClick="{{replayIntro}}" style="min-height: 44px; padding: 0 12px; border: 1px solid rgba(242,193,78,0.6); border-radius: 10px; background: transparent; color: #F2C14E; font: 600 14px Inter, sans-serif; cursor: pointer">Replay intro</button>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: #FAF7F2; cursor: pointer"><input type="checkbox" checked="{{rm}}" onChange="{{toggleRm}}" style="width: 20px; height: 20px; accent-color: #F2C14E">Reduced motion</label>
+</div>
+</div>
+
+<section style="position: relative; height: 300px; margin: 0 20px; border-radius: 24px; overflow: hidden; background: radial-gradient(circle at 70% 60%, #1C5A43 0%, #0B2A20 70%)">
+<div style="position: absolute; left: 22px; top: 34px; width: 210px; display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 50px; line-height: 0.98; color: #FFFFFF; text-shadow: 3px 0 0 #061A13, -3px 0 0 #061A13, 0 3px 0 #061A13, 0 -3px 0 #061A13, 2px 2px 0 #061A13, -2px -2px 0 #061A13, 2px -2px 0 #061A13, -2px 2px 0 #061A13, 0 6px 0 #061A13">Check Twice</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.35; font-weight: 600; color: #F2C14E">Don&#39;t click it. Text it.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #CFE0D6">Santa&#39;s Scam Desk, in your iMessage.</p>
+</div>
+<sc-if value="{{intro}}" hint-placeholder-val="{{ true }}">
+<div class="elfPeek rmFade" style="position: absolute; right: -2px; bottom: -6px; width: 132px; height: 240px">
+<div class="elfHalo" style="position: absolute; left: -44px; top: 6px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(242,193,78,0.5) 0%, rgba(242,193,78,0) 68%)"></div>
+<div class="elfRock" style="position: absolute; inset: 0">
+<div class="elfTilt" style="position: absolute; inset: 0">
+<img src="/_blob/ed6ba3cd6c1d923b1637c0192d6b52b1" alt="Elf detective checking a phone" style="width: 132px; height: 240px; object-fit: contain">
+</div>
+</div>
+<svg class="waveMarks" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="position: absolute; left: -18px; top: 18px"><path d="M6 10 L13 15 M4 20 L12 21 M9 29 L15 25" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"></path></svg>
+</div>
+</sc-if>
+</section>
+
+<section aria-label="iMessage preview" style="margin: 0 20px; padding: 16px; border-radius: 20px; background: #FFFFFF; color: #111111; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; text-align: center; font-size: 12px; color: #5E5E63">iMessage · Today 9:41</p>
+<sc-if value="{{intro}}" hint-placeholder-val="{{ true }}">
+<div class="rmFade" style="display: flex; flex-direction: column; gap: 10px">
+<p class="b1" style="margin: 0 0 0 48px; align-self: flex-end; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: #0064D2; color: #FFFFFF; font-size: 15px; line-height: 1.4">AusPost: Your parcel is on hold. Pay the $1.99 redelivery fee: auspost-redeliver.info/pay</p>
+<div style="position: relative; align-self: flex-start; margin-right: 48px">
+<div class="dots dots1" style="position: absolute; left: 0; top: 0; display: flex; gap: 5px; padding: 14px 16px; border-radius: 18px 18px 18px 4px; background: #E9E9EB"><span class="dot" style="width: 8px; height: 8px; border-radius: 4px; background: #8E8E93"></span><span class="dot" style="width: 8px; height: 8px; border-radius: 4px; background: #8E8E93; animation-delay: .1s"></span><span class="dot" style="width: 8px; height: 8px; border-radius: 4px; background: #8E8E93; animation-delay: .2s"></span></div>
+<p class="b2" style="margin: 0; padding: 10px 14px; border-radius: 18px 18px 18px 4px; background: #E9E9EB; font-size: 15px; line-height: 1.4"><strong style="color: #A50D25">NAUGHTY.</strong> Real couriers don&#39;t hold your parcel hostage for $1.99.</p>
+</div>
+<div style="position: relative; align-self: flex-start; margin-right: 48px">
+<div class="dots dots2" style="position: absolute; left: 0; top: 0; display: flex; gap: 5px; padding: 14px 16px; border-radius: 18px 18px 18px 4px; background: #E9E9EB"><span class="dot" style="width: 8px; height: 8px; border-radius: 4px; background: #8E8E93"></span><span class="dot" style="width: 8px; height: 8px; border-radius: 4px; background: #8E8E93; animation-delay: .1s"></span><span class="dot" style="width: 8px; height: 8px; border-radius: 4px; background: #8E8E93; animation-delay: .2s"></span></div>
+<p class="b3" style="margin: 0; padding: 10px 14px; border-radius: 18px 18px 18px 4px; background: #E9E9EB; font-size: 15px; line-height: 1.4">Track it in the official AusPost app instead.</p>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section aria-label="Try it here" style="margin: 0 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 28px; color: #FAF7F2">Try it here</h2>
+<div style="position: relative">
+<div class="{{boxClass}}" style="position: relative; height: 150px; box-sizing: border-box; padding: 16px 40px 16px 16px; border-radius: 16px; overflow: hidden; background: #FAF7F2; color: #1B2A22; font-size: 16px; line-height: 1.55">
+<p style="margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5A675F">Pasted message</p>
+<p style="margin: 0">AusPost: Your parcel is on hold. Pay the <span class="risk {{riskClass}}" style="animation-delay: .55s">$1.99</span> redelivery fee within <span class="risk {{riskClass}}" style="animation-delay: .8s">24 hrs</span>: <span class="risk {{riskClass}}" style="animation-delay: 1s">auspost-redeliver.info/pay</span></p>
+<sc-if value="{{showVerdict}}" hint-placeholder-val="{{ false }}">
+<div class="beam" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #F2C14E; box-shadow: 0 0 24px 8px rgba(242,193,78,0.55)"></div>
+</sc-if>
+</div>
+<svg class="glass {{glassClass}}" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" style="position: absolute; right: -14px; top: -20px"><circle cx="20" cy="20" r="13" fill="rgba(255,255,255,0.35)" stroke="#C99A2E" stroke-width="4"></circle><line x1="30" y1="30" x2="44" y2="44" stroke="#6B3F1D" stroke-width="6" stroke-linecap="round"></line></svg>
+</div>
+<button class="btn" onClick="{{check}}" style="min-height: 52px; border: 0; border-radius: 14px; background: #C8102E; color: #FFFFFF; font: 700 18px Inter, sans-serif; cursor: pointer">Check twice</button>
+<p aria-live="polite" style="margin: 0; min-height: 22px; font-size: 15px; line-height: 1.45; color: #CFE0D6">{{status}}</p>
+</section>
+
+<section aria-label="Verdict" style="position: relative; margin: 0 20px; min-height: 660px">
+<sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
+<div style="height: 640px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 24px; border: 2px dashed rgba(242,193,78,0.4); border-radius: 20px; text-align: center; font-size: 16px; line-height: 1.5; color: #9FB5A8">Your verdict appears here.</div>
+</sc-if>
+<sc-if value="{{showVerdict}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{canSkip}}" hint-placeholder-val="{{ false }}">
+<button class="btn" onClick="{{skip}}" style="position: absolute; right: 0; top: -46px; min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: #F2C14E; font: 600 14px Inter, sans-serif; text-decoration: underline; cursor: pointer">Skip to end</button>
+</sc-if>
+
+<div class="listIn rmFade" style="position: relative; height: 258px">
+<div style="position: relative; z-index: 2; height: 14px; border-radius: 7px; background: #8B5A2B"></div>
+<div class="unroll" style="height: 232px; box-sizing: border-box; margin: 0 8px; padding: 18px 18px 16px; background: #F3E6C8; color: #3D2A10; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 700; color: #5A3A12; padding-right: 70px">Naughty or Nice list</p>
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path class="flagDraw" d="M5 20 V3 M5 4 H17 L14 8 L17 12 H5" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="60" style="animation-delay: 1.87s"></path></svg><p class="flagText" style="margin: 0; font-size: 15px; line-height: 1.4; animation-delay: 1.87s">A tiny fee plus a link is a card-details grab.</p></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path class="flagDraw" d="M5 20 V3 M5 4 H17 L14 8 L17 12 H5" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="60" style="animation-delay: 2.07s"></path></svg><p class="flagText" style="margin: 0; font-size: 15px; line-height: 1.4; animation-delay: 2.07s">Couriers don&#39;t ask for fees by text link.</p></div>
+<div style="display: flex; gap: 10px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="flex: none"><path class="flagDraw" d="M5 20 V3 M5 4 H17 L14 8 L17 12 H5" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="60" style="animation-delay: 2.27s"></path></svg><p class="flagText" style="margin: 0; font-size: 15px; line-height: 1.4; animation-delay: 2.27s">It rushes you to pay before you can check.</p></div>
+</div>
+<div class="roller" style="position: relative; z-index: 2; height: 12px; border-radius: 6px; background: #8B5A2B"></div>
+<sc-if value="{{sealOn}}" hint-placeholder-val="{{ false }}">
+<div class="sealFall rmFade" style="position: absolute; right: -14px; top: -24px; width: 116px; height: 116px; z-index: 3">
+<span class="speck d1"></span><span class="speck d2"></span><span class="speck d3"></span><span class="speck d4"></span><span class="speck d5"></span><span class="speck d6"></span><span class="speck d7"></span>
+<div class="sealSquash" style="width: 116px; height: 116px"><img src="{{sealSrc}}" alt="NAUGHTY seal" style="width: 116px; height: 116px; object-fit: contain"></div>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; align-items: center; gap: 16px; min-height: 140px">
+<div class="vSlide rmFade" style="position: relative; flex: none; width: 150px; height: 130px">
+<div class="vWobble" style="position: absolute; inset: 0">
+<div class="vJolt" style="position: absolute; inset: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35))">
+<svg width="150" height="130" viewBox="0 0 150 130" role="img" aria-label="Bin Chicken, the villain, holding a stolen parcel"><rect x="4" y="4" width="142" height="122" rx="28" fill="#FFFFFF"></rect><rect x="12" y="12" width="126" height="106" rx="22" fill="#DCEBF2"></rect><path d="M70 96 L66 114 M84 96 L88 114" stroke="#1B1B1B" stroke-width="4" stroke-linecap="round"></path><path d="M108 74 Q128 80 126 96 Q114 90 104 88 Z" fill="#1B1B1B"></path><ellipse cx="80" cy="78" rx="32" ry="22" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="2.5"></ellipse><path d="M66 74 Q84 66 104 78" stroke="#9AA4A8" stroke-width="2.5" fill="none" stroke-linecap="round"></path><path d="M58 70 Q46 56 50 36" stroke="#1B1B1B" stroke-width="10" fill="none" stroke-linecap="round"></path><circle cx="50" cy="32" r="11" fill="#1B1B1B"></circle><path d="M41 34 Q24 44 20 72" stroke="#1B1B1B" stroke-width="5" fill="none" stroke-linecap="round"></path><circle cx="52" cy="30" r="2.6" fill="#E0415A"></circle><path d="M46 23 L57 26" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path><rect x="12" y="74" width="24" height="18" rx="3" fill="#C9935A" stroke="#1B1B1B" stroke-width="2"></rect><path d="M12 81 H36" stroke="#1B1B1B" stroke-width="1.5"></path></svg>
+</div>
+</div>
+<sc-if value="{{caughtOn}}" hint-placeholder-val="{{ false }}">
+<img class="rmFade" src="{{caughtSrc}}" alt="CAUGHT ONE seal" style="position: absolute; right: -34px; top: -22px; width: 96px; height: 96px; object-fit: contain; transform: rotate(-14deg)">
+</sc-if>
+</div>
+<div class="vSlide rmFade" style="display: flex; flex-direction: column; gap: 6px; padding-left: 16px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #F2C14E">Villain</p>
+<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 22px; line-height: 1.15">Bin Chicken</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #CFE0D6">The parcel-fee scammer. Caught.</p>
+</div>
+</div>
+
+<div class="rmFade" style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9FB5A8">Santa&#39;s next steps</p>
+<div class="pop1"><button class="btn pulse" style="width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #F2C14E; color: #0B2A20; font: 700 17px Inter, sans-serif; cursor: pointer">Warn my family</button></div>
+<div class="pop2"><a class="btn" href="https://www.scamwatch.gov.au/report-a-scam" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border: 2px solid rgba(250,247,242,0.7); border-radius: 14px; color: #FAF7F2; font: 600 16px Inter, sans-serif; text-decoration: none">Report it</a></div>
+<div class="pop3"><button class="btn" style="width: 100%; min-height: 52px; border: 2px solid rgba(250,247,242,0.7); border-radius: 14px; background: transparent; color: #FAF7F2; font: 600 16px Inter, sans-serif; cursor: pointer">Find the real number</button></div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section aria-label="Krampus's sack" style="margin: 0 20px; display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 20px; background: #12382B; border: 1px solid rgba(242,193,78,0.35)">
+<img src="/_blob/53d276b206cf4397adbaae11a965d4bc" alt="Krampus hugging a sack of coins" style="flex: none; width: 120px; height: 120px; object-fit: contain">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 34px; line-height: 1; color: #F2C14E">$48,210</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.4">kept from scammers</p>
+<p style="margin: 0; font-size: 12px; color: #9FB5A8">[Demo number]</p>
+</div>
+</section>
+
+<footer style="margin: auto 20px 0; padding-top: 16px; border-top: 1px solid rgba(242,193,78,0.35); text-align: center; font-size: 15px; line-height: 1.45; font-weight: 600">Guidance, not guarantees. Always check the official app.</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2100}}'>
+var SEAL_GIF = '/_blob/d1193c8b2a3f4e0be1d9b78c22c558c6';
+var SEAL_STILL = '/_blob/266e8ccc213e21ea141118f157e8e29f';
+var CAUGHT_GIF = '/_blob/5b3f01e96c2b4973a4c52701b3c59cf9';
+var CAUGHT_STILL = '/_blob/1d1ca45aa307bd78581c51f60cbbfe7e';
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.timers = [];
+this.state = { rm: false, intro: true, phase: 'idle', key: 0, sealOn: false, caughtOn: false, skipped: false, running: false };
+}
+componentDidMount() {
+var rm = false;
+try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+var self = this;
+if (rm) { this.setState({ rm: true }); this.later(60, function () { self.check(); }); }
+else this.later(1800, function () { self.check(); });
+}
+componentWillUnmount() { this.clear(); }
+clear() { this.timers.forEach(function (t) { clearTimeout(t); }); this.timers = []; }
+later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+check() {
+var self = this;
+this.clear();
+var k = this.state.key + 1;
+if (this.state.rm) {
+this.setState({ phase: 'idle', sealOn: false, caughtOn: false, skipped: false, running: false });
+this.later(30, function () { self.setState({ phase: 'run', key: k, sealOn: true, caughtOn: true }); });
+return;
+}
+this.setState({ phase: 'idle', sealOn: false, caughtOn: false, skipped: false, running: false });
+this.later(40, function () { self.setState({ phase: 'run', key: k, running: true }); });
+this.later(40 + 2280, function () { self.setState({ sealOn: true }); });
+this.later(40 + 3456, function () { self.setState({ caughtOn: true }); });
+this.later(40 + 5100, function () { self.setState({ running: false }); });
+}
+skip() {
+this.clear();
+this.setState({ skipped: true, sealOn: true, caughtOn: true, running: false });
+}
+replayIntro() {
+var self = this;
+this.clear();
+this.setState({ intro: false, skipped: false, phase: 'idle', sealOn: false, caughtOn: false, running: false });
+this.later(40, function () { self.setState({ intro: true }); });
+this.later(1800, function () { self.check(); });
+}
+toggleRm() {
+var self = this;
+this.clear();
+var nextRm = !this.state.rm;
+this.setState({ rm: nextRm, phase: 'idle', sealOn: false, caughtOn: false, skipped: false, running: false, intro: false });
+this.later(40, function () { self.setState({ intro: true }); });
+this.later(nextRm ? 60 : 1800, function () { self.check(); });
+}
+renderVals() {
+var s = this.state;
+var checked = s.phase !== 'idle';
+var still = s.rm || s.skipped;
+var cls = [];
+if (s.rm) cls.push('rm');
+if (s.skipped) cls.push('skip');
+if (checked) cls.push('thud');
+return {
+pageClass: cls.join(' '),
+rm: s.rm,
+intro: s.intro,
+idle: !checked,
+showVerdict: checked,
+canSkip: checked && s.running && !s.rm,
+sealOn: s.sealOn,
+caughtOn: s.caughtOn,
+sealSrc: still ? SEAL_STILL : SEAL_GIF + '#' + s.key,
+caughtSrc: still ? CAUGHT_STILL : CAUGHT_GIF + '#' + s.key,
+glassClass: checked ? 'scanning' : '',
+riskClass: checked ? 'hit' : '',
+boxClass: checked ? 'checked' : '',
+status: checked ? 'Verdict: NAUGHTY. Three red flags.' : 'Tap Check twice to see the full verdict.',
+check: () => this.check(),
+skip: () => this.skip(),
+replayIntro: () => this.replayIntro(),
+toggleRm: () => this.toggleRm()
+};
+}
+}
+</script>
+</body>
+</html>

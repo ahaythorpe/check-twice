@@ -335,3 +335,35 @@ DoD v3.0
 ✅ docs/proof/v3.0.md: quote, change, commits, AFTER test message
 ✅ Tag v3.0.0 created
 ```
+
+## v3.0.1 Use My Art · Jay 14 Dec (the prompt calls it v2.9.0)
+- [x] 1. Inventory: docs/ui-port.md. Every picture in public/art, every character emoji and every image path checked. No path pointed at a missing file. `public/art/chatgpt/` is not in the repo. `ad5d657`
+- [x] 2. Swap in Jay's art. Verdict seal uses the seal GIFs. Caught moment uses seal-caught-one.gif. Elf on load and while checking uses elf-stamp.gif and the Elf sprite. Chat avatar and Elf tags use elf-detective. Krampus sack sits beside the real money counter on /wall. krampus.png and krampus-reactions.png skipped. `1cf4be2` `9feb8c6`
+- [~] 2. Characters and villains from public/art/chatgpt: waiting on art. None of the ChatGPT pictures are in the repo or on this Mac. Each shows an Art coming card until its file arrives.
+- [x] 3. Play once: `-once.gif` (no loop block) and `-still.png` for the three seals, the CAUGHT seal and the Elf stamp. `scripts/gif_once.py`. `419dd4c`
+- [x] 4. Sizes: object-fit contain with the real ratio (elf-stamp 266 by 533). No clipping parent on an animated picture. `1cf4be2`
+- [x] 5. New UI: fonts and colours already matched the design. Motion 4 (seal) and 5 (villain and CAUGHT) wired to the documented timings. `1cf4be2`
+- [~] 5. Motion 1 (Elf peek): peek, halo and head tilt are wired. The two arm waves need the arm as its own picture. Section order not changed and the demo money counter not added (reasons in docs/ui-port.md).
+- [x] 6. Missing art: Art coming card (parchment, gold dashed ring, the name). docs/art-requests.md has a ready to paste prompt and file name for all 11 characters. `ad5d657`
+- [x] 7. Proof: docs/proof/v2.9.md and 8 screenshots in docs/proof/v2.9/. Zero console errors. No 404 image requests.
+- [~] Usage before and after: only Jay can run `/usage`.
+
+Version number: tagged v3.0.1 and not v2.9.0. v3.0.0 was already published before this ran and a lower number after it would put the list out of order.
+How to test: open / and tap Parcel fee. The seal stamps once and stays. Scroll to the villain card: the gold CAUGHT ONE seal stamps once. Turn on Reduce Motion and repeat: stills and one fade.
+Which note drove it: Jay, 14 Dec: "the UI is not using my generated images" and "has it got the new UI and the ChatGPT images".
+
+```
+DoD v3.0.1
+✅ npm test passes (403 tests)
+✅ npm run build passes. Zero console errors at 375 and desktop
+✅ Plain Words: new copy is "Art coming." and the placeholder names. No commas or dashes. The whole app test is a v3.2 item
+✅ Cut-off check at 375 and desktop screenshots. No clipped seal or Elf
+✅ Linq: not touched (no change under /api, the webhook, Linq or detection)
+✅ No secrets or phone numbers in code logs /api/turns or commits
+✅ prefers-reduced-motion respected: stills and one fade for all three moments
+✅ No new numbers or URLs
+❌ Usage before and after written down: only Jay can run /usage
+✅ CHECK_LOG ticked with commit hashes (three items [~] waiting on art)
+✅ docs/proof/v2.9.md: quote, table, commits
+✅ Tag created (v3.0.1)
+```

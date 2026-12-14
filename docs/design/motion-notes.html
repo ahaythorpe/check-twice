@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check Twice motion notes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif}
+a{color:#15693F}a:hover{color:#0B2A20}
+</style>
+</helmet>
+<div style="width: 1440px; height: 4000px; box-sizing: border-box; padding: 72px; display: flex; flex-direction: column; gap: 48px; background: #0B2A20; font-family: Inter, system-ui, sans-serif; color: #1B2A22">
+
+<header style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #F2C14E">Check Twice: Santa&#39;s Scam Desk</p>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 64px; line-height: 1.05; color: #FAF7F2">Motion notes</h1>
+<p style="margin: 0; max-width: 980px; font-size: 19px; line-height: 1.5; color: #CFE0D6">Seven moments, each under 1.5 s, each with a reduced-motion version. The verdict moments chain: Scan, then List, Seal, Villain and Buttons. Each starts when the one before is 80% through, and a tap anywhere skips to the end state.</p>
+</header>
+
+<section aria-label="Shared rules" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; background: #12382B; border: 1px solid rgba(242,193,78,0.35); color: #FAF7F2">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px">Easing</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5"><strong style="color: #F2C14E">out-soft</strong> cubic-bezier(.22, 1, .36, 1). Enters and slides.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5"><strong style="color: #F2C14E">in-out</strong> cubic-bezier(.65, 0, .35, 1). Sweeps and waves.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5"><strong style="color: #F2C14E">pop</strong> cubic-bezier(.34, 1.56, .64, 1). Pops and rebounds.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5"><strong style="color: #F2C14E">drop</strong> cubic-bezier(.55, 0, 1, .45). Falls before an impact.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; background: #12382B; border: 1px solid rgba(242,193,78,0.35); color: #FAF7F2">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px">Rules for every moment</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Plays once. No idle loops after it lands.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Never blocks taps. Buttons work from the first frame.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Animate transform, opacity and clip-path only, so layout never jumps.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Screen readers hear the verdict once, when it lands (aria-live), motion or not.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: 16px; background: #12382B; border: 1px solid rgba(242,193,78,0.35); color: #FAF7F2">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 24px">Reduced motion</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Under prefers-reduced-motion: reduce, nothing travels, scales, rotates or shakes.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Each moment becomes one opacity fade of 200 ms or less, straight to its end state.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">No thud, typing dots or glow pulse. GIFs swap for a still of their last frame.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; font-size: 13px; color: #CFE0D6">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 22px; height: 10px; border-radius: 5px; background: #2FA36B"></span>Enter</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 22px; height: 10px; border-radius: 5px; background: #D9A520"></span>Main beat</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 22px; height: 10px; border-radius: 5px; background: #E0415A"></span>Impact</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 22px; height: 10px; border-radius: 5px; background: #8C978F"></span>Settle or exit</span>
+</div>
+</div>
+</section>
+
+<section aria-label="Art on file" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 32px; color: #FAF7F2">Art on file</h2>
+<p style="margin: 0; max-width: 1000px; font-size: 16px; line-height: 1.5; color: #CFE0D6">Your six GIFs. The uploads looped forever, so the five used here are play-once copies, with a still PNG of each last frame saved for reduced motion. They play once when the canvas loads, so reload to replay.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #FAF7F2">
+<img src="/_blob/d1193c8b2a3f4e0be1d9b78c22c558c6" alt="NAUGHTY wax seal stamping down" style="width: 100%; height: 160px; object-fit: contain; border-radius: 8px; background: #EAE2D2">
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px">seal-naughty</strong><span style="font-size: 13px; line-height: 1.4; color: #4A5A50">7 frames, lands at 0.42 s. Card 4, NAUGHTY.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #FAF7F2">
+<img src="/_blob/ff7f9dc8cace346babf70440cb0ab4ec" alt="NICE wax seal stamping down" style="width: 100%; height: 160px; object-fit: contain; border-radius: 8px; background: #EAE2D2">
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px">seal-nice</strong><span style="font-size: 13px; line-height: 1.4; color: #4A5A50">7 frames, lands at 0.42 s. Card 4, NICE.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #FAF7F2">
+<img src="/_blob/85de3329716c89b35db4c51d454a8b24" alt="NOT SURE wax seal stamping down" style="width: 100%; height: 160px; object-fit: contain; border-radius: 8px; background: #EAE2D2">
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px">seal-not-sure</strong><span style="font-size: 13px; line-height: 1.4; color: #4A5A50">7 frames, lands at 0.42 s. Card 4, NOT SURE.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #FAF7F2">
+<img src="/_blob/5b3f01e96c2b4973a4c52701b3c59cf9" alt="Gold CAUGHT ONE wax seal stamping down" style="width: 100%; height: 160px; object-fit: contain; border-radius: 8px; background: #EAE2D2">
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px">seal-caught-one</strong><span style="font-size: 13px; line-height: 1.4; color: #4A5A50">7 frames, lands at 0.42 s. Card 5, the CAUGHT stamp.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #FAF7F2">
+<img src="/_blob/a874d98e9bdb985dd207bc78010aa454" alt="Elf detective reads his phone, then stamps NAUGHTY" style="width: 100%; height: 160px; object-fit: contain; border-radius: 8px; background: #EAE2D2">
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px">elf-stamp</strong><span style="font-size: 13px; line-height: 1.4; color: #4A5A50">6 frames, 1.2 s, stamp lands at 0.36 s. Not in the 7 notes yet: fits beside card 4.</span></figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: #FAF7F2">
+<img src="/_blob/53d276b206cf4397adbaae11a965d4bc" alt="Krampus hugging a sack of coins" style="width: 100%; height: 160px; object-fit: contain; border-radius: 8px; background: #EAE2D2">
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px">krampus-sack</strong><span style="font-size: 13px; line-height: 1.4; color: #4A5A50">3 frames, 1.05 s, still loops as uploaded. For the sack counter, outside these 7 notes.</span></figcaption>
+</figure>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+
+<!-- 1 Elf -->
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; gap: 32px; padding: 28px; border-radius: 16px; background: #FAF7F2">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #F2C14E; font-weight: 700; font-size: 16px; color: #0B2A20">1</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.15">Elf peeks in and waves</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45"><strong>Plays when:</strong> the page loads, 200 ms after the hero paints. Not again on scroll back.</p>
+<span style="padding: 6px 12px; border-radius: 999px; background: #0B2A20; color: #F2C14E; font-size: 14px; font-weight: 600">1.3 s total</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; font-size: 12px; color: #5A675F"><span style="width: 200px; flex: none">Timeline</span><div style="position: relative; flex: 1; height: 16px"><span style="position: absolute; left: 0">0</span><span style="position: absolute; left: 33.333%; transform: translateX(-50%)">0.5 s</span><span style="position: absolute; left: 66.667%; transform: translateX(-50%)">1.0 s</span><span style="position: absolute; right: 0">1.5 s</span></div></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Peek in from the corner <span style="color: #5A675F">0–450</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 0%; width: 30%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Halo glows up <span style="color: #5A675F">300–800</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 20%; width: 33.333%; border-radius: 6px; background: #D9A520"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Waves twice <span style="color: #5A675F">450–1050</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 30%; width: 40%; border-radius: 6px; background: #D9A520"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Head tilt, settles <span style="color: #5A675F">1050–1300</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 70%; width: 16.667%; border-radius: 6px; background: #8C978F"></div></div></div>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A5A50">Peek: translate(60%, 60%) rotate(−12°) to rest, out-soft. Wave: arm pivots at the shoulder 0° → 18° → −12° → 14° → 0°, in-out. Head tilts 4° and back. Then he rests.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 12px; background: #F1EADB; border: 1px dashed #B8A98A">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4E00">Reduced motion</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5">Elf is already in the corner, drawn in his waving pose. Halo at full strength. One 200 ms fade. Nothing moves.</p>
+</div>
+</section>
+
+<!-- 2 Scan -->
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; gap: 32px; padding: 28px; border-radius: 16px; background: #FAF7F2">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #F2C14E; font-weight: 700; font-size: 16px; color: #0B2A20">2</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.15">Scan beam and magnifying glass</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45"><strong>Plays when:</strong> the person taps &quot;Check twice&quot; on a pasted message.</p>
+<span style="padding: 6px 12px; border-radius: 999px; background: #0B2A20; color: #F2C14E; font-size: 14px; font-weight: 600">1.4 s total</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; font-size: 12px; color: #5A675F"><span style="width: 200px; flex: none">Timeline</span><div style="position: relative; flex: 1; height: 16px"><span style="position: absolute; left: 0">0</span><span style="position: absolute; left: 33.333%; transform: translateX(-50%)">0.5 s</span><span style="position: absolute; left: 66.667%; transform: translateX(-50%)">1.0 s</span><span style="position: absolute; right: 0">1.5 s</span></div></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Beam fades in at top <span style="color: #5A675F">0–150</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 0%; width: 10%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Beam sweeps down <span style="color: #5A675F">150–1150</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 10%; width: 66.667%; border-radius: 6px; background: #D9A520"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Glass follows, 60 ms behind <span style="color: #5A675F">210–1210</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 14%; width: 66.667%; border-radius: 6px; background: #D9A520"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Risky words flash amber <span style="color: #5A675F">400–1100</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 26.667%; width: 46.667%; border-radius: 6px; background: #E0415A"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Beam fades out <span style="color: #5A675F">1150–1400</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 76.667%; width: 16.667%; border-radius: 6px; background: #8C978F"></div></div></div>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A5A50">Beam: 2 px gold #F2C14E line with a 24 px soft glow, clipped to the message card, in-out. The glass tracks the beam&#39;s height and tilts ±4°. Each link or $ amount flashes amber for 150 ms as the beam crosses it. Answer not back by 1.4 s? Park the beam at the bottom, glowing, with &quot;Still checking…&quot;. Never loop the sweep.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 12px; background: #F1EADB; border: 1px dashed #B8A98A">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4E00">Reduced motion</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5">No sweep. The message gets a static gold outline and the words &quot;Checking…&quot;. The glass stays still. Risky words highlight together when the answer lands.</p>
+</div>
+</section>
+
+<!-- 3 List -->
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; gap: 32px; padding: 28px; border-radius: 16px; background: #FAF7F2">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #F2C14E; font-weight: 700; font-size: 16px; color: #0B2A20">3</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.15">Naughty or Nice list unrolls</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45"><strong>Plays when:</strong> the verdict comes back NAUGHTY, as the scan finishes.</p>
+<span style="padding: 6px 12px; border-radius: 999px; background: #0B2A20; color: #F2C14E; font-size: 14px; font-weight: 600">1.45 s total</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; font-size: 12px; color: #5A675F"><span style="width: 200px; flex: none">Timeline</span><div style="position: relative; flex: 1; height: 16px"><span style="position: absolute; left: 0">0</span><span style="position: absolute; left: 33.333%; transform: translateX(-50%)">0.5 s</span><span style="position: absolute; left: 66.667%; transform: translateX(-50%)">1.0 s</span><span style="position: absolute; right: 0">1.5 s</span></div></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Rolled scroll appears <span style="color: #5A675F">0–200</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 0%; width: 13.333%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Unrolls downward <span style="color: #5A675F">200–750</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 13.333%; width: 36.667%; border-radius: 6px; background: #D9A520"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Red flag 1 writes in <span style="color: #5A675F">750–1050</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 50%; width: 20%; border-radius: 6px; background: #E0415A"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Red flag 2 writes in <span style="color: #5A675F">950–1250</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 63.333%; width: 20%; border-radius: 6px; background: #E0415A"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Red flag 3 writes in <span style="color: #5A675F">1150–1450</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 76.667%; width: 20%; border-radius: 6px; background: #E0415A"></div></div></div>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A5A50">Unroll: clip-path inset(0 0 100% 0) to inset(0), out-soft, with the bottom roller riding the edge down. Each flag: the flag icon&#39;s stroke draws in while its line of text reveals left to right, 200 ms apart.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 12px; background: #F1EADB; border: 1px dashed #B8A98A">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4E00">Reduced motion</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5">The list is shown open with all three flags already written. One 200 ms fade on the whole list.</p>
+</div>
+</section>
+
+<!-- 4 Seal -->
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; gap: 32px; padding: 28px; border-radius: 16px; background: #FAF7F2">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #F2C14E; font-weight: 700; font-size: 16px; color: #0B2A20">4</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.15">Wax seal drops and stamps</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45"><strong>Plays when:</strong> the last red flag finishes writing. NICE and NOT SURE get their own seal, same timing.</p>
+<span style="padding: 6px 12px; border-radius: 999px; background: #0B2A20; color: #F2C14E; font-size: 14px; font-weight: 600">0.72 s total</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 4px; align-items: center"><img src="/_blob/d1193c8b2a3f4e0be1d9b78c22c558c6" alt="NAUGHTY seal" style="width: 112px; height: 112px; object-fit: contain"><figcaption style="font-size: 12px; color: #4A5A50">NAUGHTY</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 4px; align-items: center"><img src="/_blob/ff7f9dc8cace346babf70440cb0ab4ec" alt="NICE seal" style="width: 112px; height: 112px; object-fit: contain"><figcaption style="font-size: 12px; color: #4A5A50">NICE</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 4px; align-items: center"><img src="/_blob/85de3329716c89b35db4c51d454a8b24" alt="NOT SURE seal" style="width: 112px; height: 112px; object-fit: contain"><figcaption style="font-size: 12px; color: #4A5A50">NOT SURE</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 4px; align-items: center"><img src="/_blob/266e8ccc213e21ea141118f157e8e29f" alt="NAUGHTY seal, still for reduced motion" style="width: 112px; height: 112px; object-fit: contain"><figcaption style="font-size: 12px; color: #4A5A50">Still (reduced)</figcaption></figure>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; font-size: 12px; color: #5A675F"><span style="width: 200px; flex: none">Timeline</span><div style="position: relative; flex: 1; height: 16px"><span style="position: absolute; left: 0">0</span><span style="position: absolute; left: 33.333%; transform: translateX(-50%)">0.5 s</span><span style="position: absolute; left: 66.667%; transform: translateX(-50%)">1.0 s</span><span style="position: absolute; right: 0">1.5 s</span></div></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">GIF blank first frame <span style="color: #5A675F">0–120</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 0%; width: 8%; border-radius: 6px; background: #8C978F"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">GIF: seal shrinks onto page <span style="color: #5A675F">120–420</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 8%; width: 20%; border-radius: 6px; background: #D9A520"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Code: short 40 px fall <span style="color: #5A675F">120–300</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 8%; width: 12%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Squash on impact <span style="color: #5A675F">300–400</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 20%; width: 6.667%; border-radius: 6px; background: #E0415A"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Screen thud, 3 px <span style="color: #5A675F">300–480</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 20%; width: 12%; border-radius: 6px; background: #E0415A"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Dust puff drifts, fades <span style="color: #5A675F">300–720</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 20%; width: 28%; border-radius: 6px; background: #8C978F"></div></div></div>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A5A50">The GIF does the drop itself: a blank first frame, then the seal shrinks onto the page over five 60 ms frames and lands at 420 ms. Code adds a short 40 px fall in step with it (drop easing), then the squash (scaleX 1.18, scaleY 0.82, pop back through 0.96 to 1), 6 to 8 dust specks drifting 24–40 px, and a 3 px thud on the page wrapper so layout never moves.</p>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A5A50">Use the play-once copies: the uploaded GIFs loop every 1.62 s, which would restamp the seal. Pick the GIF by verdict: NAUGHTY, NICE or NOT SURE.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 12px; background: #F1EADB; border: 1px dashed #B8A98A">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4E00">Reduced motion</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5">No drop, squash, dust or thud. Show the seal&#39;s last frame as a still PNG with a 150 ms fade. A GIF can&#39;t be held on one frame, so a still is saved for each seal.</p>
+</div>
+</section>
+
+<!-- 5 Villain -->
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; gap: 32px; padding: 28px; border-radius: 16px; background: #FAF7F2">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #F2C14E; font-weight: 700; font-size: 16px; color: #0B2A20">5</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.15">Bin Chicken gets CAUGHT</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45"><strong>Plays when:</strong> the seal has landed on a NAUGHTY verdict.</p>
+<span style="padding: 6px 12px; border-radius: 999px; background: #0B2A20; color: #F2C14E; font-size: 14px; font-weight: 600">1.2 s total</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; font-size: 12px; color: #5A675F"><span style="width: 200px; flex: none">Timeline</span><div style="position: relative; flex: 1; height: 16px"><span style="position: absolute; left: 0">0</span><span style="position: absolute; left: 33.333%; transform: translateX(-50%)">0.5 s</span><span style="position: absolute; left: 66.667%; transform: translateX(-50%)">1.0 s</span><span style="position: absolute; right: 0">1.5 s</span></div></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Sticker slides in from right <span style="color: #5A675F">0–450</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 0%; width: 30%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Wobbles to rest <span style="color: #5A675F">450–600</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 30%; width: 10%; border-radius: 6px; background: #8C978F"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">CAUGHT ONE GIF stamps <span style="color: #5A675F">600–1020</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 40%; width: 28%; border-radius: 6px; background: #D9A520"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Sticker jolts 2 px on landing <span style="color: #5A675F">1020–1170</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 68%; width: 10%; border-radius: 6px; background: #E0415A"></div></div></div>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A5A50">Slide: x +120% to 0 and rotate 12° to −4°, out-soft; the die-cut shadow grows with it. Wobble −4° to −2°. Stamp: the gold seal-caught-one GIF (play-once copy), started at 600 ms and tilted −14° over the sticker. It&#39;s blank for 120 ms, then lands at 1020 ms, where the sticker jolts 2 px.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 12px; background: #F1EADB; border: 1px dashed #B8A98A">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4E00">Reduced motion</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5">Sticker and stamp are already in place, the stamp as its still PNG. One 200 ms fade for both together.</p>
+</div>
+</section>
+
+<!-- 6 Buttons -->
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; gap: 32px; padding: 28px; border-radius: 16px; background: #FAF7F2">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #F2C14E; font-weight: 700; font-size: 16px; color: #0B2A20">6</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.15">Santa&#39;s action buttons pop in</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45"><strong>Plays when:</strong> the verdict chain settles (stamp or seal done).</p>
+<span style="padding: 6px 12px; border-radius: 999px; background: #0B2A20; color: #F2C14E; font-size: 14px; font-weight: 600">1.3 s total</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; font-size: 12px; color: #5A675F"><span style="width: 200px; flex: none">Timeline</span><div style="position: relative; flex: 1; height: 16px"><span style="position: absolute; left: 0">0</span><span style="position: absolute; left: 33.333%; transform: translateX(-50%)">0.5 s</span><span style="position: absolute; left: 66.667%; transform: translateX(-50%)">1.0 s</span><span style="position: absolute; right: 0">1.5 s</span></div></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Main button pops <span style="color: #5A675F">0–300</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 0%; width: 20%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Button 2 pops <span style="color: #5A675F">80–380</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 5.333%; width: 20%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Button 3 pops <span style="color: #5A675F">160–460</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 10.667%; width: 20%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Main glows, pulses once <span style="color: #5A675F">600–1300</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 40%; width: 46.667%; border-radius: 6px; background: #D9A520"></div></div></div>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A5A50">Pop: scale 0.6 → 1.06 → 1 and opacity 0 → 1, pop easing, 80 ms apart. Pulse: a gold #F2C14E ring grows to 10 px at 45% opacity and fades, while the button goes 1 → 1.04 → 1, in-out. Once only. Every button takes taps from its first frame.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 12px; background: #F1EADB; border: 1px dashed #B8A98A">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4E00">Reduced motion</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5">All three buttons shown at once with a 200 ms fade. The main one keeps a static gold ring so it still reads as the main action. No pulse.</p>
+</div>
+</section>
+
+<!-- 7 iMessage -->
+<section style="display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; gap: 32px; padding: 28px; border-radius: 16px; background: #FAF7F2">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 18px; background: #F2C14E; font-weight: 700; font-size: 16px; color: #0B2A20">7</span>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 26px; line-height: 1.15">iMessage bubbles rise in</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45"><strong>Plays when:</strong> the chat preview is 40% in view. Once per visit.</p>
+<span style="padding: 6px 12px; border-radius: 999px; background: #0B2A20; color: #F2C14E; font-size: 14px; font-weight: 600">1.43 s total</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; font-size: 12px; color: #5A675F"><span style="width: 200px; flex: none">Timeline</span><div style="position: relative; flex: 1; height: 16px"><span style="position: absolute; left: 0">0</span><span style="position: absolute; left: 33.333%; transform: translateX(-50%)">0.5 s</span><span style="position: absolute; left: 66.667%; transform: translateX(-50%)">1.0 s</span><span style="position: absolute; right: 0">1.5 s</span></div></div>
+<div style="position: relative; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Forwarded text rises <span style="color: #5A675F">0–280</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 0%; width: 18.667%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Typing dots <span style="color: #5A675F">300–600</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 20%; width: 20%; border-radius: 6px; background: #8C978F"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Reply 1 rises <span style="color: #5A675F">600–880</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 40%; width: 18.667%; border-radius: 6px; background: #2FA36B"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Typing dots <span style="color: #5A675F">900–1150</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 60%; width: 16.667%; border-radius: 6px; background: #8C978F"></div></div></div>
+<div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; width: 200px; flex: none; font-size: 13px; line-height: 1.35">Reply 2 rises <span style="color: #5A675F">1150–1430</span></p><div style="position: relative; flex: 1; height: 12px; border-radius: 6px; background: #EAE2D2"><div style="position: absolute; top: 0; bottom: 0; left: 76.667%; width: 18.667%; border-radius: 6px; background: #2FA36B"></div></div></div>
+</div>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #4A5A50">Rise: y 16 px to 0, scale 0.96 to 1, opacity 0 to 1, out-soft, growing from the bubble&#39;s tail corner. Dots: three dots bounce 4 px, 100 ms apart. The dots bubble turns into the reply, so there&#39;s no gap or jump.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 12px; background: #F1EADB; border: 1px dashed #B8A98A">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #6B4E00">Reduced motion</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5">All three bubbles appear together with one 200 ms fade. No typing dots.</p>
+</div>
+</section>
+
+</div>
+
+<p style="margin: auto 0 0; font-size: 14px; line-height: 1.5; color: #9FB5A8">Times are in milliseconds from each moment&#39;s own start. Bars are drawn to scale on a 1.5 s track.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
