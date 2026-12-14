@@ -20,6 +20,13 @@ const EXTRA: Record<string, RegExp> = {
   HMRC: /\bhm revenue\b/i,
   "Australia Post": /\b(aus ?post)\b/i,
   CommBank: /\bcommonwealth bank\b/i,
+  // A brand written in its own language still counts.
+  "Sagawa Express": /佐川急便|佐川|sagawa/i,
+  "Yamato Transport": /ヤマト運輸|クロネコヤマト|クロネコ|kuroneko/i,
+  "Japan Post": /日本郵便|郵便局|ゆうパック/,
+  "La Poste": /\bla poste\b/i,
+  "Deutsche Post": /\bdeutsche post\b/i,
+  "Canada Post": /\b(canada post|postes canada)\b/i,
 };
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

@@ -9,10 +9,11 @@ import scripts from "../../data/scripts.json";
 import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
-import { deLeet, lookalike, notReal, shortNameOk } from "./lookalike";
+import { deLeet, isRealSite, lookalike, notReal, shortNameOk } from "./lookalike";
+import { cheapEnding, reading } from "./language";
 import { plainWords } from "./plain-words";
 import { bankNamed, bankReply, unconfirmedBankNamed, whichBankReply } from "./agents";
-import { brandOf, COUNTRY_NAME, REPORT_PLACE, sourceAbroad, sourceAu, whereFor, type Country } from "./country";
+import { brandOf, COUNTRY_NAME, isCountry, REPORT_PLACE, sourceAbroad, sourceAu, whereFor, type Country } from "./country";
 export type Verdict = "NAUGHTY" | "NICE" | "NOT_SURE";
 export type Mode = "solo" | "family"; // family group-chat mode: no logic yet
 
@@ -112,7 +113,7 @@ export const LABELS: Record<ScamType, string> = {
 // Detective Elf: which official warning sign (data/red-flags.json) each reason is.
 // A reason with no rule here (our own checks, or an AI-written one) shows no source.
 const RULE_OF: [RegExp, string][] = [
-  [/look-alike letters|imitates .+ but isn't|claims to be .+, but the link|sender says it is|Replies go to a different/, "R1"],
+  [/It names .+ but the link goes|look-alike letters|imitates .+ but isn't|claims to be .+, but the link|sender says it is|Replies go to a different/, "R1"],
   [/subject line/, "R2"],
   [/open an attachment/, "R4"],
   [/act fast|rushes you/, "R2"],
@@ -177,7 +178,7 @@ function brandInText(lower: string): string | undefined {
   return Object.keys(BRANDS).find((k) => new RegExp(`\\b${k}\\b`, "i").test(lower));
 }
 
-function collectSignals(text: string): { signals: Signal[]; brand?: string } {
+function collectSignals(text: string): { signals: Signal[]; brand?: string; hosts?: string[] } {
   const lower = text.toLowerCase();
   const signals: Signal[] = [];
   const add = (weight: number, type: ScamType, reason: string, quote?: string) => signals.push({ weight, type, reason, quote: quote?.trim() || undefined });
@@ -338,16 +339,37 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string } {
   // Pressure words on their own ("urgently", "overdue", "asap") are how people
   // really write. With no link, no brand, no money, code or login ask, that is
   // not a warning sign (tester note from @conrs, 13 Dec).
-  if (!hosts.length && !brand && signals.length && signals.every((s) => /act fast/.test(s.reason))) return { signals: [], brand };
+  if (!hosts.length && !brand && signals.length && signals.every((s) => /act fast/.test(s.reason)) && reading(text).readable) return { signals: [], brand };
 
-  return { signals, brand };
+  // A brand we know only from the world list (Sagawa, La Poste, USPS...) named
+  // in the words, with a link that is not that brand's real site.
+  const worldBrand = brand ? undefined : brandOf(text);
+  const stray = worldBrand ? hosts.find((h) => !lookalike(h) && !worldBrand.domains.some((d) => h === d || h.endsWith("." + d))) : undefined;
+  if (worldBrand && stray && !signals.some((x) => x.quote === stray))
+    add(4, "suspicious_link", `It names ${worldBrand.name} but the link goes to ${stray} which is not ${worldBrand.domains[0]}.`, stray);
+
+  // A cheap web ending (.top .xyz .click) on a site we do not know.
+  const cheap = hosts.find((h) => cheapEnding(h) && !signals.some((x) => x.quote === h) && !isRealSite(h));
+  if (cheap) add(2, "suspicious_link", `The link ends in .${cheapEnding(cheap)} which is a cheap ending scammers use a lot.`, cheap);
+
+  // The Elf reads English. If it cannot read the message it must not clear it
+  // (tester note, 14 Dec: a Japanese fake delivery text came back NICE).
+  const read = reading(text);
+  if (!read.readable) {
+    const unknown = hosts.find((h) => !isRealSite(h));
+    add(2, "none", read.why === "script" ? "It is written in a script I cannot read so I cannot clear it." : "It is not in English so I cannot read it well enough to clear it.");
+    if (unknown && !signals.some((x) => x.quote === unknown)) add(1, "suspicious_link", "It has a link I do not know inside words I cannot read.", unknown);
+  }
+
+  return { signals, brand, hosts };
 }
 
 function pickType(signals: Signal[]): ScamType {
   // The specific story (parcel fee, toll fine...) beats the generic "suspicious link".
   const totals = new Map<ScamType, number>();
   for (const s of signals) if (s.type !== "none" && s.type !== "suspicious_link") totals.set(s.type, (totals.get(s.type) ?? 0) + s.weight);
-  let best: ScamType = "suspicious_link";
+  // No story and no link sign (only "I cannot read this" or pressure words): nothing to name.
+  let best: ScamType = signals.some((s) => s.type === "suspicious_link") ? "suspicious_link" : "none";
   let bestScore = 0;
   for (const [t, w] of totals) if (w > bestScore) [best, bestScore] = [t, w];
   return best;
@@ -433,6 +455,10 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/verify your identity/, "asks you to verify your identity by link"],
   [/code or password/, "asks for a password or PIN or code"],
   [/look-alike letters/, "a link in look-alike letters"],
+  [/It names (.+?) but the link goes/, (m) => `the link is not ${m[1]}'s`],
+  [/cheap ending/, "a cheap web ending scammers use a lot"],
+  [/script I cannot read|not in English/, "I cannot read this language"],
+  [/link I do not know inside words/, "a link I do not know"],
   [/job offers/, "big pay for little work"],
   [/WhatsApp or Telegram/, "moves you to WhatsApp or Telegram"],
   [/Government agencies never|government agency texting/, "government never texts refund links"],
@@ -493,10 +519,14 @@ export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string
   return { reply, next_step, actions: ["HELP"] };
 }
 
-function padReasons(reasons: string[], verdict: Verdict): [string, string, string] {
+// What a NICE says about links must be true. "No lookalike links found" is only
+// said when there is no link. A link to a site we do not know is named as that.
+export const UNKNOWN_LINK = "It has a link to a site I do not know. Check it another way before you tap.";
+function padReasons(reasons: string[], verdict: Verdict, hosts: string[] = []): [string, string, string] {
+  const linkLine = !hosts.length ? "No links in it." : hosts.every((h) => isRealSite(h)) ? "Its link goes to a real company's own site." : UNKNOWN_LINK;
   const fillers =
     verdict === "NICE"
-      ? ["No pressure to act fast.", "No request for money, codes or card details.", "No lookalike links found."]
+      ? ["No pressure to act fast.", "No request for money, codes or card details.", linkLine]
       : FILLERS;
   const out = [...new Set(reasons)];
   for (const f of fillers) if (out.length < 3) out.push(f);
@@ -597,7 +627,8 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     reply = bankReply(bankNamed(text));
   } else if (cmd === "KNOWN" || cmd === "UNKNOWN") {
     // One answer instead of a shrug: the verdict is stamped again.
-    const personal = last!.scam_type === "none" || last!.scam_type === "family_impersonation";
+    // A message that claims to be from a company is not settled by knowing the sender's name.
+    const personal = !last!.brand && (last!.scam_type === "none" || last!.scam_type === "family_impersonation");
     if (cmd === "UNKNOWN") {
       restamp = "NAUGHTY";
       reply = "🔴 NAUGHTY: you don't know the sender, so treat it as a scam. Don't reply, tap or pay. If it matters, the real person or company will reach you another way.";
@@ -666,16 +697,20 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const cmd = commandReply(text, ctx);
   if (cmd) return withLinkRule(cmd, ctx);
 
-  const { signals, brand } = collectSignals(text);
+  const { signals, brand, hosts } = collectSignals(text);
   const score = signals.reduce((s, x) => s + x.weight, 0);
   const verdict = verdictFromScore(score);
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
   const sorted = [...signals].sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
-  const reasons = padReasons(sorted, verdict);
+  const reasons = padReasons(sorted, verdict, hosts);
   // Where the brand is from decides the sources and the villain; where the person is decides the reporting steps.
   const where = whereFor(text, ctx.country, ctx.hint);
-  const other = brand ? undefined : brandOf(text)?.name;
-  const flags = toFlags(reasons, signals, text, where.about, other);
+  const world = brand ? undefined : brandOf(text);
+  const other = world?.name;
+  // A brand from a country we hold no official sources for (Japan, France...):
+  // name no source at all rather than an Australian, US or UK one that does not cover it.
+  const foreign = world !== undefined && !isCountry(world.country);
+  const flags = toFlags(reasons, signals, text, where.about, other).map((f) => (foreign ? { n: f.n, reason: f.reason, ...(f.quote ? { quote: f.quote } : {}) } : f));
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other);
   return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", country: where.country, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
