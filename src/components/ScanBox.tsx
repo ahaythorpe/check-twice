@@ -5,6 +5,7 @@
 import { nextLast } from "@/lib/webchat";
 import { CountryPill, savedCountry } from "./CountryPill";
 import { localeCountry } from "@/lib/country";
+import { gifOnce, gifStill } from "@/lib/art";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { CheckResult } from "@/lib/brain";
@@ -51,6 +52,8 @@ export function ScanBox({
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const calm = useReducedMotion();
+  const [peek, setPeek] = useState(true);
+  const [scans, setScans] = useState(0);
   const fileInput = useRef<HTMLInputElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
 
@@ -92,6 +95,8 @@ export function ScanBox({
 
   async function scan(body: { text: string } | { image: string }) {
     setBusy(true);
+    setPeek(false); // the peek plays once, on load. Never again after a scan
+    setScans((n) => n + 1); // a new address each scan so the play-once GIF starts from its first frame
     setError(null);
     setResult(null);
     // Give the Elf time to inspect and slam the stamp (skipped for reduced motion).
@@ -194,8 +199,10 @@ export function ScanBox({
         data-state={
           result ? (result.verdict === "NAUGHTY" ? "naughty" : "done") : "idle"
         }
-        className={`elf-desk pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] sm:-top-16 sm:right-5 sm:h-32 ${busy ? "opacity-0" : ""}`}
+        className={`elf-desk pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] sm:-top-16 sm:right-5 sm:h-32 ${peek ? "elf-peek" : ""} ${busy ? "opacity-0" : ""}`}
       />
+      {/* Motion moment 1: a gold halo glows up behind the Elf as he peeks in (300 to 800 ms). Once per page load. */}
+      {peek && <span aria-hidden className="elf-halo pointer-events-none absolute -top-8 right-1 z-0 size-24 rounded-full sm:-top-14 sm:right-4 sm:size-32" />}
       {/* While a check runs: Bella's stamping GIF (inspect, gasp, raise, slam),
           standing exactly where the Elf stands. Reduced motion keeps a still Elf. */}
       {busy &&
@@ -203,20 +210,22 @@ export function ScanBox({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             aria-hidden
-            src="/art/web/elf-detective.webp"
+            src={gifStill("elf-stamp")}
             alt=""
-            className="pointer-events-none absolute -top-10 right-0 z-10 h-[6.75rem] w-auto drop-shadow-[0_6px_8px_rgb(0_0_0/0.35)] sm:-top-[4.5rem] sm:right-1 sm:h-36"
+            width={266}
+            height={533}
+            className="pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] w-auto object-contain drop-shadow-[0_6px_8px_rgb(0_0_0/0.35)] sm:-top-16 sm:right-5 sm:h-32"
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             aria-hidden
             data-elf-stamp
-            src="/art/gif/elf-stamp.gif"
+            src={`${gifOnce("elf-stamp")}?scan=${scans}`}
             alt=""
             width={266}
             height={533}
-            className="pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] w-auto drop-shadow-[0_6px_8px_rgb(0_0_0/0.35)] sm:-top-16 sm:right-5 sm:h-32"
+            className="pointer-events-none absolute -top-9 right-3 z-10 h-[5.75rem] w-auto object-contain drop-shadow-[0_6px_8px_rgb(0_0_0/0.35)] sm:-top-16 sm:right-5 sm:h-32"
           />
         ))}
       <form

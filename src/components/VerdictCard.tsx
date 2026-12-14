@@ -6,6 +6,7 @@
 // rows, and which Scam Squad villain uses the trick. Each verdict has a word and
 // an icon, never colour alone. NICE never says "safe".
 import { NERD_ELF_SRC } from "@/lib/art";
+import { VillainCaught } from "./VillainCaught";
 import { useState } from "react";
 import { bibliography } from "@/lib/country";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
@@ -76,8 +77,8 @@ export function VerdictCard({
   // As the seal lands: the page gives a small thud, and a NICE verdict gets confetti.
   function thud() {
     paper.start({
-      y: [0, 6, -3, 0],
-      transition: { duration: 0.28, ease: "easeOut" },
+      y: [0, 3, 0], // a 3 px thud, 300 to 480 ms after the stamp starts (motion notes, moment 4)
+      transition: { duration: 0.18, ease: "easeOut" },
     });
     if (result.verdict !== "NICE") return;
     import("canvas-confetti")
@@ -225,7 +226,7 @@ export function VerdictCard({
             {onAnswer && (
               <>
                 <h3 id="ask-heading" className="text-[16px] font-bold">
-                  <span aria-hidden>🤔</span> {result.ask}
+                  {result.ask}
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   <button type="button" className="chip bg-white" onClick={() => onAnswer("KNOWN")}>
@@ -248,58 +249,7 @@ export function VerdictCard({
           </section>
         )}
 
-        {result.villain && (
-          // The villain slides in from the side, caught: sticker, excuse, and the gold CAUGHT ONE seal.
-          <motion.div
-            className="relative flex items-end gap-2 self-start"
-            initial={calm ? false : { x: "115%", rotate: 14, opacity: 0 }}
-            animate={{ x: 0, rotate: -2, opacity: 1 }}
-            transition={{
-              type: "spring",
-              stiffness: 260,
-              damping: 17,
-              delay: calm ? 0 : 2,
-            }}
-          >
-            {result.villain.sticker && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={`/art/sticker/${result.villain.sticker}`}
-                alt={`${result.villain.name}, caught`}
-                width={72}
-                height={72}
-                className="size-[72px] shrink-0 drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)]"
-              />
-            )}
-            <p className="rounded-xl border-2 border-ink bg-gold py-1.5 pr-12 pl-3 text-sm font-bold text-ink shadow-[3px_3px_0_var(--ink)]">
-              <span className="mr-1.5 rounded bg-naughty px-1.5 py-0.5 text-[10px] tracking-wider text-white uppercase">
-                Caught
-              </span>
-              {result.villain.trick}
-              {result.villain.excuse && (
-                <span className="block text-xs font-medium italic">
-                  {result.villain.name}: “{result.villain.excuse}”
-                </span>
-              )}
-            </p>
-            <motion.img
-              aria-hidden
-              src="/art/web/seal-caught-one.webp"
-              alt=""
-              width={56}
-              height={56}
-              className="absolute -top-4 -right-4 size-14 drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)]"
-              initial={calm ? false : { scale: 0, rotate: -40 }}
-              animate={{ scale: 1, rotate: 10 }}
-              transition={{
-                type: "spring",
-                stiffness: 400,
-                damping: 12,
-                delay: calm ? 0 : 2.35,
-              }}
-            />
-          </motion.div>
-        )}
+        {result.villain && <VillainCaught villain={result.villain} calm={Boolean(calm)} />}
 
         {result.verdict === "NICE" ? (
           <p className="rounded-xl bg-white/60 p-3 text-[15px] ring-1 ring-[#d9c08a]">
