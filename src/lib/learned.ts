@@ -31,6 +31,21 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.3.0",
+    name: "Good vs Bad",
+    date: "2026-12-14",
+    shipped: [
+      "Every country has its own cast: a Santa. an Elf and five villains. one per kind of scam",
+      "Australia: Bin Chicken. Cane Toad. Dodgy Galah. Tax Croc and Drop Bear. with Bella's pictures",
+      "Six jokes per villain and a comeback from that country's Santa. different each time",
+      "“Other” mode for the rest of the world: no one country's agency is named",
+      "Prize scams with a claim link are now stamped NAUGHTY",
+    ],
+    drivenBy: "Bella: each country should have its own Elves and jokes. good versus bad. like the Bin Chicken. And the rest of the world needs its own mode.",
+    source: "own testing",
+    shots: [{ what: "A bank scam in Australia. then the caught card in three modes", before: "before-bank.jpg", after: "after-cast.jpg", beforeAt: "14 Dec", afterAt: "14 Dec" }],
+  },
+  {
     tag: "v3.2.2",
     name: "Language Elf",
     date: "2026-12-14",

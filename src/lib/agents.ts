@@ -12,7 +12,7 @@ export interface Bank { id: string; name: string; aliases: string[]; fraud: stri
 export interface ReportPlace2 { name: string; label: string; url: string; phone?: string; source: string; checked: string }
 export interface Agent { country: string; name: string; report: { when: string; forward: string | null; places: ReportPlace2[] }; banks: Bank[]; unconfirmed: string[]; help?: { name: string; phone: string; url: string } }
 
-export const AGENTS: Record<Country, Agent> = { AU: au as Agent, US: us as Agent, UK: uk as Agent };
+export const AGENTS: Record<Country, Agent> = { AU: au as Agent, US: us as Agent, UK: uk as Agent, OTHER: other as Agent };
 export const OTHER_AGENT = other as Agent;
 export const agentFor = (country: Country = "AU") => AGENTS[country];
 export const ALL_BANKS: (Bank & { country: Country })[] = (["AU", "US", "UK"] as const).flatMap((c) => AGENTS[c].banks.map((b) => ({ ...b, country: c })));
@@ -51,5 +51,6 @@ export function bankReply(bank: Bank | undefined): string {
 }
 export function whichBankReply(country: Country): string {
   const names = AGENTS[country].banks.map((b) => b.name);
+  if (!names.length) return bankReply(undefined); // no bank list for this part of the world: the card itself
   return `🏦 Call your bank now. Which bank is it? Reply with its name: ${names.join(". ")}. Or reply OTHER.`;
 }

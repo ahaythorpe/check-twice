@@ -41,16 +41,16 @@ describe("@elodie: sources match the brand's country", () => {
 });
 
 describe("@elodie: villains that make sense outside Australia", () => {
-  it("Porch Pirate for a US or UK parcel fee, Bin Chicken stays for Australia", () => {
+  it("Porch Pirate for a US parcel fee, Parcel Fox for a UK one, Bin Chicken stays for Australia", () => {
     expect(checkMessageRules(USPS).villain?.name).toBe("Porch Pirate");
-    expect(checkMessageRules(ROYAL).villain?.name).toBe("Porch Pirate");
+    expect(checkMessageRules(ROYAL).villain?.name).toBe("Parcel Fox");
     expect(checkMessageRules(AUSPOST).villain?.name).toBe("Bin Chicken");
     expect(checkMessageRules(USPS).reply).not.toContain("Bin Chicken");
   });
-  it("Fake Banker, Taxman Impostor and Wrong-Number Friend", () => {
-    expect(checkMessageRules("Chase: confirm your debit card PIN at chase-secure-verify.com").villain?.name).toBe("Fake Banker");
-    expect(checkMessageRules("IRS Notice: you are eligible for a $1,400 tax refund. Claim it: irs-refund-claims.com").villain?.name).toBe("Taxman Impostor");
-    expect(checkMessageRules("Hi Mum, I've dropped my phone, this is my new number. Can you transfer £400 for my rent today?").villain?.name).toBe("Wrong-Number Friend");
+  it("each country has its own bank, tax and Hi Mum villains", () => {
+    expect(checkMessageRules("Chase: confirm your debit card PIN at chase-secure-verify.com").villain?.name).toBe("Card Shark");
+    expect(checkMessageRules("IRS Notice: you are eligible for a $1,400 tax refund. Claim it: irs-refund-claims.com").villain?.name).toBe("Tax Weasel");
+    expect(checkMessageRules("Hi Mum, I've dropped my phone, this is my new number. Can you transfer £400 for my rent today?").villain?.name).toBe("Dodgy Pigeon");
   });
 });
 
@@ -61,8 +61,8 @@ describe("@elodie: where are you? Brand first, then what we know about you, then
     expect(brandCountry(AUSPOST)).toBe("AU");
     expect(brandCountry("Your Netflix payment failed")).toBeUndefined(); // a global brand says nothing about where you are
     expect(brandCountry("ups and downs, we nab a bargain")).toBeUndefined();
-    expect([phoneCountry("+14155550100"), phoneCountry("+447700900123"), phoneCountry("+61400000000"), phoneCountry("+4915112345678")]).toEqual(["US", "UK", "AU", undefined]);
-    expect([localeCountry("en-US"), localeCountry("en-GB"), localeCountry("en-AU"), localeCountry("fr-FR")]).toEqual(["US", "UK", "AU", undefined]);
+    expect([phoneCountry("+14155550100"), phoneCountry("+447700900123"), phoneCountry("+61400000000"), phoneCountry("+4915112345678")]).toEqual(["US", "UK", "AU", "OTHER"]);
+    expect([localeCountry("en-US"), localeCountry("en-GB"), localeCountry("en-AU"), localeCountry("fr-FR")]).toEqual(["US", "UK", "AU", "OTHER"]);
   });
   it("the person's own pick wins, and with nothing to go on we use Australia and say we should ask", () => {
     expect(whereFor("Your account is locked", "UK", "US")).toEqual({ country: "UK", about: "UK", known: true });

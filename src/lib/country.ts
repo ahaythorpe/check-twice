@@ -5,11 +5,13 @@
 import au from "../../data/sources/au.json";
 import us from "../../data/sources/us.json";
 import uk from "../../data/sources/uk.json";
+import other from "../../data/agents/other.json";
 import { BRAND_LIST, lookalike, type Brand } from "./lookalike";
 
-export const COUNTRIES = ["AU", "US", "UK"] as const;
+// OTHER is everywhere else in the world: no one country's agencies. its own cast.
+export const COUNTRIES = ["AU", "US", "UK", "OTHER"] as const;
 export type Country = (typeof COUNTRIES)[number];
-export const COUNTRY_NAME: Record<Country, string> = { AU: "Australia", US: "the United States", UK: "the United Kingdom" };
+export const COUNTRY_NAME: Record<Country, string> = { AU: "Australia", US: "the United States", UK: "the United Kingdom", OTHER: "another country" };
 export const isCountry = (x: unknown): x is Country => typeof x === "string" && (COUNTRIES as readonly string[]).includes(x);
 
 // Brands used everywhere say nothing about where you are.
@@ -54,7 +56,7 @@ export function brandOf(text: string): Brand | undefined {
 
 export function brandCountry(text: string): Country | undefined {
   const b = brandOf(text);
-  if (b && !GLOBAL.has(b.name) && isCountry(b.country)) return b.country;
+  if (b && !GLOBAL.has(b.name)) return isCountry(b.country) ? b.country : "OTHER"; // a Japanese or French brand: the rest of the world
   if (/£\s?\d/.test(text)) return "UK";
   return undefined;
 }
@@ -62,11 +64,14 @@ export function brandCountry(text: string): Country | undefined {
 // From a phone number we only ever keep these two letters.
 export function phoneCountry(number: string | undefined): Country | undefined {
   const n = (number ?? "").replace(/[^\d+]/g, "");
-  return n.startsWith("+61") ? "AU" : n.startsWith("+44") ? "UK" : n.startsWith("+1") ? "US" : undefined;
+  return n.startsWith("+61") ? "AU" : n.startsWith("+44") ? "UK" : n.startsWith("+1") ? "US" : n.startsWith("+") && n.length > 6 ? "OTHER" : undefined;
 }
 export function localeCountry(lang: string | undefined): Country | undefined {
   const l = (lang ?? "").toLowerCase();
-  return l === "en-au" ? "AU" : l === "en-us" ? "US" : l === "en-gb" ? "UK" : undefined;
+  if (l === "en-au") return "AU";
+  if (l === "en-us") return "US";
+  if (l === "en-gb") return "UK";
+  return /^[a-z]{2,3}-[a-z0-9]{2,}/.test(l) ? "OTHER" : undefined; // a region we know is not one of the three
 }
 
 export interface Where {
@@ -83,7 +88,7 @@ export function whereFor(text: string, pick?: Country, hint?: Country): Where {
 // One file of official pages per country: data/sources/au.json, us.json, uk.json.
 // Each source has a name, the exact url, the date we read it and the rules it backs.
 export interface Source { name: string; url: string; checked: string; rules: string[]; title?: string; says?: string; brands?: string[] }
-export const SOURCES: Record<Country, Source[]> = { AU: au.sources, US: us.sources, UK: uk.sources };
+export const SOURCES: Record<Country, Source[]> = { AU: au.sources, US: us.sources, UK: uk.sources, OTHER: [] };
 type Src = { source: string; url: string; title: string; says: string };
 // Who names this warning sign in the US or UK. A case there never gets an Australian source.
 export function sourceAbroad(rule: string, country: "US" | "UK", brandName?: string): Src {
@@ -98,7 +103,7 @@ export function sourceAu(rule: string): { source: string; url: string } | undefi
 }
 
 export interface ReportPlace { name: string; report: string; site: string; url: string; forward?: string; paid?: string }
-export const REPORT_PLACE: Record<Country, ReportPlace> = { AU: au.report, US: us.report, UK: uk.report };
+export const REPORT_PLACE: Record<Country, ReportPlace> = { AU: au.report, US: us.report, UK: uk.report, OTHER: other.report as unknown as ReportPlace };
 
 // Nerd Elf's source list: each page cited once, numbered in the order the
 // warning signs appear, so the card can show [1], [2] next to each reason.

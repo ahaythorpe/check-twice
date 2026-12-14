@@ -6,7 +6,12 @@
   "report": {
     "when": "Report it today.",
     "forward": null,
-    "places": []
+    "places": [],
+    "name": "your country's fraud line",
+    "report": "fraud report",
+    "site": "",
+    "url": "",
+    "paid": "Call your bank now on the number on the back of your card."
   },
   "banks": [],
   "unconfirmed": []

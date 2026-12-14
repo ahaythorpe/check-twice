@@ -133,7 +133,7 @@ export function resetStore() {
 // Where the person said they are ("US", "UK" or "AU"), and whether we have
 // already asked. Two letters against the hashed id; nothing else is kept.
 export interface Prefs {
-  country?: "AU" | "US" | "UK";
+  country?: "AU" | "US" | "UK" | "OTHER";
   asked?: boolean;
 }
 const prefsMem = new Map<string, Prefs>();

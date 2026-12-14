@@ -23,6 +23,14 @@ export const SAMPLE_SCAMS_UK = [
   { label: "Netflix", colour: "#1e8e5a", text: "Your Netflix payment failed. Update your card here: netf1ix-billing.com" },
 ] as const;
 export type Sample = { label: string; colour: string; text: string };
-export function samplesFor(country: "AU" | "US" | "UK" | undefined): readonly Sample[] {
-  return country === "US" ? SAMPLE_SCAMS_US : country === "UK" ? SAMPLE_SCAMS_UK : SAMPLE_SCAMS;
+// The rest of the world: no one country's brands.
+export const SAMPLE_SCAMS_WORLD = [
+  { label: "Parcel fee", colour: "#c8102e", text: "Your parcel is on hold due to an unpaid 1.99 delivery fee. Pay now to avoid return: parcel-hold-pay.com" },
+  { label: "Hi Mum", colour: "#e0569b", text: "Hi Mum, I dropped my phone, this is my new number. Can you help me pay a bill today?" },
+  { label: "Bank alert", colour: "#e0a100", text: "Your account is locked. Confirm your card PIN now at secure-account-check.com" },
+  { label: "Prize", colour: "#7c4ddb", text: "Congratulations! You won 5,000. Claim your prize now at prize-claim-now.com" },
+  { label: "Netflix", colour: "#1e8e5a", text: "Your Netflix payment failed. Update your card here: netf1ix-billing.com" },
+] as const;
+export function samplesFor(country: "AU" | "US" | "UK" | "OTHER" | undefined): readonly Sample[] {
+  return country === "US" ? SAMPLE_SCAMS_US : country === "UK" ? SAMPLE_SCAMS_UK : country === "OTHER" ? SAMPLE_SCAMS_WORLD : SAMPLE_SCAMS;
 }

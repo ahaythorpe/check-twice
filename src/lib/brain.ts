@@ -53,6 +53,7 @@ export interface CheckResult {
   source: "rules" | "rules+llm";
   country?: Country; // whose reporting steps these are (AU unless the message or the person says otherwise)
   ask_country?: boolean; // true when we had nothing to go on and fell back to Australia
+  cast?: Country; // whose Santa. Elf and villains tell this one (the brand's country. else the person's)
 }
 
 export interface Flag {
@@ -124,7 +125,7 @@ const RULE_OF: [RegExp, string][] = [
   [/parcel message \(in/, "R4"],
   [/gift card, crypto or wire/, "R5"],
   [/New number|asks you for money|can't call their usual/, "R6"],
-  [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money/, "R9"],
+  [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money|link to claim a prize/, "R9"],
   [/Government agencies never|not a real \.gov\.au|government agency texting/, "R8"],
   [/pay into a new bank account/, "R5"],
   [/shortened link|official-sounding words/, "R4"],
@@ -133,10 +134,11 @@ const RULES = new Map(redFlags.rules.map((r) => [r.id, r]));
 
 // The source matches the brand's country: a USPS text cites the USPS Inspection
 // Service and the FTC, never Australia Post (tester note from @elodie, 13 Dec).
-export function ruleFor(reason: string, country: Country = "AU", brandName?: string): { rule: string; source: string; url: string; title: string; says: string } | undefined {
+export function ruleFor(reason: string, country: Country = "AU", brandName?: string): { rule: string; source?: string; url?: string; title?: string; says?: string } | undefined {
   const id = RULE_OF.find(([re]) => re.test(reason))?.[1];
   const rule = id ? RULES.get(id) : undefined;
   if (!rule) return undefined;
+  if (country === "OTHER") return { rule: rule.id }; // the rest of the world: no one country's agency is cited
   if (country === "AU") return { rule: rule.id, ...(sourceAu(rule.id) ?? { source: rule.source, url: rule.url }), title: rule.label, says: rule.line };
   const s = sourceAbroad(rule.id, country, brandName);
   return { rule: rule.id, source: s.source, url: s.url, title: s.title, says: s.says };
@@ -337,6 +339,9 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
 
   const PRIZE = /\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i;
   if (PRIZE.test(text)) add(2, "prize", "It says you've won or been selected for something you didn't apply for.", hit(PRIZE));
+  // A prize you must claim through a link to a site nobody knows is the whole scam.
+  const prizeLink = PRIZE.test(text) ? hosts.find((h) => !isRealSite(h)) : undefined;
+  if (prizeLink && !signals.some((x) => x.quote === prizeLink)) add(3, "prize", "It sends you to a link to claim a prize. Real prizes do not work that way.", prizeLink);
 
   // Pressure words on their own ("urgently", "overdue", "asap") are how people
   // really write. With no link, no brand, no money, code or login ask, that is
@@ -483,6 +488,7 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/shortened link/, "short link hides where it goes"],
   [/aimed at scam checkers/, "tries to give the checker orders"],
   [/won or been selected/, "a prize you never entered"],
+  [/link to claim a prize/, "a link to claim a prize"],
 ];
 
 export function shortReason(reason: string): string {
@@ -596,6 +602,7 @@ export function countryWord(word: string): Country | undefined {
   if (["US", "USA", "AMERICA", "UNITEDSTATES"].includes(w)) return "US";
   if (["UK", "GB", "BRITAIN", "ENGLAND", "UNITEDKINGDOM"].includes(w)) return "UK";
   if (["AU", "AUS", "AUSTRALIA"].includes(w)) return "AU";
+  if (["WORLD", "ELSEWHERE", "OTHERCOUNTRY", "INTERNATIONAL", "CANADA", "NZ", "NEWZEALAND", "IRELAND", "INDIA", "JAPAN", "SINGAPORE", "SOUTHAFRICA", "GERMANY", "FRANCE", "SPAIN", "EUROPE"].includes(w)) return "OTHER";
   return undefined;
 }
 
@@ -657,7 +664,14 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     }
   } else if (cmd === "COUNTRY") {
     picked = countryWord(text.trim())!;
-    reply = `🌏 Got it: ${COUNTRY_NAME[picked]}. From now on I'll name ${picked === "AU" ? "Australian" : picked} sources and tell you where to report there (${REPORT_PLACE[picked].name}). Forward me any weird text.`;
+    reply =
+      picked === "OTHER"
+        ? "🌏 Got it: you are somewhere else in the world. I will not point you to one country's agencies. I will tell you to use your own country's fraud line and your bank. Forward me any weird text."
+        : `🌏 Got it: ${COUNTRY_NAME[picked]}. From now on I'll name ${picked === "AU" ? "Australian" : picked} sources and tell you where to report there (${REPORT_PLACE[picked].name}). Forward me any weird text.`;
+  } else if (cmd === "STOP" && country === "OTHER") {
+    reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it to your own country's fraud or consumer protection line.\n4) Call the real company on a number you find yourself. Never one from the message.\n5) Already paid or shared details? ${place.paid} Or reply PAID.\n\n${FAMILY_PROMPT}`;
+  } else if (cmd === "REPORT" && country === "OTHER") {
+    reply = `📝 Report Elf wrote your report. Give this to your own country's fraud line and to your bank:\n"${reportText(last)}"\nChange the last sentence if you clicked or paid. Lost money? ${place.paid}`;
   } else if (cmd === "STOP" && country !== "AU") {
     reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: forward the text to ${place.forward}, then ${place.site}\n4) Call the real company on a number you find yourself, never one from the message.\n5) Already paid or shared details? ${place.paid} Or reply PAID for your bank's own fraud line.\n\n${FAMILY_PROMPT}`;
   } else if (cmd === "REPORT" && country !== "AU") {
@@ -729,7 +743,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const flags = toFlags(reasons, signals, text, where.about, other).map((f) => (foreign ? { n: f.n, reason: f.reason, ...(f.quote ? { quote: f.quote } : {}) } : f));
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other);
-  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", country: where.country, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
+  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };

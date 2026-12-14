@@ -8,7 +8,7 @@
 // Reduced motion: sticker and stamp already in place, the stamp as its still, one 200 ms fade.
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import type { Villain } from "@/lib/villains";
+import { castFor, type CastCountry, type Villain } from "@/lib/villains";
 import { gifOnce, gifStill, villainSlug } from "@/lib/art";
 import { CharacterArt } from "./CharacterArt";
 
@@ -16,8 +16,14 @@ const OUT_SOFT = [0.22, 1, 0.36, 1] as const;
 const CHAIN_DELAY_S = 2; // the card's chain: the reasons write in, the seal lands, then this
 let plays = 0;
 
-export function VillainCaught({ villain, calm }: { villain: Villain; calm: boolean }) {
+export function VillainCaught({ villain, calm, country = "AU" }: { villain: Villain; calm: boolean; country?: CastCountry }) {
   const [play] = useState(() => ++plays);
+  // Good versus bad: the villain makes an excuse and that country's Santa answers. A different pair each time.
+  const santa = castFor(country).santa;
+  const [pick] = useState(() => play);
+  const excuses = villain.excuses?.length ? villain.excuses : [villain.excuse];
+  const excuse = excuses[pick % excuses.length];
+  const comeback = santa.comebacks[pick % santa.comebacks.length];
   const [stamp, setStamp] = useState(calm);
   useEffect(() => {
     if (calm) return;
@@ -42,13 +48,21 @@ export function VillainCaught({ villain, calm }: { villain: Villain; calm: boole
       }
     >
       {/* Bella's picture of the villain. Until she has drawn it: a clear "Art coming" card, never an emoji. */}
-      <CharacterArt slug={villain.sticker ? villain.sticker.replace(/\.[a-z]+$/, "") : villainSlug(villain.key)} name={villain.name} size={72} className="drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)]" />
+      <CharacterArt slug={villain.sticker ? villain.sticker.replace(/\.[a-z]+$/, "") : villainSlug(villain.key)} name={villain.name} size={88} className="drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)]" />
       <p className="rounded-xl border-2 border-ink bg-gold py-1.5 pr-12 pl-3 text-sm font-bold text-ink shadow-[3px_3px_0_var(--ink)]">
         <span className="mr-1.5 rounded bg-naughty px-1.5 py-0.5 text-[10px] tracking-wider text-white uppercase">Caught</span>
         {villain.trick}
-        {villain.excuse && (
-          <span className="block text-xs font-medium italic">
-            {villain.name}: “{villain.excuse}”
+        {excuse && (
+          <span data-excuse className="block text-xs font-medium italic">
+            {villain.name}: “{excuse}”
+          </span>
+        )}
+        {comeback && (
+          <span data-comeback className="mt-1 flex items-center gap-1.5 text-xs font-bold not-italic">
+            <CharacterArt slug={santa.slug} name={santa.name} size={28} />
+            <span>
+              {santa.name}: “{comeback}”
+            </span>
           </span>
         )}
       </p>

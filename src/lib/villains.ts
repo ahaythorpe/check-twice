@@ -1,73 +1,57 @@
-// The Scam Squad (docs/PRD.md, Update 4): cartoon Aussie villains, one per kind
-// of trick. They are cute, never scary, and never stand for a real person or
-// group. One joins per release: only villains with live: true are named yet.
+// The cast: good versus bad for each country (data/cast.json). Every country
+// has its own Santa. its own Elf. and five villains: one per kind of scam.
+// Australia has the Bin Chicken and friends. The US. the UK and the rest of
+// the world ("OTHER") each have a line-up whose jokes land there. They are
+// cute. never scary. and never stand for a real person or group.
+import cast from "../../data/cast.json";
 import type { ScamType } from "./brain";
 
+export type CastCountry = "AU" | "US" | "UK" | "OTHER";
+interface Character { slug: string; country: string; role: string; name: string; group?: string; scam_types?: string[] }
+const CHARACTERS = cast.characters as Character[];
+const PHRASES = cast.phrases as { character: string; kind: string; text: string }[];
+const lines = (slug: string, kind: string) => PHRASES.filter((p) => p.character === slug && p.kind === kind).map((p) => p.text);
+
 export interface Villain {
-  key: "bin_chicken" | "dodgy_galah" | "drop_bear" | "cane_toad" | "porch_pirate" | "fake_banker" | "taxman_impostor" | "wrong_number_friend";
+  key: string; // the character's slug. also the name of its picture
   name: string;
   trick: string; // "Classic Bin Chicken trick"
-  excuse: string; // what they say when caught (web only)
-  // The "caught" sticker: a file in public/art/sticker/. Left out until Bella has
-  // drawn it, and then nothing is shown or sent for that villain.
-  sticker?: string;
+  excuse: string; // what it says when caught (the first of its lines)
+  excuses?: string[]; // all of its lines. The page picks one at random
+  sticker?: string; // an older sticker file in public/art/sticker. if one was drawn
 }
 
-interface SquadMember extends Villain {
-  types: ScamType[];
-  joins: string; // the release they join in
-  live: boolean;
+export interface Cast {
+  country: CastCountry;
+  santa: { slug: string; name: string; comebacks: string[] };
+  elf: { slug: string; name: string };
+  villains: (Villain & { types: ScamType[] })[];
 }
 
-export const SCAM_SQUAD: SquadMember[] = [
-  {
-    key: "bin_chicken",
-    name: "Bin Chicken",
-    trick: "Classic Bin Chicken trick",
-    excuse: "I only wanted a chip.",
-    types: ["parcel_fee", "toll_fine"],
-    joins: "v2.1.0",
-    live: true,
-  },
-  {
-    key: "dodgy_galah",
-    name: "Dodgy Galah",
-    trick: "Classic Dodgy Galah trick",
-    excuse: "Mum, it's me, your favourite galah.",
-    types: ["family_impersonation"],
-    joins: "v3.1.0",
-    live: false,
-  },
-  {
-    key: "drop_bear",
-    name: "Drop Bear",
-    trick: "Classic Drop Bear trick",
-    excuse: "I dropped in to offer you a job.",
-    types: ["job_scam", "gift_card_or_crypto", "prize"],
-    joins: "v4.1.0",
-    live: false,
-  },
-  {
-    key: "cane_toad",
-    name: "Cane Toad",
-    trick: "Classic Cane Toad trick",
-    excuse: "",
-    types: ["gov_impersonation", "account_phishing", "code_theft"],
-    joins: "v5.1.0",
-    live: false,
-  },
-];
+function build(country: CastCountry): Cast {
+  const mine = CHARACTERS.filter((c) => c.country === country);
+  const santa = mine.find((c) => c.role === "santa")!;
+  const elf = mine.find((c) => c.role === "elf")!;
+  return {
+    country,
+    santa: { slug: santa.slug, name: santa.name, comebacks: lines(santa.slug, "comeback") },
+    elf: { slug: elf.slug, name: elf.name },
+    villains: mine
+      .filter((c) => c.role === "villain")
+      .map((c) => {
+        const excuses = lines(c.slug, "excuse");
+        return { key: c.slug, name: c.name, trick: `Classic ${c.name} trick`, excuse: excuses[0] ?? "", excuses, types: (c.scam_types ?? []) as ScamType[] };
+      }),
+  };
+}
+export const CASTS: Record<CastCountry, Cast> = { AU: build("AU"), US: build("US"), UK: build("UK"), OTHER: build("OTHER") };
+export const castFor = (country: CastCountry = "AU") => CASTS[country];
 
-// Outside Australia a Bin Chicken means nothing (tester note from @elodie, 13 Dec).
-// The US and UK get a line-up whose jokes need no Aussie slang.
-export const ABROAD_SQUAD: SquadMember[] = [
-  { key: "porch_pirate", name: "Porch Pirate", trick: "Classic Porch Pirate trick", excuse: "It was just sitting there.", types: ["parcel_fee", "toll_fine"], joins: "v2.2.0", live: true },
-  { key: "fake_banker", name: "Fake Banker", trick: "Classic Fake Banker trick", excuse: "Just your PIN. For security.", types: ["account_phishing", "code_theft"], joins: "v2.2.0", live: true },
-  { key: "taxman_impostor", name: "Taxman Impostor", trick: "Classic Taxman Impostor trick", excuse: "The refund is real. Probably.", types: ["gov_impersonation"], joins: "v2.2.0", live: true },
-  { key: "wrong_number_friend", name: "Wrong-Number Friend", trick: "Classic Wrong-Number Friend trick", excuse: "New phone! Anyway, about that money.", types: ["family_impersonation"], joins: "v2.2.0", live: true },
-];
+// Kept for older imports: Australia's villains and everyone else's.
+export const SCAM_SQUAD = CASTS.AU.villains.map((v) => ({ ...v, live: true }));
+export const ABROAD_SQUAD = CASTS.US.villains.map((v) => ({ ...v, live: true }));
 
-export function villainFor(type: ScamType, country: "AU" | "US" | "UK" = "AU"): Villain | undefined {
-  const v = (country === "AU" ? SCAM_SQUAD : ABROAD_SQUAD).find((m) => m.live && m.types.includes(type));
-  return v && { key: v.key, name: v.name, trick: v.trick, excuse: v.excuse, ...(v.sticker ? { sticker: v.sticker } : {}) };
+export function villainFor(type: ScamType, country: CastCountry = "AU"): Villain | undefined {
+  const v = CASTS[country].villains.find((m) => m.types.includes(type));
+  return v && { key: v.key, name: v.name, trick: v.trick, excuse: v.excuse, excuses: v.excuses };
 }

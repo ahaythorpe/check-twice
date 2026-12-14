@@ -250,7 +250,7 @@ export function VerdictCard({
           </section>
         )}
 
-        {result.villain && <VillainCaught villain={result.villain} calm={Boolean(calm)} />}
+        {result.villain && <VillainCaught villain={result.villain} calm={Boolean(calm)} country={result.cast ?? "AU"} />}
 
         {result.verdict === "NICE" ? (
           <p className="rounded-xl bg-white/60 p-3 text-[15px] ring-1 ring-[#d9c08a]">

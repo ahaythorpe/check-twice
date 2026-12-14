@@ -483,3 +483,18 @@ Which note drove it: the same outside tester's note on 14 Dec. and Bella: "needs
 - What changed: Bella's ChatGPT pictures are in `public/art/chatgpt/`: aussie-santa, santa, father-christmas, world-santa, detective-elf-au, sheriff-elf, postie-elf, globe-elf, nerd-elf. Four came as their own files. Five were cut out of the sticker sheet. Each was trimmed to the character with a see-through background. Showing now: the Nerd Elf on the sources panel and the photo loading state. Santa beside his name in the web chat and on the report page. The others wait for the country cast.
 - How to test: paste any scam on /. The sources panel shows the Nerd Elf with glasses and a book.
 - Which note drove it: Bella, 14 Dec: sent the pictures.
+
+## v3.3.0 Good vs Bad · Bella 14 Dec: each country its own Elves and jokes. plus Other for the rest of the world
+Audit first (14 Dec): the rest of the world got Australia's sources. reporting steps and the Bin Chicken. Australia had one villain. The US and UK shared four. No mode had a villain for job or prize scams. A prize scam was only NOT SURE. One joke per villain.
+- [x] A full cast per mode in `data/cast.json`: a Santa. an Elf and five villains (parcel. bank. Hi Mum. tax. job or prize). AU: Aussie Santa. Detective Elf. Bin Chicken. Cane Toad. Dodgy Galah. Tax Croc. Drop Bear. US: Santa. Sheriff Elf. Porch Pirate. Card Shark. Catfish. Tax Weasel. Snake Oil Snake. UK: Father Christmas. Postie Elf. Parcel Fox. Light-Fingered Magpie. Dodgy Pigeon. Tax Ferret. Chip-Thief Seagull. Other: Santa. Globe Elf. Parcel Gremlin. Password Goblin. Wrong-Number Imp. Refund Troll. Jackpot Jester. `4eada3d`
+- [x] Six excuses per villain and six comebacks per Santa (144 lines. Plain Words). The caught card shows a different pair each time with that country's Santa. `4eada3d`
+- [x] Other mode: a fourth choice in "Where are you?". chosen by itself for phones and browsers from anywhere else. or by replying WORLD. It cites no one country's agency and points to your own fraud line and your bank. `ce775d1`
+- [x] Each country's Elf heads the web chat. `4eada3d`
+- [x] A prize you must claim through an unknown link is now NAUGHTY in every mode. `ce775d1`
+- [x] Bella's pictures in: all four Santas. five Elves. Australia's five villains. `80f5fb8`
+- [~] Pictures still needed: the 15 US. UK and Other villains. They show Art coming cards. Prompts in docs/art-requests.md.
+- [~] Database: the cast is a file shaped like two tables (characters. phrases). Moving it to Supabase needs a project and two keys from Bella. Not done.
+- [~] The US and UK jokes were written by the agent. A local should read them.
+
+How to test: tap AU under the scan box and paste a bank scam: Cane Toad with his picture and Aussie Santa's comeback. Tap US: Card Shark. Tap Other: Password Goblin and no agency named. Scan twice: the joke changes.
+Which note drove it: Bella: "the us, uk and au will have the own elves and jokes for good versus bad christmas themes like the bin chicken" and "add other for everywhere else in the world".

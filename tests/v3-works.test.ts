@@ -151,7 +151,8 @@ describe("4. Nerd Elf and clickable sources", () => {
   });
   it("sources live in one file per country, each with a name, an exact https page and a checked date", () => {
     for (const c of ["au", "us", "uk"]) expect(existsSync(`data/sources/${c}.json`)).toBe(true);
-    for (const list of Object.values(SOURCES)) {
+    expect(SOURCES.OTHER).toEqual([]); // the rest of the world: no one country's agency is cited
+    for (const list of [SOURCES.AU, SOURCES.US, SOURCES.UK]) {
       expect(list.length).toBeGreaterThan(0);
       for (const s of list) {
         expect(s.name).toBeTruthy();
