@@ -23,23 +23,9 @@ export function parseLast(input: unknown): Last | undefined {
   return { verdict: verdict as Last["verdict"], scam_type: scam_type as Last["scam_type"], ...(brand ? { brand } : {}), ...(signs ? { signs: signs as string[] } : {}), ...(isCountry(country) ? { country } : {}) };
 }
 
-export type Bubble = { kind: "text"; text: string } | { kind: "image"; src: string; alt: string };
-
-const SEAL = {
-  NAUGHTY: { file: "seal-naughty.gif", alt: "Wax seal stamped NAUGHTY" },
-  NICE: { file: "seal-nice.gif", alt: "Wax seal stamped NICE" },
-  NOT_SURE: { file: "seal-not-sure.gif", alt: "Wax seal stamped NOT SURE" },
-} as const;
-
-export function chatBubbles(result: Pick<CheckResult, "verdict" | "reply" | "command" | "santa" | "villain">): Bubble[] {
-  const bubbles: Bubble[] = [{ kind: "text", text: result.reply }];
-  const restamped = result.command === "KNOWN" || result.command === "UNKNOWN"; // the answer to "Do you know who sent this?"
-  if (result.command && !restamped) return bubbles; // a follow-up is words only, as in iMessage
-  bubbles.push({ kind: "image", src: `/art/gif/${SEAL[result.verdict].file}`, alt: SEAL[result.verdict].alt });
-  if (result.villain?.sticker) bubbles.push({ kind: "image", src: `/art/sticker/${result.villain.sticker}`, alt: `${result.villain.name}, caught` });
-  if (result.santa) bubbles.push({ kind: "text", text: result.santa });
-  return bubbles;
-}
+// The bubbles come from the shared Elf brain so the web chat and iMessage match.
+export { elfMessages as chatBubbles, type Bubble } from "./elf-replies";
+import { elfMessages as chatBubbles, type Bubble } from "./elf-replies";
 
 // What the browser should remember after a reply: a new verdict replaces the
 // note, a follow-up leaves it alone.
