@@ -10,6 +10,7 @@ import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
 import { deLeet, lookalike, notReal, shortNameOk } from "./lookalike";
+import { bankNamed, bankReply, unconfirmedBankNamed, whichBankReply } from "./agents";
 import { brandOf, COUNTRY_NAME, REPORT_PLACE, sourceAbroad, sourceAu, whereFor, type Country } from "./country";
 export type Verdict = "NAUGHTY" | "NICE" | "NOT_SURE";
 export type Mode = "solo" | "family"; // family group-chat mode: no logic yet
@@ -27,7 +28,7 @@ export type ScamType =
   | "suspicious_link"
   | "none";
 
-export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY" | "KNOWN" | "UNKNOWN";
+export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY" | "KNOWN" | "UNKNOWN" | "PAID" | "BANK";
 
 export interface CheckResult {
   verdict: Verdict;
@@ -526,6 +527,9 @@ export function parseCommand(text: string, ctx: CheckContext = {}): Command | un
   if (word === "REAL") return "REAL";
   if (word === "BLOCK" || word === "BLOCKIT") return "BLOCK";
   if (word === "DEMO") return "DEMO";
+  // Already paid: ask which bank, then give that bank's own fraud number.
+  if (flagged && /^(PAID|IPAID|ALREADYPAID|IPAIDIT|IPAIDTHEM)$/.test(word)) return "PAID";
+  if (flagged && (word === "OTHER" || word === "OTHERBANK" || bankNamed(text) || unconfirmedBankNamed(text))) return "BANK";
   if (countryWord(word)) return "COUNTRY";
   // The answer to "Do you know who sent this?" after a NOT SURE.
   if (ctx.last?.verdict === "NOT_SURE") {
@@ -586,7 +590,11 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   let picked: Country | undefined;
   let reply: string;
   let restamp: Verdict | undefined;
-  if (cmd === "KNOWN" || cmd === "UNKNOWN") {
+  if (cmd === "PAID") {
+    reply = whichBankReply(country);
+  } else if (cmd === "BANK") {
+    reply = bankReply(bankNamed(text));
+  } else if (cmd === "KNOWN" || cmd === "UNKNOWN") {
     // One answer instead of a shrug: the verdict is stamped again.
     const personal = last!.scam_type === "none" || last!.scam_type === "family_impersonation";
     if (cmd === "UNKNOWN") {
@@ -603,12 +611,12 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     picked = countryWord(text.trim())!;
     reply = `🌏 Got it: ${COUNTRY_NAME[picked]}. From now on I'll name ${picked === "AU" ? "Australian" : picked} sources and tell you where to report there (${REPORT_PLACE[picked].name}). Forward me any weird text.`;
   } else if (cmd === "STOP" && country !== "AU") {
-    reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: forward the text to ${place.forward}, then ${place.site}\n4) Call the real company on a number you find yourself, never one from the message.\n5) Already paid or shared details? ${place.paid}\n\n${FAMILY_PROMPT}`;
+    reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: forward the text to ${place.forward}, then ${place.site}\n4) Call the real company on a number you find yourself, never one from the message.\n5) Already paid or shared details? ${place.paid} Or reply PAID for your bank's own fraud line.\n\n${FAMILY_PROMPT}`;
   } else if (cmd === "REPORT" && country !== "AU") {
     reply = `📝 Report Elf wrote your report. Forward the scam text to ${place.forward}, then copy this into the form at ${place.site}:\n"${reportText(last)}"\nChange the last sentence if you clicked or paid. Lost money? ${place.paid}`;
   } else if (cmd === "STOP") {
     const real = brand ? `Check with the real ${BRANDS[brand].name.replace(/^the /, "")}: ${BRANDS[brand].official}.` : "Call the real company on a number you find yourself, never one from the message.";
-    reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) ${real}\n5) Already paid or shared details? Call your bank now. IDCARE: ${IDCARE_PHONE}.\n${ABROAD}\n\n${FAMILY_PROMPT}`;
+    reply = `🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) ${real}\n5) Already paid or shared details? Reply PAID for your bank's number. IDCARE: ${IDCARE_PHONE}.\n${ABROAD}\n\n${FAMILY_PROMPT}`;
   } else if (cmd === "WARN") {
     reply = `Copy and forward this:\n"${familyWarning({ scam_type: last?.scam_type ?? "none" })}"`;
   } else if (cmd === "REAL") {

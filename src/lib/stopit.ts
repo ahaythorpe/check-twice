@@ -4,6 +4,7 @@
 import scripts from "../../data/scripts.json";
 import { BRANDS, type CheckResult, type ScamType } from "./brain";
 import { REPORT_PLACE } from "./country";
+import { agentFor, type Bank } from "./agents";
 
 // The scam type in plain words, to slot into "a fake ___ text".
 export const SCAM_WORDS: Record<ScamType, string> = {
@@ -45,6 +46,9 @@ export interface StopStep {
   elf?: string; // which Elf does this job
   how?: { iphone: string; android: string };
   links?: { label: string; href: string }[];
+  when?: string; // "Report it today."
+  banks?: Bank[]; // the paid step: this country's banks with their own fraud numbers
+  unconfirmed?: string[]; // banks we could not confirm: they get the Other steps
   copy?: { label: string; text: string };
 }
 
@@ -53,6 +57,7 @@ export function stopSteps(about: About): StopStep[] {
   const brand = about.brand ? BRANDS[about.brand] : undefined;
   const country = about.country ?? "AU";
   const place = REPORT_PLACE[country];
+  const agent = agentFor(country);
   const steps: StopStep[] = [
     { key: "dont", title: "Don't tap the link or reply", detail: "Replying tells the sender your number is live." },
     {
@@ -69,10 +74,9 @@ export function stopSteps(about: About): StopStep[] {
       title: "Report it",
       detail: "Paste this summary into the Scamwatch form. Not in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.",
       elf: "Report Elf",
-      links: [
-        { label: "Scamwatch", href: SCAMWATCH },
-        { label: "ReportCyber", href: REPORTCYBER },
-      ],
+      when: agent.report.when,
+      // Straight to the form itself. Not a home page.
+      links: agent.report.places.map((p) => ({ label: p.label, href: p.url })),
       copy: { label: "Copy the summary", text: reportSummary(about) },
     },
     {
@@ -88,6 +92,8 @@ export function stopSteps(about: About): StopStep[] {
       title: "Already paid or shared details?",
       detail: `Call your bank now on the number on your card. IDCARE can help for free on ${IDCARE_PHONE}.`,
       links: [{ label: "IDCARE", href: IDCARE }],
+      banks: agent.banks,
+      unconfirmed: agent.unconfirmed,
     },
     {
       key: "warn",
@@ -101,7 +107,7 @@ export function stopSteps(about: About): StopStep[] {
   // Outside Australia: that country's own reporting place and bank advice.
   return steps.map((s) =>
     s.key === "report"
-      ? { ...s, detail: `Forward the text to ${place.forward}, then paste this summary into the form at ${place.site}.`, links: [{ label: place.name.replace(/^the /, ""), href: place.url }] }
+      ? { ...s, detail: `Forward the text to ${place.forward}, then paste this summary into the form at ${place.site}.` }
       : s.key === "paid"
         ? { ...s, detail: place.paid!, links: undefined }
         : s,
