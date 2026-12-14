@@ -318,3 +318,20 @@ One entry per change. What changed · How to test · Which note drove it.
 What we found: iMessage never read pictures before this version. The old handler replied "I can't read pictures in iMessage yet". The free reader ran only in the web browser. So this is a new feature on the phone, not a repair. The live site has no AI key so the server now runs the free reader (Tesseract) itself.
 How to test: text a screenshot of a scam text to the Elf. On /chat tap the camera button and pick the same screenshot. Then tap 1, 2, 3, BLOCK and DEMO.
 Which note drove it: Jay, 13 to 14 Dec: "The message server can no longer read my photo upload. Where is the upload photo and the other pre scam options on the web chat?"
+- [x] Live check after deploy: the picture reader timed out on Vercel at first (its worker files were not in the bundle). Fixed in `9ecf358`. The live site now reads the sample screenshot in about 2 s.
+
+```
+DoD v3.0
+✅ npm test passes (388 tests. One full run at the end)
+✅ npm run build passes. Zero console errors at 375 and desktop (/ and /chat)
+✅ Plain Words test passes for the new v3.0 copy. The whole app test is a v3.2 item
+✅ Cut-off check at 375 and 390 (/ and /chat. No sideways scroll)
+✅ Linq: webhook 200 fast (unchanged). Fallback reply on error. Picture read capped at 8.5 s. No link in first message. START above fold
+✅ No secrets or phone numbers in code logs /api/turns or commits (test covers the picture path)
+✅ prefers-reduced-motion respected for the new bob
+✅ Every new URL has a source URL saved next to it (data/sources/*.json with checked dates)
+❌ Usage before and after written down: only Jay can run /usage
+✅ CHECK_LOG all ticked with commit hashes (item 4 is [~] waiting on art)
+✅ docs/proof/v3.0.md: quote, change, commits, AFTER test message
+✅ Tag v3.0.0 created
+```
