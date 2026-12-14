@@ -10,7 +10,7 @@ import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
 import { deLeet, lookalike, notReal, shortNameOk } from "./lookalike";
-import { brandOf, COUNTRY_NAME, REPORT_PLACE, sourceAbroad, whereFor, type Country } from "./country";
+import { brandOf, COUNTRY_NAME, REPORT_PLACE, sourceAbroad, sourceAu, whereFor, type Country } from "./country";
 export type Verdict = "NAUGHTY" | "NICE" | "NOT_SURE";
 export type Mode = "solo" | "family"; // family group-chat mode: no logic yet
 
@@ -132,7 +132,7 @@ export function ruleFor(reason: string, country: Country = "AU", brandName?: str
   const id = RULE_OF.find(([re]) => re.test(reason))?.[1];
   const rule = id ? RULES.get(id) : undefined;
   if (!rule) return undefined;
-  if (country === "AU") return { rule: rule.id, source: rule.source, url: rule.url, title: rule.label, says: rule.line };
+  if (country === "AU") return { rule: rule.id, ...(sourceAu(rule.id) ?? { source: rule.source, url: rule.url }), title: rule.label, says: rule.line };
   const s = sourceAbroad(rule.id, country, brandName);
   return { rule: rule.id, source: s.source, url: s.url, title: s.title, says: s.says };
 }

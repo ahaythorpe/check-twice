@@ -450,3 +450,13 @@ body {
   border-radius: 1rem;
   transition: outline-color 0.3s;
 }
+
+/* Nerd Elf loading state: a 2 px bob. Still for people who prefer reduced motion. */
+@keyframes nerd-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.nerd-bob { animation: nerd-bob 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nerd-bob { animation: none; }
+}

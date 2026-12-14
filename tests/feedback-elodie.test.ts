@@ -4,7 +4,7 @@ import { bibliography, brandCountry, localeCountry, phoneCountry, whereFor } fro
 import { stopSteps } from "../src/lib/stopit";
 import { evalSummary } from "../src/lib/evalscore";
 import { parseLast } from "../src/lib/webchat";
-import sources from "../data/sources.json";
+import { SOURCES } from "../src/lib/country";
 
 // Tester note from @elodie (Merry Shipmas feedback inbox, 13 Dec 2026 12:22): a
 // USPS $1.99 text was NAUGHTY but cited Australia Post and Scamwatch, and the
@@ -131,8 +131,9 @@ describe("Nerd Elf's sources: a numbered citation for every reason, and a list u
     expect(cites.map((c) => c.source)).toEqual(["FTC", "USPS Inspection Service"]);
     expect(bibliography(checkMessageRules("Running late, see you soon").flags).cites).toEqual([]);
   });
-  it("every source abroad has an https address, a title and a one-line explanation", () => {
-    for (const c of ["US", "UK"] as const) for (const s of Object.values(sources[c])) expect(s).toMatchObject({ url: expect.stringMatching(/^https:\/\//), title: expect.any(String), says: expect.any(String) });
+  it("every source in every country has a name, an https address and the date it was checked", () => {
+    for (const c of ["AU", "US", "UK"] as const) for (const x of SOURCES[c]) expect(x).toMatchObject({ name: expect.any(String), url: expect.stringMatching(/^https:\/\//), checked: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
+    for (const c of ["US", "UK"] as const) for (const x of SOURCES[c]) expect(x).toMatchObject({ title: expect.any(String), says: expect.any(String) });
   });
 });
 
