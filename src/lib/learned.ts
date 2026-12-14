@@ -31,6 +31,25 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.2.2",
+    name: "Language Elf",
+    date: "2026-12-14",
+    shipped: [
+      "The Elf names the language of a message it cannot fully read",
+      "It knows the commonest scam words in ten languages so those scams are stamped NAUGHTY with the foreign word quoted",
+      "Any other message in another language is NOT SURE with one question. Never NICE",
+      "Free and built in: no message is sent to a translation service",
+      "Ten more non-English scams in the test set. All 16 are caught",
+    ],
+    drivenBy: "The same tester's note about the Japanese scam. and Bella's follow up: what about every other language?",
+    source: "outside user",
+    noteAt: "14 Dec",
+    shots: [
+      { what: "A Spanish bank scam with no known brand", before: "before-spanish.jpg", after: "after-spanish.jpg", beforeAt: "14 Dec, 6:42 pm", afterAt: "14 Dec, 6:45 pm" },
+      { what: "A harmless Korean message: named and asked about. not cleared", after: "after-korean-harmless.jpg", afterAt: "14 Dec, 6:45 pm" },
+    ],
+  },
+  {
     tag: "v3.2.1",
     name: "Honest Doubt",
     date: "2026-12-14",
