@@ -36,7 +36,13 @@ function Card({ d }: { d: DemoItem }) {
             <span className="line-clamp-4 rounded-[16px_16px_16px_4px] bg-[#e9e9eb] px-3 py-2 text-[13px] leading-snug text-ink">{d.text}</span>
           </span>
         )}
-        <span className="text-[13px] font-bold text-gold group-hover:underline">Check this one →</span>
+        {/* A proper button to press. not a text link (Bella. 15 Dec). The whole card is the tap target. */}
+        <span data-check-button className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gold px-4 text-[15px] font-bold text-[var(--on-accent)] shadow-[0_3px_0_rgb(0_0_0/0.18)] group-hover:brightness-105">
+          <svg aria-hidden viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
+          </svg>
+          Send this to the Elf
+        </span>
       </button>
     </li>
   );
