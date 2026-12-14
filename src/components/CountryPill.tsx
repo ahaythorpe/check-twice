@@ -7,7 +7,8 @@ import { useSyncExternalStore } from "react";
 import { COUNTRIES, isCountry, localeCountry, type Country } from "@/lib/country";
 
 export const COUNTRY_KEY = "nn-country";
-const FLAG: Record<Country, string> = { AU: "🇦🇺", US: "🇺🇸", UK: "🇬🇧" };
+const FLAG: Record<Country, string> = { AU: "🇦🇺", US: "🇺🇸", UK: "🇬🇧", OTHER: "🌍" };
+const LABEL: Record<Country, string> = { AU: "AU", US: "US", UK: "UK", OTHER: "Other" };
 const listeners = new Set<() => void>();
 const subscribe = (fn: () => void) => {
   listeners.add(fn);
@@ -52,7 +53,7 @@ export function CountryPill() {
           onClick={() => saveCountry(picked === c ? undefined : c)}
           className={`rounded-full border px-2.5 py-1 font-bold ${picked === c ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"}`}
         >
-          <span aria-hidden>{FLAG[c]}</span> {c}
+          <span aria-hidden>{FLAG[c]}</span> {LABEL[c]}
         </button>
       ))}
       <span className="text-muted">{picked ? "Sources and reporting steps for here." : "Not picked: the Elf works it out from the message."}</span>

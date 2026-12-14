@@ -108,6 +108,17 @@ export function stopSteps(about: About): StopStep[] {
     },
   ];
   if (country === "AU") return steps.map(plainStep);
+  // The rest of the world: no one country's agency. Your own fraud line and your bank.
+  if (country === "OTHER")
+    return steps
+      .map((s) =>
+        s.key === "report"
+          ? { ...s, detail: "Give this summary to your own country's fraud or consumer protection line. Then tell your bank.", links: undefined }
+          : s.key === "paid"
+            ? { ...s, detail: place.paid!, links: undefined }
+            : s,
+      )
+      .map(plainStep);
   // Outside Australia: that country's own reporting place and bank advice.
   return steps.map((s) =>
     s.key === "report"
