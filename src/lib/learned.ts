@@ -31,6 +31,19 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.3.1",
+    name: "The Duel",
+    date: "2026-12-14",
+    shipped: [
+      "The caught card is an animated duel between the villain and that country's Santa",
+      "The villain's excuse and Santa's comeback pop up as speech bubbles. a different pair each time",
+      "Under two seconds. A tap skips it. Still pictures when Reduce Motion is on",
+    ],
+    drivenBy: "Bella: “animate them”.",
+    source: "own testing",
+    shots: [{ what: "Frames of the duel. then the finished card in Australia and the US", after: "duel-frames.jpg", afterAt: "14 Dec" }],
+  },
+  {
     tag: "v3.3.0",
     name: "Good vs Bad",
     date: "2026-12-14",
