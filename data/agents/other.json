@@ -1,0 +1,13 @@
+{
+  "country": "OTHER",
+  "name": "another country",
+  "villains": "abroad",
+  "note": "No country specific numbers. The person is told to use the number on the back of their card and their own country's fraud line.",
+  "report": {
+    "when": "Report it today.",
+    "forward": null,
+    "places": []
+  },
+  "banks": [],
+  "unconfirmed": []
+}

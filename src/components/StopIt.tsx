@@ -1,6 +1,8 @@
 "use client";
 // The "Stop it" checklist under a NAUGHTY or NOT SURE result. Tick each step
 // off as you go. Everything opens in place: no pop-ups, no sign-in.
+import { WithTel } from "./Tel";
+import { PaidPath } from "./PaidPath";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import type { CheckResult } from "@/lib/brain";
@@ -132,7 +134,11 @@ export function StopIt({
                     {s.elf}
                   </span>
                 )}
-                <p className="text-[13px] text-muted">{s.detail}</p>
+                <p className="text-[13px] text-muted">
+                  {s.when && <strong className="text-ink">{s.when} </strong>}
+                  <WithTel text={s.detail} />
+                </p>
+                {s.banks && <PaidPath banks={s.banks} unconfirmed={s.unconfirmed} />}
                 {s.how && (
                   <details className="mt-1 text-[13px]">
                     <summary className="cursor-pointer font-semibold underline underline-offset-2">

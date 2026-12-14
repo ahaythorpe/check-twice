@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.1.0 "Right Country" - 2026-12-14
+
+Driven by: @elodie (13 Dec). The sources and villains shipped in v2.2.0. This is what to do next by country.
+
+- 🏦 Already paid: pick your bank and get its own fraud line with a tap to call. AU CommBank Westpac NAB ANZ. UK Barclays HSBC NatWest. US Chase Wells Fargo. In the chat reply PAID then the bank's name.
+- 📣 Report buttons open the form itself and say "Report it today."
+- 📞 Every phone number on the web checklist is a tap to call link.
+- 🌏 US and UK sample chips. Country files in data/agents with the official page next to every number.
+- Not done: Lloyds, Bank of America and Citi (pages could not be confirmed). The Other bank lookup agent (needs an AI key).
+
 ## v3.0.1 "Use My Art" - 2026-12-14
 
 Driven by: Jay, 14 Dec. "the UI is not using my generated images". (Planned as v2.9.0. Numbered 3.0.1 because v3.0.0 was already out.)

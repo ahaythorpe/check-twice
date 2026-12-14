@@ -484,3 +484,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .nerd-bob { animation: none; }
 }
+
+/* Info boxes: a thin gold ring. */
+.info-ring { box-shadow: 0 0 0 1.5px #f2c14e; }

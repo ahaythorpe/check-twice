@@ -3,13 +3,13 @@
 // screenshot, and the Elf checks it twice. Calls POST /api/brain; nothing is
 // sent to anyone else and nothing is kept.
 import { nextLast } from "@/lib/webchat";
-import { CountryPill, savedCountry } from "./CountryPill";
+import { CountryPill, savedCountry, useCountry } from "./CountryPill";
 import { localeCountry } from "@/lib/country";
 import { gifOnce, gifStill } from "@/lib/art";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { CheckResult } from "@/lib/brain";
-import { SAMPLE_SCAMS } from "@/lib/samples";
+import { samplesFor } from "@/lib/samples";
 import { VerdictCard } from "./VerdictCard";
 
 type Scan = CheckResult & { scanned_text?: string };
@@ -53,6 +53,7 @@ export function ScanBox({
   const [dragging, setDragging] = useState(false);
   const calm = useReducedMotion();
   const [peek, setPeek] = useState(true);
+  const country = useCountry(); // the sample chips match where you are
   const [scans, setScans] = useState(0);
   const fileInput = useRef<HTMLInputElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
@@ -313,7 +314,7 @@ export function ScanBox({
           role="group"
           aria-label="Sample scams"
         >
-          {SAMPLE_SCAMS.map((s) => (
+          {samplesFor(country ?? undefined).map((s) => (
             <button
               key={s.label}
               type="button"

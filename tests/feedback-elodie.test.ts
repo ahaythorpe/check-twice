@@ -107,7 +107,7 @@ describe("@elodie and @lyx: reporting steps for where you are", () => {
   it("the web checklist follows the same country", () => {
     const report = stopSteps(us).find((s) => s.key === "report")!;
     expect(report.detail).toContain("reportfraud.ftc.gov");
-    expect(report.links).toEqual([{ label: "FTC", href: "https://reportfraud.ftc.gov/" }]);
+    expect(report.links).toEqual([{ label: "Start the FTC report", href: "https://reportfraud.ftc.gov/" }]);
     expect(stopSteps(us).find((s) => s.key === "paid")!.detail).not.toContain("IDCARE");
     expect(stopSteps(checkMessageRules(AUSPOST)).find((s) => s.key === "report")!.detail).toContain("Scamwatch");
   });

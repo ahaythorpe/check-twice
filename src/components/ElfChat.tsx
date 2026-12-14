@@ -5,11 +5,11 @@
 // this tab only and is gone when it closes.
 import { useReducedMotion } from "motion/react";
 import { NERD_ELF_SRC, webGif } from "@/lib/art";
-import { saveCountry, savedCountry } from "./CountryPill";
+import { saveCountry, savedCountry, useCountry } from "./CountryPill";
 import { localeCountry } from "@/lib/country";
 import { useEffect, useRef, useState } from "react";
 import type { CheckContext, CheckResult } from "@/lib/brain";
-import { SAMPLE_SCAMS } from "@/lib/samples";
+import { samplesFor } from "@/lib/samples";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { QUICK_REPLIES } from "@/lib/elf-replies";
 
@@ -35,6 +35,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
   const [typing, setTyping] = useState(false);
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
+  const country = useCountry();
   const still = Boolean(useReducedMotion()); // seals show as stills for people who prefer reduced motion
   const [draft, setDraft] = useState("");
   const [last, setLast] = useState<CheckContext["last"]>();
@@ -154,7 +155,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
         {/* One tap instead of typing. The same options as iMessage: 1 2 3 BLOCK DEMO after a warning. Sample scams and DEMO before one. */}
         <p className="border-t border-black/10 px-2.5 pt-1.5 text-[11px] font-semibold text-black/50">{flagged ? "Quick replies" : "Try a real scam"}</p>
         <div role="group" aria-label={flagged ? "Quick replies" : "Try a real scam"} className="flex gap-1.5 overflow-x-auto px-2.5 pt-1 [scrollbar-width:none]">
-          {(flagged ? QUICK_REPLIES.map((f) => ({ label: f.label, send: f.send })) : [...SAMPLE_SCAMS.map((s) => ({ label: s.label, send: s.text })), { label: "DEMO", send: "DEMO" }]).map((chip) => (
+          {(flagged ? QUICK_REPLIES.map((f) => ({ label: f.label, send: f.send })) : [...samplesFor(country).map((s) => ({ label: s.label, send: s.text })), { label: "DEMO", send: "DEMO" }]).map((chip) => (
             <button key={chip.label} type="button" disabled={busy} onClick={() => send(chip.send)} className="shrink-0 rounded-full border border-[#0a84ff] px-3 py-1.5 text-[13px] font-semibold text-[#0a6fd6] disabled:opacity-50">
               {chip.label}
             </button>

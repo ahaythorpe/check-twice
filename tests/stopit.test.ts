@@ -23,9 +23,9 @@ describe("Stop it checklist", () => {
     expect(block.how?.android).toMatch(/Block/);
   });
 
-  it("report links to Scamwatch and ReportCyber with a summary to paste", () => {
+  it("report links go straight to the Scamwatch form and the ReportCyber report page, with a summary to paste", () => {
     const report = stopSteps(parcel).find((s) => s.key === "report")!;
-    expect(report.links?.map((l) => l.href)).toEqual(["https://www.scamwatch.gov.au", "https://www.cyber.gov.au"]);
+    expect(report.links?.map((l) => l.href)).toEqual(["https://portal.scamwatch.gov.au/report-a-scam/", "https://www.cyber.gov.au/report-and-recover/report"]);
     expect(report.copy?.text).toBe("I received a fake parcel fee text pretending to be Australia Post. I did not click the link or pay.");
   });
 

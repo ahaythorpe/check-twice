@@ -17,11 +17,12 @@ Every version ships live and gets tested by at least 2 outside people before the
 
 | Day | Version | What ships | Why this order | Model and slice |
 | --- | --- | --- | --- | --- |
-| Mon 14 | **v3.0 It Works** | Photo upload in iMessage fixed. Web Elf chat with the same buttons, jokes, photo upload and sample scams as iMessage. Nerd Elf picture plus clickable source list (AU US UK) | Works 20 and the Linq demo both break without the photo. Every later version builds on the shared chat | Sonnet. 12% |
+| Mon 14 AM | **v2.9 Use My Art** | Every emoji or placeholder swapped for Jay's GIFs and ChatGPT images (`public/art/chatgpt/`). New UI from `design/live-screen.html` ported where missing. Missing art gets a placeholder card and a ChatGPT prompt in `docs/art-requests.md`. Before and after screenshots. Prompt: `prd/v2.9-use-my-art-prompt.md` | The live app ignores Jay's art. Craft 20 and every later demo clip need it | Sonnet. 6% |
+| Mon 14 PM | **v3.0 It Works** | Photo upload in iMessage fixed. Web Elf chat with the same buttons, jokes, photo upload and sample scams as iMessage. Nerd Elf picture plus clickable source list (AU US UK) | Works 20 and the Linq demo both break without the photo. Every later version builds on the shared chat | Sonnet. 10% |
 | Tue 15 | **v3.1 Right Country** | US uses Porch Pirate and US sources only. UK and AU get their own. Phone numbers tap to dial. Report links go straight to the report form and say when. Big 4 bank steps per country plus Other. Already paid path | Fixes the tester note (@elodie USPS cited AusPost). Biggest trust bug | Opus for country logic. Sonnet for data rows. 12% |
-| Wed 16 | **v3.2 Craft** | NAUGHTY scroll not cut off. Gold circles on info boxes. No commas or dashes in any app copy. Animated villain duels: Aussie Santa vs Bin Chicken, Santa vs Porch Pirate, with varied phrases | Craft 20. Needs the country villains from v3.1 | Sonnet. 8% |
+| Wed 16 | **v3.2 Craft** | NAUGHTY scroll not cut off. Gold circles on info boxes. No commas or dashes in any app copy. Animated villain duels: Aussie Santa vs Bin Chicken, Santa vs Porch Pirate, with varied phrases. Remaining motion moments 2 3 6 7 | Craft 20. Needs the country villains from v3.1 | Sonnet. 6% |
 | Thu 17 | **v3.3 Family Warning** | Warning message: they nearly got scammed, signs they spotted, what they already did, what family can do. Helper Elves walk the user through report, check, lock, delete, call bank, or send to family to step in | Best Consumer Flow ($300) and the strongest demo moment | Sonnet. 8% |
-| Fri 18 | **v3.4 Tester Fixes** | Smallest high value fix per new tester note (template v5.1 §6.7). Pull Lockdown and Fewer Shrugs rows from v5.1 §6.1 and §6.3 only if testers hit them | Progress 40 rewards visible feedback loops | Sonnet. 4% |
+| Fri 18 | **v3.4 Tester Fixes** | Smallest high value fix per new tester note (template v5.1 §6.7). Pull Lockdown and Fewer Shrugs rows from v5.1 §6.1 and §6.3 only if testers hit them | Progress 40 rewards visible feedback loops | Sonnet. 2% |
 | Sat 19 | **Progress videos** | Animated progress video with the characters. Record AFTER clips per version | Video won last time. Fable costs the most so it runs last and once | Fable 5.2. 6% |
 | Sun 20 by 5 PM | **Submit** | Freeze code. Pin the best version. Judges' 30 second test on a real iPhone. Submit with 2 hours spare | Only the final submission counts | No agent. 0% |
 
@@ -30,6 +31,9 @@ Total about 50%. If usage hits 40% before Fri, skip v3.4 and go straight to vide
 ---
 
 ## 2. Version specs (numbered items the agent copies into CHECK_LOG)
+
+### v2.9 Use My Art (Jay 14 Dec: "the UI is not using my generated images")
+Full items in `prd/v2.9-use-my-art-prompt.md`. Inventory every image and emoji. Swap in Jay's GIFs and ChatGPT images by screen and verdict. Make play once copies and still frames. Nothing cropped. Port the new UI from `design/live-screen.html` where missing, with motion moments 1, 4 and 5 (other moments in v3.2). Any missing character gets a placeholder card plus a ChatGPT prompt for Jay in `docs/art-requests.md`, never an emoji. Before and after screenshots.
 
 ### v3.0 It Works (Jay's phone test 13 to 14 Dec)
 Prompt: `prd/v3.0-works-prompt.md` (paste ready). Items:
