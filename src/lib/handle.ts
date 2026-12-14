@@ -10,6 +10,7 @@ import { readImage } from "./ocr";
 import { elfPlan, isVerdict } from "./elf-replies";
 import type { Villain } from "./villains";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
+import { trackLinqUser } from "./track";
 
 export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little while and send it again. If something looks urgent, don't tap anything and call the company using their official app.";
 
@@ -183,6 +184,8 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
   }
   // Our own replies are redacted for the public mirror too: the Stop it steps include a helpline number.
   await addTurn({ at: new Date().toISOString(), direction: "out", text: redactForPublic(santaSent ? `${result.reply}\n${result.santa}` : result.reply) /* the private report link is never mirrored */, latency_ms });
-  console.log(JSON.stringify({ route: "linq", who, verdict: result.verdict, command: result.command, sent: sent.ok, status: sent.status, santa: santaSent, latency_ms }));
+  // Last of all, after every reply has gone: count this person for Merry Shipmas. Hashed id only. Never throws.
+  const tracked = await trackLinqUser(who);
+  console.log(JSON.stringify({ route: "linq", who, verdict: result.verdict, command: result.command, sent: sent.ok, status: sent.status, santa: santaSent, latency_ms, tracked }));
   return { who, result, sent, latency_ms };
 }

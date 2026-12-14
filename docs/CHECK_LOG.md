@@ -367,3 +367,8 @@ DoD v3.0.1
 ✅ docs/proof/v2.9.md: quote, table, commits
 ✅ Tag created (v3.0.1)
 ```
+
+## 📈 Merry Shipmas visitor tracking
+- What changed: real visits now count on Merry Shipmas. Every page loads the Merry Shipmas visitor script (/u.js) with this project's id, so an outside visitor to the website is counted (a random id kept in their browser, nothing else). When a real person texts the Elf, their hashed id (u_ plus 24 letters and digits, never the phone number or the message) is sent once a day on the `linq` channel, after the reply has gone, with a 3 second cap. Texting only counts once `MS_INGEST_KEY` is set in Vercel: without it nothing is sent and replies are unchanged. RELIABILITY.md rule 5 gap 7 is closed.
+- How to test: `npm test` (tests/track.test.ts). Open the live site in a private window, then look at "Visitors outside your team" on the Merry Shipmas submit page.
+- Which note drove it: Bella, 14 Dec: Merry Shipmas showed "0 outside users · 0 repeat" and the Linq challenge asks for "1+ verified user ping … via X-MS-Ingest-Key". Not checked yet: a real text arriving with the key set.

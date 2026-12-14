@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import Script from "next/script";
 import { Snow } from "@/components/Snow";
+import { MS_PROJECT_ID } from "@/lib/track";
 import "./globals.css";
 
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
@@ -19,6 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <Snow />
         <div className="relative z-10 flex flex-1 flex-col">{children}</div>
+        {/* Merry Shipmas visitor count: a random id kept in this browser, the project id and "web". No message text, no phone number. */}
+        <Script src="https://app.merryshipmas.com/u.js" data-project={MS_PROJECT_ID} strategy="afterInteractive" />
       </body>
     </html>
   );
