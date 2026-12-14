@@ -551,3 +551,8 @@ Which note drove it: Bella, 14 Dec: "check this UI is implemented" then "go with
 - What changed: the phone under "Don't click it. Text it." was a recording of a chat. It is now the live Elf: type or paste a message. tap a sample. or upload a photo and the same brain as iMessage answers inside the phone. The chat fits the glass: a green status bar. one gold line under the banner and nothing poking past the rounded corners. The Elf picture stands on top of the phone on a small screen and beside it on a wide one so it never covers Send.
 - How to test: open /. Scroll to the phone. Tap Parcel fee or paste any message and press Send. Screenshots: docs/proof/v3.5/live-phone-375.jpg and live-phone-1280.jpg.
 - Which note drove it: Bella, 15 Dec: "fit in the frame and make neater" and "in the phone screen I should be able to type and chat with the Elf. not have it as a demo".
+
+## 🔘 Buttons on the sample cards
+- What changed: each of the twelve "Try a real scam" cards ended in a small text link ("Check this one"). It is now a full width gold button that says "Send this to the Elf". 44 px tall so it is easy to press on a phone.
+- How to test: open /. Scroll to "Try a real scam". Press a button: the Elf checks that message in the box above. Screenshots: docs/proof/v3.5/send-buttons-375.jpg and send-buttons-1280.jpg.
+- Which note drove it: Bella, 15 Dec: "instead of links on all tabs should be an easy button to press to upload".
