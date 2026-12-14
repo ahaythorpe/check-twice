@@ -8,7 +8,7 @@ export interface EvalItem {
   id: number;
   label: "scam" | "real";
   text: string;
-  country?: "US" | "UK"; // Australian unless marked
+  country?: "US" | "UK" | "WORLD"; // Australian unless marked. WORLD: not in English
 }
 export interface Score {
   tp: number;
@@ -46,7 +46,7 @@ export function evalSummary(items: EvalItem[] = EVAL_ITEMS) {
   const flagged = score((v) => v !== "NICE", items);
   // "Correct" is the strict reading: a scam stamped NAUGHTY, a real message stamped NICE.
   // The same strict count for each country's messages (tester note from @elodie, 13 Dec).
-  const byCountry = (["AU", "US", "UK"] as const).map((country) => {
+  const byCountry = (["AU", "US", "UK", "WORLD"] as const).map((country) => {
     const mine = items.filter((m) => (m.country ?? "AU") === country);
     return { country, total: mine.length, correct: score((v) => v === "NAUGHTY", mine).tp + score((v) => v !== "NICE", mine).tn };
   });
