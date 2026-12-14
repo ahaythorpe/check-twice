@@ -3,7 +3,7 @@
 // screenshot, and the Elf checks it twice. Calls POST /api/brain; nothing is
 // sent to anyone else and nothing is kept.
 import { nextLast } from "@/lib/webchat";
-import { CountryPill, savedCountry, useCountry } from "./CountryPill";
+import { savedCountry, useCountry } from "./CountryPill";
 import { browserCountry } from "@/lib/country";
 import { gifOnce, gifStill } from "@/lib/art";
 import { motion, useReducedMotion } from "motion/react";
@@ -305,7 +305,6 @@ export function ScanBox({
             onChange={(e) => addScreenshot(e.target.files?.[0])}
           />
         </div>
-        <CountryPill />
         <p className="-mb-1 text-[13px] font-semibold text-muted">
           Nothing to paste? Try a sample (10 seconds):
         </p>

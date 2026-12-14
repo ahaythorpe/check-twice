@@ -1,63 +1,95 @@
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { ChatPreview } from "@/components/ChatPreview";
-import { previewScript } from "@/lib/webchat";
+import { CountryNav } from "@/components/CountryNav";
 import { DemoGallery } from "@/components/DemoGallery";
 import { GuideBar } from "@/components/GuideBar";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
+import { HeroScene } from "@/components/HeroScene";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PasteHelp } from "@/components/PasteHelp";
 import { ScanBox } from "@/components/ScanBox";
 import { StartButton } from "@/components/StartButton";
+import { VillainRow } from "@/components/VillainRow";
+import { safeWall } from "@/lib/crowd";
 import { canReadScreenshots } from "@/lib/llm";
+import { previewScript } from "@/lib/webchat";
 
-// Core flow first (docs/PRD.md): say what it is, then the real scan box, with
-// the START button right beside it (laptop) or right under it (phone). The
-// iMessage mockup further down is decoration.
+// The layout of Bella's regional themes canvas (14 Dec): pick your country.
+// the Christmas scene with what this is and the START button. what it looks
+// like in iMessage. try it here. who the Elf is after. the Naughty List and
+// Krampus's sack. then what we learned. One column on every screen.
+
+// Real numbers only. The sack shows what scams asked people for this week. and
+// is left out altogether while that is nothing.
+async function LiveCounts() {
+  await connection();
+  const wall = await safeWall();
+  return (
+    <section aria-labelledby="list-heading" className="flex w-full max-w-xl flex-col gap-3">
+      <h2 id="list-heading" className="display sticker text-center text-[1.7rem] leading-tight font-bold">
+        The Naughty List
+      </h2>
+      <div className={`grid gap-2.5 ${wall.askedThisWeek > 0 ? "grid-cols-2" : "grid-cols-1"}`}>
+        <Link href="/wall" className="card flex flex-col items-center gap-1 !p-4 text-center no-underline">
+          <span className="display text-4xl font-bold text-naughty">{wall.caughtThisWeek}</span>
+          <span className="text-[13px] font-semibold">stamped NAUGHTY this week</span>
+          <span className="text-[13px] font-bold underline underline-offset-4">See the list</span>
+        </Link>
+        {wall.askedThisWeek > 0 && (
+          <div data-sack className="card flex flex-col items-center gap-1 !p-4 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/art/gif/krampus-sack.gif" alt="" width={56} height={56} className="size-14 object-contain" />
+            <span className="display text-3xl font-bold">${wall.askedThisWeek.toLocaleString("en-AU")}</span>
+            <span className="text-[13px] font-semibold">in Krampus&apos;s sack: what those scams asked for</span>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-3.5 overflow-x-clip px-4 pt-4 pb-24 sm:pt-8">
-      <div className="grid w-full grid-cols-1 items-start justify-items-center gap-3.5 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-5">
-        <header className="animate-rise flex flex-col items-center gap-2 text-center lg:col-start-1 lg:row-start-1 lg:items-start lg:pt-3 lg:text-left">
-          <div className="flex items-center gap-2.5">
-            <span className="animate-float size-10 drop-shadow-[0_4px_10px_rgb(200_16_46/0.6)] sm:size-12">
-              <SealArt />
-            </span>
-            <span className="flex flex-col items-start gap-1">
-              <span className="sticker -rotate-2 text-[1.35rem] sm:text-[1.7rem]">Naughty or Nice?</span>
-              <span className="text-[10px] font-bold tracking-[0.2em] text-gold uppercase sm:text-xs">Santa&apos;s Scam Desk</span>
-            </span>
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-10 overflow-x-clip px-4 pt-3 pb-24 sm:pt-6">
+      <div className="flex w-full flex-col items-center gap-3">
+        <CountryNav />
+
+        {/* The scene. what this is. and the two ways in. START stays near the top of a phone screen. */}
+        <header aria-label="Christmas scene" className="hero-card animate-rise flex min-h-[29rem] w-full max-w-xl flex-col justify-between p-4 text-center sm:min-h-[31rem]">
+          <HeroScene />
+          <span aria-hidden className="hero-veil" />
+          <div className="relative z-[2] flex flex-col items-center gap-1.5">
+            <div className="flex items-center gap-2.5">
+              <span className="animate-float size-10 drop-shadow-[0_4px_10px_rgb(200_16_46/0.6)] sm:size-12">
+                <SealArt />
+              </span>
+              <span className="flex flex-col items-start gap-1">
+                <span className="sticker -rotate-2 text-[1.35rem] sm:text-[1.7rem]">Naughty or Nice?</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-white uppercase sm:text-xs">Santa&apos;s Scam Desk</span>
+              </span>
+            </div>
+            <h1 className="display sticker text-[1.9rem] leading-[1.08] font-bold sm:text-5xl">Is that message a scam?</h1>
+            {/* The one line a visitor gets in three seconds: what to do. what you get. what it costs. */}
+            <p className="max-w-md text-base leading-snug font-bold text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)] sm:text-xl">Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free.</p>
           </div>
-          <h1 className="display sticker text-[1.7rem] leading-[1.08] font-bold sm:text-5xl lg:text-[3.1rem]">Is that message a scam?</h1>
-          {/* The one line a visitor gets in three seconds: what to do, what you get, what it costs. */}
-          <p className="max-w-md text-base leading-snug font-semibold sm:text-xl">
-            Forward a dodgy text. <span className="text-gold">Get NAUGHTY or NICE in seconds.</span> Free.
-          </p>
+          <div className="relative z-[2] flex flex-col items-center gap-2">
+            <StartButton />
+            <a href="#scan-top" data-try-link className="chip w-full max-w-xl justify-center border-gold bg-white text-[15px] font-bold text-ink">
+              Or try it here. No phone needed
+            </a>
+          </div>
         </header>
-
-        <div id="scan-top" className="w-full max-w-xl scroll-mt-12 lg:col-start-2 lg:row-span-3 lg:row-start-1">
-          <ScanBox canReadImages={canReadScreenshots()} />
-        </div>
-
-        <div className="flex w-full max-w-xl flex-col items-center gap-1.5 lg:col-start-1 lg:row-start-2 lg:items-start">
-          <StartButton />
-          {/* Fear removers, right beside the buttons. Each one is true of the code: see README, Privacy. */}
-          <p data-promises className="text-center text-[13px] font-semibold text-fg lg:text-left">Free · No sign-up · Never opens links · Never stores your number</p>
-          <p className="text-[13px] text-muted">On your iPhone one tap opens iMessage with START typed in.</p>
-          <PasteHelp />
-        </div>
-
-        <div className="w-full max-w-xl lg:col-start-1 lg:row-start-3">
-          <HowItWorks />
-        </div>
+        {/* Fear removers. right beside the buttons. Each one is true of the code: see README. Privacy. */}
+        <p data-promises className="text-center text-[13px] font-semibold text-fg">Free · No sign-up · Never opens links · Never stores your number</p>
       </div>
 
-      <DemoGallery />
-
-      <section aria-labelledby="text-heading" className="mt-8 flex w-full flex-col items-center gap-3 text-center">
+      <section aria-labelledby="text-heading" className="flex w-full flex-col items-center gap-3 text-center">
         <h2 id="text-heading" className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           Don&apos;t click it. Text it.
         </h2>
-        <p className="max-w-md text-base text-muted sm:text-lg">Forward any weird text in iMessage. The Elf stamps it in seconds. No app. No login.</p>
+        <p className="max-w-md text-base text-muted sm:text-lg">What it looks like in iMessage. The Elf stamps it in seconds. No app. No login.</p>
         <PhoneStage>
           <ChatPreview lines={previewScript()} />
         </PhoneStage>
@@ -66,19 +98,48 @@ export default function Home() {
         </Link>
       </section>
 
-      <footer className="mt-8 flex w-full max-w-xl flex-wrap justify-center gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-semibold">
-        <Link href="/wall" className="underline underline-offset-4">
-          The Naughty List
-        </Link>
-        <Link href="/trust" className="underline underline-offset-4">
-          Trust
-        </Link>
-        <Link href="/progress" className="underline underline-offset-4">
-          Progress
-        </Link>
-        <Link href="/learned" className="underline underline-offset-4">
+      <section aria-labelledby="try-heading" className="flex w-full flex-col items-center gap-3.5">
+        <h2 id="try-heading" className="display sticker text-center text-[2rem] leading-[1.05] font-bold sm:text-5xl">
+          Try it here
+        </h2>
+        <div id="scan-top" className="w-full max-w-xl scroll-mt-12 pt-8 sm:pt-14">
+          <ScanBox canReadImages={canReadScreenshots()} />
+        </div>
+        <div className="flex w-full max-w-xl flex-col items-center gap-1.5">
+          <p className="text-[13px] text-muted">On your iPhone one tap opens iMessage with START typed in.</p>
+          <PasteHelp />
+        </div>
+        <div className="w-full max-w-xl">
+          <HowItWorks />
+        </div>
+        <DemoGallery />
+      </section>
+
+      <VillainRow />
+
+      <Suspense fallback={null}>
+        <LiveCounts />
+      </Suspense>
+
+      <footer aria-labelledby="learn-heading" className="flex w-full max-w-xl flex-col items-center gap-3 border-t border-line pt-6">
+        <h2 id="learn-heading" className="display text-xl font-bold">
           What we learned
-        </Link>
+        </h2>
+        <p className="max-w-md text-center text-[14px] text-muted">Every version came from a real note. See each one with its before and after.</p>
+        <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold">
+          <Link href="/learned" className="underline underline-offset-4">
+            What we learned
+          </Link>
+          <Link href="/progress" className="underline underline-offset-4">
+            Progress
+          </Link>
+          <Link href="/wall" className="underline underline-offset-4">
+            The Naughty List
+          </Link>
+          <Link href="/trust" className="underline underline-offset-4">
+            Trust
+          </Link>
+        </nav>
       </footer>
       <GuideBar />
     </main>

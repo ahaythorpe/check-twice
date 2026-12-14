@@ -532,3 +532,17 @@ Which note drove it: Bella, 14 Dec: the regional themes canvas ("implement these
 - What changed: Bella opened the site in Melbourne and saw the evergreen UK theme. Her browser is set to British English. as many Australian browsers are. The country is now guessed from the clock's time zone first (Australia/* is Australia. Europe/London is the UK. America/* is the US) and the language second. Your own pick still wins.
 - How to test: open the site in Australia with no country picked: the sunny Australian theme. Tap UK. US or Other to see the others.
 - Which note drove it: Bella, 14 Dec: "where is the new UI and background themes".
+
+## v3.5.0 Home Scenes · the home page in the layout of Bella's regional themes canvas
+- [x] "Pick your country" is four pills at the very top. The page shows your country as selected even before you tap.
+- [x] A drawn Christmas scene per theme behind the top of the page: a bright blue winter day with a snowy cabin and a decorated tree (USA). the same tree lit at dusk with a red post box and a street lamp (UK). a beach Christmas with a surfboard and gum leaves (Australia). a night globe with aurora and a sleigh (World). Tree lights twinkle. Still with Reduce Motion.
+- [x] Order now follows the canvas: scene and what this is. what it looks like in iMessage. try it here. who the Elf is after. the Naughty List and Krampus's sack. what we learned.
+- [x] START is inside the scene and higher than before on a phone: its bottom edge is at 488 px of 812 (was 662). A second button jumps to "Try it here" for people with no phone.
+- [x] "Who the Elf is after": this country's five villains and its Santa. with their pictures or Art coming cards.
+- [x] Krampus's sack shows the real total scams asked for this week and is left out while that is nothing.
+- [x] Fixed: the how-to step numbers all read 0 since v3.2.0. They count 1 2 3 again.
+- [~] The scenes are drawn in code by the agent. Bella's own Santa surfing and sleigh pictures and the richer Claude Design scenes replace them when they arrive.
+- [~] Krampus as the World theme's lead villain: for a later version. The Krampus picture in the repo has a checkerboard baked in and needs a clean copy.
+
+How to test: open /. Tap each country at the top. Tap START. Tap "Or try it here". Scroll to "Who the Elf is after".
+Which note drove it: Bella, 14 Dec: "check this UI is implemented" then "go with what you suggest".
