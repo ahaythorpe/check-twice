@@ -3,7 +3,8 @@
 // same brain as iMessage (POST /api/brain) and sends the same things in the same
 // order: the verdict, the seal, then Santa's pick. The conversation lives in
 // this tab only and is gone when it closes.
-import { NERD_ELF_SRC } from "@/lib/art";
+import { useReducedMotion } from "motion/react";
+import { NERD_ELF_SRC, webGif } from "@/lib/art";
 import { saveCountry, savedCountry } from "./CountryPill";
 import { localeCountry } from "@/lib/country";
 import { useEffect, useRef, useState } from "react";
@@ -34,6 +35,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
   const [typing, setTyping] = useState(false);
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
+  const still = Boolean(useReducedMotion()); // seals show as stills for people who prefer reduced motion
   const [draft, setDraft] = useState("");
   const [last, setLast] = useState<CheckContext["last"]>();
   const nextId = useRef(1);
@@ -123,7 +125,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
           {lines.map((line) =>
             line.kind === "image" ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={line.id} src={line.src} alt={line.alt} width={112} height={112} className={line.from === "me" ? "animate-pop max-h-40 w-auto max-w-[60%] self-end rounded-2xl" : "animate-pop size-28 self-start"} />
+              <img key={line.id} src={line.from === "me" ? line.src : `${webGif(line.src, still)}${still ? "" : `?m=${line.id}`}`} alt={line.alt} width={112} height={112} className={line.from === "me" ? "animate-pop max-h-40 w-auto max-w-[60%] self-end rounded-2xl" : "animate-pop size-28 self-start"} />
             ) : (
               <p key={line.id} className={`${line.from === "me" ? "bubble-me" : "bubble-us"} animate-rise break-words whitespace-pre-wrap`}>
                 {line.from === "elf" && <span className="sr-only">Elf: </span>}

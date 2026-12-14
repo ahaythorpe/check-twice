@@ -64,7 +64,10 @@ async function Wall() {
           <p className="display text-4xl font-bold text-naughty">{wall.caughtThisWeek}</p>
           <p className="text-[13px] font-semibold">stamped NAUGHTY this week</p>
         </div>
-        <div className="card text-center">
+        <div className="card flex flex-col items-center text-center">
+          {/* Bella's Krampus sack beside the money counter. Only real numbers are ever shown here. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/art/gif/krampus-sack.gif" alt="" width={56} height={56} className="krampus-sack size-14 object-contain" />
           <p className="display text-4xl font-bold">{money(wall.askedThisWeek)}</p>
           <p className="text-[13px] font-semibold">asked for by those scams</p>
         </div>
