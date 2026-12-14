@@ -4,7 +4,7 @@
 // sent to anyone else and nothing is kept.
 import { nextLast } from "@/lib/webchat";
 import { CountryPill, savedCountry, useCountry } from "./CountryPill";
-import { localeCountry } from "@/lib/country";
+import { browserCountry } from "@/lib/country";
 import { gifOnce, gifStill } from "@/lib/art";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -107,7 +107,7 @@ export function ScanBox({
         fetch("/api/brain", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ ...body, country: savedCountry(), hint: localeCountry(navigator.language) }),
+          body: JSON.stringify({ ...body, country: savedCountry(), hint: browserCountry() }),
         }),
         show,
       ]);

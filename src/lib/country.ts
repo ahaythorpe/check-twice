@@ -74,6 +74,23 @@ export function localeCountry(lang: string | undefined): Country | undefined {
   return /^[a-z]{2,3}-[a-z0-9]{2,}/.test(l) ? "OTHER" : undefined; // a region we know is not one of the three
 }
 
+// Where a browser most likely is. The clock's time zone first: many Australians
+// have their browser set to British English. so language alone put them in the
+// UK theme. Then the language's region. Undefined when there is nothing to go on.
+export function browserCountry(): Country | undefined {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (tz.startsWith("Australia/")) return "AU";
+    if (/^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(tz)) return "UK";
+    const byLanguage = localeCountry(navigator.language);
+    if (tz.startsWith("America/") || tz.startsWith("US/") || tz === "Pacific/Honolulu") return byLanguage === "US" || byLanguage === undefined ? "US" : byLanguage === "UK" || byLanguage === "AU" ? "OTHER" : byLanguage;
+    if (tz) return byLanguage === "US" || byLanguage === "UK" || byLanguage === "AU" ? "OTHER" : (byLanguage ?? "OTHER");
+    return byLanguage;
+  } catch {
+    return undefined;
+  }
+}
+
 export interface Where {
   country: Country; // where the person is: drives the reporting steps
   about: Country; // where the brand is from: drives the sources and the villain

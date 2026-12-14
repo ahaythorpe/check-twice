@@ -4,7 +4,7 @@
 // the sources and reporting steps match your country. No pick = work it out
 // from the message, then the browser's language, then Australia.
 import { useSyncExternalStore } from "react";
-import { COUNTRIES, isCountry, localeCountry, type Country } from "@/lib/country";
+import { browserCountry, COUNTRIES, isCountry, type Country } from "@/lib/country";
 
 export const COUNTRY_KEY = "nn-country";
 const FLAG: Record<Country, string> = { AU: "🇦🇺", US: "🇺🇸", UK: "🇬🇧", OTHER: "🌍" };
@@ -38,14 +38,14 @@ export function saveCountry(c: Country | undefined) {
   listeners.forEach((fn) => fn());
 }
 function themeOfLocale(): string {
-  const l = (navigator.language || "").toLowerCase();
-  return l === "en-us" ? "us" : l === "en-gb" ? "uk" : l === "en-au" || !l.includes("-") ? "au" : "world";
+  const c = browserCountry();
+  return c === "US" ? "us" : c === "UK" ? "uk" : c === "OTHER" ? "world" : "au";
 }
 
 // Where the person is, for parts of the page that change with it: their pick,
 // else the browser's language. Australia until the page has loaded.
 export function useCountry(): Country | undefined {
-  return useSyncExternalStore(subscribe, () => savedCountry() ?? localeCountry(navigator.language), () => undefined);
+  return useSyncExternalStore(subscribe, () => savedCountry() ?? browserCountry(), () => undefined);
 }
 
 export function CountryPill() {
