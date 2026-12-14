@@ -11,7 +11,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const LOOK = {
-  NAUGHTY: { word: "NAUGHTY", line: "This is a scam. Don't click, don't pay.", colour: "#C8102E" },
+  NAUGHTY: { word: "NAUGHTY", line: "This is a scam. Don't click. Don't pay.", colour: "#C8102E" },
   NOT_SURE: { word: "NOT SURE", line: "Can't tell. If in doubt, don't.", colour: "#E0A100" },
   NICE: { word: "NICE", line: "No red flags found.", colour: "#1E8E5A" },
 } as const;

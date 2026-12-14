@@ -1,3 +1,4 @@
+import { plainWords as pw } from "../src/lib/plain-words";
 import { describe, expect, it } from "vitest";
 import { checkMessageRules, hasLink, WELCOME_SAMPLE } from "../src/lib/brain";
 
@@ -6,7 +7,7 @@ const nice = checkMessageRules("Running 10 min late, see you at the cafe");
 
 describe("follow-ups", () => {
   it("flagged verdicts come with Santa's pick, and the verdict bubble stays short", () => {
-    expect(scam.santa).toBe("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\nOr 2 for the real number and what to say, 3 to warn family, BLOCK for how to block.");
+    expect(scam.santa).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\nOr 2 for the real number and what to say, 3 to warn family, BLOCK for how to block."));
     expect(scam.reply.length).toBeLessThanOrEqual(480);
   });
 
@@ -72,8 +73,8 @@ describe("follow-ups", () => {
 
   it("BLOCK gives the steps for iPhone and Android, from the makers' own help pages", () => {
     const r = checkMessageRules("BLOCK", { last: scam });
-    expect(r.reply).toContain("iPhone: Open the conversation, tap the contact at the top, scroll down, then tap Block Caller.");
-    expect(r.reply).toContain("Android: Touch and hold the conversation, tap Block, then Report spam, then OK.");
+    expect(r.reply).toContain(pw("iPhone: Open the conversation, tap the contact at the top, scroll down, then tap Block Caller."));
+    expect(r.reply).toContain(pw("Android: Touch and hold the conversation, tap Block, then Report spam, then OK."));
   });
 
   it("numbers and YES mean nothing special without a flagged check", () => {
@@ -84,7 +85,7 @@ describe("follow-ups", () => {
 
   it("START welcomes with a link-free sample, and the sample itself is NAUGHTY", () => {
     const r = checkMessageRules("START");
-    expect(r.reply.startsWith("🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.")).toBe(true);
+    expect(r.reply.startsWith(pw("🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement."))).toBe(true);
     expect(r.reply).toContain(WELCOME_SAMPLE);
     expect(hasLink(r.reply)).toBe(false);
     expect(checkMessageRules(WELCOME_SAMPLE).verdict).toBe("NAUGHTY");

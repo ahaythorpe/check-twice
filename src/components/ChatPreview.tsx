@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import type { PreviewLine } from "@/lib/webchat";
 import { useReducedMotion } from "motion/react";
 import { webGif } from "@/lib/art";
+import { ChatText, plainChat } from "./ChatText";
 
 const ME_MS = 900; // a bubble you send
 const TYPING_MS = 800; // the Elf typing before each of its bubbles
@@ -72,22 +73,22 @@ export function ChatPreview({ lines }: { lines: PreviewLine[] }) {
     <figure ref={ref} className="phone w-full text-left">
       <figcaption className="sr-only">
         A real chat with the Elf.{" "}
-        {lines.map((l) => `${l.from === "me" ? "You" : "Elf"}: ${l.kind === "text" ? l.text : l.alt}.`).join(" ")}
+        {lines.map((l) => `${l.from === "me" ? "You" : "Elf"}: ${(l.kind === "text" ? plainChat(l.text) : l.alt).replace(/[.!?]+$/, "")}.`).join(" ")}
       </figcaption>
       <div aria-hidden className="phone-screen">
         <div className="flex items-center justify-center gap-2 border-b border-black/10 bg-white/80 py-1.5 text-[11px] font-semibold text-[#111]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/art/web/elf-detective.webp" alt="" width={20} height={20} className="size-5 rounded-full bg-nice-ink object-cover object-top" />
+          <img src="/art/web/elf-detective.webp" alt="The Detective Elf" width={20} height={20} className="size-5 rounded-full bg-nice-ink object-cover object-top" />
           Detective Elf
         </div>
         <div data-preview-chat className="flex h-[21rem] flex-col justify-end gap-1.5 overflow-hidden px-2.5 py-2 text-[13px] max-sm:pb-14 leading-snug sm:h-[23rem] sm:text-[14px]">
           {lines.slice(0, shown).map((line, i) =>
             line.kind === "image" ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={`${i}-${round}`} src={`${webGif(line.src, calm)}${calm ? "" : `?round=${round}`}`} alt="" width={96} height={96} className="animate-pop size-24 shrink-0 self-start" />
+              <img key={`${i}-${round}`} src={`${webGif(line.src, calm)}${calm ? "" : `?round=${round}`}`} alt={line.alt} width={96} height={96} className="animate-pop size-24 shrink-0 self-start" />
             ) : (
               <p key={i} className={`${line.from === "me" ? "bubble-me" : "bubble-us"} animate-rise shrink-0 break-words whitespace-pre-wrap`}>
-                {line.text}
+                <ChatText text={line.text} />
               </p>
             ),
           )}

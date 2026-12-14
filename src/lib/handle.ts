@@ -33,7 +33,7 @@ export function sealUrl(verdict: keyof typeof SEAL_FILE): string | undefined {
   const site = siteUrl();
   return site ? `${site}/art/gif/${SEAL_FILE[verdict]}` : undefined;
 }
-export const reportLine = (site: string, id: string) => `📜 Your full report, with one-tap buttons: ${site}/r/${id}`;
+export const reportLine = (site: string, id: string) => `📜 Your full report with one-tap buttons: ${site}/r/${id}`;
 // The caught villain's sticker follows the seal, when that villain has one drawn.
 export function stickerUrl(villain?: Villain): string | undefined {
   const site = siteUrl();

@@ -5,6 +5,7 @@
 // with its red-flag words highlighted and numbered, the three matching "Why"
 // rows, and which Scam Squad villain uses the trick. Each verdict has a word and
 // an icon, never colour alone. NICE never says "safe".
+import { ChatText } from "./ChatText";
 import { NERD_ELF_SRC } from "@/lib/art";
 import { VillainCaught } from "./VillainCaught";
 import { useState } from "react";
@@ -23,13 +24,13 @@ export const VERDICT_STYLE: Record<
     stamp: "REJECT: NAUGHTY",
     ink: "text-naughty",
     mark: "bg-naughty/15 decoration-naughty",
-    headline: "This is a scam. Don't click, don't pay.",
+    headline: "This is a scam. Don't click. Don't pay.",
   },
   NOT_SURE: {
     stamp: "NOT SURE",
     ink: "text-unsure-ink",
     mark: "bg-unsure/25 decoration-unsure-ink",
-    headline: "Can't tell. If in doubt, don't. Here's how to check.",
+    headline: "Can't tell. When in doubt do nothing yet. Here's how to check.",
   },
   NICE: {
     stamp: "APPROVE: NICE",
@@ -189,7 +190,7 @@ export function VerdictCard({
           </ol>
           {biblio.cites.length > 0 && (
             // Nerd Elf's sources: every reason above points at the official page that says so.
-            <details data-sources className="mt-3 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-line" open>
+            <details data-sources className="info-ring mt-3 rounded-xl bg-white/70 px-3 py-2" open>
               <summary className="flex cursor-pointer items-center gap-2 text-[14px] font-bold">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={NERD_ELF_SRC} alt="" width={40} height={40} data-nerd-elf className="size-10 rounded-full bg-nice-ink/10 object-cover object-top" />
@@ -215,13 +216,13 @@ export function VerdictCard({
         </div>
 
         {result.followup && (
-          <p data-followup role="status" className="rounded-xl bg-white/80 px-3 py-2 text-[15px] font-semibold ring-1 ring-line">
-            {result.followup}
+          <p data-followup role="status" className="info-ring rounded-xl bg-white/80 px-3 py-2 text-[15px] font-semibold">
+            <ChatText text={result.followup} />
           </p>
         )}
         {result.verdict === "NOT_SURE" && result.ask && (
           // Never a shrug: what would change the verdict, and the one question that settles it.
-          <section data-ask aria-labelledby="ask-heading" className="flex flex-col gap-2 rounded-xl bg-white/80 px-3 py-2.5 ring-1 ring-line">
+          <section data-ask aria-labelledby="ask-heading" className="info-ring flex flex-col gap-2 rounded-xl bg-white/80 px-3 py-2.5">
             {result.change && <p className="text-[14px] text-muted">{result.change}</p>}
             {onAnswer && (
               <>

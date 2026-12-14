@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.2.0 "Craft" - 2026-12-14
+
+Driven by: Jay's phone screenshots and three notes on 14 Dec.
+
+- ✂️ Plain Words: no commas or dashes in anything the app says. Replies. reasons. checklist steps and the main pages.
+- 📜 The NAUGHTY scroll is never cut off on a phone. A green strip keeps content from showing behind the status bar.
+- 🟡 Gold ring and soft glow on info boxes.
+- 🖼 In the web chat the Elf. Santa and the verdict dots are pictures with alt text. How-to steps number once.
+- Not done: /progress /learned and /trust still have commas.
+
 ## v3.1.0 "Right Country" - 2026-12-14
 
 Driven by: @elodie (13 Dec). The sources and villains shipped in v2.2.0. This is what to do next by country.

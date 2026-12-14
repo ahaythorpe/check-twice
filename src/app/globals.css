@@ -485,5 +485,23 @@ body {
   .nerd-bob { animation: none; }
 }
 
-/* Info boxes: a thin gold ring. */
-.info-ring { box-shadow: 0 0 0 1.5px #f2c14e; }
+/* Info boxes: a thin gold ring (#F2C14E) and a soft glow. */
+.info-ring { box-shadow: 0 0 0 1.5px #f2c14e, 0 0 12px rgb(242 193 78 / 0.35); }
+
+/* How it works: the step number comes from the list itself, so it is typed once. */
+.how-num::before { content: counter(list-item); }
+
+/* The NAUGHTY or NICE scroll is never cut off: when the page jumps to it there
+   is room above for the rod and the seal, clear of the phone's status bar. */
+.scroll { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); }
+
+/* Status bar: a strip in the page's own green, fixed to the top edge. Content
+   scrolls under it instead of showing through behind the clock and battery. */
+.status-shade {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: max(env(safe-area-inset-top, 0px), 6px);
+  background: #0b2a20;
+  pointer-events: none;
+}
