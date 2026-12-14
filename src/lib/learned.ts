@@ -31,6 +31,19 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.0.1",
+    name: "Use My Art",
+    date: "2026-12-14",
+    shipped: [
+      "The wax seal, the CAUGHT stamp and the Elf now use Bella's own GIFs, each played once",
+      "The seal stamp, the villain's CAUGHT moment and the Elf's peek follow the timings in the motion notes",
+      "Elf pictures replace emoji. A character with no picture yet shows an “Art coming” card",
+    ],
+    drivenBy: "Bella: “the UI is not using my generated images”.",
+    source: "own testing",
+    shots: [{ what: "A NAUGHTY result at 375 px", before: "before-naughty.jpg", after: "after-naughty.jpg", beforeAt: "14 Dec", afterAt: "14 Dec" }],
+  },
+  {
     tag: "v3.0.0",
     name: "It Works",
     date: "2026-12-14",

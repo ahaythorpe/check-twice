@@ -37,7 +37,7 @@ export function OneTap({ call, sayClicked, sayPaid, report, warning, block }: Pr
   return (
     <section aria-labelledby="onetap-heading" className="card flex w-full flex-col gap-3 text-left">
       <h2 id="onetap-heading" className="display text-xl font-semibold">
-        🎅 Santa&apos;s one-tap buttons
+        Santa&apos;s one-tap buttons
       </h2>
 
       <div className="flex flex-col gap-1.5">

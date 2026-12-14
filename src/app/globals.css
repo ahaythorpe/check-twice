@@ -187,8 +187,29 @@ body {
   transform-origin: 50% 100%;
   transition: opacity 0.12s;
 }
-.elf-desk[data-state="idle"] {
-  animation: elf-breathe 3.6s ease-in-out infinite;
+/* Motion moment 1 (docs/design/motion-notes.html): the Elf peeks in from the
+   corner 200 ms after the page paints. 1.3 s in all. Peek 0 to 450 ms from
+   translate(60%, 60%) rotate(-12deg) to rest (out-soft). Head tilt of 4 degrees
+   and back, 1050 to 1300 ms. Then he rests: no idle loop. The two waves
+   (450 to 1050 ms) need the arm as its own layer, so they wait for that art. */
+.elf-desk.elf-peek[data-state="idle"] {
+  animation: elf-peek 1.3s linear 0.2s both;
+}
+@keyframes elf-peek {
+  0% { transform: translate(60%, 60%) rotate(-12deg); opacity: 0; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  8% { opacity: 1; }
+  34.6% { transform: translate(0, 0) rotate(0deg); } /* 450 ms */
+  80.8% { transform: translate(0, 0) rotate(0deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } /* 1050 ms */
+  90.4% { transform: translate(0, 0) rotate(4deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; } /* 1300 ms */
+}
+.elf-halo {
+  background: radial-gradient(circle, rgb(242 193 78 / 0.55), rgb(242 193 78 / 0.18) 55%, transparent 72%);
+  animation: elf-halo 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; /* 300 to 800 ms after the peek starts */
+}
+@keyframes elf-halo {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .elf-desk[data-state="naughty"] {
   background-position-x: 80%;
@@ -203,8 +224,11 @@ body {
   50% { transform: scale(1.015, 1.035); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .elf-desk[data-state] {
-    animation: none;
+  /* The Elf is already in his corner with the halo at full strength. One 200 ms fade. Nothing moves. */
+  .elf-desk[data-state],
+  .elf-desk.elf-peek[data-state="idle"],
+  .elf-halo {
+    animation: fade-in 0.2s both;
   }
 }
 

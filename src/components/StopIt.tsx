@@ -127,7 +127,9 @@ export function StopIt({
                 </label>
                 {s.elf && (
                   <span className="ml-1.5 rounded-full bg-nice/15 px-1.5 py-0.5 text-[11px] font-bold whitespace-nowrap text-nice-ink">
-                    🧝 {s.elf}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/art/web/elf-detective.webp" alt="" width={14} height={14} className="mr-1 inline-block size-3.5 rounded-full bg-nice-ink object-cover object-top align-[-2px]" />
+                    {s.elf}
                   </span>
                 )}
                 <p className="text-[13px] text-muted">{s.detail}</p>

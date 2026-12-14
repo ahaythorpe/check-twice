@@ -8,6 +8,8 @@
 // the finished conversation.
 import { useEffect, useRef, useState } from "react";
 import type { PreviewLine } from "@/lib/webchat";
+import { useReducedMotion } from "motion/react";
+import { webGif } from "@/lib/art";
 
 const ME_MS = 900; // a bubble you send
 const TYPING_MS = 800; // the Elf typing before each of its bubbles
@@ -18,6 +20,8 @@ export function ChatPreview({ lines }: { lines: PreviewLine[] }) {
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(lines.length);
   const [typing, setTyping] = useState(false);
+  const [round, setRound] = useState(0); // each loop of the chat plays the seal GIF from its first frame
+  const calm = Boolean(useReducedMotion());
 
   useEffect(() => {
     const el = ref.current;
@@ -30,6 +34,7 @@ export function ChatPreview({ lines }: { lines: PreviewLine[] }) {
     const at = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
     const play = () => {
       stop();
+      setRound((n) => n + 1);
       setShown(0);
       setTyping(false);
       let t = 300;
@@ -71,14 +76,15 @@ export function ChatPreview({ lines }: { lines: PreviewLine[] }) {
       </figcaption>
       <div aria-hidden className="phone-screen">
         <div className="flex items-center justify-center gap-2 border-b border-black/10 bg-white/80 py-1.5 text-[11px] font-semibold text-[#111]">
-          <span className="grid size-5 place-items-center rounded-full bg-nice-ink text-[10px] text-white">🧝</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/art/web/elf-detective.webp" alt="" width={20} height={20} className="size-5 rounded-full bg-nice-ink object-cover object-top" />
           Detective Elf
         </div>
         <div data-preview-chat className="flex h-[21rem] flex-col justify-end gap-1.5 overflow-hidden px-2.5 py-2 text-[13px] max-sm:pb-14 leading-snug sm:h-[23rem] sm:text-[14px]">
           {lines.slice(0, shown).map((line, i) =>
             line.kind === "image" ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={line.src} alt="" width={96} height={96} className="animate-pop size-24 shrink-0 self-start" />
+              <img key={`${i}-${round}`} src={`${webGif(line.src, calm)}${calm ? "" : `?round=${round}`}`} alt="" width={96} height={96} className="animate-pop size-24 shrink-0 self-start" />
             ) : (
               <p key={i} className={`${line.from === "me" ? "bubble-me" : "bubble-us"} animate-rise shrink-0 break-words whitespace-pre-wrap`}>
                 {line.text}
