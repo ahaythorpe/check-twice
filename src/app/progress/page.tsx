@@ -58,6 +58,22 @@ export default function Progress() {
         </p>
       </section>
 
+      <section aria-labelledby="demo-heading" className="flex flex-col gap-2">
+        <h2 id="demo-heading" className="display text-2xl font-semibold">
+          See it on a real phone
+        </h2>
+        {/* Bella's own screen recording, trimmed. No sound, so no captions track is needed. */}
+        <video controls preload="none" playsInline poster="/progress/demo-poster.jpg" className="mx-auto w-full max-w-xs rounded-xl ring-1 ring-line" aria-describedby="demo-about">
+          <source src="/progress/demo.mp4" type="video/mp4" />
+        </video>
+        <p id="demo-about" className="text-[14px] text-muted">
+          A silent 45-second screen recording from Bella&apos;s iPhone on 14 December: a screenshot of a fake myGov email goes in, the Elf stamps it NAUGHTY with three reasons and its sources, then the Stop it list is ticked off, including the real FTC report page and the family warning. Trimmed from a longer recording, with her email address blurred.{" "}
+          <a href="/progress/demo.mp4" className="font-semibold underline underline-offset-4">
+            Open the video on its own
+          </a>
+        </p>
+      </section>
+
       <ol className="flex flex-col gap-5">
         {VERSIONS.map((v, i) => (
           <li key={v.tag} className="card flex flex-col gap-3">
