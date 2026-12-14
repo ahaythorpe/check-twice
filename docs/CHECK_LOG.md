@@ -410,3 +410,8 @@ DoD v3.1
 - What changed: once `MS_INGEST_KEY` is set, the next text reports every person remembered from the last 60 days to Merry Shipmas, one time, hashed id only.
 - How to test: `npm test` (tests/track.test.ts, "catch-up"); after adding the key, text the number and look for `caught_up` in the Vercel logs.
 - Which note drove it: own testing (the key was never added, so earlier texters were not reported).
+
+## 📊 Who has used it: live counts on /progress
+- What changed: /progress now opens with "Who has used it": visitors today, visits in the last 7 days, visitors since counting began, people who texted the Elf, and messages stamped NAUGHTY this week. Merry Shipmas gives no way to read its count back, so the site counts for itself: the browser sends its random id once a day to `/api/visit` and we keep a scrambled copy (`src/lib/visits.ts`). Bots are skipped. If the shared store does not answer, no number is shown. /trust says what is kept.
+- How to test: open the site in a browser, then open /progress: "visitors today" is at least 1. `npm test` (tests/visits.test.ts).
+- Which note drove it: Bella, 14 Dec: "want to see the tracking counts, can you apply this to my project under progress".

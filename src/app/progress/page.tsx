@@ -4,6 +4,9 @@
 // in by hand that the repo does not back up.
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { siteCounts } from "@/lib/visits";
 import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
 
 export const metadata: Metadata = {
@@ -20,6 +23,36 @@ function Shot({ src, label, alt }: { src: string; label: string; alt: string }) 
         <img src={src} alt={alt} loading="lazy" className="max-h-80 w-full object-cover object-top" />
       </a>
     </figure>
+  );
+}
+
+function Count({ n, label }: { n: number; label: string }) {
+  return (
+    <div className="card text-center">
+      <p className="display text-4xl font-bold">{n.toLocaleString("en-AU")}</p>
+      <p className="text-[13px] font-semibold">{label}</p>
+    </div>
+  );
+}
+
+// Live counts from our own store. Real numbers only: if the store does not answer nothing is shown.
+async function UseCountsPanel() {
+  await connection(); // always live
+  const c = await siteCounts();
+  if (!c) return <p className="card text-[15px] text-muted">The counter is not answering right now. No number is shown rather than a guess.</p>;
+  return (
+    <div data-use-counts className="flex flex-col gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <Count n={c.visitorsToday} label="visitors today" />
+        <Count n={c.visitorsWeek} label="visits in the last 7 days" />
+        <Count n={c.visitorsAll} label={`visitors since ${day(c.since)}`} />
+        <Count n={c.texters} label="people who texted the Elf" />
+        <Count n={c.caughtWeek} label="stamped NAUGHTY this week" />
+      </div>
+      <p className="text-[13px] text-muted">
+        Counted by us from real visits and real texts. A visitor is one browser. A texter is one phone, kept only as a scrambled id. Counting of visitors began on {day(c.since)}. Merry Shipmas keeps its own count of the same visits for the judges.
+      </p>
+    </div>
   );
 }
 
@@ -44,6 +77,15 @@ export default function Progress() {
           </a>
         </p>
       </header>
+
+      <section aria-labelledby="used-heading" className="flex flex-col gap-2">
+        <h2 id="used-heading" className="display text-2xl font-semibold">
+          Who has used it
+        </h2>
+        <Suspense fallback={<p className="card text-[15px]">Counting.</p>}>
+          <UseCountsPanel />
+        </Suspense>
+      </section>
 
       <section aria-labelledby="journey-heading" className="flex flex-col gap-2">
         <h2 id="journey-heading" className="display text-2xl font-semibold">

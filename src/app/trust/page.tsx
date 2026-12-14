@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 const PROMISES: { title: string; detail: string; proof: string; href: string }[] = [
   { title: "Your number is never stored", detail: "It is turned into a scrambled id before anything is saved or logged. The raw number goes no further than one line of code.", proof: "hash.ts", href: "/blob/main/src/lib/hash.ts" },
   { title: "Links are never opened", detail: "The Elf reads a link as text and compares it with the real company's address. It never visits it.", proof: "brain.ts", href: "/blob/main/src/lib/brain.ts" },
+  { title: "Visits are counted without knowing who you are", detail: "Your browser makes a random id. We keep a scrambled copy of it to count visitors on the Progress page. No name, no number and no address. Merry Shipmas counts the same way for the judges.", proof: "visits.ts", href: "/blob/main/src/lib/visits.ts" },
   { title: "Reports are deleted after 7 days", detail: "A full report page is kept for a week under a random address, with phone numbers, emails and names removed.", proof: "store.ts", href: "/blob/main/src/lib/store.ts" },
   { title: "The public pages show no personal details", detail: "The Naughty List keeps no message text. The live chat has phone numbers, emails and names removed.", proof: "redact.ts", href: "/blob/main/src/lib/redact.ts" },
   { title: "Only real Linq messages get an answer", detail: "Every incoming message is checked for Linq's signature and its age, and each one is handled once.", proof: "webhook tests", href: "/blob/main/tests/linq.test.ts" },

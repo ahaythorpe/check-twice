@@ -1,3 +1,4 @@
+import { VisitBeacon } from "@/components/VisitBeacon";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import Script from "next/script";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Snow />
         <div className="relative z-10 flex flex-1 flex-col">{children}</div>
         {/* Merry Shipmas visitor count: a random id kept in this browser, the project id and "web". No message text, no phone number. */}
+        <VisitBeacon />
         <Script src="https://app.merryshipmas.com/u.js" data-project={MS_PROJECT_ID} strategy="afterInteractive" />
       </body>
     </html>
