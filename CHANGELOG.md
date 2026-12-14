@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.3.0 "Good vs Bad" - 2026-12-14
+
+Driven by: Bella. Each country gets its own Christmas cast. and the rest of the world gets its own mode.
+
+- 🎭 A full cast per mode: a Santa. an Elf and five villains. Australia. the US. the UK and Other.
+- 😄 Six excuses per villain and six comebacks per Santa. A different pair on every catch.
+- 🌍 Other mode for everywhere else: no one country's agency. your own fraud line and your bank.
+- 🎨 Bella's pictures: four Santas. five Elves and Australia's five villains.
+- 🎁 A prize you must claim through an unknown link is NAUGHTY.
+- Not done: 15 villain pictures (US. UK. Other). Supabase for the phrases.
+
 ## v3.2.2 "Language Elf" - 2026-12-14
 
 Driven by: the same tester note. and Bella: "what if other messages come in other languages".
