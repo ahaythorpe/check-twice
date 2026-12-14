@@ -405,3 +405,8 @@ DoD v3.1
 ✅ docs/proof/v3.1.md
 ✅ Tag v3.1.0 created
 ```
+
+## 📮 Catch-up for texters from before the tracking key
+- What changed: once `MS_INGEST_KEY` is set, the next text reports every person remembered from the last 60 days to Merry Shipmas, one time, hashed id only.
+- How to test: `npm test` (tests/track.test.ts, "catch-up"); after adding the key, text the number and look for `caught_up` in the Vercel logs.
+- Which note drove it: own testing (the key was never added, so earlier texters were not reported).
