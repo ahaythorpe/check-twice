@@ -1,19 +1,12 @@
 # Art requests
 
+**Delivered 14 Dec** (in `public/art/chatgpt/`): aussie-santa, santa, father-christmas, world-santa, detective-elf-au, sheriff-elf, postie-elf, globe-elf, nerd-elf. Still needed: the villains below.
+
 Pictures the page is waiting for. Each one shows as a parchment card with a gold dashed ring ("Name. Art coming.") until its file is in the repo.
 
 How to use: open ChatGPT. Attach `docs/design/elf-peek.png` (a frame of your own elf-stamp GIF). Paste one prompt. Save the result with the exact file name given. Drop it in `public/art/chatgpt/`. The next build picks it up. No code change.
 
 Check before you save: the background must be truly see-through (no grey and white squares baked in) and there must be no words in the picture.
-
-## Nerd Elf
-
-- Save as: `public/art/chatgpt/nerd-elf.png`
-- Shows on: The sources panel on every verdict and the photo loading state
-
-```
-Use the attached elf-stamp frame (elf-peek.png) as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Character: Nerd Elf. A Christmas elf who loves facts. Round gold glasses, a green waistcoat, a red scarf and pointed ears. He holds an open book in one hand and points at a page with the other. Curious friendly smile.
-```
 
 ## Bin Chicken
 
@@ -87,20 +80,3 @@ Use the attached elf-stamp frame (elf-peek.png) as the exact style reference. Ca
 Use the attached elf-stamp frame (elf-peek.png) as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Character: Cane Toad. A cartoon cane toad in a tiny grey business suit and tie. Warty brown skin, half-closed eyes. Holding a clipboard. Smug look. Funny, not scary.
 ```
 
-## Aussie Santa
-
-- Save as: `public/art/chatgpt/aussie-santa.png`
-- Shows on: Santa's pick and the villain duel in Australia (v3.2)
-
-```
-Use the attached elf-stamp frame (elf-peek.png) as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Character: Aussie Santa. Santa dressed for an Australian summer. Red board shorts, a red singlet with white trim, thongs on his feet, a Santa hat and sunglasses pushed up. White beard, big warm smile. Holding a gold wax seal stamp.
-```
-
-## Santa
-
-- Save as: `public/art/chatgpt/santa.png`
-- Shows on: Santa's pick and the villain duel in the US and UK (v3.2)
-
-```
-Use the attached elf-stamp frame (elf-peek.png) as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Character: Santa. Classic Santa in a red suit with white trim, black boots and a Santa hat. White beard, big warm smile. Holding a gold wax seal stamp in one hand and a long paper list in the other.
-```

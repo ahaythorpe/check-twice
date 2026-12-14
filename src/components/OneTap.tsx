@@ -1,6 +1,7 @@
 "use client";
 // Santa's one-tap buttons on a report page. Each one prepares something and the
 // person presses send, call or submit themselves: nothing is sent for them.
+import { characterArt } from "@/lib/art";
 import { useState } from "react";
 import { SCAMWATCH } from "@/lib/stopit";
 
@@ -12,6 +13,8 @@ type Props = {
   warning: string;
   block: { iphone: string; android: string };
 };
+
+const SANTA = characterArt("santa");
 
 export function OneTap({ call, sayClicked, sayPaid, report, warning, block }: Props) {
   const [done, setDone] = useState<string | null>(null);
@@ -37,6 +40,10 @@ export function OneTap({ call, sayClicked, sayPaid, report, warning, block }: Pr
   return (
     <section aria-labelledby="onetap-heading" className="card flex w-full flex-col gap-3 text-left">
       <h2 id="onetap-heading" className="display text-xl font-semibold">
+        {SANTA && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={SANTA} alt="Santa" width={36} height={36} className="mr-2 inline-block size-9 object-contain align-middle" />
+        )}
         Santa&apos;s one-tap buttons
       </h2>
 
