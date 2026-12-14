@@ -21,9 +21,13 @@ describe("home page phone preview", () => {
   it("the first reply (to START) has no link in it", () => {
     expect(lines[1].kind === "text" && /\.(com|au|help)\b/.test(lines[1].text)).toBe(false);
   });
-  it("the component has no made-up reply text of its own", () => {
-    const src = readFileSync("src/components/ChatPreview.tsx", "utf8");
-    expect(src).not.toContain("Fake parcel fee");
-    expect(src).toContain("whitespace-pre-wrap");
+  // Bella, 15 Dec: the phone on the home page must be the real chat you can type in. not a recording.
+  it("the home page phone is the live chat. opened with the real START reply", () => {
+    const page = readFileSync("src/app/page.tsx", "utf8");
+    expect(page).toContain('<ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />');
+    expect(page).not.toContain("ChatPreview");
+    const chat = readFileSync("src/components/ElfChat.tsx", "utf8");
+    expect(chat).toContain('fetch("/api/brain"');
+    expect(chat).toContain("<textarea");
   });
 });
