@@ -10,7 +10,7 @@ import { readImage } from "./ocr";
 import { elfPlan, isVerdict } from "./elf-replies";
 import type { Villain } from "./villains";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
-import { trackLinqUser } from "./track";
+import { catchUpUsers, trackLinqUser } from "./track";
 
 export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little while and send it again. If something looks urgent, don't tap anything and call the company using their official app.";
 
@@ -187,5 +187,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
   // Last of all, after every reply has gone: count this person for Merry Shipmas. Hashed id only. Never throws.
   const tracked = await trackLinqUser(who);
   console.log(JSON.stringify({ route: "linq", who, verdict: result.verdict, command: result.command, sent: sent.ok, status: sent.status, santa: santaSent, latency_ms, tracked }));
+  const caughtUp = await catchUpUsers(); // once, after the key is first added
+  if (caughtUp) console.log(JSON.stringify({ route: "linq", caught_up: caughtUp }));
   return { who, result, sent, latency_ms };
 }
