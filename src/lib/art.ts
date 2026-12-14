@@ -11,7 +11,13 @@ export const hasArt = (path: string) => HAS.has(path);
 export const CHARACTERS = {
   "aussie-santa": "Aussie Santa",
   santa: "Santa",
+  "father-christmas": "Father Christmas",
+  "world-santa": "Santa",
   "nerd-elf": "Nerd Elf",
+  "detective-elf-au": "Detective Elf",
+  "sheriff-elf": "Sheriff Elf",
+  "postie-elf": "Postie Elf",
+  "globe-elf": "Globe Elf",
   "bin-chicken": "Bin Chicken",
   "dodgy-galah": "Dodgy Galah",
   "drop-bear": "Drop Bear",

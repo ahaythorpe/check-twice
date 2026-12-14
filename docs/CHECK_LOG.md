@@ -478,3 +478,8 @@ Plan shown to Bella first. She chose option A (a built in phrasebook. free. noth
 
 How to test: paste `Su cuenta ha sido bloqueada. Verifique su contraseña aquí para evitar la suspensión: mi-banco-seguro.com`: NAUGHTY quoting "contraseña". Paste `안녕하세요 엄마, 오늘 저녁 몇 시에 먹어요?`: NOT SURE and "This looks like Korean". Tap Yes: NICE.
 Which note drove it: the same outside tester's note on 14 Dec. and Bella: "needs some sort of agent to identify them and say nice or naughty or at least not sure to all future messages like this".
+
+## 🎨 Nine hero and Elf pictures added
+- What changed: Bella's ChatGPT pictures are in `public/art/chatgpt/`: aussie-santa, santa, father-christmas, world-santa, detective-elf-au, sheriff-elf, postie-elf, globe-elf, nerd-elf. Four came as their own files. Five were cut out of the sticker sheet. Each was trimmed to the character with a see-through background. Showing now: the Nerd Elf on the sources panel and the photo loading state. Santa beside his name in the web chat and on the report page. The others wait for the country cast.
+- How to test: paste any scam on /. The sources panel shows the Nerd Elf with glasses and a book.
+- Which note drove it: Bella, 14 Dec: sent the pictures.
