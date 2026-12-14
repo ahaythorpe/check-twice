@@ -31,6 +31,19 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.3.2",
+    name: "Silver Phone",
+    date: "2026-12-14",
+    shipped: [
+      "The web chat sits in a polished silver iPhone frame with a status bar",
+      "A green and gold banner with that country's Elf. and the Elf's face beside each reply",
+      "One sweep of light across the screen when the chat opens. then still",
+    ],
+    drivenBy: "Bella's two mock-ups of the chat in a silver phone.",
+    source: "own testing",
+    shots: [{ what: "The web chat for people with no iPhone", before: "before-chat.jpg", after: "after-chat.jpg", beforeAt: "14 Dec", afterAt: "14 Dec" }],
+  },
+  {
     tag: "v3.3.1",
     name: "The Duel",
     date: "2026-12-14",
