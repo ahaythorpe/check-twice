@@ -450,3 +450,18 @@ DoD v3.2
 ✅ docs/proof/v3.2 screenshots
 ✅ Tag v3.2.0 created
 ```
+
+## v3.2.1 Honest Doubt · tester note 14 Dec: a Japanese scam came back NICE
+Ideas considered: (1) say NOT SURE whenever the Elf cannot read the language. (2) treat cheap link endings like .top as a warning sign. (3) add the world's main posts and couriers to the lookalike check. (4) stop a NICE from saying "No lookalike links found" about a link it could not judge. (5) translate the rules into other languages. Built 1 to 4. Not 5: it is large and a wrong translation would be its own risk.
+- [x] The tester's Sagawa text: NICE before. NAUGHTY now with "sagawa-redeliver.top is not sagawa-exp.co.jp". `9e41316`
+- [x] Default when the Elf cannot read a message (another script or not English): NOT SURE with the reason said plainly and the question "Do you know who sent this?". Never NICE. `9e41316`
+- [x] Cheap endings (.top .xyz .click and others) on an unknown site: NOT SURE at least. `9e41316`
+- [x] 14 more posts and couriers in the lookalike check (Japan. Canada. France. Germany. Spain. Netherlands. Ireland. New Zealand. Singapore. India. Italy). Their real sites pass. `9e41316`
+- [x] A NICE now says "No links in it." or "It has a link to a site I do not know. Check it another way before you tap." `9e41316`
+- [x] No Australian. US or UK body is cited for a brand from another country. `9e41316`
+- [x] Eval +6 non-English scams. All NAUGHTY. Strict score 90/97 to 96/103. No genuine message flagged. The 20 everyday messages are still NICE. `3a6e8d1`
+- [~] The tester's handle and time are not in the note Bella pasted. Add them to docs/FEEDBACK.md and /learned.
+- [~] The courier sites were checked to exist. They were not each opened and read.
+
+How to test: paste `佐川急便よりお荷物のお届けにあがりましたが不在の為持ち帰りました。再配達はこちら: https://sagawa-redeliver.top` on / or text it to the Elf: NAUGHTY. Paste a harmless message in another language: NOT SURE with the question.
+Which note drove it: an outside tester on 14 Dec (pasted by Bella): "A non-English scam slipped through. I pasted a common Japanese fake-delivery text (Sagawa Express "we missed you, redeliver here" with a sagawa-redeliver.top link) and got APPROVE: NICE with "No lookalike links found". It's the same pattern as your AusPost sample, so the link check seems to cover only AU/US/UK brands. When the language or brand isn't covered, I'd show "not sure" instead of NICE, since a wrong NICE is the costly mistake."

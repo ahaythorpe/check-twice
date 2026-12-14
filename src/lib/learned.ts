@@ -31,6 +31,25 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.2.1",
+    name: "Honest Doubt",
+    date: "2026-12-14",
+    shipped: [
+      "A message the Elf cannot read is NOT SURE with one question. It is never stamped NICE",
+      "The tester's Japanese Sagawa text is now NAUGHTY and the fake site is named against the real one",
+      "Cheap link endings like .top count as a warning sign",
+      "14 more of the world's posts and couriers are in the lookalike check",
+      "Six non-English scams added to the test set. All caught",
+    ],
+    drivenBy: "An outside tester: a Japanese fake delivery text came back NICE. “A wrong NICE is the costly mistake.”",
+    source: "outside user",
+    noteAt: "14 Dec",
+    shots: [
+      { what: "The same Japanese Sagawa text", before: "before-sagawa.jpg", after: "after-sagawa.jpg", beforeAt: "14 Dec, 6:26 pm", afterAt: "14 Dec, 6:29 pm" },
+      { what: "A harmless message the Elf cannot read", after: "after-cannot-read.jpg", afterAt: "14 Dec, 6:29 pm" },
+    ],
+  },
+  {
     tag: "v3.2.0",
     name: "Craft",
     date: "2026-12-14",
@@ -212,6 +231,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-14",
+    who: "An outside tester",
+    source: "outside user",
+    words: "A non-English scam slipped through. I pasted a common Japanese fake-delivery text (Sagawa Express \"we missed you, redeliver here\" with a sagawa-redeliver.top link) and got APPROVE: NICE with \"No lookalike links found\". [...] When the language or brand isn't covered, I'd show \"not sure\" instead of NICE, since a wrong NICE is the costly mistake.",
+    change: "A message the Elf cannot read is now NOT SURE with one question and never NICE. That Sagawa text comes back NAUGHTY with the fake site named. Cheap link endings and 14 more couriers are checked.",
+    pr: 79,
+  },
   {
     date: "2026-12-13",
     who: "@conrs",

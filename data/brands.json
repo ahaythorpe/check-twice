@@ -1,5 +1,5 @@
 {
- "about": "Real website addresses for brands scammers copy most (AU, US, UK). The first domain is the one we name in a warning. Used by src/lib/lookalike.ts.",
+ "about": "Real website addresses for brands scammers copy most (AU, US, UK, and the main posts and couriers of Japan, Canada, France, Germany, Spain, the Netherlands, Ireland, New Zealand, Singapore, India and Italy). The first domain is the one we name in a warning. Used by src/lib/lookalike.ts.",
  "brands": [
   {
    "country": "AU",
@@ -461,6 +461,149 @@
     "dhl.com.au",
     "dhl.co.uk",
     "dhl.de"
+   ]
+  },
+  {
+   "country": "JP",
+   "name": "Sagawa Express",
+   "names": [
+    "sagawa"
+   ],
+   "domains": [
+    "sagawa-exp.co.jp"
+   ]
+  },
+  {
+   "country": "JP",
+   "name": "Yamato Transport",
+   "names": [
+    "kuronekoyamato",
+    "kuroneko",
+    "yamato"
+   ],
+   "domains": [
+    "kuronekoyamato.co.jp"
+   ]
+  },
+  {
+   "country": "JP",
+   "name": "Japan Post",
+   "names": [
+    "japanpost"
+   ],
+   "domains": [
+    "japanpost.jp"
+   ]
+  },
+  {
+   "country": "CA",
+   "name": "Canada Post",
+   "names": [
+    "canadapost"
+   ],
+   "domains": [
+    "canadapost-postescanada.ca",
+    "canadapost.ca"
+   ]
+  },
+  {
+   "country": "FR",
+   "name": "La Poste",
+   "names": [
+    "laposte"
+   ],
+   "domains": [
+    "laposte.fr"
+   ]
+  },
+  {
+   "country": "FR",
+   "name": "Chronopost",
+   "names": [
+    "chronopost"
+   ],
+   "domains": [
+    "chronopost.fr"
+   ]
+  },
+  {
+   "country": "DE",
+   "name": "Deutsche Post",
+   "names": [
+    "deutschepost"
+   ],
+   "domains": [
+    "deutschepost.de"
+   ]
+  },
+  {
+   "country": "ES",
+   "name": "Correos",
+   "names": [
+    "correos"
+   ],
+   "domains": [
+    "correos.es"
+   ]
+  },
+  {
+   "country": "NL",
+   "name": "PostNL",
+   "names": [
+    "postnl"
+   ],
+   "domains": [
+    "postnl.nl"
+   ]
+  },
+  {
+   "country": "IE",
+   "name": "An Post",
+   "names": [
+    "anpost"
+   ],
+   "domains": [
+    "anpost.com"
+   ]
+  },
+  {
+   "country": "NZ",
+   "name": "NZ Post",
+   "names": [
+    "nzpost"
+   ],
+   "domains": [
+    "nzpost.co.nz"
+   ]
+  },
+  {
+   "country": "SG",
+   "name": "SingPost",
+   "names": [
+    "singpost"
+   ],
+   "domains": [
+    "singpost.com"
+   ]
+  },
+  {
+   "country": "IN",
+   "name": "India Post",
+   "names": [
+    "indiapost"
+   ],
+   "domains": [
+    "indiapost.gov.in"
+   ]
+  },
+  {
+   "country": "IT",
+   "name": "Poste Italiane",
+   "names": [
+    "posteitaliane"
+   ],
+   "domains": [
+    "poste.it"
    ]
   }
  ]

@@ -48,7 +48,7 @@ export default function Trust() {
           {s.byCountry.map((c, i) => (
             <span key={c.country}>
               {i > 0 && " · "}
-              {c.country} {c.correct}/{c.total}
+              {c.country === "WORLD" ? "Other languages" : c.country} {c.correct}/{c.total}
             </span>
           ))}
         </p>
@@ -88,6 +88,7 @@ export default function Trust() {
           <li>
             It is cautious. {unsure} of the {s.scams} scams got NOT SURE rather than NAUGHTY: mostly fake bank alerts with a phone number to call, and investment or job offers with no link.
           </li>
+          <li>The Elf reads English. A message in another language is never stamped NICE: it gets NOT SURE and one question. Fake delivery links are still caught for the main posts and couriers of 14 countries.</li>
           <li>The Elf was improved using these same messages, so this score shows it handles what we have seen. A brand new kind of scam can still get past it.</li>
           <li>NICE means no red flags were found. It is not a guarantee. If money has already moved, call your bank first.</li>
         </ul>
