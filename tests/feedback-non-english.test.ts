@@ -15,19 +15,19 @@ describe("a wrong NICE is the costly mistake", () => {
     const r = checkMessageRules(SAGAWA);
     expect(r.verdict).toBe("NAUGHTY");
     expect(r.flags[0].reason).toContain("sagawa-redeliver.top is not sagawa-exp.co.jp");
-    expect(r.flags.some((f) => /cannot read/.test(f.reason))).toBe(true); // and it says it cannot read the words
+    expect(r.reasons.join(" ")).toMatch(/Japanese|cannot read/); // and it says what language it is
     for (const f of r.flags) expect(f.source).toBeUndefined(); // no Australian, US or UK body is cited for a Japanese brand
   });
-  it("none of the six non-English scams in the eval is cleared", () => {
+  it("none of the sixteen non-English scams in the eval is cleared", () => {
     const world = EVAL_ITEMS.filter((m) => (m as { world?: boolean }).world);
-    expect(world).toHaveLength(6);
+    expect(world).toHaveLength(16);
     for (const m of world) expect([m.id, checkMessageRules(m.text).verdict === "NICE"]).toEqual([m.id, false]);
   });
   it("a message the Elf cannot read is NOT SURE by default, even with no link and no brand", () => {
     for (const t of ["お疲れ様です。今夜の夕食は7時でいいですか？", "Hola mamá, llego tarde a cenar esta noche, guárdame un plato por favor", "Привет, как дела? Позвони мне когда сможешь пожалуйста"]) {
       const r = checkMessageRules(t);
       expect([t, r.verdict]).toEqual([t, "NOT_SURE"]);
-      expect(r.reasons[0]).toMatch(/cannot read|not in English/);
+      expect(r.reasons[0]).toMatch(/I read English best|cannot read|not in English/);
       expect(r.ask).toBe("Do you know who sent this?"); // one question settles it
     }
   });
@@ -65,5 +65,60 @@ describe("English stays readable: no new shrugs (@conrs)", () => {
   });
   it("the 20 everyday messages are all still NICE", () => {
     for (const m of EVAL_ITEMS.filter((x) => (x as { everyday?: boolean }).everyday)) expect([m.id, checkMessageRules(m.text).verdict]).toEqual([m.id, "NICE"]);
+  });
+});
+
+// v3.2.2 "Language Elf". Bella, 14 Dec: "what if other messages come in other
+// languages ... needs some sort of agent to identify them and say nice or
+// naughty or at least not sure to all future messages like this".
+import { LANGUAGES_READ, worldSigns } from "../src/lib/language";
+
+describe("Language Elf: names the language and spots the same tricks in it", () => {
+  it.each([
+    ["Japanese", "【重要】お客様の口座が凍結されました。本人確認のため暗証番号を入力してください: secure-bank-jp.com", "暗証番号"],
+    ["Spanish", "Su cuenta ha sido bloqueada. Verifique su contraseña aquí para evitar la suspensión: mi-banco-seguro.com", "contraseña"],
+    ["French", "Votre compte est suspendu. Confirmez votre mot de passe immédiatement: service-client-securise.fr", "mot de passe"],
+    ["Italian", "Il tuo conto è stato bloccato. Conferma la tua password qui: banca-sicura.it", "password"],
+    ["Portuguese", "Sua conta foi bloqueada. Confirme sua senha aqui: banco-seguro.com.br", "senha"],
+    ["Russian", "Ваш счет заблокирован. Подтвердите пароль по ссылке: bank-secure.ru", "пароль"],
+  ])("%s: a password request is NAUGHTY and quotes the word", (language, text, word) => {
+    expect(reading(text).language).toBe(language);
+    const r = checkMessageRules(text);
+    expect(r.verdict).toBe("NAUGHTY");
+    expect(r.flags[0]).toMatchObject({ quote: word });
+    expect(r.flags[0].reason).toContain(`(in ${language})`);
+  });
+  it.each([
+    ["Korean", "고객님의 택배가 주소 불명으로 반송되었습니다. 요금 결제 후 재배송: parcel-kr-pay.com"],
+    ["Chinese", "您的包裹因地址不详无法派送，请支付2元费用: express-pay.cc"],
+    ["German", "Ihr Paket konnte nicht zugestellt werden. Bitte zahlen Sie die Gebühr hier: paket-service24.de"],
+    ["Dutch", "Uw pakket kon niet worden bezorgd. Betaal de kosten hier: pakket-volgen.nl"],
+  ])("%s: a parcel to pay for through an unknown link is NAUGHTY", (language, text) => {
+    expect(reading(text).language).toBe(language);
+    expect(checkMessageRules(text).verdict).toBe("NAUGHTY");
+    expect(worldSigns(text, language).parcel).toBeTruthy();
+  });
+  it.each([
+    ["Japanese", "お疲れ様です。今夜の夕食は7時でいいですか？"],
+    ["Korean", "안녕하세요 엄마, 오늘 저녁 몇 시에 먹어요?"],
+    ["Spanish", "Hola mamá, llego tarde a cenar esta noche, guárdame un plato por favor"],
+    ["French", "Coucou maman, je suis en retard pour le dîner ce soir, garde-moi une assiette"],
+    ["Arabic", "مرحبا أمي، سأتأخر على العشاء الليلة"],
+  ])("%s: a harmless message is NOT SURE, named, and asks one question. Never NICE", (language, text) => {
+    const r = checkMessageRules(text);
+    expect(r.verdict).toBe("NOT_SURE");
+    expect(r.reasons[0]).toBe(`This looks like ${language}. I read English best so I cannot clear it.`);
+    expect(r.ask).toBe("Do you know who sent this?");
+    expect(checkMessageRules("KNOWN", { last: r }).verdict).toBe("NICE");
+  });
+  it("reads ten languages and never clears any other on its own", () => {
+    expect(LANGUAGES_READ).toHaveLength(10);
+    const unknown = checkMessageRules("สวัสดีครับ วันนี้กินข้าวเย็นกี่โมงดี"); // Thai: named but not one of the ten
+    expect(unknown.verdict).toBe("NOT_SURE");
+    expect(unknown.reasons[0]).toContain("Thai");
+  });
+  it("English is untouched", () => {
+    expect(reading("Running late, see you soon mate").readable).toBe(true);
+    expect(worldSigns("Your account password", undefined)).toEqual({});
   });
 });

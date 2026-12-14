@@ -88,7 +88,7 @@ export default function Trust() {
           <li>
             It is cautious. {unsure} of the {s.scams} scams got NOT SURE rather than NAUGHTY: mostly fake bank alerts with a phone number to call, and investment or job offers with no link.
           </li>
-          <li>The Elf reads English. A message in another language is never stamped NICE: it gets NOT SURE and one question. Fake delivery links are still caught for the main posts and couriers of 14 countries.</li>
+          <li>The Elf reads English best. Its Language Elf names the language and knows the commonest scam words in ten more (Japanese, Chinese, Korean, Russian, Spanish, French, German, Italian, Portuguese and Dutch), so those scams can still be stamped NAUGHTY. A message it cannot fully read is never stamped NICE: it gets NOT SURE and one question. No message is sent to a translation service.</li>
           <li>The Elf was improved using these same messages, so this score shows it handles what we have seen. A brand new kind of scam can still get past it.</li>
           <li>NICE means no red flags were found. It is not a guarantee. If money has already moved, call your bank first.</li>
         </ul>
