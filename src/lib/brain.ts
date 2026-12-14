@@ -10,7 +10,7 @@ import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
 import { deLeet, isRealSite, lookalike, notReal, shortNameOk } from "./lookalike";
-import { cheapEnding, reading } from "./language";
+import { cheapEnding, reading, worldSigns } from "./language";
 import { plainWords } from "./plain-words";
 import { bankNamed, bankReply, unconfirmedBankNamed, whichBankReply } from "./agents";
 import { brandOf, COUNTRY_NAME, isCountry, REPORT_PLACE, sourceAbroad, sourceAu, whereFor, type Country } from "./country";
@@ -73,6 +73,7 @@ export interface CheckContext {
   last?: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "country">; // previous check in this chat
   country?: Country; // the person told us where they are
   hint?: Country; // a soft guess: phone prefix or browser language
+  assumeReadable?: boolean; // the AI layer has read a message the rules could not
 }
 
 // Common Australian brands and where to check them yourself.
@@ -119,7 +120,8 @@ const RULE_OF: [RegExp, string][] = [
   [/act fast|rushes you/, "R2"],
   [/small, unexpected fee|couriers don't text/, "R10"],
   [/Toll companies/, "R3"],
-  [/update payment or account|code or password|verify your identity/, "R7"],
+  [/update payment or account|code or password|verify your identity|password or code \(in|account is locked and asks/, "R7"],
+  [/parcel message \(in/, "R4"],
   [/gift card, crypto or wire/, "R5"],
   [/New number|asks you for money|can't call their usual/, "R6"],
   [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money/, "R9"],
@@ -178,7 +180,7 @@ function brandInText(lower: string): string | undefined {
   return Object.keys(BRANDS).find((k) => new RegExp(`\\b${k}\\b`, "i").test(lower));
 }
 
-function collectSignals(text: string): { signals: Signal[]; brand?: string; hosts?: string[] } {
+function collectSignals(text: string, assumeReadable = false): { signals: Signal[]; brand?: string; hosts?: string[] } {
   const lower = text.toLowerCase();
   const signals: Signal[] = [];
   const add = (weight: number, type: ScamType, reason: string, quote?: string) => signals.push({ weight, type, reason, quote: quote?.trim() || undefined });
@@ -354,10 +356,18 @@ function collectSignals(text: string): { signals: Signal[]; brand?: string; host
 
   // The Elf reads English. If it cannot read the message it must not clear it
   // (tester note, 14 Dec: a Japanese fake delivery text came back NICE).
-  const read = reading(text);
+  const read = assumeReadable ? { readable: true as const } : reading(text);
   if (!read.readable) {
     const unknown = hosts.find((h) => !isRealSite(h));
-    add(2, "none", read.why === "script" ? "It is written in a script I cannot read so I cannot clear it." : "It is not in English so I cannot read it well enough to clear it.");
+    const name = read.language;
+    // Language Elf: name the language and look for the same tricks in its own words.
+    const w = worldSigns(text, name);
+    if (w.secret && (w.verify || w.account || unknown)) add(5, "code_theft", `It asks for a password or code (in ${name}). No real company will ever ask you for these.`, w.secret);
+    if (w.parcel && (w.pay || unknown)) add(3, "parcel_fee", `It is a parcel message (in ${name}) that wants you to pay or tap a link. Real couriers don't text you a link to pay.`, w.pay ?? w.parcel);
+    if (w.account && (w.verify || unknown)) add(3, "account_phishing", `It says an account is locked and asks you to confirm it (in ${name}) through a link.`, w.account);
+    if (w.prize) add(2, "prize", `It says you've won or been selected for something (in ${name}).`, w.prize);
+    if (w.urgent) add(1, "none", `It pushes you to act fast (in ${name}).`, w.urgent);
+    add(2, "none", name ? `This looks like ${name}. I read English best so I cannot clear it.` : read.why === "script" ? "It is written in a script I cannot read so I cannot clear it." : "It is not in English so I cannot read it well enough to clear it.");
     if (unknown && !signals.some((x) => x.quote === unknown)) add(1, "suspicious_link", "It has a link I do not know inside words I cannot read.", unknown);
   }
 
@@ -458,6 +468,12 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/It names (.+?) but the link goes/, (m) => `the link is not ${m[1]}'s`],
   [/cheap ending/, "a cheap web ending scammers use a lot"],
   [/script I cannot read|not in English/, "I cannot read this language"],
+  [/This looks like (.+?)\. I read English/, (m) => `this looks like ${m[1]} and I read English best`],
+  [/asks for a password or code \(in/, "asks for a password or code"],
+  [/parcel message \(in/, "a parcel message that wants you to pay or tap a link"],
+  [/account is locked and asks you to confirm/, "says an account is locked and asks you to confirm it"],
+  [/won or been selected for something \(in/, "a prize you never entered"],
+  [/act fast \(in/, "pushes you to act fast"],
   [/link I do not know inside words/, "a link I do not know"],
   [/job offers/, "big pay for little work"],
   [/WhatsApp or Telegram/, "moves you to WhatsApp or Telegram"],
@@ -697,7 +713,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const cmd = commandReply(text, ctx);
   if (cmd) return withLinkRule(cmd, ctx);
 
-  const { signals, brand, hosts } = collectSignals(text);
+  const { signals, brand, hosts } = collectSignals(text, ctx.assumeReadable);
   const score = signals.reduce((s, x) => s + x.weight, 0);
   const verdict = verdictFromScore(score);
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
@@ -727,6 +743,14 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const llm = await llmCheck(text);
   if (!llm) return rules;
 
+  // When the only doubt is "I cannot read this language" the AI layer reads it
+  // for us and its verdict stands. NICE included. Any real warning sign from the
+  // rules still wins.
+  const onlyUnread = rules.verdict === "NOT_SURE" && rules.flags.every((f) => !f.quote) && rules.reasons.some((r) => /I read English best|cannot read|not in English/.test(r));
+  if (onlyUnread && llm.verdict === "NICE") {
+    const read = checkMessageRules(text, { ...ctx, assumeReadable: true });
+    return { ...read, source: "rules+llm" };
+  }
   const llmWins = SEVERITY[llm.verdict] > SEVERITY[rules.verdict];
   const verdict = llmWins ? llm.verdict : rules.verdict;
   const scam_type = verdict === "NICE" ? "none" : llmWins || rules.scam_type === "suspicious_link" ? (llm.scam_type === "none" ? rules.scam_type : llm.scam_type) : rules.scam_type;
