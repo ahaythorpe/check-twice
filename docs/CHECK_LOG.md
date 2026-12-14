@@ -556,3 +556,9 @@ Which note drove it: Bella, 14 Dec: "check this UI is implemented" then "go with
 - What changed: each of the twelve "Try a real scam" cards ended in a small text link ("Check this one"). It is now a full width gold button that says "Send this to the Elf". 44 px tall so it is easy to press on a phone.
 - How to test: open /. Scroll to "Try a real scam". Press a button: the Elf checks that message in the box above. Screenshots: docs/proof/v3.5/send-buttons-375.jpg and send-buttons-1280.jpg.
 - Which note drove it: Bella, 15 Dec: "instead of links on all tabs should be an easy button to press to upload".
+
+## 🎭 Nine villain pictures from Bella's sticker sheet
+- What changed: nine villains now have Bella's own pictures in place of "Art coming" cards. UK: Thieving Magpie. Dodgy Pigeon. Tax Ferret. Chip-Thief Seagull. World: Parcel Gremlin. Captain Phish. Wrong-Number Imp. Refund Troll. Jackpot Jester. Each was cut from her "Chibi Villain Sticker Squad" sheet as drawn. nothing redrawn. They show on the home page. in the caught duel and in the chat.
+- Still "Art coming": the five US villains and the UK Parcel Fox. No picture of them has arrived.
+- How to test: open /. Tap UK then World at the top. Scroll to "Who the Elf is after". Screenshots: docs/proof/v3.5/villains-uk-375.jpg and villains-other-1280.jpg.
+- Which note drove it: Bella, 15 Dec: "use and implement all these" with the sticker sheet.
