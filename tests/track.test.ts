@@ -1,6 +1,7 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { MS_PROJECT_ID, MS_USERS_URL, trackLinqUser } from "@/lib/track";
+import { catchUpUsers, MS_PROJECT_ID, MS_USERS_URL, trackLinqUser } from "@/lib/track";
+import { setKvForTests, type Kv } from "@/lib/redis";
 import { resetRateLimits } from "@/lib/ratelimit";
 
 const PERSON = "u_0123456789abcdef01234567";
@@ -51,5 +52,42 @@ describe("Merry Shipmas tracking", () => {
     const layout = readFileSync("src/app/layout.tsx", "utf8");
     expect(layout).toContain("https://app.merryshipmas.com/u.js");
     expect(layout).toContain("data-project={MS_PROJECT_ID}");
+  });
+});
+
+// People who texted before the key existed are reported once it does.
+describe("Merry Shipmas catch-up", () => {
+  const OTHER = "u_abcdef0123456789abcdef01";
+  function fake() {
+    const data = new Map<string, unknown>([[`known:${PERSON}`, 1], [`known:${OTHER}`, 1], ["known:tmp_0123456789abcdef01234567", 1]]);
+    return {
+      data,
+      set: async (k: string, v: unknown, o?: { nx?: boolean }) => (o?.nx && data.has(k) ? null : (data.set(k, v), "OK")),
+      del: async (k: string) => Number(data.delete(k)),
+      scan: async (_c: string, o: { match: string }) => ["0", [...data.keys()].filter((k) => k.startsWith(o.match.slice(0, -1)))],
+    } as unknown as Kv & { data: Map<string, unknown> };
+  }
+  afterEach(() => setKvForTests(undefined));
+
+  it("waits for a key", async () => {
+    const kv = fake();
+    setKvForTests(kv);
+    expect(await catchUpUsers(undefined, ok())).toBe(0);
+    expect(kv.data.has("ms:caughtup")).toBe(false);
+  });
+
+  it("reports each real person once", async () => {
+    setKvForTests(fake());
+    const post = ok();
+    expect(await catchUpUsers("k", post)).toBe(2);
+    expect(await catchUpUsers("k", post)).toBe(0);
+    expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  it("tries again after a failure", async () => {
+    setKvForTests(fake());
+    const down = vi.fn(async () => new Response("", { status: 500 })) as unknown as typeof fetch;
+    expect(await catchUpUsers("k", down)).toBe(0);
+    expect(await catchUpUsers("k", ok())).toBe(2);
   });
 });

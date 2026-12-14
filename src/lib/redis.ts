@@ -4,7 +4,7 @@
 import { Redis } from "@upstash/redis";
 
 // The few commands we use, so tests can pass in a fake.
-export type Kv = Pick<Redis, "set" | "get" | "lpush" | "ltrim" | "lrange" | "incr" | "pexpire" | "sadd" | "scard" | "expire" | "zincrby" | "zrange" | "incrbyfloat" | "mget">;
+export type Kv = Pick<Redis, "set" | "get" | "lpush" | "ltrim" | "lrange" | "incr" | "pexpire" | "sadd" | "scard" | "expire" | "zincrby" | "zrange" | "incrbyfloat" | "mget" | "scan" | "del">;
 
 const TIMEOUT_MS = 1500;
 let client: Kv | null | undefined;
