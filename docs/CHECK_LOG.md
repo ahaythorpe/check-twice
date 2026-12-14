@@ -527,3 +527,8 @@ Which note drove it: Bella: "the us, uk and au will have the own elves and jokes
 
 How to test: under the scan box tap AU. US. UK. Other and watch the whole page change. Open /chat and the home page phone: silver frame. iPhone shape. Screenshots: docs/proof/v3.4.
 Which note drove it: Bella, 14 Dec: the regional themes canvas ("implement these design themes for the different country modes") and "too wide. should be shiny silver and same dimensions as iPhone. use the image asset I gave you".
+
+## 🕰 Theme by time zone. not just browser language
+- What changed: Bella opened the site in Melbourne and saw the evergreen UK theme. Her browser is set to British English. as many Australian browsers are. The country is now guessed from the clock's time zone first (Australia/* is Australia. Europe/London is the UK. America/* is the US) and the language second. Your own pick still wins.
+- How to test: open the site in Australia with no country picked: the sunny Australian theme. Tap UK. US or Other to see the others.
+- Which note drove it: Bella, 14 Dec: "where is the new UI and background themes".

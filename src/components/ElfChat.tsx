@@ -9,7 +9,7 @@ import { useReducedMotion } from "motion/react";
 import { characterArt, NERD_ELF_SRC, webGif } from "@/lib/art";
 import { castFor } from "@/lib/villains";
 import { saveCountry, savedCountry, useCountry } from "./CountryPill";
-import { localeCountry } from "@/lib/country";
+import { browserCountry } from "@/lib/country";
 import { useEffect, useRef, useState } from "react";
 import type { CheckContext, CheckResult } from "@/lib/brain";
 import { samplesFor } from "@/lib/samples";
@@ -89,7 +89,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
     let bubbles: Bubble[];
     try {
       const [res] = await Promise.all([
-        fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(last ? { last } : {}), country: savedCountry(), hint: localeCountry(navigator.language) }) }),
+        fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(last ? { last } : {}), country: savedCountry(), hint: browserCountry() }) }),
         wait(calm.current ? 0 : 900), // long enough to see the Elf typing
       ]);
       const data = await res.json();
