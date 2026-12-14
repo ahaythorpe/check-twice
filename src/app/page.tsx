@@ -27,7 +27,7 @@ export default function Home() {
               <span className="text-[10px] font-bold tracking-[0.2em] text-gold uppercase sm:text-xs">Santa&apos;s Scam Desk</span>
             </span>
           </div>
-          <h1 className="display text-[1.7rem] leading-[1.08] font-bold sm:text-5xl lg:text-[3.1rem]">Is that message a scam?</h1>
+          <h1 className="display sticker text-[1.7rem] leading-[1.08] font-bold sm:text-5xl lg:text-[3.1rem]">Is that message a scam?</h1>
           {/* The one line a visitor gets in three seconds: what to do, what you get, what it costs. */}
           <p className="max-w-md text-base leading-snug font-semibold sm:text-xl">
             Forward a dodgy text. <span className="text-gold">Get NAUGHTY or NICE in seconds.</span> Free.
@@ -41,7 +41,7 @@ export default function Home() {
         <div className="flex w-full max-w-xl flex-col items-center gap-1.5 lg:col-start-1 lg:row-start-2 lg:items-start">
           <StartButton />
           {/* Fear removers, right beside the buttons. Each one is true of the code: see README, Privacy. */}
-          <p data-promises className="text-center text-[13px] font-semibold text-snow lg:text-left">Free · No sign-up · Never opens links · Never stores your number</p>
+          <p data-promises className="text-center text-[13px] font-semibold text-fg lg:text-left">Free · No sign-up · Never opens links · Never stores your number</p>
           <p className="text-[13px] text-muted">On your iPhone one tap opens iMessage with START typed in.</p>
           <PasteHelp />
         </div>
@@ -54,7 +54,7 @@ export default function Home() {
       <DemoGallery />
 
       <section aria-labelledby="text-heading" className="mt-8 flex w-full flex-col items-center gap-3 text-center">
-        <h2 id="text-heading" className="display text-[2rem] leading-[1.05] font-bold sm:text-5xl">
+        <h2 id="text-heading" className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           Don&apos;t click it. Text it.
         </h2>
         <p className="max-w-md text-base text-muted sm:text-lg">Forward any weird text in iMessage. The Elf stamps it in seconds. No app. No login.</p>

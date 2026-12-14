@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.4.0 "Four Skies" - 2026-12-14
+
+- 🌈 A skin per country from Bella's design canvas: sunny Australia. snowy USA. cosy UK. night-sky World. Each with its own colours. heading face and sky. The whole page changes when you pick a country.
+- 📱 The phone on the home page and /chat uses Bella's own shiny silver iPhone picture as its frame. at iPhone proportions.
+- Not done: the canvas's new page layout with the Santa scenes.
+
 ## v3.3.2 "Silver Phone" - 2026-12-14
 
 - 📱 The web chat sits in a polished silver iPhone: status bar. green and gold banner with that country's Elf. parchment bubbles. One sweep of light across the screen when it opens. then still.

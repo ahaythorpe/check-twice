@@ -1,13 +1,23 @@
 import { VisitBeacon } from "@/components/VisitBeacon";
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Baloo_2, Fraunces, Fredoka, M_PLUS_Rounded_1c, Nunito } from "next/font/google";
 import Script from "next/script";
 import { Snow } from "@/components/Snow";
 import { MS_PROJECT_ID } from "@/lib/track";
 import "./globals.css";
 
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+// One layout and four skins (docs/design/regional-themes). Nunito for body
+// everywhere. A round heading face per country. Only Fraunces and Nunito are
+// preloaded: the others load when their theme is on.
+const nunito = Nunito({ variable: "--font-inter", subsets: ["latin"] });
+const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], weight: ["600", "700"], preload: false });
+const baloo = Baloo_2({ variable: "--font-baloo", subsets: ["latin"], weight: ["700", "800"], preload: false });
+const mplus = M_PLUS_Rounded_1c({ variable: "--font-mplus", subsets: ["latin"], weight: ["700", "800"], preload: false });
+
+// Sets the country theme before the first paint so the page never flashes the
+// wrong colours: the person's pick. else the browser's region. else Australia.
+const THEME_SCRIPT = `try{var c=localStorage.getItem("nn-country"),l=(navigator.language||"").toLowerCase();var t=c==="AU"?"au":c==="US"?"us":c==="UK"?"uk":c==="OTHER"?"world":l==="en-us"?"us":l==="en-gb"?"uk":l==="en-au"||l.indexOf("-")<0?"au":"world";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="au"}`;
 
 export const metadata: Metadata = {
   title: "Naughty or Nice? · Santa's Scam Desk: don't click it, text it",
@@ -18,8 +28,12 @@ export const viewport: Viewport = { themeColor: "#0b2a20", viewportFit: "cover" 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-AU" className={`${fraunces.variable} ${inter.variable} h-full antialiased`}>
+    <html lang="en-AU" data-theme="au" suppressHydrationWarning className={`${fraunces.variable} ${nunito.variable} ${fredoka.variable} ${baloo.variable} ${mplus.variable} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
+        <div aria-hidden className="theme-sky" />
         <div aria-hidden className="status-shade" />
         <Snow />
         <div className="relative z-10 flex flex-1 flex-col">{children}</div>

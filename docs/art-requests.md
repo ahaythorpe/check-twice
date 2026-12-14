@@ -56,12 +56,12 @@ Use the attached image as the exact style reference. Cartoon sticker style with 
 Use the attached image as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Friendly and funny, never scary. Character: Parcel Fox. A cartoon urban red fox in a hi-vis delivery vest sneaking off with a parcel in its mouth. Caught looking guilty.
 ```
 
-## Light-Fingered Magpie (UK)
+## Thieving Magpie (UK)
 
-- Save as: `public/art/chatgpt/light-fingered-magpie.png`
+- Save as: `public/art/chatgpt/thieving-magpie.png`
 
 ```
-Use the attached image as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Friendly and funny, never scary. Character: Light-Fingered Magpie. A cartoon magpie in a tiny bowler hat holding a shiny bank card in its beak and a handbag under one wing.
+Use the attached image as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Friendly and funny, never scary. Character: Thieving Magpie. A cartoon magpie in a tiny bowler hat holding a shiny bank card in its beak and a handbag under one wing.
 ```
 
 ## Dodgy Pigeon (UK)
@@ -96,12 +96,12 @@ Use the attached image as the exact style reference. Cartoon sticker style with 
 Use the attached image as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Friendly and funny, never scary. Character: Parcel Gremlin. A small green cartoon gremlin hugging a parcel twice its size and tiptoeing away. Big ears, guilty grin.
 ```
 
-## Password Goblin (Other)
+## Captain Phish (Other)
 
-- Save as: `public/art/chatgpt/password-goblin.png`
+- Save as: `public/art/chatgpt/captain-phish.png`
 
 ```
-Use the attached image as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Friendly and funny, never scary. Character: Password Goblin. A cartoon goblin in a tiny hooded cloak holding a huge old key and a padlock. Sneaky grin.
+Use the attached image as the exact style reference. Cartoon sticker style with bold dark brown outlines, flat colours with soft cel shading and the same line weight. Palette evergreen #1b3a2b, gold #e9b949, wax red #b3202a, parchment #f4ecd8. Full body, 1:1, 1024 by 1024, transparent background with real alpha, no checkerboard, no text. Friendly and funny, never scary. Character: Captain Phish. A cartoon fish dressed as a pirate captain with a captain's hat and an eye patch, holding a fishing rod with a padlock on the hook. Sneaky grin.
 ```
 
 ## Wrong-Number Imp (Other)

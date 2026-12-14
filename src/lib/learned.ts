@@ -31,6 +31,22 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.4.0",
+    name: "Four Skies",
+    date: "2026-12-14",
+    shipped: [
+      "A look for each country: sunny Australia. snowy USA. cosy UK and a night sky for the rest of the world",
+      "Pick your country and the whole page changes: colours. heading letters and sky",
+      "The phone on the page is Bella's own shiny silver iPhone picture. at real iPhone proportions",
+    ],
+    drivenBy: "Bella's design canvas of four regional themes. and her note that the phone was too wide.",
+    source: "own testing",
+    shots: [
+      { what: "One look for everyone. then four", before: "before.jpg", after: "after-themes.jpg", beforeAt: "14 Dec", afterAt: "14 Dec" },
+      { what: "The silver iPhone frame on the home page and the web chat", after: "after-frame.jpg", afterAt: "14 Dec" },
+    ],
+  },
+  {
     tag: "v3.3.2",
     name: "Silver Phone",
     date: "2026-12-14",
