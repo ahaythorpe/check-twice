@@ -3,6 +3,7 @@
 // same brain as iMessage (POST /api/brain) and sends the same things in the same
 // order: the verdict, the seal, then Santa's pick. The conversation lives in
 // this tab only and is gone when it closes.
+import { ChatText } from "./ChatText";
 import { useReducedMotion } from "motion/react";
 import { NERD_ELF_SRC, webGif } from "@/lib/art";
 import { saveCountry, savedCountry, useCountry } from "./CountryPill";
@@ -117,7 +118,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
         <span aria-hidden className="absolute top-2 left-1/2 z-10 h-[1.15rem] w-20 -translate-x-1/2 rounded-full bg-black" />
         <div className="flex flex-col items-center gap-0.5 border-b border-black/10 bg-[#f6f6f6] pt-9 pb-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/art/web/elf-detective.webp" alt="" width={40} height={40} className="size-10 rounded-full bg-nice-ink object-cover object-top" />
+          <img src="/art/web/elf-detective.webp" alt="The Detective Elf" width={40} height={40} className="size-10 rounded-full bg-nice-ink object-cover object-top" />
           <span className="text-[11px] font-semibold">Detective Elf</span>
         </div>
 
@@ -130,7 +131,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
             ) : (
               <p key={line.id} className={`${line.from === "me" ? "bubble-me" : "bubble-us"} animate-rise break-words whitespace-pre-wrap`}>
                 {line.from === "elf" && <span className="sr-only">Elf: </span>}
-                {line.text}
+                {line.from === "elf" ? <ChatText text={line.text} /> : line.text}
               </p>
             ),
           )}
