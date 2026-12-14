@@ -134,7 +134,7 @@ describe("3. the web chat has the same options as iMessage", () => {
     expect(src).toContain('aria-label="Upload a photo"');
     expect(src).toContain('type="file" accept="image/*"');
     expect(src).toContain("Try a real scam");
-    expect(src).toContain("SAMPLE_SCAMS");
+    expect(src).toContain("samplesFor(country)");
   });
 });
 

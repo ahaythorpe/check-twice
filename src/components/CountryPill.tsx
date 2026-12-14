@@ -4,7 +4,7 @@
 // the sources and reporting steps match your country. No pick = work it out
 // from the message, then the browser's language, then Australia.
 import { useSyncExternalStore } from "react";
-import { COUNTRIES, isCountry, type Country } from "@/lib/country";
+import { COUNTRIES, isCountry, localeCountry, type Country } from "@/lib/country";
 
 export const COUNTRY_KEY = "nn-country";
 const FLAG: Record<Country, string> = { AU: "🇦🇺", US: "🇺🇸", UK: "🇬🇧" };
@@ -31,6 +31,12 @@ export function saveCountry(c: Country | undefined) {
     else localStorage.removeItem(COUNTRY_KEY);
   } catch {}
   listeners.forEach((fn) => fn());
+}
+
+// Where the person is, for parts of the page that change with it: their pick,
+// else the browser's language. Australia until the page has loaded.
+export function useCountry(): Country | undefined {
+  return useSyncExternalStore(subscribe, () => savedCountry() ?? localeCountry(navigator.language), () => undefined);
 }
 
 export function CountryPill() {
