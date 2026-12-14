@@ -526,3 +526,93 @@ body {
 }
 .speech-left::after { left: -5px; transform: rotate(45deg); }
 .speech-right::after { right: -5px; transform: rotate(225deg); }
+
+/* The web chat as a silver iPhone (chosen 14 Dec from Bella's two mock-ups:
+   the straight-on one. because the words stay readable and it can be built
+   exactly). A polished frame. a thin black bezel. and a screen that catches
+   the light once. */
+.phone-silver {
+  position: relative;
+  border-radius: 46px;
+  padding: 7px;
+  background: linear-gradient(145deg, #fbfbfc 0%, #c9ccd2 18%, #f4f5f7 38%, #a9adb5 58%, #e9ebee 78%, #b7bbc2 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.7),
+    inset 0 0 0 2px rgb(120 124 132 / 0.35),
+    0 24px 50px rgb(0 0 0 / 0.45),
+    0 0 0 1px rgb(60 64 70 / 0.5);
+}
+/* Side buttons. */
+.phone-silver::before,
+.phone-silver::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8f939a, #e6e8eb 50%, #9a9ea6);
+}
+.phone-silver::before { left: -3px; top: 6.5rem; height: 3.4rem; box-shadow: 0 4.4rem 0 0 #b9bdc4; }
+.phone-silver::after { right: -3px; top: 9rem; height: 5rem; }
+.phone-silver-screen {
+  overflow: hidden;
+  border-radius: 39px;
+  border: 5px solid #050505;
+  background: #fbf3e1;
+}
+/* Screen shimmer. Managed so it helps and never gets in the way: one 1.2 s
+   sweep when the chat opens. then a faint still highlight in the top corner.
+   No loop. It sits above the screen but takes no taps. Reduce Motion: no
+   sweep at all. only the faint still highlight. */
+.phone-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  border-radius: 34px;
+  background:
+    linear-gradient(118deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0.05) 16%, transparent 30%),
+    linear-gradient(112deg, transparent 42%, rgb(255 255 255 / 0.38) 50%, transparent 58%);
+  background-size: 100% 100%, 260% 100%;
+  background-position: 0 0, 130% 0;
+  background-repeat: no-repeat;
+  animation: phone-shimmer 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.4s 1 both;
+}
+@keyframes phone-shimmer {
+  from { background-position: 0 0, 130% 0; }
+  to { background-position: 0 0, -130% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-shimmer { animation: none; background-position: 0 0, -130% 0; }
+}
+/* The green and gold name banner. */
+.elf-banner {
+  background: linear-gradient(180deg, #236b50, #174a37);
+  box-shadow: inset 0 0 0 2px #174a37, inset 0 0 0 3.5px #c99a2e, inset 0 0 0 5px #174a37, 0 2px 6px rgb(0 0 0 / 0.25);
+}
+.elf-bubble-us,
+.elf-bubble-me {
+  border-radius: 18px;
+  padding: 0.45rem 0.75rem;
+}
+.elf-bubble-us {
+  border-bottom-left-radius: 6px;
+  background: #fffaf0;
+  color: #1b1b1b;
+  box-shadow: 0 0 0 1px #e6d3a8, 0 1px 2px rgb(90 58 18 / 0.12);
+}
+.elf-bubble-me {
+  border-bottom-right-radius: 6px;
+  background: #cfe6b8;
+  color: #12281f;
+  box-shadow: 0 0 0 1px #b4d39a;
+}
+
+/* An Elf's face in a circle: the full-body picture zoomed in on the head. */
+.elf-face {
+  display: inline-block;
+  border-radius: 9999px;
+  background-color: #f4ecd8;
+  background-repeat: no-repeat;
+  background-size: 215%;
+  background-position: 50% 9%;
+}

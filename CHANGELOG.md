@@ -2,6 +2,10 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.3.2 "Silver Phone" - 2026-12-14
+
+- 📱 The web chat sits in a polished silver iPhone: status bar. green and gold banner with that country's Elf. parchment bubbles. One sweep of light across the screen when it opens. then still.
+
 ## v3.3.1 "The Duel" - 2026-12-14
 
 - 🎬 The caught card is an animated duel: the villain slides in and is stamped CAUGHT. It makes its excuse in a speech bubble. That country's Santa strides in and answers. Under 2 s. Tap to skip. Still for reduced motion.

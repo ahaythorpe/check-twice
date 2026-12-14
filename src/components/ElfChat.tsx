@@ -3,6 +3,7 @@
 // same brain as iMessage (POST /api/brain) and sends the same things in the same
 // order: the verdict, the seal, then Santa's pick. The conversation lives in
 // this tab only and is gone when it closes.
+import Link from "next/link";
 import { ChatText } from "./ChatText";
 import { useReducedMotion } from "motion/react";
 import { characterArt, NERD_ELF_SRC, webGif } from "@/lib/art";
@@ -39,6 +40,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
   const [reading, setReading] = useState(false);
   const country = useCountry();
   const elf = castFor(country ?? "AU").elf; // each country has its own Elf
+  const face = characterArt(elf.slug) ?? "/art/web/elf-detective.webp"; // shown zoomed in on the Elf's face
   const still = Boolean(useReducedMotion()); // seals show as stills for people who prefer reduced motion
   const [draft, setDraft] = useState("");
   const [last, setLast] = useState<CheckContext["last"]>();
@@ -115,26 +117,54 @@ export function ElfChat({ welcome }: { welcome: string }) {
   const flagged = last && last.verdict !== "NICE";
 
   return (
-    <div className="phone mx-auto w-full max-w-[23rem]">
-      <div className="phone-screen relative flex h-[min(40rem,calc(100dvh-16.75rem))] min-h-[22rem] flex-col text-[#111]">
-        <span aria-hidden className="absolute top-2 left-1/2 z-10 h-[1.15rem] w-20 -translate-x-1/2 rounded-full bg-black" />
-        <div className="flex flex-col items-center gap-0.5 border-b border-black/10 bg-[#f6f6f6] pt-9 pb-1.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={characterArt(elf.slug) ?? "/art/web/elf-detective.webp"} alt={`The ${elf.name}`} width={40} height={40} className="size-10 rounded-full bg-nice-ink/15 object-cover object-top" />
-          <span className="text-[11px] font-semibold">{elf.name}</span>
+    <div data-elf-phone className="phone-silver mx-auto w-full max-w-[23rem]">
+      <div className="phone-silver-screen relative flex h-[min(42rem,calc(100dvh-15rem))] min-h-[24rem] flex-col text-[#1b1b1b]">
+        {/* Glass: one soft sweep of light when the chat opens. then a faint still highlight. It never covers taps. */}
+        <span aria-hidden className="phone-shimmer" />
+        {/* Status bar and Dynamic Island. like a real phone. Decoration only. */}
+        <div aria-hidden className="relative flex h-9 shrink-0 items-center justify-between bg-white px-6 text-[13px] font-semibold text-black">
+          <span>9:41</span>
+          <span className="absolute top-1.5 left-1/2 h-[1.35rem] w-[5.5rem] -translate-x-1/2 rounded-full bg-black" />
+          <svg viewBox="0 0 60 14" className="h-3.5 w-[3.75rem]" fill="currentColor">
+            <rect x="0" y="9" width="3" height="5" rx="1" />
+            <rect x="5" y="6" width="3" height="8" rx="1" />
+            <rect x="10" y="3" width="3" height="11" rx="1" />
+            <rect x="15" y="0" width="3" height="14" rx="1" />
+            <path d="M24 5.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM27 8.4a4.6 4.6 0 0 1 6 0L30 11.6z" />
+            <rect x="41" y="1.5" width="16" height="11" rx="3" fill="none" stroke="currentColor" strokeWidth="1.2" />
+            <rect x="43" y="3.5" width="12" height="7" rx="1.5" />
+            <rect x="58" y="5" width="1.6" height="4" rx="0.8" />
+          </svg>
+        </div>
+        <div className="elf-banner flex shrink-0 items-center gap-2.5 px-3 py-2">
+          <Link href="/" aria-label="Back to the home page" className="grid size-8 shrink-0 place-items-center rounded-full text-2xl leading-none font-bold text-white/90 no-underline">
+            ‹
+          </Link>
+          <span role="img" aria-label={`The ${elf.name}`} className="elf-face size-12 shrink-0 ring-2 ring-[#f2c14e]" style={{ backgroundImage: `url(${face})` }} />
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="display truncate text-[19px] font-bold text-white">The {elf.name}</span>
+            <span className="flex items-center gap-1 text-[12px] font-semibold text-white/85">
+              <i aria-hidden className="size-2 rounded-full bg-[#4ade80]" /> Online
+            </span>
+          </span>
         </div>
 
-        <div role="log" aria-live="polite" aria-label="Chat with the Elf" className="flex flex-1 flex-col gap-1.5 overflow-y-auto px-2.5 py-2 text-[15px] leading-snug">
-          <span className="self-center pb-1 text-[11px] font-semibold text-black/45">Today</span>
+        <div role="log" aria-live="polite" aria-label="Chat with the Elf" className="flex flex-1 flex-col gap-2 overflow-y-auto bg-[#fbf3e1] px-2.5 py-2.5 text-[15px] leading-snug">
+          <span className="self-center pb-0.5 text-[11px] font-semibold text-black/45">Today</span>
           {lines.map((line) =>
             line.kind === "image" ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={line.id} src={line.from === "me" ? line.src : `${webGif(line.src, still)}${still ? "" : `?m=${line.id}`}`} alt={line.alt} width={112} height={112} className={line.from === "me" ? "animate-pop max-h-40 w-auto max-w-[60%] self-end rounded-2xl" : "animate-pop size-28 self-start"} />
             ) : (
-              <p key={line.id} className={`${line.from === "me" ? "bubble-me" : "bubble-us"} animate-rise break-words whitespace-pre-wrap`}>
-                {line.from === "elf" && <span className="sr-only">Elf: </span>}
-                {line.from === "elf" ? <ChatText text={line.text} /> : line.text}
-              </p>
+              <div key={line.id} className={`animate-rise flex max-w-[92%] items-end gap-1.5 ${line.from === "me" ? "self-end" : "self-start"}`}>
+                {line.from === "elf" && (
+                  <span aria-hidden className="elf-face size-7 shrink-0 ring-1 ring-[#e6d3a8]" style={{ backgroundImage: `url(${face})` }} />
+                )}
+                <p className={`${line.from === "me" ? "elf-bubble-me" : "elf-bubble-us"} min-w-0 break-words whitespace-pre-wrap`}>
+                  {line.from === "elf" && <span className="sr-only">Elf: </span>}
+                  {line.from === "elf" ? <ChatText text={line.text} /> : line.text}
+                </p>
+              </div>
             ),
           )}
           {reading && (
@@ -146,7 +176,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
             </div>
           )}
           {typing && (
-            <p aria-label="The Elf is typing" data-typing className="bubble-us animate-pop flex w-14 items-center justify-center gap-1 py-2.5">
+            <p aria-label="The Elf is typing" data-typing className="elf-bubble-us animate-pop ml-[2.15rem] flex w-14 items-center justify-center gap-1 self-start py-2.5">
               <i className="typing-dot" />
               <i className="typing-dot [animation-delay:0.15s]" />
               <i className="typing-dot [animation-delay:0.3s]" />
@@ -156,10 +186,10 @@ export function ElfChat({ welcome }: { welcome: string }) {
         </div>
 
         {/* One tap instead of typing. The same options as iMessage: 1 2 3 BLOCK DEMO after a warning. Sample scams and DEMO before one. */}
-        <p className="border-t border-black/10 px-2.5 pt-1.5 text-[11px] font-semibold text-black/50">{flagged ? "Quick replies" : "Try a real scam"}</p>
-        <div role="group" aria-label={flagged ? "Quick replies" : "Try a real scam"} className="flex gap-1.5 overflow-x-auto px-2.5 pt-1 [scrollbar-width:none]">
-          {(flagged ? QUICK_REPLIES.map((f) => ({ label: f.label, send: f.send })) : [...samplesFor(country).map((s) => ({ label: s.label, send: s.text })), { label: "DEMO", send: "DEMO" }]).map((chip) => (
-            <button key={chip.label} type="button" disabled={busy} onClick={() => send(chip.send)} className="shrink-0 rounded-full border border-[#0a84ff] px-3 py-1.5 text-[13px] font-semibold text-[#0a6fd6] disabled:opacity-50">
+        <p className="border-t border-[#e6d3a8] bg-[#fbf3e1] px-2.5 pt-1.5 text-[11px] font-semibold text-black/50">{flagged ? "Quick replies" : "Try a real scam"}</p>
+        <div role="group" aria-label={flagged ? "Quick replies" : "Try a real scam"} className="flex gap-1.5 overflow-x-auto bg-[#fbf3e1] px-2.5 pt-1 [scrollbar-width:none]">
+          {(flagged ? QUICK_REPLIES.map((f) => ({ label: f.label, send: f.send })) : [...samplesFor(country).map((s) => ({ label: s.label, send: s.text })), { label: "DEMO", send: "DEMO" }]).map((chip, i) => (
+            <button key={chip.label} type="button" disabled={busy} onClick={() => send(chip.send)} className={`shrink-0 rounded-full border-[1.5px] border-[#1c5a43] px-3.5 py-1.5 text-[13px] font-semibold disabled:opacity-50 ${i === 0 ? "bg-[#1c5a43] text-white" : "bg-[#fffaf0] text-[#1c5a43]"}`}>
               {chip.label}
             </button>
           ))}
@@ -169,11 +199,11 @@ export function ElfChat({ welcome }: { welcome: string }) {
             e.preventDefault();
             send(draft);
           }}
-          className="flex items-end gap-2 px-2.5 py-2"
+          className="flex items-end gap-2 bg-[#fbf3e1] px-2.5 py-2"
         >
           {/* File and camera in one: a phone offers "Take Photo" and "Photo Library". */}
           <input ref={photo} id="chat-photo" type="file" accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => { void sendPhoto(e.target.files?.[0]); e.target.value = ""; }} />
-          <button type="button" data-upload disabled={busy} onClick={() => photo.current?.click()} aria-label="Upload a photo" title="Upload a photo" className="grid size-9 shrink-0 place-items-center rounded-full border border-black/20 text-[#0a6fd6] disabled:opacity-50">
+          <button type="button" data-upload disabled={busy} onClick={() => photo.current?.click()} aria-label="Upload a photo" title="Upload a photo" className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-[#1c5a43] bg-[#fffaf0] text-[#1c5a43] disabled:opacity-50">
             <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
               <circle cx="12" cy="13" r="3.5" />
@@ -195,10 +225,12 @@ export function ElfChat({ welcome }: { welcome: string }) {
             rows={1}
             maxLength={2000}
             placeholder="Paste a weird message"
-            className="max-h-24 min-h-10 flex-1 resize-none rounded-[20px] border border-black/20 bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
+            className="max-h-24 min-h-10 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
           />
-          <button type="submit" disabled={busy || !draft.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#0a84ff] text-xl font-bold text-white disabled:bg-black/20">
-            ↑
+          <button type="submit" disabled={busy || !draft.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">
+            <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor">
+              <path d="M3.4 20.4 21 12 3.4 3.6l1.9 6.9L14 12l-8.7 1.5z" />
+            </svg>
           </button>
         </form>
       </div>
