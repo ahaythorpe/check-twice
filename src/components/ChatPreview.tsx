@@ -80,9 +80,9 @@ export function ChatPreview({ lines }: { lines: PreviewLine[] }) {
       {/* The same silver phone as the web chat: status bar. green and gold banner. parchment bubbles and one sweep of light. */}
       <div aria-hidden className="phone-silver-screen relative text-[#1b1b1b]">
         <span className="phone-shimmer" />
-        <div className="relative flex h-7 items-center justify-between bg-white px-5 text-[11px] font-semibold text-black">
+        <div className="relative flex h-9 shrink-0 items-end justify-between bg-white px-6 pb-1 text-[11px] font-semibold text-black">
           <span>9:41</span>
-          <span className="absolute top-1 left-1/2 h-[1.1rem] w-[4.5rem] -translate-x-1/2 rounded-full bg-black" />
+          <span className="absolute top-2 left-1/2 h-[1.15rem] w-[4.6rem] -translate-x-1/2 rounded-full bg-black" />
           <svg viewBox="0 0 60 14" className="h-3 w-[3.2rem]" fill="currentColor">
             <rect x="0" y="9" width="3" height="5" rx="1" />
             <rect x="5" y="6" width="3" height="8" rx="1" />
@@ -94,7 +94,7 @@ export function ChatPreview({ lines }: { lines: PreviewLine[] }) {
             <rect x="58" y="5" width="1.6" height="4" rx="0.8" />
           </svg>
         </div>
-        <div className="elf-banner flex items-center gap-2 px-3 py-1.5">
+        <div className="elf-banner flex shrink-0 items-center gap-2 px-3 py-1.5">
           <span role="img" aria-label="The Detective Elf" className="elf-face size-9 shrink-0 ring-2 ring-[#f2c14e]" style={{ backgroundImage: `url(${FACE})` }} />
           <span className="flex flex-col leading-tight">
             <span className="display text-[15px] font-bold text-white">The Detective Elf</span>
@@ -103,7 +103,7 @@ export function ChatPreview({ lines }: { lines: PreviewLine[] }) {
             </span>
           </span>
         </div>
-        <div data-preview-chat className="flex h-[21rem] flex-col justify-end gap-1.5 overflow-hidden bg-[#fbf3e1] px-2.5 py-2 text-[13px] max-sm:pb-14 leading-snug sm:h-[23rem] sm:text-[14px]">
+        <div data-preview-chat className="flex min-h-0 flex-1 flex-col justify-end gap-1.5 overflow-hidden bg-[#fbf3e1] px-2.5 py-2 pb-12 text-[13px] leading-snug">
           {lines.slice(0, shown).map((line, i) =>
             line.kind === "image" ? (
               // eslint-disable-next-line @next/next/no-img-element

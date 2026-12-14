@@ -117,14 +117,14 @@ export function ElfChat({ welcome }: { welcome: string }) {
   const flagged = last && last.verdict !== "NICE";
 
   return (
-    <div data-elf-phone className="phone-silver mx-auto w-full max-w-[23rem]">
+    <div data-elf-phone className="phone-silver phone-silver-chat">
       <div className="phone-silver-screen relative flex h-[min(42rem,calc(100dvh-15rem))] min-h-[24rem] flex-col text-[#1b1b1b]">
         {/* Glass: one soft sweep of light when the chat opens. then a faint still highlight. It never covers taps. */}
         <span aria-hidden className="phone-shimmer" />
         {/* Status bar and Dynamic Island. like a real phone. Decoration only. */}
-        <div aria-hidden className="relative flex h-9 shrink-0 items-center justify-between bg-white px-6 text-[13px] font-semibold text-black">
+        <div aria-hidden className="relative flex h-10 shrink-0 items-end justify-between bg-white px-7 pb-1 text-[13px] font-semibold text-black">
           <span>9:41</span>
-          <span className="absolute top-1.5 left-1/2 h-[1.35rem] w-[5.5rem] -translate-x-1/2 rounded-full bg-black" />
+          <span className="absolute top-2.5 left-1/2 h-[1.35rem] w-[5.5rem] -translate-x-1/2 rounded-full bg-black" />
           <svg viewBox="0 0 60 14" className="h-3.5 w-[3.75rem]" fill="currentColor">
             <rect x="0" y="9" width="3" height="5" rx="1" />
             <rect x="5" y="6" width="3" height="8" rx="1" />
@@ -199,7 +199,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
             e.preventDefault();
             send(draft);
           }}
-          className="flex items-end gap-2 bg-[#fbf3e1] px-2.5 py-2"
+          className="flex items-end gap-2 bg-[#fbf3e1] px-3.5 pt-2 pb-5"
         >
           {/* File and camera in one: a phone offers "Take Photo" and "Photo Library". */}
           <input ref={photo} id="chat-photo" type="file" accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => { void sendPhoto(e.target.files?.[0]); e.target.value = ""; }} />
