@@ -31,6 +31,20 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.2.0",
+    name: "Craft",
+    date: "2026-12-14",
+    shipped: [
+      "The NAUGHTY scroll and seal are never cut off on a phone",
+      "Plain Words: no commas or dashes in anything the Elf says",
+      "A gold ring on info boxes",
+      "In the web chat the Elf and the verdict are small pictures instead of emoji",
+    ],
+    drivenBy: "Bella's own phone screenshots: the seal grew over the heading and content showed behind the status bar.",
+    source: "own testing",
+    shots: [{ what: "The NAUGHTY scroll on a phone", before: "before-scroll.jpg", after: "after-scroll.jpg", beforeAt: "14 Dec, 9:09 am", afterAt: "14 Dec" }],
+  },
+  {
     tag: "v3.1.0",
     name: "Right Country",
     date: "2026-12-14",

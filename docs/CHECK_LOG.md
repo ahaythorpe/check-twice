@@ -415,3 +415,38 @@ DoD v3.1
 - What changed: /progress now opens with "Who has used it": visitors today, visits in the last 7 days, visitors since counting began, people who texted the Elf, and messages stamped NAUGHTY this week. Merry Shipmas gives no way to read its count back, so the site counts for itself: the browser sends its random id once a day to `/api/visit` and we keep a scrambled copy (`src/lib/visits.ts`). Bots are skipped. If the shared store does not answer, no number is shown. /trust says what is kept.
 - How to test: open the site in a browser, then open /progress: "visitors today" is at least 1. `npm test` (tests/visits.test.ts).
 - Which note drove it: Bella, 14 Dec: "want to see the tracking counts, can you apply this to my project under progress".
+
+## v3.2.0 Craft · Jay 14 Dec (three notes: finish v2.9. make the demo reliable. small polish)
+From "finish v2.9 and meet the Linq page rules":
+- [x] 1. Character emoji in the web chat (Elf. Santa. the verdict dots) are now pictures with alt text. iMessage keeps them because a text can only carry text. Characters with no art show an Art coming card (v3.0.1). `3434b5b`
+- [x] 2. How-to steps: the number was typed and also drawn by the list so readers saw "1. 1 Paste it". It is now drawn once. `7e7abc9`
+- [x] 3. Doubled full stops in the sample chat caption fixed. Alt text on the seal GIF and the Elf picture. `3434b5b`
+- [x] 4. "Text START to the Elf" button: already near the top and opens sms:+16505319005 with START typed in. Checked on the live page.
+- [x] 5. Linq checks on the live site: /api/health public and ok. /api/turns public with the last 5 messages redacted. The browser tester uses /api/brain.
+From "make the demo reliable" (shipped as v3.0.0): photo upload in iMessage. Web chat with the same buttons and photo upload. A friendly retry message when a picture cannot be read.
+From "small polish only":
+- [x] NAUGHTY scroll not cut off on a phone: room above it when the page jumps to it and the seal no longer grows over the heading. Checked at 375 and 390. `3434b5b`
+- [x] Status bar clipping: a strip in the page's green fixed to the top edge so content does not show behind the clock. `3434b5b`
+- [~] Status bar: can only be confirmed on a real iPhone.
+- [x] Gold ring and soft glow on info boxes (sources. the question. the bank box). `3434b5b`
+- [x] No commas or em dashes in user facing text: every reply. reason. checklist step and the main pages. A test scans all 97 eval messages and every follow up. `7e7abc9`
+- [~] /progress /learned and /trust still have commas. They are long written pages with testers' own quotes. Say if you want them rewritten too.
+- [~] Version: asked for "v3.1". That tag was already used so this is v3.2.0.
+
+How to test on the phone: open the site. Tap Parcel fee then Check it twice. The scroll and seal are fully visible. Scroll up and down: nothing shows behind the clock. Open /chat and tap a sample: the Elf's bubbles show small pictures and no commas.
+
+```
+DoD v3.2
+✅ npm test passes (446 tests)
+✅ npm run build passes. Zero console errors at 375
+✅ Plain Words test passes (replies. reasons. checklist. headlines)
+✅ Cut-off check at 375 and 390
+✅ Linq: webhook untouched. First reply has no link. START above fold
+✅ No secrets or phone numbers in code logs or commits
+✅ No new animation
+✅ No new numbers or URLs
+❌ Usage before and after: only Jay can run /usage
+✅ CHECK_LOG ticked with commit hashes
+✅ docs/proof/v3.2 screenshots
+✅ Tag v3.2.0 created
+```
