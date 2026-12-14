@@ -5,7 +5,8 @@
 // like "1" or BLOCK gets the same answer it would in iMessage.
 import { isCountry } from "@/lib/country";
 import { checkMessage } from "@/lib/brain";
-import { IMAGE_RE, MAX_IMAGE_CHARS, canReadScreenshots, readScreenshot } from "@/lib/llm";
+import { IMAGE_RE, MAX_IMAGE_CHARS } from "@/lib/llm";
+import { readDataUrl } from "@/lib/ocr";
 import { redact } from "@/lib/redact";
 import { BRAIN_IP_LIMIT, HOUR, rateLimit } from "@/lib/ratelimit";
 import { parseLast } from "@/lib/webchat";
@@ -42,10 +43,8 @@ export async function POST(request: Request) {
     if (image.length > MAX_IMAGE_CHARS) {
       return Response.json({ error: "That screenshot is too big. Crop it to just the message and try again." }, { status: 413 });
     }
-    if (!canReadScreenshots()) {
-      return Response.json({ error: "The Elf couldn't read the words in that picture. Type or paste them instead." }, { status: 503 });
-    }
-    scanned_text = await readScreenshot(image);
+    // The same reader as a photo sent in iMessage (src/lib/ocr.ts). No key needed.
+    scanned_text = await readDataUrl(image);
     if (!scanned_text) {
       return Response.json({ error: "The Elf couldn't read that screenshot. Type or paste the words from it instead." }, { status: 422 });
     }

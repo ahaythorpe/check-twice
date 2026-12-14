@@ -15,10 +15,10 @@ afterEach(() => {
 });
 
 describe("screenshot scan", () => {
-  it("with no AI key, says so plainly and asks for the words instead", async () => {
+  it("with no AI key the free reader is used, and a picture with no words asks for the words instead", async () => {
     const res = await post({ image: PNG });
-    expect(res.status).toBe(503);
-    expect((await res.json()).error).toMatch(/couldn't read the words in that picture/);
+    expect(res.status).toBe(422);
+    expect((await res.json()).error).toMatch(/couldn't read that screenshot/);
   });
 
   it("rejects anything that is not a PNG, JPEG or WebP data URL", async () => {
