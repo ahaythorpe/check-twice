@@ -1,0 +1,66 @@
+{
+  "country": "UK",
+  "name": "the United Kingdom",
+  "villains": "abroad",
+  "sources": "data/sources/uk.json",
+  "note": "Barclays, HSBC UK and NatWest numbers and freeze steps were read on each bank's own site. Lloyds Bank could not be confirmed so it is left out. 159 connects you to your bank (Stop Scams UK).",
+  "report": {
+    "when": "Report it today.",
+    "forward": "7726",
+    "places": [
+      {
+        "name": "Report Fraud",
+        "label": "Report Fraud",
+        "url": "https://www.reportfraud.police.uk/",
+        "phone": "0300 123 2040",
+        "source": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  "banks": [
+    {
+      "id": "barclays",
+      "name": "Barclays",
+      "aliases": [],
+      "fraud": "0800 3891 652",
+      "abroad": "+44 160 452 9410",
+      "freeze": "Use the Temporary freeze feature in the Barclays app.",
+      "source": "https://www.barclays.co.uk/fraud-and-scams/reporting-scams-and-reporting-fraud/",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "hsbc",
+      "name": "HSBC UK",
+      "aliases": [
+        "hsbc"
+      ],
+      "fraud": "03457 404 404",
+      "abroad": "+44 1226 261 010",
+      "freeze": "Freeze your card in the app or in online banking.",
+      "source": "https://www.hsbc.co.uk/help/security-centre/report-a-problem/",
+      "freeze_source": "https://www.hsbc.co.uk/help/card-support/block-unblock/",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "natwest",
+      "name": "NatWest",
+      "aliases": [
+        "nat west"
+      ],
+      "fraud": "03457 888 444",
+      "abroad": "+44 3457 888 444",
+      "freeze": "Freeze your card in the mobile app or Online Banking in the cards section.",
+      "source": "https://www.natwest.com/fraud-and-security/report-fraud.html",
+      "checked": "2026-12-14"
+    }
+  ],
+  "unconfirmed": [
+    "Lloyds Bank"
+  ],
+  "help": {
+    "name": "159",
+    "phone": "159",
+    "url": "https://stopscamsuk.org.uk/159"
+  }
+}

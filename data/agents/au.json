@@ -1,0 +1,75 @@
+{
+  "country": "AU",
+  "name": "Australia",
+  "villains": "scam_squad",
+  "sources": "data/sources/au.json",
+  "note": "Every number and link was read on the official site named in its source field. Bank numbers were read on 13 Dec 2026 (data/contacts.json). Lock-card steps could not be confirmed on the banks' own pages and are left out.",
+  "report": {
+    "when": "Report it today.",
+    "forward": null,
+    "places": [
+      {
+        "name": "Scamwatch",
+        "label": "Start the Scamwatch form",
+        "url": "https://portal.scamwatch.gov.au/report-a-scam/",
+        "source": "https://www.scamwatch.gov.au/report-a-scam",
+        "checked": "2026-12-14"
+      },
+      {
+        "name": "ReportCyber",
+        "label": "Make a police report",
+        "url": "https://www.cyber.gov.au/report-and-recover/report",
+        "source": "https://www.scamwatch.gov.au/report-a-scam",
+        "checked": "2026-12-14"
+      }
+    ]
+  },
+  "banks": [
+    {
+      "id": "commbank",
+      "name": "CommBank",
+      "aliases": [
+        "cba",
+        "commonwealth bank",
+        "commonwealth"
+      ],
+      "fraud": "13 2221",
+      "source": "https://www.commbank.com.au/support/security/how-to-report-a-scam.html",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "westpac",
+      "name": "Westpac",
+      "aliases": [],
+      "fraud": "132 032",
+      "source": "https://www.westpac.com.au/security/how-to-report/",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "nab",
+      "name": "NAB",
+      "aliases": [
+        "national australia bank"
+      ],
+      "fraud": "13 22 65",
+      "note": "Choose option 3.",
+      "source": "https://www.nab.com.au/securityalerts",
+      "checked": "2026-12-13"
+    },
+    {
+      "id": "anz",
+      "name": "ANZ",
+      "aliases": [],
+      "fraud": "13 22 73",
+      "note": "This is the cards line.",
+      "source": "https://www.anz.com.au/security/report-fraud/",
+      "checked": "2026-12-13"
+    }
+  ],
+  "unconfirmed": [],
+  "help": {
+    "name": "IDCARE",
+    "phone": "1800 595 160",
+    "url": "https://www.idcare.org"
+  }
+}

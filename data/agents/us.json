@@ -1,0 +1,50 @@
+{
+  "country": "US",
+  "name": "the United States",
+  "villains": "abroad",
+  "sources": "data/sources/us.json",
+  "note": "Chase and Wells Fargo numbers were read on each bank's own report-fraud page. Bank of America and Citi could not be confirmed on their own sites so they are left out. People with those banks get the Other bank steps.",
+  "report": {
+    "when": "Report it today.",
+    "forward": "7726",
+    "places": [
+      {
+        "name": "FTC",
+        "label": "Start the FTC report",
+        "url": "https://reportfraud.ftc.gov/",
+        "source": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages",
+        "checked": "2026-12-13"
+      }
+    ]
+  },
+  "banks": [
+    {
+      "id": "chase",
+      "name": "Chase",
+      "aliases": [
+        "jpmorgan chase",
+        "jp morgan"
+      ],
+      "fraud": "1-800-935-9935",
+      "note": "Choose option 8. This line is for personal checking and savings accounts and debit cards.",
+      "abroad": "1-713-262-3300",
+      "source": "https://www.chase.com/digital/resources/privacy-security/security/report-fraud",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "wellsfargo",
+      "name": "Wells Fargo",
+      "aliases": [
+        "wells"
+      ],
+      "fraud": "1-800-869-3557",
+      "note": "This line is for personal accounts.",
+      "source": "https://www.wellsfargo.com/privacy-security/fraud/report/",
+      "checked": "2026-12-14"
+    }
+  ],
+  "unconfirmed": [
+    "Bank of America",
+    "Citi"
+  ]
+}
