@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.2.2 "Language Elf" - 2026-12-14
+
+Driven by: the same tester note. and Bella: "what if other messages come in other languages".
+
+- 🗣 The Language Elf names the language of a message.
+- 🔎 It knows the commonest scam words in ten languages so those scams are NAUGHTY on their own. The foreign word is quoted.
+- 🟡 Anything else in another language is NOT SURE with one question. Never NICE.
+- 🧪 Ten more non-English scams in the eval. All 16 caught. 96/103 to 106/113.
+- Free and built in. No message is sent to a translation service.
+
 ## v3.2.1 "Honest Doubt" - 2026-12-14
 
 Driven by: an outside tester (14 Dec). A Japanese fake delivery text came back NICE. "A wrong NICE is the costly mistake."

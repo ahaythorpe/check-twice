@@ -465,3 +465,16 @@ Ideas considered: (1) say NOT SURE whenever the Elf cannot read the language. (2
 
 How to test: paste `佐川急便よりお荷物のお届けにあがりましたが不在の為持ち帰りました。再配達はこちら: https://sagawa-redeliver.top` on / or text it to the Elf: NAUGHTY. Paste a harmless message in another language: NOT SURE with the question.
 Which note drove it: an outside tester on 14 Dec (pasted by Bella): "A non-English scam slipped through. I pasted a common Japanese fake-delivery text (Sagawa Express "we missed you, redeliver here" with a sagawa-redeliver.top link) and got APPROVE: NICE with "No lookalike links found". It's the same pattern as your AusPost sample, so the link check seems to cover only AU/US/UK brands. When the language or brand isn't covered, I'd show "not sure" instead of NICE, since a wrong NICE is the costly mistake."
+
+## v3.2.2 Language Elf · Bella 14 Dec: "what if other messages come in other languages"
+Plan shown to Bella first. She chose option A (a built in phrasebook. free. nothing leaves the server) over an online translation service.
+- [x] Names the language: "This looks like Japanese. I read English best so I cannot clear it." Scripts: Japanese. Chinese. Korean. Russian. Arabic. Hindi. Thai. Greek. Hebrew. Latin languages by their commonest words. `b62f333`
+- [x] Spots the same tricks in ten languages (`data/world-signs.json`): a parcel to pay for. a locked account to confirm. a password or code request. a prize. a rush. Those can be NAUGHTY on their own and quote the foreign word. `b62f333`
+- [x] Anything else in another language is NOT SURE with "Do you know who sent this?". Never NICE from the rules. `b62f333`
+- [x] If an AI key is ever added the AI layer can read the message and give NICE itself. Off until then. `b62f333`
+- [x] Eval +10 (one scam in each of the ten languages. no known brand). All 16 non-English scams are NAUGHTY. Strict score 96/103 to 106/113. No genuine message flagged. `6c8dbed`
+- [~] The word lists were written from knowledge of each language and tested on sample scams. A native speaker has not reviewed them.
+- [~] Not built: an online translator (sends messages to another company) and Chrome's on-device translator (desktop Chrome only).
+
+How to test: paste `Su cuenta ha sido bloqueada. Verifique su contraseña aquí para evitar la suspensión: mi-banco-seguro.com`: NAUGHTY quoting "contraseña". Paste `안녕하세요 엄마, 오늘 저녁 몇 시에 먹어요?`: NOT SURE and "This looks like Korean". Tap Yes: NICE.
+Which note drove it: the same outside tester's note on 14 Dec. and Bella: "needs some sort of agent to identify them and say nice or naughty or at least not sure to all future messages like this".
