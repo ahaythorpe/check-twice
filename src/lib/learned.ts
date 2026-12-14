@@ -31,6 +31,20 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.0.0",
+    name: "It Works",
+    date: "2026-12-14",
+    shipped: [
+      "Send the Elf a screenshot in iMessage and it reads the words and checks them",
+      "The web chat has the same options as iMessage: 1 2 3 BLOCK DEMO as buttons, a photo upload and sample scams",
+      "One shared Elf brain writes the replies for both chats",
+      "Sources are kept in one file per country. Each one links to the exact official page",
+    ],
+    drivenBy: "Bella's own phone test: “The message server can no longer read my photo upload. Where is the upload photo and the other pre scam options on the web chat?”",
+    source: "own testing",
+    shots: [{ what: "A photo uploaded in the web chat, read and stamped", after: "after-chat.jpg", afterAt: "14 Dec" }],
+  },
+  {
     tag: "v2.3.0",
     name: "Fewer Shrugs",
     date: "2026-12-13",

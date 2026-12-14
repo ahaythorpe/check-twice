@@ -306,3 +306,15 @@ One entry per change. What changed · How to test · Which note drove it.
 - What changed: a silent 45-second screen recording from Bella's iPhone sits under the journey video on /progress (public/progress/demo.mp4), with a link that opens it on its own. It shows a screenshot of a fake myGov email going in, the NAUGHTY stamp with three reasons and sources, and the Stop it list being ticked off, including the real FTC report page. It was trimmed from a 2 min 26 s recording: her photo library, a notification, other apps, the share sheet and Messages were cut, her email address is blurred, and the sound was removed.
 - How to test: open /progress and press play on "See it on a real phone", or open /progress/demo.mp4. `npm test` (tests/demovideo.test.ts).
 - Which note drove it: Bella, 14 Dec: "trim and make neat, take best clips", then "on check it twice under progress and on youtube". Seen in the recording and not fixed here: reasons 2 and 3 treat the two halves of the recipient's own email address as links.
+
+## v3.0.0 It Works · Jay's phone test 13 to 14 Dec
+- [x] 1. iMessage photo upload reads the screenshot. Linq sends a picture as a part of type `media` with `url` and `mime_type`. The parser now passes image parts to the reader (`src/lib/ocr.ts`). Holding reply after 3 s ("Got your screenshot. The Elf is reading it."). Reading capped at 8.5 s. Fallback reply on any error. Test with a redacted fixture (`tests/fixtures-linq-image.json`). `971edbc` `4a52538`
+- [x] 2. One shared Elf brain: `src/lib/elf-replies.ts` used by the Linq handler and the web chat. Test: replies match for eval cases 1, 2 and 62. `9505ac1` `4a52538`
+- [x] 3. Web chat matches iMessage: quick replies 1 2 3 BLOCK DEMO. Upload a photo (file and camera, same reader as item 1). Try a real scam chips. START button still above the fold at 375 (bottom edge at 670 px of 812). `4225c4c`
+- [~] 4. Nerd Elf picture: waiting on art. `public/art/nerd-elf.png` is not in the repo so the Detective Elf stands in at 40 px (sources panel) and 96 px with a 2 px bob (photo loading state). No emoji. Switch one line in `src/lib/art.ts` when the file arrives (a test fails as a reminder). Sources are done: `data/sources/au.json`, `us.json`, `uk.json` with name, url and checked date. Every source is a link to the exact page in a new tab. `2ba3f90`
+- [x] 5. Proof: `docs/proof/v3.0.md`.
+- [~] Usage before and after: only Jay can run `/usage`. Not written down by the agent.
+
+What we found: iMessage never read pictures before this version. The old handler replied "I can't read pictures in iMessage yet". The free reader ran only in the web browser. So this is a new feature on the phone, not a repair. The live site has no AI key so the server now runs the free reader (Tesseract) itself.
+How to test: text a screenshot of a scam text to the Elf. On /chat tap the camera button and pick the same screenshot. Then tap 1, 2, 3, BLOCK and DEMO.
+Which note drove it: Jay, 13 to 14 Dec: "The message server can no longer read my photo upload. Where is the upload photo and the other pre scam options on the web chat?"
