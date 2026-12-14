@@ -14,7 +14,7 @@ export function ElfArt() {
 // and the Elf stands beside the phone.
 export function PhoneStage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative mx-auto mt-9 w-full max-w-[19.5rem] sm:max-w-sm">
+    <div className="relative mx-auto mt-9 w-full max-w-[19rem]">
       <span aria-hidden className="hero-halo absolute -top-12 -left-6 size-16 rounded-full" />
       {/* Sits above the phone's corner so it never covers the clock in the status bar. */}
       <div className="animate-float absolute -top-[3.4rem] -left-6 z-10 size-[4.25rem] drop-shadow-[0_8px_14px_rgb(0_0_0/0.5)]">

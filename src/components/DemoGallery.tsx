@@ -12,10 +12,10 @@ function Card({ d }: { d: DemoItem }) {
   };
   return (
     <li className="flex">
-      <button type="button" onClick={run} data-demo={d.id} className="group flex w-full flex-col gap-2 rounded-2xl border border-white/15 bg-white/5 p-3 text-left transition-transform hover:-translate-y-0.5 active:scale-[0.98]">
+      <button type="button" onClick={run} data-demo={d.id} className="group flex w-full flex-col gap-2 rounded-2xl border border-line bg-[var(--panel)] p-3 text-left transition-transform hover:-translate-y-0.5 active:scale-[0.98]">
         <span className="flex items-center justify-between gap-2 text-[12px] font-bold tracking-wide uppercase">
           <span className="text-gold">{d.label}</span>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-snow">{KIND[d.kind]}</span>
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-fg">{KIND[d.kind]}</span>
         </span>
         {d.kind === "email" ? (
           <span className="flex flex-1 flex-col rounded-lg bg-white text-ink">

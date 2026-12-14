@@ -340,7 +340,7 @@ body {
   }
   .seal-btn-off {
     cursor: not-allowed;
-    color: var(--muted);
+    color: #b7c9bf; /* its own light text: the pill is dark in every theme */
     background: #20473a;
     border-color: var(--line);
     box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.08);
@@ -353,8 +353,8 @@ body {
   .btn-check {
     color: var(--ink);
     font-weight: 800;
-    background: linear-gradient(180deg, #f8d77e, var(--gold) 55%, #dba72e);
-    border: 1px solid #b8891f;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 68%, white), var(--gold) 55%, color-mix(in srgb, var(--gold) 84%, black));
+    border: 1px solid color-mix(in srgb, var(--gold) 68%, black);
     box-shadow:
       inset 0 2px 0 rgb(255 255 255 / 0.5),
       inset 0 -3px 0 rgb(0 0 0 / 0.12),
@@ -403,7 +403,7 @@ body {
     outline-offset: 2px;
   }
   .display {
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--hf, var(--font-fraunces)), Georgia, serif;
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
@@ -502,7 +502,7 @@ body {
   inset: 0 0 auto 0;
   z-index: 60;
   height: max(env(safe-area-inset-top, 0px), 6px);
-  background: #0b2a20;
+  background: var(--night);
   pointer-events: none;
 }
 
@@ -532,32 +532,33 @@ body {
    exactly). A polished frame. a thin black bezel. and a screen that catches
    the light once. */
 .phone-silver {
+  /* Bella's own shiny silver iPhone picture is the frame (public/art/phone-silver-frame.png).
+     Its screen is cut out and the real chat sits behind it. Same proportions as an iPhone. */
   position: relative;
-  border-radius: 46px;
-  padding: 7px;
-  background: linear-gradient(145deg, #fbfbfc 0%, #c9ccd2 18%, #f4f5f7 38%, #a9adb5 58%, #e9ebee 78%, #b7bbc2 100%);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.7),
-    inset 0 0 0 2px rgb(120 124 132 / 0.35),
-    0 24px 50px rgb(0 0 0 / 0.45),
-    0 0 0 1px rgb(60 64 70 / 0.5);
+  width: 100%;
+  max-width: 19rem;
+  aspect-ratio: 799 / 1715;
+  margin-inline: auto;
+  filter: drop-shadow(0 22px 34px rgb(0 0 0 / 0.45));
 }
-/* Side buttons. */
-.phone-silver::before,
 .phone-silver::after {
   content: "";
   position: absolute;
-  width: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #8f939a, #e6e8eb 50%, #9a9ea6);
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: url("/art/phone-silver-frame.png") center / 100% 100% no-repeat;
 }
-.phone-silver::before { left: -3px; top: 6.5rem; height: 3.4rem; box-shadow: 0 4.4rem 0 0 #b9bdc4; }
-.phone-silver::after { right: -3px; top: 9rem; height: 5rem; }
 .phone-silver-screen {
+  position: absolute;
+  inset: 1.75% 3.7% 1.5% 4.05%;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  border-radius: 39px;
-  border: 5px solid #050505;
+  border-radius: 11.6% / 5.4%;
   background: #fbf3e1;
+  height: auto !important;
+  min-height: 0 !important;
 }
 /* Screen shimmer. Managed so it helps and never gets in the way: one 1.2 s
    sweep when the chat opens. then a faint still highlight in the top corner.
@@ -616,3 +617,86 @@ body {
   background-size: 215%;
   background-position: 50% 9%;
 }
+
+/* ===== Four country skins. one layout (docs/design/regional-themes) =====
+   Each theme sets the same variables. Seal colours and art stay the same
+   everywhere. Cards stay light with dark ink in every theme. */
+:root { --panel: rgb(255 255 255 / 0.06); --on-accent: #2a1a06; --accent2: #c8102e; --link: var(--gold); --kick: var(--gold); --h1c: #ffffff; --h1s: #7a1520; }
+
+/* Australia: a sunny Aussie Christmas. Cream sand. warm orange and sea teal. */
+:root[data-theme="au"] {
+  --night: #fff3da; --evergreen: #0e6f80; --fg: #3b2410; --muted: #5e4126; --line: #e2b970;
+  --gold: #f5a524; --on-accent: #2e1c0c; --accent2: #138a9e; --paper: #ffffff; --ink: #2e1c0c;
+  --panel: rgb(255 255 255 / 0.62); --link: #0e6f80; --kick: #7a3e0a; --h1c: #ffffff; --h1s: #3b2410;
+  --hf: var(--font-fredoka);
+}
+/* USA: a snowy Christmas night. Deep navy. candle gold and a warm red. */
+:root[data-theme="us"] {
+  --night: #151738; --evergreen: #23265c; --fg: #f4eeff; --muted: #cfc8ea; --line: rgb(255 200 87 / 0.38);
+  --gold: #ffc857; --on-accent: #231a05; --accent2: #e4572e; --paper: #fbf6ee; --ink: #1c1a33;
+  --link: #ffc857; --kick: #ffc857; --h1s: #2a1e4e;
+  --hf: var(--font-baloo);
+}
+/* UK: a cosy winter evening. Evergreen. brass and a touch of tartan red. */
+:root[data-theme="uk"] {
+  --night: #132a22; --evergreen: #1f4a3a; --fg: #f7f1e6; --muted: #d6cdbb; --line: rgb(242 184 75 / 0.4);
+  --gold: #f2b84b; --on-accent: #2a1a06; --accent2: #c8102e; --paper: #faf4e8; --ink: #2a1a12;
+  --link: #f2b84b; --kick: #f2b84b; --h1s: #7a1520;
+  --hf: var(--font-fraunces);
+}
+/* Around the world: a night globe. Midnight blue. aurora mint and violet. */
+:root[data-theme="world"] {
+  --night: #0a1030; --evergreen: #1a2259; --fg: #eef4ff; --muted: #c2ccec; --line: rgb(124 245 200 / 0.36);
+  --gold: #7cf5c8; --on-accent: #06261a; --accent2: #b18cff; --paper: #f7f8ff; --ink: #151a3a;
+  --link: #7cf5c8; --kick: #7cf5c8; --h1s: #2a1c6a;
+  --hf: var(--font-mplus);
+}
+/* Inside a card the ink and lines are the card's own in every theme. */
+:root[data-theme] .card { --fg: var(--ink); --muted: color-mix(in srgb, var(--ink) 72%, white); --line: color-mix(in srgb, var(--ink) 16%, white); }
+
+/* The page sky. one per theme. Fixed behind everything. */
+:root[data-theme] body { background: var(--night); color: var(--fg); }
+.theme-sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+:root[data-theme="au"] .theme-sky {
+  background:
+    radial-gradient(240px 160px at 20% 6%, rgb(255 214 102 / 0.55), transparent 70%),
+    radial-gradient(260px 220px at 92% 30%, rgb(255 180 90 / 0.3), transparent 70%),
+    radial-gradient(300px 200px at 10% 80%, rgb(19 138 158 / 0.14), transparent 70%);
+  animation: sky-heat 12s ease-in-out infinite alternate;
+}
+:root[data-theme="us"] .theme-sky,
+:root[data-theme="uk"] .theme-sky {
+  background:
+    radial-gradient(ellipse 90% 520px at 50% 0%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 380px at 50% 120px, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 70%);
+}
+:root[data-theme="world"] .theme-sky {
+  background:
+    radial-gradient(1.5px 1.5px at 30px 40px, rgb(255 255 255 / 0.8), transparent 60%),
+    radial-gradient(1px 1px at 140px 120px, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 260px 220px, rgb(200 230 255 / 0.7), transparent 60%),
+    radial-gradient(ellipse 80% 300px at 25% 0%, rgb(124 245 200 / 0.2), transparent 70%),
+    radial-gradient(ellipse 70% 320px at 85% 60px, rgb(177 140 255 / 0.2), transparent 70%);
+  background-size: 320px 300px, 320px 300px, 320px 300px, 100% 100%, 100% 100%;
+  animation: sky-aurora 14s ease-in-out infinite alternate;
+}
+@keyframes sky-heat { to { transform: translateY(40px); opacity: 0.75; } }
+@keyframes sky-aurora { to { opacity: 0.7; } }
+/* Snow belongs to the cold places. Not to an Australian summer. and the World theme has stars. */
+:root[data-theme="au"] .snow,
+:root[data-theme="world"] .snow { display: none; }
+@media (prefers-reduced-motion: reduce) { .theme-sky { animation: none !important; } }
+
+/* Sticker headings: white letters with a thick outline in the theme's dark tone. */
+.sticker {
+  color: var(--h1c);
+  text-shadow: 2px 0 0 var(--h1s), -2px 0 0 var(--h1s), 0 2px 0 var(--h1s), 0 -2px 0 var(--h1s), 1.5px 1.5px 0 var(--h1s), -1.5px -1.5px 0 var(--h1s), 1.5px -1.5px 0 var(--h1s), -1.5px 1.5px 0 var(--h1s), 0 5px 0 rgb(0 0 0 / 0.22);
+  letter-spacing: 0;
+}
+.card .sticker { color: inherit; text-shadow: none; }
+/* Gold text on the sunny cream page would be too pale to read: use the theme's dark warm tone there. */
+:root[data-theme="au"] .text-gold:not(.card *, [data-guide-bar] *, .phone-silver *) { color: var(--kick); }
+:root[data-theme="au"] a:not(.card *, .seal-btn, [data-guide-bar] *, .phone-silver *):hover { color: var(--link); }
+
+/* The chat you type in is a little bigger than the preview so the buttons are easy to tap. */
+.phone-silver-chat { max-width: min(22rem, calc((100dvh - 9rem) * 0.466)); min-width: 17.5rem; }

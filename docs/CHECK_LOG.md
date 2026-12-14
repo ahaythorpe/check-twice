@@ -514,3 +514,16 @@ Which note drove it: Bella: "the us, uk and au will have the own elves and jokes
 - What changed: the phone under "Don't click it. Text it." now uses the same silver frame. status bar. green and gold banner. parchment bubbles and single sweep of light as /chat. The wax seal beside it moved up so it no longer covers the clock. The "Where are you?" row is shorter so the START button sits higher on a phone (its bottom edge is at 658 px of 812).
 - How to test: open / and scroll to the phone.
 - Which note drove it: Bella, 14 Dec: "good go implement it" after the silver chat.
+
+## v3.4.0 Four Skies · a skin per country. and the phone uses Bella's silver frame
+- [x] Four themes from Bella's design canvas. applied to every page through the same colour variables: Australia (sunny cream. orange and teal. Fredoka). USA (snowy navy. gold. Baloo 2). UK (cosy evergreen. brass. Fraunces). World (midnight. aurora mint and violet. M PLUS Rounded). Body text is Nunito everywhere.
+- [x] The theme follows where you are: your pick under the scan box. else your browser's region. else Australia. It is set before the first paint so the page never flashes. Picking a country changes the whole page at once.
+- [x] Skies: a warm sun haze for Australia. snow for the US and UK. stars and aurora for World. No snow in an Australian summer. All still with Reduce Motion.
+- [x] Sticker headings: white letters with a dark outline in each theme's tone.
+- [x] The phone on the home page and on /chat now uses Bella's own shiny silver iPhone picture as the frame (its screen cut out). iPhone proportions (0.466 wide to tall) and narrower: 304 px on the home page.
+- [x] Villain names from the design: UK Thieving Magpie. World Captain Phish.
+- [~] Not built from the canvas: its new page layout (hero scenes with Santa surfing and the sleigh. the country picker at the top). That needs the two Santa scene pictures. The four skins are on the current layout.
+- [~] Cards stay parchment and white in every theme. as in the design.
+
+How to test: under the scan box tap AU. US. UK. Other and watch the whole page change. Open /chat and the home page phone: silver frame. iPhone shape. Screenshots: docs/proof/v3.4.
+Which note drove it: Bella, 14 Dec: the regional themes canvas ("implement these design themes for the different country modes") and "too wide. should be shiny silver and same dimensions as iPhone. use the image asset I gave you".

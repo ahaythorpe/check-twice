@@ -157,10 +157,10 @@
    ]
   },
   {
-   "slug": "light-fingered-magpie",
+   "slug": "thieving-magpie",
    "country": "UK",
    "role": "villain",
-   "name": "Light-Fingered Magpie",
+   "name": "Thieving Magpie",
    "group": "bank",
    "scam_types": [
     "account_phishing",
@@ -223,10 +223,10 @@
    ]
   },
   {
-   "slug": "password-goblin",
+   "slug": "captain-phish",
    "country": "OTHER",
    "role": "villain",
-   "name": "Password Goblin",
+   "name": "Captain Phish",
    "group": "bank",
    "scam_types": [
     "account_phishing",
@@ -688,32 +688,32 @@
    "text": "Lovely parcel. Shame if it went missing."
   },
   {
-   "character": "light-fingered-magpie",
+   "character": "thieving-magpie",
    "kind": "excuse",
    "text": "Ooh shiny. Is that your PIN?"
   },
   {
-   "character": "light-fingered-magpie",
+   "character": "thieving-magpie",
    "kind": "excuse",
    "text": "Just checking your card for you."
   },
   {
-   "character": "light-fingered-magpie",
+   "character": "thieving-magpie",
    "kind": "excuse",
    "text": "One for sorrow. Two for your passcode."
   },
   {
-   "character": "light-fingered-magpie",
+   "character": "thieving-magpie",
    "kind": "excuse",
    "text": "I am from the bank. See my hat."
   },
   {
-   "character": "light-fingered-magpie",
+   "character": "thieving-magpie",
    "kind": "excuse",
    "text": "Read me the code and off I pop."
   },
   {
-   "character": "light-fingered-magpie",
+   "character": "thieving-magpie",
    "kind": "excuse",
    "text": "I only borrow the shiny ones."
   },
@@ -868,36 +868,6 @@
    "text": "Nothing here but a gremlin and a box."
   },
   {
-   "character": "password-goblin",
-   "kind": "excuse",
-   "text": "Just your password. For safe keeping."
-  },
-  {
-   "character": "password-goblin",
-   "kind": "excuse",
-   "text": "I collect keys. Yours is nice."
-  },
-  {
-   "character": "password-goblin",
-   "kind": "excuse",
-   "text": "Tell me the code and I vanish."
-  },
-  {
-   "character": "password-goblin",
-   "kind": "excuse",
-   "text": "Your account is locked. I have the key."
-  },
-  {
-   "character": "password-goblin",
-   "kind": "excuse",
-   "text": "Trust the cloak."
-  },
-  {
-   "character": "password-goblin",
-   "kind": "excuse",
-   "text": "It is only one small secret."
-  },
-  {
    "character": "wrong-number-imp",
    "kind": "excuse",
    "text": "Hello family. New number. Same me."
@@ -986,6 +956,36 @@
    "character": "jackpot-jester",
    "kind": "excuse",
    "text": "It is all fun and games."
+  },
+  {
+   "character": "captain-phish",
+   "kind": "excuse",
+   "text": "Ahoy. Just your password. For safe keeping."
+  },
+  {
+   "character": "captain-phish",
+   "kind": "excuse",
+   "text": "Every captain needs a key. Yours will do."
+  },
+  {
+   "character": "captain-phish",
+   "kind": "excuse",
+   "text": "Tell me the code and I sail away."
+  },
+  {
+   "character": "captain-phish",
+   "kind": "excuse",
+   "text": "Your account is locked. I have the map."
+  },
+  {
+   "character": "captain-phish",
+   "kind": "excuse",
+   "text": "Trust the hat."
+  },
+  {
+   "character": "captain-phish",
+   "kind": "excuse",
+   "text": "It is only one small secret."
   }
  ]
 }

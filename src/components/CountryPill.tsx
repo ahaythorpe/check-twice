@@ -31,7 +31,15 @@ export function saveCountry(c: Country | undefined) {
     if (c) localStorage.setItem(COUNTRY_KEY, c);
     else localStorage.removeItem(COUNTRY_KEY);
   } catch {}
+  // The whole page changes skin with the country.
+  try {
+    document.documentElement.dataset.theme = c === "US" ? "us" : c === "UK" ? "uk" : c === "OTHER" ? "world" : c === "AU" ? "au" : themeOfLocale();
+  } catch {}
   listeners.forEach((fn) => fn());
+}
+function themeOfLocale(): string {
+  const l = (navigator.language || "").toLowerCase();
+  return l === "en-us" ? "us" : l === "en-gb" ? "uk" : l === "en-au" || !l.includes("-") ? "au" : "world";
 }
 
 // Where the person is, for parts of the page that change with it: their pick,
@@ -51,7 +59,7 @@ export function CountryPill() {
           type="button"
           aria-pressed={picked === c}
           onClick={() => saveCountry(picked === c ? undefined : c)}
-          className={`rounded-full border px-2 py-1 font-bold ${picked === c ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"}`}
+          className={`rounded-full border-2 px-2.5 py-1 font-bold ${picked === c ? "border-gold bg-gold text-ink shadow-[0_3px_0_rgb(0_0_0/0.18)]" : "border-line bg-white text-ink"}`}
         >
           <span aria-hidden>{FLAG[c]}</span> {LABEL[c]}
         </button>
