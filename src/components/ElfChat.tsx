@@ -5,7 +5,8 @@
 // this tab only and is gone when it closes.
 import { ChatText } from "./ChatText";
 import { useReducedMotion } from "motion/react";
-import { NERD_ELF_SRC, webGif } from "@/lib/art";
+import { characterArt, NERD_ELF_SRC, webGif } from "@/lib/art";
+import { castFor } from "@/lib/villains";
 import { saveCountry, savedCountry, useCountry } from "./CountryPill";
 import { localeCountry } from "@/lib/country";
 import { useEffect, useRef, useState } from "react";
@@ -37,6 +38,7 @@ export function ElfChat({ welcome }: { welcome: string }) {
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
   const country = useCountry();
+  const elf = castFor(country ?? "AU").elf; // each country has its own Elf
   const still = Boolean(useReducedMotion()); // seals show as stills for people who prefer reduced motion
   const [draft, setDraft] = useState("");
   const [last, setLast] = useState<CheckContext["last"]>();
@@ -118,8 +120,8 @@ export function ElfChat({ welcome }: { welcome: string }) {
         <span aria-hidden className="absolute top-2 left-1/2 z-10 h-[1.15rem] w-20 -translate-x-1/2 rounded-full bg-black" />
         <div className="flex flex-col items-center gap-0.5 border-b border-black/10 bg-[#f6f6f6] pt-9 pb-1.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/art/web/elf-detective.webp" alt="The Detective Elf" width={40} height={40} className="size-10 rounded-full bg-nice-ink object-cover object-top" />
-          <span className="text-[11px] font-semibold">Detective Elf</span>
+          <img src={characterArt(elf.slug) ?? "/art/web/elf-detective.webp"} alt={`The ${elf.name}`} width={40} height={40} className="size-10 rounded-full bg-nice-ink/15 object-cover object-top" />
+          <span className="text-[11px] font-semibold">{elf.name}</span>
         </div>
 
         <div role="log" aria-live="polite" aria-label="Chat with the Elf" className="flex flex-1 flex-col gap-1.5 overflow-y-auto px-2.5 py-2 text-[15px] leading-snug">
