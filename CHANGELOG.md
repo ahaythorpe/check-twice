@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.2.1 "Honest Doubt" - 2026-12-14
+
+Driven by: an outside tester (14 Dec). A Japanese fake delivery text came back NICE. "A wrong NICE is the costly mistake."
+
+- 🈶 A message the Elf cannot read is NOT SURE with one question. Never NICE.
+- 🔗 Cheap link endings like .top are a warning sign. 14 more posts and couriers are in the lookalike check.
+- ✅ A NICE no longer says "No lookalike links found" about a link it could not judge.
+- 🧪 Six non-English scams added to the eval. All caught. 90/97 to 96/103.
+
 ## v3.2.0 "Craft" - 2026-12-14
 
 Driven by: Jay's phone screenshots and three notes on 14 Dec.
