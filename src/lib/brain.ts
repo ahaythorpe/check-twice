@@ -123,13 +123,13 @@ const RULE_OF: [RegExp, string][] = [
   [/subject line/, "R2"],
   [/open an attachment/, "R4"],
   [/act fast|rushes you/, "R2"],
-  [/small, unexpected fee|couriers don't text/, "R10"],
+  [/small, unexpected fee|couriers don't text|pay to get a parcel returned/, "R10"],
   [/Toll companies/, "R3"],
   [/update payment or account|code or password|verify your identity|password or code \(in|account is locked and asks/, "R7"],
   [/parcel message \(in/, "R4"],
-  [/gift card, crypto or wire/, "R5"],
-  [/New number|asks you for money|can't call their usual/, "R6"],
-  [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money|link to claim a prize/, "R9"],
+  [/gift card, crypto or wire|codes from gift cards/, "R5"],
+  [/New number|asks you for money|can't call their usual|keep it secret/, "R6"],
+  [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money|link to claim a prize|deadline to claim a prize/, "R9"],
   [/Government agencies never|not a real \.gov\.au|government agency texting/, "R8"],
   [/pay into a new bank account/, "R5"],
   [/shortened link|official-sounding words/, "R4"],
@@ -299,6 +299,33 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   const UNTRACEABLE = /\b(gift ?cards?|itunes card|google play card|steam card|bitcoin|crypto|usdt|wire transfer|western union|moneygram)\b/i;
   if (UNTRACEABLE.test(text)) add(4, "gift_card_or_crypto", "It asks for payment by gift card, crypto or wire, which can't be traced or refunded.", hit(UNTRACEABLE));
 
+  // ---- Money guard (v3.6.4. safety rule S2): a message that asks you for money is never NICE.
+  // On its own it is NOT SURE. With pressure. secrecy. an authority. or a payment you can not get back it is NAUGHTY.
+  // An ask with an amount or a payment app in it ("can you PayID me $200"). or a bare order to send money ("Send money to me asap").
+  // A request with neither ("Mum can you send me the money for the excursion") stays as it was: NICE. That message is a labelled
+  // genuine text from @conrs's note of 13 Dec. From the words alone it can not be told from a scam. so this one gap is left for Bella to decide.
+  const MONEY_ASK = /(^|[.!?]\s+|\b(can|could|will|would) (you|u)\b[^.!?\n]{0,24}|\b(please|pls)\b[^.!?\n]{0,12}|\bneed you to\b[^.!?\n]{0,12}|\bmate\b[^.!?\n]{0,12})\b(send|transfer|wire|lend|loan|pay ?id|zelle|venmo|cash ?app)\b[^.!?\n]{0,30}([$£€]\s?\d|\b\d+ ?(dollars|bucks|quid|pounds|euros)\b)|(^|[.!?]\s+)(send|transfer|wire)\b[^.!?\n]{0,12}\b(money|cash|funds)\b/im;
+  const NEEDS = /\b(need|needs|short of|out of)\b[^.!?\n]{0,16}\b(bail )?money\b|\bi'?m broke\b|\bbail money\b/i;
+  const moneyAsk = hit(MONEY_ASK) ?? hit(NEEDS);
+  if (moneyAsk && !signals.some((x) => /asks you for money|gift card, crypto or wire/.test(x.reason))) add(2, "family_impersonation", "It asks you for money. Check with the person on a number you already have before you send anything.", moneyAsk.trim());
+  // An authority that says you owe money and names how to pay it: tax offices and police do not text for payment.
+  const OWE = /\byou owe\b[^.!?\n]{0,20}[$£€]\s?\d|\b(irs|hmrc|ato|tax office|police|court|sheriff|centrelink|medicare)\b[^.!?\n]{0,40}\b(owe|pay|fine|debt|arrest)\b/i;
+  const BY_APP = /\b(zelle|venmo|cash ?app|pay ?id|western union|moneygram|bitcoin|crypto|gift cards?)\b/i;
+  if (OWE.test(text) && BY_APP.test(text)) add(5, "gov_impersonation", "It says you owe money and tells you to pay by an app or card that can not be reversed. No tax office or court is paid that way.", hit(OWE));
+  else if (OWE.test(text)) add(2, "gov_impersonation", "It says you owe money. Check with the real office yourself before you pay anything.", hit(OWE));
+  // Secrecy is the tell of a family emergency scam: "don't tell Mum".
+  const SECRET = /\bdon'?t tell\b|\bdo not tell\b|\bkeep (this|it) (a secret|secret|between us|quiet)\b/i;
+  if (SECRET.test(text) && moneyAsk) add(3, "family_impersonation", "It asks you to keep it secret. Scammers say that so nobody can warn you.", hit(SECRET));
+  // The codes off a gift card are the money. Nobody real is paid that way.
+  const CARD_CODES = /\bgift cards?\b[^.!?\n]{0,60}\b(codes?|numbers?|photos?|pictures?)\b|\b(codes?|numbers?)\b[^.!?\n]{0,30}\bgift cards?\b/i;
+  if (CARD_CODES.test(text)) add(2, "gift_card_or_crypto", "It asks you to send the codes from gift cards. Once sent the money is gone.", hit(CARD_CODES));
+  // Pay to get a parcel back or released: couriers do not charge by message for that.
+  const PAY_RETURN = /\b(pay|fee|charge)\b[^.!?\n]{0,30}\b(return|returned|release|re-?delivery|redeliver\w*)\b|\breturn (parcel|package|fee)\b/i;
+  if (/\b(parcel|package|courier|delivery)\b/i.test(text) && /\bpay\b/i.test(text) && PAY_RETURN.test(text) && !signals.some((x) => /couriers don't text/.test(x.reason))) add(5, "parcel_fee", "It wants you to pay to get a parcel returned or released. Real couriers do not ask for that by message.", hit(PAY_RETURN));
+  // A wrong number that keeps chatting is how romance and investment scams begin.
+  const WRONG = /\bwrong number\b[^\n]{0,80}\b(lovely|nice|pleasure|great) to (meet|chat|talk)|\bwrong number\b[^\n]{0,80}\b(anyway|you seem|what is your name|where are you from)\b/i;
+  if (WRONG.test(text) && !signals.length) add(2, "none", "A wrong number that keeps chatting is how romance and investment scams begin. Do not carry on the chat.", hit(WRONG));
+
   if (/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i.test(text) || /\bnew (phone )?number\b/i.test(text)) {
     const asksMoney = /\b(pay|bill|money|transfer|send|help|bank|urgent|zelle|venmo|cash ?app|wire|lend|rent)\b/i.test(text);
     const newNumber = /\bnew (phone )?number\b/i.test(text);
@@ -384,6 +411,9 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
 
   const PRIZE = /\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i;
   if (PRIZE.test(text)) add(2, "prize", "It says you've won or been selected for something you didn't apply for.", hit(PRIZE));
+  // A prize with a clock on it (v3.6.4): "claim within 1 hour".
+  const PRIZE_CLOCK = /\b(claim|redeem)\b[^.!?\n]{0,30}\b(within|in the next|before|today|now|expires?)\b/i;
+  if (PRIZE.test(text) && PRIZE_CLOCK.test(text)) add(2, "prize", "It gives you a deadline to claim a prize. Real prizes do not run out in an hour.", hit(PRIZE_CLOCK));
   // A prize you must claim through a link to a site nobody knows is the whole scam.
   const prizeLink = PRIZE.test(text) ? hosts.find((h) => !isRealSite(h)) : undefined;
   if (prizeLink && !signals.some((x) => x.quote === prizeLink)) add(3, "prize", "It sends you to a link to claim a prize. Real prizes do not work that way.", prizeLink);
@@ -509,6 +539,13 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/open an attachment/, "wants you to open an attachment"],
   [/New number/, "an unknown number claiming to be family"],
   [/asks you for money/, "asks you for money"],
+  [/owe money and tells you to pay by an app/, "says you owe money and wants an app payment"],
+  [/says you owe money/, "says you owe money"],
+  [/keep it secret/, "asks you to keep it secret"],
+  [/codes from gift cards/, "wants the codes from gift cards"],
+  [/pay to get a parcel returned/, "wants you to pay to get a parcel back"],
+  [/wrong number that keeps chatting/, "a wrong number that keeps chatting"],
+  [/deadline to claim a prize/, "a deadline to claim a prize"],
   [/rushes you/, "rushes you so you can't check"],
   [/can't call their usual/, "an excuse so you can't call them"],
   [/guaranteed money/, "promises guaranteed money"],
@@ -835,6 +872,14 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
+// Safety rule S6: the AI layer is a second opinion that can only make a verdict stricter. never softer.
+export const mergeVerdict = (rules: Verdict, llm: Verdict): Verdict => (SEVERITY[llm] > SEVERITY[rules] ? llm : rules);
+// Safety rule S2 as a last check on any verdict. whoever made it: a message the rules read as a money ask is never NICE.
+const MONEY_REASON = /asks you for money|owe money|gift card|codes from gift cards|pay to get a parcel|pay into a new bank account/;
+export function moneyGuard(verdict: Verdict, text: string): Verdict {
+  if (verdict !== "NICE") return verdict;
+  return MONEY_REASON.test(checkMessageRules(text, { assumeReadable: true }).reasons.join(" ")) ? "NOT_SURE" : verdict;
+}
 
 // Full check: rule layer, plus the LLM layer when a key is set.
 // The more cautious verdict wins, so the LLM can raise a flag but never clear one.
@@ -853,8 +898,8 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
     const read = checkMessageRules(text, { ...ctx, assumeReadable: true });
     return { ...read, source: "rules+llm" };
   }
-  const llmWins = SEVERITY[llm.verdict] > SEVERITY[rules.verdict];
-  const verdict = llmWins ? llm.verdict : rules.verdict;
+  const verdict = moneyGuard(mergeVerdict(rules.verdict, llm.verdict), text);
+  const llmWins = verdict !== rules.verdict;
   const scam_type = verdict === "NICE" ? "none" : llmWins || rules.scam_type === "suspicious_link" ? (llm.scam_type === "none" ? rules.scam_type : llm.scam_type) : rules.scam_type;
   const merged = verdict === rules.verdict ? [...rules.reasons.filter((r) => !llm.reasons.includes(r))] : [];
   const reasons = padReasons([...llm.reasons.map(NO_SAFE), ...merged], verdict);
