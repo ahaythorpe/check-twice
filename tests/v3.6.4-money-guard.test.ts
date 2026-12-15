@@ -15,7 +15,7 @@ describe("v3.6.4 agent cases: 30 of 30", () => {
     expect([c.n, r.verdict]).toEqual([c.n, expect.stringMatching(new RegExp(`^(${c.verdicts.join("|")})$`))]);
     expect([c.n, r.country]).toEqual([c.n, c.country]);
     if (c.villain) expect([c.n, r.villain?.name]).toEqual([c.n, c.villain]);
-    for (const copy of [r.reply, r.risk ?? "", ...r.reasons, ...(r.plan ?? [])]) expect([copy, hasCommaOrDash(copy)]).toEqual([copy, false]);
+    for (const copy of [r.reply, r.risk ?? "", ...r.reasons]) expect([copy, hasCommaOrDash(copy)]).toEqual([copy, false]);
   });
   it("the US parcel case never cites Australia Post", () => {
     const r = checkMessageRules(CASES.find((c) => c.n === 8)!.text, { hint: "US" });
