@@ -31,6 +31,24 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.5.1",
+    name: "Real Chat",
+    date: "2026-12-15",
+    shipped: [
+      "The phone on the home page is the real Elf chat. Type in it and it answers",
+      "The Christmas scene is the background of the whole page. not a picture in a box",
+      "Australia is evergreen with snow and the Christmas tree",
+      "Nine villains have their own pictures: four for the UK and five for the rest of the world",
+      "Every sample scam card has a big button to press",
+    ],
+    drivenBy: "Bella on her laptop: the phone looked like a demo and the scene sat in a box.",
+    source: "own testing",
+    shots: [
+      { what: "The phone on the home page", before: "before-phone.jpg", after: "after-phone.jpg", beforeAt: "15 Dec", afterAt: "15 Dec" },
+      { what: "The top of the home page in four countries", before: "before.jpg", after: "after-scenes.jpg", beforeAt: "15 Dec", afterAt: "15 Dec" },
+    ],
+  },
+  {
     tag: "v3.5.0",
     name: "Home Scenes",
     date: "2026-12-14",
