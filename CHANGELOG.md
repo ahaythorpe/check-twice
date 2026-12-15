@@ -2,6 +2,18 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.5.1 "Real Chat" - 2026-12-15
+
+Driven by: Bella. testing on her laptop the morning after v3.5.0.
+
+- 💬 The phone on the home page is the live Elf chat. not a recording. Type. tap a sample or upload a photo and the same brain as iMessage answers.
+- 🖼 The chat fits the phone glass. The Elf picture no longer covers Send.
+- 🎄 The scene is the background of the whole page. The rest of the page sits on a see-through sheet so the words stay readable.
+- 🌲 Australia is evergreen with snow. the Christmas tree and a surfboard in the snow.
+- 🎭 Nine villain pictures from Bella's sticker sheet: four UK and five World.
+- 🔘 A gold button on every sample scam card in place of a text link.
+- Not done: pictures for the five US villains and the UK Parcel Fox. Bella's layered scene designs (v3.6).
+
 ## v3.5.0 "Home Scenes" - 2026-12-14
 
 - 🏔 The home page follows Bella's regional themes canvas: country pills at the top. a drawn Christmas scene per theme. then iMessage. try it here. the villains. the Naughty List.

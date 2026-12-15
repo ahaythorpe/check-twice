@@ -562,3 +562,14 @@ Which note drove it: Bella, 14 Dec: "check this UI is implemented" then "go with
 - Still "Art coming": the five US villains and the UK Parcel Fox. No picture of them has arrived.
 - How to test: open /. Tap UK then World at the top. Scroll to "Who the Elf is after". Screenshots: docs/proof/v3.5/villains-uk-375.jpg and villains-other-1280.jpg.
 - Which note drove it: Bella, 15 Dec: "use and implement all these" with the sticker sheet.
+
+## v3.5.1 Real Chat · the scene is the whole page background
+- [x] The scene for each country is fixed behind the whole home page. On a phone it stands on the bottom of the screen with its sky above. On a laptop the tree and the cabin stand either side of the page.
+- [x] The first screen is the scene: the title. START and "Or try it here" at the top. the tree and snow below. START is higher on a phone: its bottom edge is at 350 px of 812 (was 488).
+- [x] Everything under the first screen sits on a see-through sheet in the theme's night colour so the words read on snow and on sky.
+- [x] Australia: evergreen night. falling snow. the Christmas tree. gum leaves and a surfboard stuck in the snow. The cream beach is gone.
+- [~] The scenes are still the ones drawn in code. Bella's layered scene designs (docs/prompts/v3.6-scenes.md) are not built yet.
+- [~] This reads "green background with snow and Christmas tree" as a request for the Australian theme. If Bella meant something else it is one block of CSS and one drawing to change back.
+
+How to test: open / on a phone and a laptop. Tap each country at the top. Scroll down and check the words stay easy to read. Screenshots: docs/proof/v3.5/scene-mobile-all.jpg and scene-desk.jpg.
+Which note drove it: Bella, 15 Dec: "please put green background with snow and Christmas tree. also this should be the full background" and "make this full background".

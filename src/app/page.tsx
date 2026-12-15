@@ -17,7 +17,7 @@ import { canReadScreenshots } from "@/lib/llm";
 import { checkMessageRules } from "@/lib/brain";
 
 // The layout of Bella's regional themes canvas (14 Dec): pick your country.
-// the Christmas scene with what this is and the START button. what it looks
+// the Christmas scene behind the whole page with what this is and the START button. what it looks
 // like in iMessage. try it here. who the Elf is after. the Naughty List and
 // Krampus's sack. then what we learned. One column on every screen.
 
@@ -52,14 +52,15 @@ async function LiveCounts() {
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-10 overflow-x-clip px-4 pt-3 pb-24 sm:pt-6">
-      <div className="flex w-full flex-col items-center gap-3">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-6 overflow-x-clip px-3 pt-3 pb-24 sm:px-4 sm:pt-6">
+      {/* The scene is the background of the whole page. not a picture in a box (Bella. 15 Dec). */}
+      <HeroScene />
+      {/* The first screen is the scene itself: the words and the two buttons at the top. the tree and the snow below them. */}
+      <div className="flex min-h-[calc(100svh-5.5rem)] w-full flex-col items-center gap-3">
         <CountryNav />
 
         {/* The scene. what this is. and the two ways in. START stays near the top of a phone screen. */}
-        <header aria-label="Christmas scene" className="hero-card animate-rise flex min-h-[29rem] w-full max-w-xl flex-col justify-between p-4 text-center sm:min-h-[31rem]">
-          <HeroScene />
-          <span aria-hidden className="hero-veil" />
+        <header aria-label="Christmas scene" className="hero-open animate-rise relative flex w-full max-w-xl flex-col gap-5 p-1 pt-4 text-center sm:gap-7 sm:pt-8">
           <div className="relative z-[2] flex flex-col items-center gap-1.5">
             <div className="flex items-center gap-2.5">
               <span className="animate-float size-10 drop-shadow-[0_4px_10px_rgb(200_16_46/0.6)] sm:size-12">
@@ -82,9 +83,11 @@ export default function Home() {
           </div>
         </header>
         {/* Fear removers. right beside the buttons. Each one is true of the code: see README. Privacy. */}
-        <p data-promises className="text-center text-[13px] font-semibold text-fg">Free · No sign-up · Never opens links · Never stores your number</p>
+        <p data-promises className="scene-note mt-auto text-center text-[13px] font-semibold text-fg">Free · No sign-up · Never opens links · Never stores your number</p>
       </div>
 
+      {/* Everything else sits on a see-through sheet so the words read on any part of the scene. */}
+      <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
       <section aria-labelledby="text-heading" className="flex w-full flex-col items-center gap-3 text-center">
         <h2 id="text-heading" className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           Don&apos;t click it. Text it.
@@ -142,6 +145,7 @@ export default function Home() {
           </Link>
         </nav>
       </footer>
+      </div>
       <GuideBar />
     </main>
   );
