@@ -1,8 +1,8 @@
 // The scene behind the whole home page: one drawn scene per country theme
 // (Bella's regional themes canvas. 14 Dec. made the full page background on
-// 15 Dec). A bright winter day with a decorated tree for the USA. the same
-// tree at dusk with a post box for the UK. an evergreen night with snow. the
-// tree and a surfboard for Australia. and a night globe with a sleigh for the
+// 15 Dec). Snow and a lit tree at dusk for the USA. a frosted cottage and a
+// post box for the UK. a sunny gold beach with a gum tree and a surfboard
+// for Australia. and a night globe with a sleigh for the
 // rest of the world. All four are in the page and CSS shows the one for the
 // theme. so the right scene is there on the first paint. Decoration only.
 
@@ -60,26 +60,26 @@ export function HeroScene() {
   return (
     <div aria-hidden className="hero-scene">
       {/* Snow falls in front of the scene and behind the page. CSS hides it for the World theme and for Reduce Motion. */}
-      {/* USA: a bright winter day */}
+      {/* USA: snow and a lit tree at dusk */}
       <svg {...SVG} className="scene scene-us">
         <defs>
           <linearGradient id="sky-us" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#4fa9e8" />
-            <stop offset="0.7" stopColor="#bfe4fb" />
-            <stop offset="1" stopColor="#e8f6ff" />
+            <stop offset="0" stopColor="#1d2452" />
+            <stop offset="0.6" stopColor="#5b4a8a" />
+            <stop offset="1" stopColor="#f0916a" />
           </linearGradient>
         </defs>
         <rect width="343" height="420" fill="url(#sky-us)" />
-        <circle cx="62" cy="70" r="30" fill="#fff6c9" opacity="0.9" />
-        <circle cx="62" cy="70" r="46" fill="#fff6c9" opacity="0.25" />
-        <g fill="#ffffff" opacity="0.92">
+        <circle cx="62" cy="70" r="20" fill="#fff6e0" opacity="0.95" />
+        <circle cx="62" cy="70" r="36" fill="#fff6c9" opacity="0.18" />
+        <g fill="#cfc8ea" opacity="0.4">
           <ellipse cx="210" cy="64" rx="44" ry="13" />
           <ellipse cx="236" cy="54" rx="26" ry="12" />
           <ellipse cx="110" cy="128" rx="34" ry="10" />
           <ellipse cx="300" cy="120" rx="30" ry="9" />
         </g>
-        <path d="M0 300 Q70 252 150 290 T343 270 V420 H0Z" fill="#d3e7f6" />
-        <path d="M0 330 Q90 290 190 326 T343 312 V420 H0Z" fill="#e9f4fc" />
+        <path d="M0 300 Q70 252 150 290 T343 270 V420 H0Z" fill="#8f8fc4" />
+        <path d="M0 330 Q90 290 190 326 T343 312 V420 H0Z" fill="#c3c6e6" />
         {/* cabin */}
         <g stroke="#3d2a10" strokeWidth="2" strokeLinejoin="round">
           <rect x="30" y="296" width="54" height="34" fill="#8b5a2b" />
@@ -90,8 +90,8 @@ export function HeroScene() {
           <rect x="68" y="266" width="8" height="14" fill="#6b3f1d" />
         </g>
         <path d="M72 262 q-6 -8 2 -14 q8 -6 0 -14" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
-        <path d="M0 356 Q120 322 230 352 T343 344 V420 H0Z" fill="#ffffff" />
-        <Tree x={262} y={352} s={1.12} />
+        <path d="M0 356 Q120 322 230 352 T343 344 V420 H0Z" fill="#eef0fb" />
+        <Tree x={262} y={352} s={1.12} glow />
         <Flakes />
       </svg>
 
@@ -117,6 +117,18 @@ export function HeroScene() {
           <path d="M58 250 h24 l-4 -22 h-16z" fill="#ffd98a" />
           <path d="M56 226 h28 l-6 -8 h-16z" fill="#1b3a2b" />
         </g>
+        {/* a cottage with frosted windows */}
+        <g stroke="#12281f" strokeWidth="2.2" strokeLinejoin="round">
+          <rect x="158" y="286" width="66" height="60" fill="#6b4a3a" />
+          <path d="M150 288 L191 254 L232 288 Z" fill="#3a2a22" />
+          <path d="M153 287 L191 256 L229 287 Q191 272 153 287Z" fill="#ffffff" stroke="none" />
+          <rect x="168" y="300" width="20" height="22" rx="2" fill="#ffd98a" />
+          <rect x="196" y="300" width="20" height="22" rx="2" fill="#ffd98a" />
+          <path d="M178 300 v22 M168 311 h20 M206 300 v22 M196 311 h20" strokeWidth="1.6" />
+        </g>
+        <g fill="#ffffff" opacity="0.85">
+          <path d="M168 300 h9 q-2 7 -9 8z M188 322 h-8 q2 -6 8 -7z M196 300 h9 q-2 7 -9 8z M216 322 h-8 q2 -6 8 -7z" />
+        </g>
         {/* post box */}
         <g stroke="#3d2a10" strokeWidth="2.2" strokeLinejoin="round">
           <path d="M108 346 v-52 a17 17 0 0 1 34 0 v52z" fill="#c8102e" />
@@ -129,37 +141,57 @@ export function HeroScene() {
         <Tree x={258} y={354} s={1.12} glow />
       </svg>
 
-      {/* Australia: an evergreen Christmas night with snow. the tree and a surfboard (Bella. 15 Dec) */}
+      {/* Australia: Christmas in summer. A sunny gold sky. gum trees and the beach (Bella. 15 Dec) */}
       <svg {...SVG} className="scene scene-au">
         <defs>
           <linearGradient id="sky-au" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#0e3a2b" />
-            <stop offset="0.6" stopColor="#1c5a43" />
-            <stop offset="1" stopColor="#3f8a6a" />
+            <stop offset="0" stopColor="#f6a93b" />
+            <stop offset="0.55" stopColor="#ffd071" />
+            <stop offset="1" stopColor="#fff0c4" />
           </linearGradient>
         </defs>
         <rect width="343" height="420" fill="url(#sky-au)" />
-        <circle cx="70" cy="74" r="40" fill="#ffe9b0" opacity="0.18" />
-        <circle cx="70" cy="74" r="22" fill="#fff3cf" opacity="0.95" />
-        {/* gum leaves and berries */}
-        <g fill="#5e8f5a" stroke="#0a2a1f" strokeWidth="1.6">
-          <ellipse cx="300" cy="22" rx="30" ry="8" transform="rotate(-28 300 22)" />
-          <ellipse cx="272" cy="14" rx="28" ry="7" transform="rotate(-12 272 14)" />
-          <ellipse cx="326" cy="52" rx="26" ry="7" transform="rotate(-58 326 52)" />
-          <circle cx="296" cy="40" r="4" fill="#b3202a" stroke="#3d2a10" />
-          <circle cx="286" cy="46" r="4" fill="#b3202a" stroke="#3d2a10" />
+        <circle cx="250" cy="96" r="64" fill="#fff6c9" opacity="0.35" />
+        <circle cx="250" cy="96" r="40" fill="#fffbe3" />
+        {/* the sea and its sparkle */}
+        <rect x="0" y="268" width="343" height="64" fill="#1aa6b7" />
+        <path d="M0 268 h343" stroke="#0f7f93" strokeWidth="2" />
+        <g stroke="#ffffff" strokeWidth="2" strokeLinecap="round" opacity="0.85">
+          <path className="tw tw0" d="M40 284 h22" />
+          <path className="tw tw1" d="M150 296 h30" />
+          <path className="tw tw2" d="M250 282 h24" />
+          <path className="tw tw1" d="M96 312 h26" />
+          <path className="tw tw0" d="M286 308 h22" />
         </g>
-        <Flakes />
-        <path d="M0 300 Q70 252 150 290 T343 270 V420 H0Z" fill="#8fc4ad" />
-        <path d="M0 330 Q90 290 190 326 T343 312 V420 H0Z" fill="#cfe8dc" />
-        {/* surfboard stuck in the snow */}
-        <g transform="rotate(-12 84 300)" stroke="#3d2a10" strokeWidth="2">
-          <ellipse cx="84" cy="300" rx="12" ry="54" fill="#ffffff" />
-          <path d="M72 300 h24" stroke="#f5a524" strokeWidth="6" />
-          <path d="M84 248 v104" stroke="#138a9e" strokeWidth="2.4" />
+        {/* heat shimmer over the sand */}
+        <ellipse className="shimmer" cx="120" cy="262" rx="150" ry="5" fill="#ffffff" />
+        <ellipse className="shimmer shimmer2" cx="240" cy="254" rx="120" ry="4" fill="#fff6c9" />
+        {/* sand */}
+        <path d="M0 330 Q90 312 190 326 T343 318 V420 H0Z" fill="#f4d58d" />
+        <path d="M0 362 Q120 340 230 356 T343 350 V420 H0Z" fill="#fbe6ae" />
+        {/* a gum tree leaning in from the left */}
+        <g stroke="#3d2a10" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+          <path d="M22 372 Q30 280 54 196 Q60 176 78 160" fill="none" stroke="#e9dcc3" strokeWidth="11" />
+          <path d="M22 372 Q30 280 54 196 Q60 176 78 160" fill="none" strokeWidth="2" opacity="0.35" />
+          <path d="M46 228 Q70 214 92 216" fill="none" stroke="#e9dcc3" strokeWidth="6" />
         </g>
-        <path d="M0 356 Q120 322 230 352 T343 344 V420 H0Z" fill="#ffffff" />
-        <Tree x={262} y={352} s={1.12} glow />
+        <g fill="#6f9a62" stroke="#24452a" strokeWidth="1.6">
+          <ellipse cx="96" cy="150" rx="34" ry="9" transform="rotate(-24 96 150)" />
+          <ellipse cx="64" cy="138" rx="32" ry="8" transform="rotate(18 64 138)" />
+          <ellipse cx="112" cy="176" rx="30" ry="8" transform="rotate(34 112 176)" />
+          <ellipse cx="40" cy="162" rx="28" ry="8" transform="rotate(-50 40 162)" />
+          <ellipse cx="108" cy="212" rx="26" ry="7" transform="rotate(14 108 212)" />
+          <ellipse cx="80" cy="120" rx="26" ry="7" transform="rotate(-8 80 120)" />
+          <circle cx="88" cy="168" r="4" fill="#b3202a" stroke="#3d2a10" />
+          <circle cx="78" cy="174" r="4" fill="#b3202a" stroke="#3d2a10" />
+        </g>
+        {/* surfboard stuck in the sand */}
+        <g transform="rotate(-12 150 322)" stroke="#3d2a10" strokeWidth="2">
+          <ellipse cx="150" cy="322" rx="12" ry="54" fill="#ffffff" />
+          <path d="M138 322 h24" stroke="#f5a524" strokeWidth="6" />
+          <path d="M150 270 v104" stroke="#138a9e" strokeWidth="2.4" />
+        </g>
+        <Tree x={262} y={368} s={1.05} snow={false} />
       </svg>
 
       {/* World: a night globe */}
