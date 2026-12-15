@@ -31,6 +31,21 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.5.2",
+    name: "Sender Check",
+    date: "2026-12-15",
+    shipped: [
+      "A message that says it is myGov or a bank but comes from another address is stamped NAUGHTY",
+      "A message that names a company and wants a button pressed is never stamped NICE",
+      "Broken logos and spelling mistakes count as warning signs",
+      "The Elf's number is written under the START button and you can tap it",
+      "One line says what to do: Text START. Then paste your scam",
+    ],
+    drivenBy: "Three testers on 15 Dec: a fake myGov email was not flagged. and two people could not tell how to text the Elf.",
+    source: "outside user",
+    shots: [{ what: "The START button with the number and the steps", before: "before-start.jpg", after: "after-start.jpg", beforeAt: "15 Dec", afterAt: "15 Dec" }],
+  },
+  {
     tag: "v3.5.1",
     name: "Real Chat",
     date: "2026-12-15",
