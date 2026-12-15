@@ -3,7 +3,7 @@
 // screenshot, and the Elf checks it twice. Calls POST /api/brain; nothing is
 // sent to anyone else and nothing is kept.
 import { nextLast } from "@/lib/webchat";
-import { savedCountry, useCountry } from "./CountryPill";
+import { effectiveCountry, useTheme } from "./CountryPill";
 import { browserCountry } from "@/lib/country";
 import { gifOnce, gifStill } from "@/lib/art";
 import { motion, useReducedMotion } from "motion/react";
@@ -53,7 +53,7 @@ export function ScanBox({
   const [dragging, setDragging] = useState(false);
   const calm = useReducedMotion();
   const [peek, setPeek] = useState(true);
-  const country = useCountry(); // the sample chips match where you are
+  const country = useTheme(); // the sample chips match where you are
   const [scans, setScans] = useState(0);
   const fileInput = useRef<HTMLInputElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
@@ -83,7 +83,7 @@ export function ScanBox({
       const res = await fetch("/api/brain", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text: reply, last: nextLast(result), country: savedCountry() }),
+        body: JSON.stringify({ text: reply, last: nextLast(result), country: effectiveCountry() }),
       });
       const next = await res.json();
       if (!res.ok || !next.verdict) return;
@@ -107,7 +107,7 @@ export function ScanBox({
         fetch("/api/brain", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ ...body, country: savedCountry(), hint: browserCountry() }),
+          body: JSON.stringify({ ...body, country: effectiveCountry(), hint: browserCountry() }),
         }),
         show,
       ]);

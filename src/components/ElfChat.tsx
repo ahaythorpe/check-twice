@@ -8,7 +8,7 @@ import { ChatText } from "./ChatText";
 import { useReducedMotion } from "motion/react";
 import { characterArt, NERD_ELF_SRC, webGif } from "@/lib/art";
 import { castFor } from "@/lib/villains";
-import { saveCountry, savedCountry, useCountry } from "./CountryPill";
+import { effectiveCountry, saveCountry, useTheme } from "./CountryPill";
 import { browserCountry } from "@/lib/country";
 import { useEffect, useRef, useState } from "react";
 import type { CheckContext, CheckResult } from "@/lib/brain";
@@ -39,8 +39,8 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
   const [typing, setTyping] = useState(false);
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
-  const country = useCountry();
-  const elf = castFor(country ?? "AU").elf; // each country has its own Elf
+  const country = useTheme(); // the theme picks the Elf and the samples
+  const elf = castFor(country ?? "OTHER").elf; // each country has its own Elf
   const face = characterArt(elf.slug) ?? "/art/web/elf-detective.webp"; // shown zoomed in on the Elf's face
   const still = Boolean(useReducedMotion()); // seals show as stills for people who prefer reduced motion
   const [draft, setDraft] = useState("");
@@ -90,7 +90,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
     let bubbles: Bubble[];
     try {
       const [res] = await Promise.all([
-        fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(last ? { last } : {}), country: savedCountry(), hint: browserCountry() }) }),
+        fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(last ? { last } : {}), country: effectiveCountry(), hint: browserCountry() }) }),
         wait(calm.current ? 0 : 900), // long enough to see the Elf typing
       ]);
       const data = await res.json();

@@ -3,12 +3,12 @@
 // after. one per kind of scam. with that country's Santa keeping watch.
 import { castFor } from "@/lib/villains";
 import { CharacterArt } from "./CharacterArt";
-import { useCountry } from "./CountryPill";
+import { useTheme } from "./CountryPill";
 
 const TRICK: Record<string, string> = { parcel: "Fake parcel fees", bank: "Bank and PIN scams", family: "“Hi Mum” new number scams", tax: "Fake tax refunds", prize: "Fake jobs and prizes" };
 
 export function VillainRow() {
-  const cast = castFor(useCountry() ?? "AU");
+  const cast = castFor(useTheme() ?? "OTHER");
   return (
     <section aria-labelledby="villain-heading" data-villain-row className="flex w-full max-w-xl flex-col gap-3">
       <h2 id="villain-heading" className="display sticker text-center text-[1.7rem] leading-tight font-bold">

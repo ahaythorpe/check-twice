@@ -16,8 +16,9 @@ const baloo = Baloo_2({ variable: "--font-baloo", subsets: ["latin"], weight: ["
 const mplus = M_PLUS_Rounded_1c({ variable: "--font-mplus", subsets: ["latin"], weight: ["700", "800"], preload: false });
 
 // Sets the country theme before the first paint so the page never flashes the
-// wrong colours: the person's pick. else the clock's time zone. else the browser's region. else Australia.
-const THEME_SCRIPT = `try{var c=localStorage.getItem("nn-country"),l=(navigator.language||"").toLowerCase(),z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var g=z.indexOf("Australia/")===0?"au":/^Europe\\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(z)?"uk":(z.indexOf("America/")===0||z.indexOf("US/")===0)?((l==="en-us"||l.indexOf("-")<0)?"us":"world"):z?"world":l==="en-us"?"us":l==="en-gb"?"uk":"au";var t=c==="AU"?"au":c==="US"?"us":c==="UK"?"uk":c==="OTHER"?"world":g;document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="au"}`;
+// wrong colours: a theme in the link (?theme=uk. so a link from a text keeps the look). else the person's pick.
+// else the clock's time zone. else the browser's region. else World.
+const THEME_SCRIPT = `try{var m={au:"AU",us:"US",uk:"UK",world:"OTHER"},q=new URLSearchParams(location.search).get("theme");if(q&&m[q])localStorage.setItem("nn-theme",m[q]);var c=localStorage.getItem("nn-theme")||localStorage.getItem("nn-country"),l=(navigator.language||"").toLowerCase(),z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var g=z.indexOf("Australia/")===0?"au":/^Europe\\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(z)?"uk":(z.indexOf("America/")===0||z.indexOf("US/")===0)?((l==="en-us"||l.indexOf("-")<0)?"us":"world"):z?"world":l==="en-us"?"us":l==="en-gb"?"uk":l==="en-au"?"au":"world";var t=c==="AU"?"au":c==="US"?"us":c==="UK"?"uk":c==="OTHER"?"world":g;document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="world"}`;
 
 export const metadata: Metadata = {
   // Link previews in Messages and social apps need full addresses for the picture (src/app/opengraph-image.jpg).
@@ -32,7 +33,7 @@ export const viewport: Viewport = { themeColor: "#0b2a20", viewportFit: "cover" 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-AU" data-theme="au" suppressHydrationWarning className={`${fraunces.variable} ${nunito.variable} ${fredoka.variable} ${baloo.variable} ${mplus.variable} h-full antialiased`}>
+    <html lang="en-AU" data-theme="world" suppressHydrationWarning className={`${fraunces.variable} ${nunito.variable} ${fredoka.variable} ${baloo.variable} ${mplus.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
