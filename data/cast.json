@@ -1,5 +1,5 @@
 {
- "note": "The cast: good versus bad for each country. Shaped like two database tables (characters and phrases) so it can move to Supabase unchanged. Each country has a Santa and an Elf and five villains: one per kind of scam. Each villain has six excuses for when it is caught and each Santa has six comebacks. Plain Words: no commas and no dashes.",
+ "note": "The cast: good versus bad for each country. Shaped like two database tables (characters and phrases) so it can move to Supabase unchanged. Each country has a Santa and an Elf and five villains: one per kind of scam. Each villain has six brags it blurts when it is caught and each Santa has six comebacks. Plain Words: no commas and no dashes.",
  "characters": [
   {
    "slug": "aussie-santa",
@@ -270,442 +270,442 @@
   {
    "character": "aussie-santa",
    "kind": "comeback",
-   "text": "Nice try. Back to the bin with you."
+   "text": "Nice try mate but the only thing you are getting is coal on the barbie."
   },
   {
    "character": "aussie-santa",
    "kind": "comeback",
-   "text": "Not on my watch mate."
+   "text": "I have been up since the prawns went on and I still caught you."
   },
   {
    "character": "aussie-santa",
    "kind": "comeback",
-   "text": "Stamped and sorted."
+   "text": "Stamped and sorted so back to the bin with you."
   },
   {
    "character": "aussie-santa",
    "kind": "comeback",
-   "text": "Too right that is NAUGHTY."
+   "text": "No pavlova for scammers this year or any year."
   },
   {
    "character": "aussie-santa",
    "kind": "comeback",
-   "text": "No presents for scammers."
+   "text": "I check my list twice and you are on the wrong one."
   },
   {
    "character": "aussie-santa",
    "kind": "comeback",
-   "text": "Off the nice list. For good."
+   "text": "Put your thongs on and hop it because this one is NAUGHTY."
   },
   {
    "character": "bin-chicken",
    "kind": "excuse",
-   "text": "I only wanted a chip."
+   "text": "My fake parcel text is so good it fooled me twice."
   },
   {
    "character": "bin-chicken",
    "kind": "excuse",
-   "text": "That parcel was in the bin already."
+   "text": "Nobody will spot that my link is not the real post office."
   },
   {
    "character": "bin-chicken",
    "kind": "excuse",
-   "text": "Finders keepers mate."
+   "text": "A small fee today and your whole card is mine by Boxing Day."
   },
   {
    "character": "bin-chicken",
    "kind": "excuse",
-   "text": "I was just minding it for you."
+   "text": "I found your parcel in the bin and I want two dollars for it."
   },
   {
    "character": "bin-chicken",
    "kind": "excuse",
-   "text": "A bird has to eat."
+   "text": "My toll fine looks real if you squint in the summer sun."
   },
   {
    "character": "bin-chicken",
    "kind": "excuse",
-   "text": "Nothing to see here. Just a bird with a box."
+   "text": "I am a very important bird from the delivery company."
   },
   {
    "character": "cane-toad",
    "kind": "excuse",
-   "text": "Just your PIN. For security."
+   "text": "Just read me your PIN and I will keep it nice and warm."
   },
   {
    "character": "cane-toad",
    "kind": "excuse",
-   "text": "I am from the bank. Trust the tie."
+   "text": "I am from the bank and this tie proves it."
   },
   {
    "character": "cane-toad",
    "kind": "excuse",
-   "text": "It is only a small login."
+   "text": "My fake bank page is nearly spelled right."
   },
   {
    "character": "cane-toad",
    "kind": "excuse",
-   "text": "Your account missed me."
+   "text": "Nobody ever checks the number on the back of their card."
   },
   {
    "character": "cane-toad",
    "kind": "excuse",
-   "text": "Read me the code and we are square."
+   "text": "Read me the code and we can both hop off to the beach."
   },
   {
    "character": "cane-toad",
    "kind": "excuse",
-   "text": "I hopped in to help."
+   "text": "Real banks ask for your password all the time I promise."
   },
   {
    "character": "dodgy-galah",
    "kind": "excuse",
-   "text": "Mum it is me. Your favourite galah."
+   "text": "Hi Mum it is me your favourite galah on a brand new number."
   },
   {
    "character": "dodgy-galah",
    "kind": "excuse",
-   "text": "New phone. Same loving child."
+   "text": "I dropped my phone in the esky so do not call the old one."
   },
   {
    "character": "dodgy-galah",
    "kind": "excuse",
-   "text": "I dropped my phone in the bird bath."
+   "text": "No mum ever rings the old number to check."
   },
   {
    "character": "dodgy-galah",
    "kind": "excuse",
-   "text": "Just a quick loan till Friday."
+   "text": "Just a quick loan till Friday and I will pay you back in pavlova."
   },
   {
    "character": "dodgy-galah",
    "kind": "excuse",
-   "text": "Do not call my old number. It is shy."
+   "text": "My voice is different because I am a very busy child."
   },
   {
    "character": "dodgy-galah",
    "kind": "excuse",
-   "text": "Would I lie to you Mum?"
+   "text": "This trick works every Christmas without fail."
   },
   {
    "character": "tax-croc",
    "kind": "excuse",
-   "text": "The refund is real. Probably."
+   "text": "Your tax refund is real and so is this smile."
   },
   {
    "character": "tax-croc",
    "kind": "excuse",
-   "text": "Sign here and smile."
+   "text": "Just a small fee and I will release your big refund."
   },
   {
    "character": "tax-croc",
    "kind": "excuse",
-   "text": "I work for the tax office. Ask my tie."
+   "text": "I work for the tax office and my tie agrees."
   },
   {
    "character": "tax-croc",
    "kind": "excuse",
-   "text": "These are happy tears."
+   "text": "Nobody will notice my link is not the real government one."
   },
   {
    "character": "tax-croc",
    "kind": "excuse",
-   "text": "Just a small fee to release your refund."
+   "text": "Tap fast before you have time to think about it."
   },
   {
    "character": "tax-croc",
    "kind": "excuse",
-   "text": "Never smile at a refund link."
+   "text": "I never lose because nobody checks the real website."
   },
   {
    "character": "drop-bear",
    "kind": "excuse",
-   "text": "I dropped in to offer you a job."
+   "text": "I dropped in with a dream job that needs no work at all."
   },
   {
    "character": "drop-bear",
    "kind": "excuse",
-   "text": "Big pay. No work. No catch."
+   "text": "You won a prize you never entered so do not ask how."
   },
   {
    "character": "drop-bear",
    "kind": "excuse",
-   "text": "You won. Do not ask what."
+   "text": "Pay me a little now and win a lot later I promise."
   },
   {
    "character": "drop-bear",
    "kind": "excuse",
-   "text": "Pay a little now and win a lot later."
+   "text": "Gift cards are how all real bosses get paid."
   },
   {
    "character": "drop-bear",
    "kind": "excuse",
-   "text": "The contract is in the tree."
+   "text": "Trust me because I am very rare."
   },
   {
    "character": "drop-bear",
    "kind": "excuse",
-   "text": "Trust me. I am rare."
+   "text": "Nobody ever asks why the prize needs a fee."
   },
   {
    "character": "santa",
    "kind": "comeback",
-   "text": "Nice try. You are on the naughty list."
+   "text": "Nice try partner but you are getting coal and no cocoa."
   },
   {
    "character": "santa",
    "kind": "comeback",
-   "text": "Not on my watch partner."
+   "text": "I have had a very long night and I still caught you."
   },
   {
    "character": "santa",
    "kind": "comeback",
-   "text": "Stamped and sorted."
+   "text": "Stamped and sorted so off my porch you go."
   },
   {
    "character": "santa",
    "kind": "comeback",
-   "text": "No presents for scammers."
+   "text": "No presents for scammers this year or any year."
   },
   {
    "character": "santa",
    "kind": "comeback",
-   "text": "Coal for you this year."
+   "text": "I checked it twice and it is still NAUGHTY."
   },
   {
    "character": "santa",
    "kind": "comeback",
-   "text": "Checked it twice. Still NAUGHTY."
+   "text": "My hot cocoa went cold and you are still on the Naughty List."
   },
   {
    "character": "porch-pirate",
    "kind": "excuse",
-   "text": "It was just sitting there."
+   "text": "Arr my fake delivery text be the finest on the seven porches."
   },
   {
    "character": "porch-pirate",
    "kind": "excuse",
-   "text": "Arr. That box looked lonely."
+   "text": "Nobody will spot that my link is not the real post office."
   },
   {
    "character": "porch-pirate",
    "kind": "excuse",
-   "text": "I was guarding it for you."
+   "text": "A tiny fee now and your whole card is my treasure."
   },
   {
    "character": "porch-pirate",
    "kind": "excuse",
-   "text": "Small fee for the treasure."
+   "text": "I am guarding your package and I only want two dollars."
   },
   {
    "character": "porch-pirate",
    "kind": "excuse",
-   "text": "Finders keepers on the high porch."
+   "text": "My toll notice looks real in a snowstorm."
   },
   {
    "character": "porch-pirate",
    "kind": "excuse",
-   "text": "No pirate here. Just a raccoon with a hat."
+   "text": "No pirate here only a trusted delivery captain."
   },
   {
    "character": "card-shark",
    "kind": "excuse",
-   "text": "Pick a card. Any card. Yours."
+   "text": "Pick a card any card and make it yours."
   },
   {
    "character": "card-shark",
    "kind": "excuse",
-   "text": "Just your PIN. For security."
+   "text": "Read me your PIN and I will keep it warm by the fire."
   },
   {
    "character": "card-shark",
    "kind": "excuse",
-   "text": "I only circle accounts I love."
+   "text": "My fake bank page is nearly spelled right."
   },
   {
    "character": "card-shark",
    "kind": "excuse",
-   "text": "Read me the code and I swim away."
+   "text": "Nobody ever calls the number on the back of the card."
   },
   {
    "character": "card-shark",
    "kind": "excuse",
-   "text": "Trust the suit."
+   "text": "Read me the code and I will swim away I promise."
   },
   {
    "character": "card-shark",
    "kind": "excuse",
-   "text": "It is a friendly bite."
+   "text": "Real banks ask for your password all the time so trust the suit."
   },
   {
    "character": "catfish",
    "kind": "excuse",
-   "text": "Hi Mom. New number. Same me."
+   "text": "Hi Mom it is me your favorite kid on a brand new number."
   },
   {
    "character": "catfish",
    "kind": "excuse",
-   "text": "My phone fell in the lake."
+   "text": "My phone fell in the lake so do not call the old one."
   },
   {
    "character": "catfish",
    "kind": "excuse",
-   "text": "Just a quick Zelle till Friday."
+   "text": "No mom ever calls the old number to check."
   },
   {
    "character": "catfish",
    "kind": "excuse",
-   "text": "Do not call. My voice is shy."
+   "text": "Just a quick Zelle till Friday and I will pay you back in cocoa."
   },
   {
    "character": "catfish",
    "kind": "excuse",
-   "text": "Would your favorite kid lie?"
+   "text": "My voice sounds odd because of all the snow."
   },
   {
    "character": "catfish",
    "kind": "excuse",
-   "text": "It is me. With a new look."
+   "text": "This trick works every Christmas without fail."
   },
   {
    "character": "tax-weasel",
    "kind": "excuse",
-   "text": "The refund is real. Probably."
+   "text": "Your refund is real and so is this hat."
   },
   {
    "character": "tax-weasel",
    "kind": "excuse",
-   "text": "I am from the tax office. See my hat."
+   "text": "A small fee now gets you a big refund later."
   },
   {
    "character": "tax-weasel",
    "kind": "excuse",
-   "text": "Small fee. Big refund."
+   "text": "I am from the tax office so there is no need to check."
   },
   {
    "character": "tax-weasel",
    "kind": "excuse",
-   "text": "Sign fast. Read later."
+   "text": "Nobody will notice my link is not the real government one."
   },
   {
    "character": "tax-weasel",
    "kind": "excuse",
-   "text": "No need to check the website."
+   "text": "Sign fast and read later like all the smart people do."
   },
   {
    "character": "tax-weasel",
    "kind": "excuse",
-   "text": "I only look shifty."
+   "text": "I never lose because nobody visits the real website."
   },
   {
    "character": "snake-oil-snake",
    "kind": "excuse",
-   "text": "Step right up. You already won."
+   "text": "Step right up because you already won."
   },
   {
    "character": "snake-oil-snake",
    "kind": "excuse",
-   "text": "Big pay. No work. One small fee."
+   "text": "Big pay and no work and only one small fee."
   },
   {
    "character": "snake-oil-snake",
    "kind": "excuse",
-   "text": "This bottle doubles your money."
+   "text": "This bottle doubles your money by Christmas morning."
   },
   {
    "character": "snake-oil-snake",
    "kind": "excuse",
-   "text": "Guaranteed. I never lie on Tuesdays."
+   "text": "Gift cards are how all real bosses get paid."
   },
   {
    "character": "snake-oil-snake",
    "kind": "excuse",
-   "text": "Limited spots. Act fast."
+   "text": "Only three spots are left so do not stop to think."
   },
   {
    "character": "snake-oil-snake",
    "kind": "excuse",
-   "text": "It worked for my cousin."
+   "text": "It worked for my cousin and he is a very honest snake."
   },
   {
    "character": "father-christmas",
    "kind": "comeback",
-   "text": "Nice try. Naughty list for you."
+   "text": "Nice try but it is a lump of coal for you."
   },
   {
    "character": "father-christmas",
    "kind": "comeback",
-   "text": "Not on my watch."
+   "text": "I am far too tired for this and I still caught you."
   },
   {
    "character": "father-christmas",
    "kind": "comeback",
-   "text": "Stamped and sorted. Tea time."
+   "text": "Stamped and sorted so now it is tea time."
   },
   {
    "character": "father-christmas",
    "kind": "comeback",
-   "text": "No presents for scammers."
+   "text": "No mince pies for scammers this year or any year."
   },
   {
    "character": "father-christmas",
    "kind": "comeback",
-   "text": "A lump of coal for you."
+   "text": "I checked it twice and it is still NAUGHTY."
   },
   {
    "character": "father-christmas",
    "kind": "comeback",
-   "text": "Checked it twice. Still NAUGHTY."
+   "text": "You would not fool a Christmas cracker with that one."
   },
   {
    "character": "parcel-fox",
    "kind": "excuse",
-   "text": "It was on the step already."
+   "text": "My redelivery text is the smartest on the high street."
   },
   {
    "character": "parcel-fox",
    "kind": "excuse",
-   "text": "Just a small redelivery fee."
+   "text": "Nobody will spot that my link is not the real post office."
   },
   {
    "character": "parcel-fox",
    "kind": "excuse",
-   "text": "I work here. See the vest."
+   "text": "A small fee now and your whole card is mine by Boxing Day."
   },
   {
    "character": "parcel-fox",
    "kind": "excuse",
-   "text": "Foxes deliver now. It is new."
+   "text": "I work here and this vest proves it."
   },
   {
    "character": "parcel-fox",
    "kind": "excuse",
-   "text": "I was keeping it dry."
+   "text": "Foxes deliver parcels now and it is all very official."
   },
   {
    "character": "parcel-fox",
    "kind": "excuse",
-   "text": "Lovely parcel. Shame if it went missing."
+   "text": "I kept your parcel dry and I only want two pounds."
   },
   {
    "character": "thieving-magpie",
    "kind": "excuse",
-   "text": "Ooh shiny. Is that your PIN?"
+   "text": "Ooh shiny so tell me your PIN."
   },
   {
    "character": "thieving-magpie",
    "kind": "excuse",
-   "text": "Just checking your card for you."
+   "text": "I am from the bank and this little hat proves it."
   },
   {
    "character": "thieving-magpie",
    "kind": "excuse",
-   "text": "One for sorrow. Two for your passcode."
+   "text": "One for sorrow and two for your passcode."
   },
   {
    "character": "thieving-magpie",
    "kind": "excuse",
-   "text": "I am from the bank. See my hat."
+   "text": "Nobody ever rings the number on the back of the card."
   },
   {
    "character": "thieving-magpie",
@@ -715,277 +715,277 @@
   {
    "character": "thieving-magpie",
    "kind": "excuse",
-   "text": "I only borrow the shiny ones."
+   "text": "Real banks ask for your password all the time I promise."
   },
   {
    "character": "dodgy-pigeon",
    "kind": "excuse",
-   "text": "Hi Mum. New number. Same me."
+   "text": "Hi Mum it is me your favourite child on a brand new number."
   },
   {
    "character": "dodgy-pigeon",
    "kind": "excuse",
-   "text": "Dropped my phone down the loo."
+   "text": "I dropped my phone down the loo so do not ring the old one."
   },
   {
    "character": "dodgy-pigeon",
    "kind": "excuse",
-   "text": "Just a quick transfer till Friday."
+   "text": "No mum ever rings the old number to check."
   },
   {
    "character": "dodgy-pigeon",
    "kind": "excuse",
-   "text": "Do not ring. I am in a tunnel."
+   "text": "Just a quick transfer till Friday and I will pay you back in mince pies."
   },
   {
    "character": "dodgy-pigeon",
    "kind": "excuse",
-   "text": "Would your favourite child lie?"
+   "text": "Do not ring me because I am in a very long tunnel."
   },
   {
    "character": "dodgy-pigeon",
    "kind": "excuse",
-   "text": "Coo. I mean hello Mum."
+   "text": "This trick works every Christmas without fail."
   },
   {
    "character": "tax-ferret",
    "kind": "excuse",
-   "text": "The refund is real. Probably."
+   "text": "Your rebate is real and so is this tweed."
   },
   {
    "character": "tax-ferret",
    "kind": "excuse",
-   "text": "Small fee to release your rebate."
+   "text": "A small fee now releases your big rebate."
   },
   {
    "character": "tax-ferret",
    "kind": "excuse",
-   "text": "I am from the tax office. Mind the tweed."
+   "text": "I am from the tax office so there is no need to ring them."
   },
   {
    "character": "tax-ferret",
    "kind": "excuse",
-   "text": "Sign here. Quick as you like."
+   "text": "Nobody will notice my link is not the real government one."
   },
   {
    "character": "tax-ferret",
    "kind": "excuse",
-   "text": "No need to ring them."
+   "text": "Sign here quick before your tea goes cold."
   },
   {
    "character": "tax-ferret",
    "kind": "excuse",
-   "text": "I only look nervous."
+   "text": "I never lose because nobody visits the real website."
   },
   {
    "character": "chip-thief-seagull",
    "kind": "excuse",
-   "text": "You have won. Hand over a chip."
+   "text": "I only borrowed your chips and your bank details."
   },
   {
    "character": "chip-thief-seagull",
    "kind": "excuse",
-   "text": "Big prize. Tiny fee."
+   "text": "You have won a big prize and it only costs a tiny fee."
   },
   {
    "character": "chip-thief-seagull",
    "kind": "excuse",
-   "text": "This ticket is totally real."
+   "text": "This winning ticket is totally real so do not check it."
   },
   {
    "character": "chip-thief-seagull",
    "kind": "excuse",
-   "text": "Easy job. Lovely pay. No questions."
+   "text": "My easy job pays a fortune and asks no questions."
   },
   {
    "character": "chip-thief-seagull",
    "kind": "excuse",
-   "text": "Limited time. Like chips."
+   "text": "Hurry because this offer goes cold faster than chips."
   },
   {
    "character": "chip-thief-seagull",
    "kind": "excuse",
-   "text": "I saw it first."
+   "text": "Nobody ever asks why a prize needs a fee."
   },
   {
    "character": "world-santa",
    "kind": "comeback",
-   "text": "Nice try. You are on the naughty list."
+   "text": "Nice try but coal ships to every country."
   },
   {
    "character": "world-santa",
    "kind": "comeback",
-   "text": "Not on my watch."
+   "text": "I cross every time zone in one night and I still caught you."
   },
   {
    "character": "world-santa",
    "kind": "comeback",
-   "text": "Stamped and sorted."
+   "text": "Stamped and sorted so off my sleigh route you go."
   },
   {
    "character": "world-santa",
    "kind": "comeback",
-   "text": "No presents for scammers."
+   "text": "No presents for scammers in any time zone."
   },
   {
    "character": "world-santa",
    "kind": "comeback",
-   "text": "Coal for you this year."
+   "text": "I checked it twice and it is still NAUGHTY."
   },
   {
    "character": "world-santa",
    "kind": "comeback",
-   "text": "Checked it twice. Still NAUGHTY."
+   "text": "My sleigh does not stop at your address this year."
   },
   {
    "character": "parcel-gremlin",
    "kind": "excuse",
-   "text": "It was too big to leave alone."
+   "text": "My fake parcel text works in every time zone."
   },
   {
    "character": "parcel-gremlin",
    "kind": "excuse",
-   "text": "Just a small fee for your parcel."
+   "text": "Nobody will spot that my link is not the real courier."
   },
   {
    "character": "parcel-gremlin",
    "kind": "excuse",
-   "text": "I am the new courier."
+   "text": "A small fee now and your whole card is mine."
   },
   {
    "character": "parcel-gremlin",
    "kind": "excuse",
-   "text": "I was carrying it for you."
+   "text": "I am the new courier and this box proves it."
   },
   {
    "character": "parcel-gremlin",
    "kind": "excuse",
-   "text": "Parcels like me."
+   "text": "I carried your parcel around the world and I only want a coin."
   },
   {
    "character": "parcel-gremlin",
    "kind": "excuse",
-   "text": "Nothing here but a gremlin and a box."
+   "text": "Nobody ever opens the real courier app to check."
   },
   {
    "character": "wrong-number-imp",
    "kind": "excuse",
-   "text": "Hello family. New number. Same me."
+   "text": "Hello family it is me on a brand new number."
   },
   {
    "character": "wrong-number-imp",
    "kind": "excuse",
-   "text": "My phone broke. Send money."
+   "text": "My phone broke so do not call the old one."
   },
   {
    "character": "wrong-number-imp",
    "kind": "excuse",
-   "text": "Do not call. Just pay."
+   "text": "No family ever calls the old number to check."
   },
   {
    "character": "wrong-number-imp",
    "kind": "excuse",
-   "text": "It is me behind this mask."
+   "text": "Just a quick loan and I will pay you back by Friday."
   },
   {
    "character": "wrong-number-imp",
    "kind": "excuse",
-   "text": "Would I trick you?"
+   "text": "It really is me behind this mask."
   },
   {
    "character": "wrong-number-imp",
    "kind": "excuse",
-   "text": "Quick loan. Back by Friday."
+   "text": "This trick works in every country every Christmas."
   },
   {
    "character": "refund-troll",
    "kind": "excuse",
-   "text": "The refund is real. Probably."
+   "text": "Your refund is real and so is this bridge."
   },
   {
    "character": "refund-troll",
    "kind": "excuse",
-   "text": "Small fee. Big sack of coins."
+   "text": "A small fee now gets you a big sack of coins."
   },
   {
    "character": "refund-troll",
    "kind": "excuse",
-   "text": "I am very official."
+   "text": "I am very official so there is no need to check with anyone."
   },
   {
    "character": "refund-troll",
    "kind": "excuse",
-   "text": "Stamp first. Questions never."
+   "text": "Nobody will notice my link is not the real government one."
   },
   {
    "character": "refund-troll",
    "kind": "excuse",
-   "text": "No need to check with anyone."
+   "text": "Stamp first and ask questions never."
   },
   {
    "character": "refund-troll",
    "kind": "excuse",
-   "text": "Under this bridge we do refunds."
+   "text": "Under this bridge we do refunds all night long."
   },
   {
    "character": "jackpot-jester",
    "kind": "excuse",
-   "text": "You won. Surprise."
+   "text": "Surprise you won a prize you never entered."
   },
   {
    "character": "jackpot-jester",
    "kind": "excuse",
-   "text": "Big prize. Tiny fee."
+   "text": "It is a big prize with only a tiny fee."
   },
   {
    "character": "jackpot-jester",
    "kind": "excuse",
-   "text": "Catch these coins. After you pay."
+   "text": "Catch these coins right after you pay me."
   },
   {
    "character": "jackpot-jester",
    "kind": "excuse",
-   "text": "Easy job. Huge pay. Trust the hat."
+   "text": "My easy job pays a fortune so trust the hat."
   },
   {
    "character": "jackpot-jester",
    "kind": "excuse",
-   "text": "Hurry. The jackpot is shy."
+   "text": "Hurry because the jackpot leaves on the next sleigh."
   },
   {
    "character": "jackpot-jester",
    "kind": "excuse",
-   "text": "It is all fun and games."
+   "text": "Nobody ever asks why a prize needs a fee."
   },
   {
    "character": "captain-phish",
    "kind": "excuse",
-   "text": "Ahoy. Just your password. For safe keeping."
+   "text": "Ahoy I only need your password to keep it warm."
   },
   {
    "character": "captain-phish",
    "kind": "excuse",
-   "text": "Every captain needs a key. Yours will do."
+   "text": "Every captain needs a key and yours will do nicely."
   },
   {
    "character": "captain-phish",
    "kind": "excuse",
-   "text": "Tell me the code and I sail away."
+   "text": "Tell me the code and I will sail away I promise."
   },
   {
    "character": "captain-phish",
    "kind": "excuse",
-   "text": "Your account is locked. I have the map."
+   "text": "Your account is locked and only I have the map."
   },
   {
    "character": "captain-phish",
    "kind": "excuse",
-   "text": "Trust the hat."
+   "text": "My fake bank page is nearly spelled right."
   },
   {
    "character": "captain-phish",
    "kind": "excuse",
-   "text": "It is only one small secret."
+   "text": "Nobody ever calls the number on the back of the card."
   }
  ]
 }
