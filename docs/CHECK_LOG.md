@@ -652,3 +652,19 @@ Which note drove it: Bella's four pictures (15 Dec) and "implement krampus if yo
 What changed: "Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free." sits on a white card in dark ink. and "Santa's Scam Desk" sits on a dark pill. White words were lost over the white surfboard on a laptop.
 How to test: open /?theme=au on a laptop and on a phone. Every word in the top block reads against the scene.
 Which note drove it: Bella's laptop screenshot (15 Dec): "the subtitle should be black on white".
+
+## 🎭 Villains together. good side on its own
+
+What changed: "Who the Elf is after" now holds only the five villains and Krampus. The Elf and Santa moved to their own "Who is on your side" row below.
+How to test: open the home page and scroll to the cast. Switch theme: both groups change.
+Which note drove it: Bella's screenshot (15 Dec): "put the villains together and good guys separate".
+
+## v3.5.7 Meet the Cast · each character comes on and says one line
+
+- [x] Stage above the cast: Elf. five villains. Krampus. Santa. About 1.7 s each. Plays once when it scrolls into view.
+- [x] Tap to skip. tap a tile to hear that character. "Meet the cast again". A theme change plays the new cast.
+- [x] Reduce Motion: no auto play. Checked in a phone sized browser: all eight lines in order for the UK cast. Shots in docs/evidence/v3.5.7.
+
+What changed: the cast section on the home page.
+How to test: open the home page on a phone and scroll to "Meet the cast". Watch it. Tap it to skip. Tap the Bin Chicken. Switch to UK.
+Which note drove it: Bella (15 Dec): "maybe some animations with the characters introducing themselves" then "go do the meet cast".

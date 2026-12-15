@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.5.7 "Meet the Cast" - 2026-12-15
+
+Driven by: Bella on 15 Dec: "maybe some animations with the characters introducing themselves" and "put the villains together and good guys separate".
+
+- 🎬 Meet the cast: when you scroll to it each character comes on a small stage and says one line. The Elf hops in. Each villain slides in and brags. Krampus drops in with a thud ("I am the boss of this lot."). Santa strides in last ("And I stamp them all NAUGHTY.").
+- 👆 Tap the stage to skip. Tap any character to hear from them again. "Meet the cast again" replays it. Switching theme plays that country's cast.
+- 🎭 The villains and Krampus are together under "Who the Elf is after". The Elf and Santa have their own row: "Who is on your side".
+- 🔤 The line under the main heading is black on white so it reads over the surfboard.
+- Reduce Motion: nothing plays by itself. The cast is in place and a tap shows each line.
+
 ## v3.5.6 "New Faces" - 2026-12-15
 
 Driven by: four new pictures from Bella on 15 Dec: the Porch Pirate. Elf blink frames. Santa frames and Krampus.

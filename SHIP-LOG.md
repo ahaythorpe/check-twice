@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.5.7](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.7) | Meet the Cast | Tue 15 Dec | Bella: characters introducing themselves. villains together and good guys apart. and a subtitle that reads over the surfboard. |
 | [v3.5.6](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.6) | New Faces | Tue 15 Dec | Four new pictures from Bella: the Porch Pirate. Elf blink frames. Santa frames and Krampus. |
 | [v3.5.5](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.5) | Pick Your Christmas | Tue 15 Dec | Bella's theme switcher brief and her follow up: tabs to the top. the theme switcher above them. and the country question under it. |
 | [v3.5.4](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.4) | Tinsel Detective | Tue 15 Dec | Bella's final polish list and copy brief: funnier and more Christmas lines for every character. with the advice kept serious. and four detection checks. |

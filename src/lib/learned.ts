@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.5.7",
+    name: "Meet the Cast",
+    date: "2026-12-15",
+    shipped: ["Each character comes on a small stage and says one line", "Villains and Krampus together. The Elf and Santa in their own row", "The line under the main heading is black on white"],
+    drivenBy: "Bella's notes of 15 Dec: characters introducing themselves. and villains and good guys apart.",
+    source: "own testing",
+  },
+  {
     tag: "v3.5.6",
     name: "New Faces",
     date: "2026-12-15",
