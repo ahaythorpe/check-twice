@@ -261,6 +261,13 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   const FREE = /^\W*(hi|hey|hello)?[\s,.!]*are you (free|available|there|around|busy)( right now| now| at the moment| today)?\W*$/i;
   if (BOSS.test(text)) add(3, "family_impersonation", "It opens the way fake boss scams do. The ask for gift cards or money comes in the next message.", hit(BOSS));
   else if (FAVOUR.test(text) || FREE.test(text.trim())) add(2, "family_impersonation", "It only checks that you will answer. Favour scams open like this and ask for money next.", hit(FAVOUR) ?? text.trim());
+  // A boss who introduces themself by text ("this is your boss". "it's the CEO"): the same opener. said outright (v3.5.4).
+  const BOSS_SAYS = /\b(this is|it'?s|it is|i'?m|i am)\s+(your |the )?(new )?(boss|ceo|director|manager|principal|pastor)\b/i;
+  if (!BOSS.test(text) && BOSS_SAYS.test(text)) add(3, "family_impersonation", "It opens the way fake boss scams do. The ask for gift cards or money comes in the next message.", hit(BOSS_SAYS));
+  // A street address with a change of plan (v3.5.4). From a number you do not know this can send you to the wrong place. The Elf asks who sent it.
+  const STREET = /\b\d{1,4}[a-z]?\s+[a-z]+(\s[a-z]+)?\s+(street|st|road|rd|lane|ln|avenue|ave|drive|dr|court|ct|place|pl|parade|highway|hwy|boulevard|blvd|terrace|crescent)\b/i;
+  const NEW_PLACE = /\b(moved|new (address|location|venue)|instead|come to|meet(ing)? (is |us |me )?at|now (at|meeting)|change of (venue|address|location))\b/i;
+  if (STREET.test(text) && NEW_PLACE.test(text)) add(2, "none", "It sends you to an address and I cannot tell who sent it. Check with the person on a number you already have before you go.", hit(STREET));
   // Cut off: it stops at a colon or dots. or it is only a company's name. The part that matters is missing.
   const CUT_OFF = /[:…]\s*$|\.\.\.\s*$/;
   if (CUT_OFF.test(text.trim()) || (brand && text.trim().split(/\s+/).length <= 2)) add(2, "none", "The message looks cut off. Send me the whole thing. with any link in it. and I will check it again.", hit(/\S+\s*$/));
