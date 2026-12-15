@@ -35,6 +35,7 @@ export type ScamType =
 export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY" | "KNOWN" | "UNKNOWN" | "PAID" | "BANK";
 
 export interface CheckResult {
+  risk?: string; // how sure the Elf is and why. in one line (v3.5.8. after a tester could not tell how far to trust a NOT SURE)
   quip?: string; // the Elf's own line for this verdict (data/elf-lines.json). Voice only: the advice is in reply and next_step
   verdict: Verdict;
   scam_type: ScamType;
@@ -272,7 +273,7 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   const CUT_OFF = /[:…]\s*$|\.\.\.\s*$/;
   if (CUT_OFF.test(text.trim()) || (brand && text.trim().split(/\s+/).length <= 2)) add(2, "none", "The message looks cut off. Send me the whole thing. with any link in it. and I will check it again.", hit(/\S+\s*$/));
 
-  const URGENT = /\b(urgent|immediately|asap|final (notice|warning)|overdue|suspend(ed)?|locked|expires?|within \d+ ?(h|hrs?|hours?|days?)|\d+ ?h\b|avoid (a|an)\b.*\b(fine|penalty|fee)|legal action|arrest)/i;
+  const URGENT = /\b(urgent|immediately|pay now|act now|to avoid (return|it being returned|cancellation)|asap|final (notice|warning)|overdue|suspend(ed)?|locked|expires?|within \d+ ?(h|hrs?|hours?|days?)|\d+ ?h\b|avoid (a|an)\b.*\b(fine|penalty|fee)|legal action|arrest)/i;
   if (URGENT.test(text)) add(2, "none", "It pushes you to act fast, a classic pressure tactic.", hit(URGENT));
   const SUBJECT_PUSH = /\b(action required|final (reminder|notice)|urgent|security alert|unusual (activity|sign[- ]in)|verify|confirm your|account (suspended|locked|on hold))\b/i;
   if (subject && SUBJECT_PUSH.test(subject) && !URGENT.test(subject)) add(2, "none", "The subject line is written to alarm you into acting.", subject.match(SUBJECT_PUSH)![0]);
@@ -283,7 +284,7 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   if (RISKY_FILE.test(text) && !hosts.some((h) => RISKY_FILE.test(h))) add(3, "suspicious_link", "It wants you to open an attachment of a kind used to hide malware or fake login pages.", hit(RISKY_FILE));
   else if (ATTACH.test(text)) add(1, "none", "It pushes you to open an attachment you didn't expect.", hit(ATTACH));
 
-  if (/[$£]\s?\d{1,2}(\.\d{2})?\b/.test(text) && /\b(fee|redeliver\w*|delivery|unpaid|customs|toll|postage|shipping)\b/i.test(text))
+  if (/[$£€]\s?\d{1,2}(\.\d{2})?\b|\b\d{1,2}\.\d{2}\b(?!\s?(am|pm)\b)/i.test(text) && /\b(fee|redeliver\w*|delivery|unpaid|customs|toll|postage|shipping)\b/i.test(text))
     add(3, /toll/i.test(text) ? "toll_fine" : "parcel_fee", "It asks for a small, unexpected fee, which is how card details get stolen.", hit(/[$£]\s?\d{1,2}(\.\d{2})?\b/));
 
   if (/\b(parcel|package|delivery|redeliver\w*)\b/i.test(text) && /\b(on hold|held|failed|unpaid|missed)\b/i.test(text))
@@ -577,6 +578,16 @@ export function elfLine(verdict: Verdict, country: Country | undefined, seed: st
   return set[h % set.length];
 }
 
+// How sure the Elf is. and why. A tester (15 Dec) saw NOT SURE on a message with several warning signs and
+// "was unsure how much to trust it". The count is of real warning signs only. never the general advice rows.
+export function riskLine(verdict: Verdict, flags: Pick<Flag, "reason">[]): string {
+  const n = flags.filter((f) => !FILLERS.includes(f.reason)).length;
+  const signs = `${n} warning ${n === 1 ? "sign" : "signs"}`;
+  if (verdict === "NAUGHTY") return n ? `High risk: ${signs} found. Treat it as a scam.` : "High risk. Treat it as a scam.";
+  if (verdict === "NOT_SURE") return n ? `Medium risk: ${signs} found. Not enough to be sure. Treat it as a scam until you have checked.` : "Medium risk: I could not check enough of this. Treat it as a scam until you have checked.";
+  return "Low risk: no warning signs found. That is not a guarantee.";
+}
+
 // The first reply: verdict, whose trick it is, the warning signs in the person's
 // own words, and the one thing to do now. No links.
 export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) })), other?: string, quip?: string): { reply: string; next_step: string; actions: string[] } {
@@ -588,7 +599,7 @@ export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string
   }
   if (verdict === "NOT_SURE") {
     const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🟡 NOT SURE: if in doubt, don't.\n${say}${signsBlock(flags)}Do this now: ${next_step}\n${WHAT_CHANGES}`;
+    const reply = `🟡 NOT SURE: if in doubt, don't.\n${riskLine(verdict, flags)}\n${say}${signsBlock(flags)}Do this now: ${next_step}\n${WHAT_CHANGES}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
@@ -820,7 +831,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const quip = elfLine(verdict, where.known ? where.country : undefined, text);
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other, quip);
-  return withLinkRule({ quip, verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
+  return withLinkRule({ quip, risk: riskLine(verdict, flags), verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
@@ -853,7 +864,7 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const quip = elfLine(verdict, where.known ? where.country : undefined, text);
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags, rules.brand ? undefined : brandOf(text)?.name, quip);
-  return withLinkRule({ quip, verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
+  return withLinkRule({ quip, risk: riskLine(verdict, flags), verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
 }
 
 // Linq go-live rule: no links or domains in the first message of a conversation.
