@@ -578,3 +578,16 @@ Which note drove it: Bella, 15 Dec: "please put green background with snow and C
 - What changed: the browser tab and home screen icon are the Detective Elf's face on a green and gold badge. A shared link now shows a picture card: the Elf. the title and a NAUGHTY seal on the evergreen snow scene. Before this the icon was the default Vercel triangle and a shared link had no picture.
 - How to test: open the site and look at the tab icon. Paste https://check-twice.vercel.app into a new iMessage and wait for the preview card. Messages keeps old previews for a while: add ?v=2 to the link if the old one shows. Picture: docs/proof/v3.5/link-preview.jpg.
 - Which note drove it: Bella, 15 Dec: "make sure the link has a nice design like an elf or background. right now it is showing the Vercel symbol".
+
+## v3.5.2 Sender Check · a fake myGov email is caught. and the number is in plain sight
+- [x] Sender check: a From line or a bare address that claims a company (myGov@cbboxing.com) but ends in someone else's site is NAUGHTY on its own.
+- [x] A named company plus "View Message". "click here" or "secure message" with no link to its real site is NOT SURE at least. never NICE.
+- [x] Extra signs: a logo that left only its label ("ATO Logo"). and misspelt or glued words ("To_Reveiw").
+- [x] Under the START button on every page: "Text START. Then paste your scam." and the number +1 650 531 9005 as a tap to text link.
+- [x] Tests: tests/feedback-sender.test.ts. The Sagawa text is still NAUGHTY. A real my.gov.au notice and ordinary mail are still NICE. Eval 106/113 with no new false alarms.
+- [~] The test email is rebuilt from a description of the tester's screenshots. It is not their exact email.
+- [~] Tester names and exact words are not in the repo yet. Bella is asking each for permission to quote.
+- [~] Not fixed here: outside phones may not be able to text the Linq number at all. Linq's own record shows texts from one phone only.
+
+How to test: paste this into the phone on the home page: "From: myGov <myGov@cbboxing.com> You have a new secure message from the ATO. View Message". It should be NAUGHTY and name cbboxing.com. Then look under the red START button for the number.
+Which note drove it: three tester notes passed on by Bella on 15 Dec.

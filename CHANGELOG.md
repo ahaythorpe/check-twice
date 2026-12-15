@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.5.2 "Sender Check" - 2026-12-15
+
+Driven by: three tester notes passed on by Bella on 15 Dec. Names are held until each tester agrees to be quoted.
+
+- 🕵️ A message that says it is myGov. the ATO. a bank or a courier but comes from another address is NAUGHTY. The reply names the address that does not match.
+- 🤔 A message that names a company and wants a button or link pressed. with no link to that company's real site. is never NICE.
+- ✏️ Broken logos and spelling mistakes count as warning signs.
+- 📱 The Elf's number is written under the START button. Tap it to open Messages. One line says what to do: Text START. Then paste your scam.
+- 🔗 The Elf is the site icon and shared links show a picture card.
+- Not fixed: texts from other people's phones may not reach the Linq number. Linq has only ever received texts from one phone.
+
 ## v3.5.1 "Real Chat" - 2026-12-15
 
 Driven by: Bella. testing on her laptop the morning after v3.5.0.
