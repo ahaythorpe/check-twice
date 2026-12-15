@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.6.1",
+    name: "Show the Scene",
+    date: "2026-12-16",
+    shipped: ["The scene shows behind the whole page. not only the first screen", "World is now called Other", "The 3D Elf looks like the drawn Detective Elf and blinks"],
+    drivenBy: "Three notes from Bella on 16 Dec: the background could not be seen. World should be Other. and the Elf looked like a toy.",
+    source: "own testing",
+  },
+  {
     tag: "v3.6.0",
     name: "Elf Agent",
     date: "2026-12-15",

@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.6.1 "Show the Scene" - 2026-12-16
+
+Driven by: three notes from Bella on 16 Dec: "the background cannot be seen". "can we change the world theme to other". and "the elf looks too much like a toy".
+
+- 🖼 The scene shows behind the whole page. The sheet under the content was almost solid and blurred. so below the first screen the beach. the snow and the tree were hidden. It is now a light tint. Panels keep a solid back and loose words get a soft dark edge so everything still reads.
+- 🔤 The World theme and country are now called Other.
+- 🧝 The 3D Elf is rebuilt after the drawn Detective Elf: a face with real eyes that blink. brown hair. the green deerstalker with its red bow and holly. a red coat with cream fur. a cape. gloves. boots and the magnifying glass. It no longer spins like a turntable: it faces you. breathes. raises the glass to think and brings the stamp down.
+- Not done: it is still made of simple shapes. A truly lifelike Elf needs a sculpted 3D model file.
+
 ## v3.6.0 "Elf Agent" - 2026-12-15
 
 Driven by: Jay on 15 Dec after testing another builder's app: "3d animation and planning agents is a good idea. i want to implement agents and 3d animation".
