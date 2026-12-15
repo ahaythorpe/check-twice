@@ -689,3 +689,14 @@ Which note drove it: a tester (15 Dec. name held): "it said NOT SURE for a messa
 What changed: two new components (Elf3D. ElfPlan) and one new lib (plan-agent).
 How to test: Try it here. tap Parcel fee. then tap "Ask the Elf for a plan". Watch the Elf think. then stamp. Tick "I already paid" first to see the bank step move to 1.
 Which note drove it: Jay (15 Dec) after testing another builder's app: "i want to implement agents and 3d animation".
+
+## v3.6.1 Show the Scene · the background shows through. World is Other. a truer 3D Elf
+
+- [x] Sheet under the content: 86% solid with blur became a 38% tint with no blur. Panels solid. loose words edged. Checked by scrolling at 390 px in the Australia and Other themes.
+- [x] "World" label is "Other" on the theme chip and the country button.
+- [x] 3D Elf modelled on the drawn Detective Elf. No spin. Blink. glass up to think. stamp down. Reduce Motion still shows the drawn Elf.
+- [~] Still simple shapes. A sculpted model is the only way to a lifelike Elf.
+
+What changed: page background tint. two labels. the 3D Elf model.
+How to test: scroll the home page in the Australia theme: the beach stays in view behind the cards. Look at the Elf beside the title. then Try it here. Parcel fee. Ask the Elf for a plan.
+Which note drove it: Bella's three notes of 16 Dec.
