@@ -203,7 +203,8 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
     const claimed = brandInText(fromLine!.replace(from[0], "").toLowerCase()) ?? brandInHost(fromHost);
     if (claimed && !isOfficial(fromHost, claimed)) {
       brand ??= claimed;
-      add(4, "suspicious_link", `The sender says it is ${BRANDS[claimed].name}, but the address ends in ${fromHost}, which isn't theirs.`, from[0]);
+      // Enough on its own for NAUGHTY: the sender's address is the one thing a scammer cannot fake (tester note from Ragen. 15 Dec).
+      add(5, "suspicious_link", `The sender says it is ${BRANDS[claimed].name}, but the address ends in ${fromHost}, which isn't theirs.`, from[0]);
       hosts = hosts.filter((h) => h !== fromHost); // already counted: don't flag it again as a link
     }
     if (replyTo && replyTo[1].toLowerCase() !== fromHost) {
@@ -211,6 +212,18 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
       add(3, "suspicious_link", `Replies go to a different address (${replyHost}) than the one it came from.`, replyTo[0]);
       hosts = hosts.filter((h) => h !== replyHost);
     }
+  }
+
+  // The same check when the address is pasted without a "From:" line (myGov@cbboxing.com):
+  // the name before the @ claims a brand and the part after it is not that brand's.
+  for (const m of text.matchAll(new RegExp(ADDRESS.source, "gi"))) {
+    const host = m[1].toLowerCase();
+    if (from && host === from[1].toLowerCase()) continue; // counted above
+    const claimed = brandInHost(m[0].slice(0, m[0].indexOf("@")).toLowerCase());
+    if (!claimed || isOfficial(host, claimed)) continue;
+    brand ??= claimed;
+    add(5, "suspicious_link", `The sender says it is ${BRANDS[claimed].name}, but the address ends in ${host}, which isn't theirs.`, m[0]);
+    hosts = hosts.filter((h) => h !== host);
   }
 
   // Lookalike or mismatched links.
@@ -227,6 +240,17 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
       add(3, "suspicious_link", `It claims to be ${BRANDS[brand].name}, but the link goes to ${host}, not their website.`, host);
     }
   }
+
+  // A named company or agency that wants you to press something. with no link to its real site in sight.
+  // Never NICE: we cannot see where a button goes or who sent it (tester note from Ragen. 15 Dec).
+  const BUTTON = /\b(view|read|open|see) (your |the |this |secure |new )*(message|document|notice|statement|letter|invoice)s?\b|\b(click|tap|press) (here|the (button|link)|below)\b|\bsecure message\b|\b(sign|log) ?in (here|now|below|to (view|read|see))\b/i;
+  if (brand && BUTTON.test(text) && !hosts.some((h) => isOfficial(h, brand!)))
+    add(2, "account_phishing", `It names ${BRANDS[brand].name} and wants you to press a button or link. I cannot see where that goes or who sent it.`, hit(BUTTON));
+  // Sloppy work a real company's email would not have: a logo that did not load and left its label. and misspelt or glued words.
+  const LOGO = /^[ \t]*[\w' ]{2,30} logo[ \t]*$/im;
+  if (brand && LOGO.test(text)) add(1, "none", "A logo did not load and left only its label. Copied scam emails often break like that.", hit(LOGO));
+  const TYPO = /\b[A-Za-z]+_[A-Za-z]+\b|\b(reveiw|recieve[ds]?|acount|verfy|verifcation|suspeneded|notifcation|goverment|informations|kindly (click|verify|confirm|update))\b/i;
+  if (brand && TYPO.test(text)) add(2, "none", "It has spelling mistakes a real company would have fixed.", hit(TYPO));
 
   const URGENT = /\b(urgent|immediately|asap|final (notice|warning)|overdue|suspend(ed)?|locked|expires?|within \d+ ?(h|hrs?|hours?|days?)|\d+ ?h\b|avoid (a|an)\b.*\b(fine|penalty|fee)|legal action|arrest)/i;
   if (URGENT.test(text)) add(2, "none", "It pushes you to act fast, a classic pressure tactic.", hit(URGENT));
