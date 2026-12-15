@@ -646,3 +646,9 @@ Which note drove it: Bella's theme switcher brief (15 Dec) and "move the tab nam
 What changed: four characters got their pictures and their movement.
 How to test: open /?theme=us. Watch the Elf above the phone blink. Tap Parcel fee under Try it here and watch Santa wink. Scroll to Krampus and tap him.
 Which note drove it: Bella's four pictures (15 Dec) and "implement krampus if you can think of lines to say and animations".
+
+## 🔤 The hero subtitle is black on white
+
+What changed: "Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free." sits on a white card in dark ink. and "Santa's Scam Desk" sits on a dark pill. White words were lost over the white surfboard on a laptop.
+How to test: open /?theme=au on a laptop and on a phone. Every word in the top block reads against the scene.
+Which note drove it: Bella's laptop screenshot (15 Dec): "the subtitle should be black on white".

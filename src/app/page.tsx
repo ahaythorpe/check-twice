@@ -76,12 +76,13 @@ export default function Home() {
               </span>
               <span className="flex flex-col items-start gap-1">
                 <span className="sticker -rotate-2 text-[1.35rem] sm:text-[1.7rem]">Naughty or Nice?</span>
-                <span className="text-[10px] font-bold tracking-[0.2em] text-white uppercase sm:text-xs">Santa&apos;s Scam Desk</span>
+                <span className="hero-kicker text-[10px] font-bold tracking-[0.2em] uppercase sm:text-xs">Santa&apos;s Scam Desk</span>
               </span>
             </div>
             <h1 className="display sticker text-[1.9rem] leading-[1.08] font-bold sm:text-5xl">Is that message a scam?</h1>
             {/* The one line a visitor gets in three seconds: what to do. what you get. what it costs. */}
-            <p className="max-w-md text-base leading-snug font-bold text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.6)] sm:text-xl">Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free.</p>
+            {/* Black on white so it reads over any part of the scene: the white surfboard hid white words (Bella. 15 Dec). */}
+            <p data-hero-sub className="hero-sub max-w-md text-base leading-snug font-bold sm:text-xl">Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free.</p>
           </div>
           <div className="relative z-[2] flex flex-col items-center gap-2">
             <StartButton />

@@ -787,3 +787,7 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
   .sprite-elf, .sprite-santa, .krampus-sway, .krampus-hop { animation: none; }
   .sprite-santa { background-position: 33.333% 0; }
 }
+
+/* The hero subtitle: black on white on every theme. The small line under the logo sits on the theme's dark tone. */
+.hero-sub { background: #ffffff; color: #1b1b1b; border-radius: 16px; padding: 0.4rem 0.9rem; margin-top: 0.35rem; box-shadow: 0 3px 0 rgb(0 0 0 / 0.18); }
+.hero-kicker { background: color-mix(in srgb, var(--night) 88%, transparent); color: #ffffff; border-radius: 9999px; padding: 0.1rem 0.55rem; }
