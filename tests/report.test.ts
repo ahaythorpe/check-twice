@@ -57,7 +57,7 @@ describe("the report link in the chat", () => {
     await handleInbound(from("START", "r1"), send, undefined, quiet);
     await handleInbound(from(PARCEL, "r2"), send, undefined, quiet);
     const santa = sent.find((t) => t.startsWith("🎅 Santa's pick"))!;
-    const id = santa.match(/https:\/\/example\.test\/r\/([a-f0-9]{16})$/)?.[1];
+    const id = santa.match(/https:\/\/example\.test\/r\/([a-f0-9]{16})\?theme=au$/)?.[1]; // the link keeps the look for the person's country (v3.5.5)
     expect(id).toBeDefined();
     expect(sent[1]).not.toContain("/r/"); // the verdict bubble itself has no report link
     expect((await getResult(id!))?.result.scam_type).toBe("parcel_fee");

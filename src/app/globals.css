@@ -737,3 +737,38 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 /* Inside the phone nothing shows a scroll bar: the chat still scrolls by touch. wheel or keys. A grey bar down the side broke the look of the glass (Bella. 15 Dec). */
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }
+
+/* ===== v3.5.5: the top of the home page. Theme chips. page tabs. the country question ===== */
+.top-panel { background: color-mix(in srgb, var(--night) 84%, transparent); border: 1.5px solid var(--line); border-radius: 22px; padding: 0.5rem; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--fg); }
+.theme-chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 64px; min-width: 0; padding: 4px 2px 5px; border-radius: 16px; border: 2px solid var(--line); background: var(--panel); color: var(--fg); font-family: var(--hf, var(--font-fraunces)), sans-serif; font-weight: 700; font-size: 14px; line-height: 1.1; transition: transform 0.15s ease, background-color 0.25s ease, border-color 0.25s ease; }
+.theme-chip:active { transform: scale(0.96); }
+.theme-chip[aria-pressed="true"] { background: var(--gold); color: var(--on-accent); border-color: var(--gold); box-shadow: 0 4px 0 rgb(0 0 0 / 0.18); }
+.theme-face { width: 38px; height: 38px; flex: none; }
+.top-tabs a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.5rem; border-radius: 9999px; color: var(--link); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.top-panel .pick { min-height: 40px; font-size: 14px; }
+/* The theme changes with a short cross-fade. not a jump. */
+.hero-scene { transition: background-color 0.5s ease; }
+:root[data-theme] body { transition: background-color 0.5s ease; }
+.hero-scene .scene { display: block; opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+:root[data-theme="au"] .scene-au,
+:root[data-theme="us"] .scene-us,
+:root[data-theme="uk"] .scene-uk,
+:root[data-theme="world"] .scene-world { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
+/* Australia is summer: a sunny gold sky. no snow. and a slow heat shimmer over the sand. */
+:root[data-theme="au"] { --sky: #f6a93b; }
+:root[data-theme="us"] { --sky: #1d2452; }
+:root[data-theme="au"] .snow { display: none; }
+.shimmer { animation: shimmer 5s ease-in-out infinite alternate; transform-origin: center; will-change: transform; }
+.shimmer2 { animation-duration: 7s; animation-delay: -2s; }
+@keyframes shimmer { from { transform: translateX(-6px) scaleY(1); opacity: 0.25; } to { transform: translateX(6px) scaleY(1.5); opacity: 0.6; } }
+/* A scene that is not on show does not animate. so a phone only ever runs one theme's loops. */
+.hero-scene .scene:not(.scene-on) * { animation-play-state: paused; }
+:root[data-theme="au"] .scene-au *, :root[data-theme="us"] .scene-us *, :root[data-theme="uk"] .scene-uk *, :root[data-theme="world"] .scene-world * { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; }
+  .hero-scene, .hero-scene .scene, :root[data-theme] body, .theme-chip { transition: none !important; }
+}
+/* The scene sits behind everything in the page. At z-index 0 it was painted over any part of the page that was not itself positioned: that hid the country pills and left an empty gap at the top (found 15 Dec). */
+.hero-scene { z-index: -1; }
+:root[data-theme="au"] .scene-top { opacity: 0.45; }
+@media (max-width: 380px) { .top-tabs { font-size: 12px; } .top-tabs a { padding: 0 0.3rem; } }

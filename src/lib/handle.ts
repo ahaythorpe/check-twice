@@ -33,7 +33,9 @@ export function sealUrl(verdict: keyof typeof SEAL_FILE): string | undefined {
   const site = siteUrl();
   return site ? `${site}/art/gif/${SEAL_FILE[verdict]}` : undefined;
 }
-export const reportLine = (site: string, id: string) => `📜 Your full report with one-tap buttons: ${site}/r/${id}`;
+// The link carries the theme for the person's country so the page opens with the same look (v3.5.5).
+const LINK_THEME: Record<string, string> = { AU: "au", US: "us", UK: "uk", OTHER: "world" };
+export const reportLine = (site: string, id: string, country?: string) => `📜 Your full report with one-tap buttons: ${site}/r/${id}${country && LINK_THEME[country] ? `?theme=${LINK_THEME[country]}` : ""}`;
 // The caught villain's sticker follows the seal, when that villain has one drawn.
 export function stickerUrl(villain?: Villain): string | undefined {
   const site = siteUrl();
@@ -177,7 +179,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
     const site = siteUrl();
     if (!noLinks && site && !result.command) {
       const id = await saveResult(msg.text.slice(0, 2000), result).catch(() => undefined);
-      if (id) santa = `${santa}\n${reportLine(site, id)}`;
+      if (id) santa = `${santa}\n${reportLine(site, id, result.country)}`;
     }
     // Nothing told us where they are: ask once, then never again.
     if (result.ask_country && !prefs.asked && !result.command) {

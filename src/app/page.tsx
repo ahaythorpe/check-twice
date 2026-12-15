@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { CountryNav } from "@/components/CountryNav";
 import { DemoGallery } from "@/components/DemoGallery";
 import { ElfChat } from "@/components/ElfChat";
 import { GuideBar } from "@/components/GuideBar";
@@ -11,6 +10,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { PasteHelp } from "@/components/PasteHelp";
 import { ScanBox } from "@/components/ScanBox";
 import { StartButton } from "@/components/StartButton";
+import { CountryQuestion, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
 import { VillainRow } from "@/components/VillainRow";
 import { safeWall } from "@/lib/crowd";
 import { canReadScreenshots } from "@/lib/llm";
@@ -42,7 +42,6 @@ async function LiveCounts() {
             <picture>
               {/* Krampus swings his sack once. Reduce Motion gets the still. */}
               <source srcSet="/art/gif/krampus-sack-still.png" media="(prefers-reduced-motion: reduce)" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/art/gif/krampus-sack-once.gif" alt="" width={56} height={56} className="size-14 object-contain" />
             </picture>
             <span className="display text-3xl font-bold">${wall.askedThisWeek.toLocaleString("en-AU")}</span>
@@ -56,15 +55,20 @@ async function LiveCounts() {
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-6 overflow-x-clip px-3 pt-3 pb-24 sm:px-4 sm:pt-6">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-6 overflow-x-clip px-3 pt-2 pb-8 sm:px-4 sm:pt-5">
       {/* The scene is the background of the whole page. not a picture in a box (Bella. 15 Dec). */}
       <HeroScene />
       {/* The first screen is the scene itself: the words and the two buttons at the top. the tree and the snow below them. */}
-      <div className="flex min-h-[calc(100svh-5.5rem)] w-full flex-col items-center gap-3">
-        <CountryNav />
+      <div className="flex w-full flex-col items-center gap-3">
+        {/* The very top: theme. then the page tabs. then your country (Bella. 15 Dec). */}
+        <div data-top className="top-panel flex w-full max-w-xl flex-col gap-1.5">
+          <ThemeSwitcher />
+          <TopTabs />
+          <CountryQuestion />
+        </div>
 
         {/* The scene. what this is. and the two ways in. START stays near the top of a phone screen. */}
-        <header aria-label="Christmas scene" className="hero-open animate-rise relative flex w-full max-w-xl flex-col gap-5 p-1 pt-4 text-center sm:gap-7 sm:pt-8">
+        <header aria-label="Christmas scene" className="hero-open animate-rise relative flex w-full max-w-xl flex-col gap-5 p-1 pt-1 text-center sm:gap-7 sm:pt-6">
           <div className="relative z-[2] flex flex-col items-center gap-1.5">
             <div className="flex items-center gap-2.5">
               <span className="animate-float size-10 drop-shadow-[0_4px_10px_rgb(200_16_46/0.6)] sm:size-12">
@@ -87,7 +91,9 @@ export default function Home() {
           </div>
         </header>
         {/* Fear removers. right beside the buttons. Each one is true of the code: see README. Privacy. */}
-        <p data-promises className="scene-note mt-auto text-center text-[13px] font-semibold text-fg">Free · No sign-up · Never opens links · Never stores your number</p>
+        <p data-promises className="scene-note text-center text-[13px] font-semibold text-fg">Free · No sign-up · Never opens links · Never stores your number</p>
+        {/* The guided tour sits in the page. It never floats over anything (v3.5.5). */}
+        <GuideBar />
       </div>
 
       {/* Everything else sits on a see-through sheet so the words read on any part of the scene. */}
@@ -97,6 +103,7 @@ export default function Home() {
           Don&apos;t click it. Text it.
         </h2>
         <p className="max-w-md text-base text-muted sm:text-lg">This phone is live. Paste a weird message and the Elf answers. Same Elf as iMessage.</p>
+        <ThemeTip />
         <PhoneStage>
           {/* The real chat. not a recording: it talks to the same brain as iMessage and opens with the reply START gets there. */}
           <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
@@ -133,27 +140,14 @@ export default function Home() {
         <h2 id="learn-heading" className="display text-xl font-bold">
           What we learned
         </h2>
-        <p className="max-w-md text-center text-[14px] text-muted">Every version came from a real note. See each one with its before and after.</p>
+        <p className="max-w-md text-center text-[14px] text-muted">Every version came from a real note. The tabs at the top of this page show each one with its before and after.</p>
         <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold">
-          <Link href="/learned" className="underline underline-offset-4">
-            What we learned
-          </Link>
-          <Link href="/progress" className="underline underline-offset-4">
-            Progress
-          </Link>
-          <Link href="/wall" className="underline underline-offset-4">
-            The Naughty List
-          </Link>
-          <Link href="/trust" className="underline underline-offset-4">
-            Trust
-          </Link>
           <a href="https://github.com/ahaythorpe/check-twice" data-github-progress className="underline underline-offset-4">
             Progress on GitHub
           </a>
         </nav>
       </footer>
       </div>
-      <GuideBar />
     </main>
   );
 }

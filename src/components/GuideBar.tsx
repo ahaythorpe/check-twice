@@ -1,5 +1,5 @@
 "use client";
-// Guided first run: a small bar at the bottom of the home page that leads a new
+// Guided first run: a small bar in the page. under the START button. that leads a new
 // visitor through five steps. "Lead me" does the next step for them. It can be
 // dismissed, and progress is saved in this browser only.
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -98,12 +98,12 @@ export function GuideBar() {
   }
 
   return (
-    <aside aria-label="Guided tour" data-guide-bar className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-2">
-      <div className="flex w-full max-w-xl flex-col gap-1 rounded-2xl border border-gold/60 bg-[#0b2a20]/95 px-3 py-2 text-snow shadow-[0_-6px_24px_rgb(0_0_0/0.45)] backdrop-blur">
+    <aside aria-label="Guided tour" data-guide-bar className="flex w-full max-w-xl justify-center">
+      <div className="flex w-full max-w-xl flex-col gap-1 rounded-2xl border border-gold/60 bg-[#0b2a20]/95 px-3 py-2 text-snow shadow-[0_4px_14px_rgb(0_0_0/0.3)]">
         <div className="flex items-center gap-2">
-          <p className="min-w-0 flex-1 truncate text-[13px] font-bold">
+          <p className="min-w-0 flex-1 text-[13px] leading-tight font-bold">
             {done ? (
-              <span>🎉 5/5 · You&apos;re an Elf&apos;s helper now</span>
+              <span>5/5 · You&apos;re an Elf&apos;s helper now. Tap the cross to put this away</span>
             ) : (
               <>
                 <span className="text-gold">NEXT · {state.step + 1}/5</span> · {current.label}

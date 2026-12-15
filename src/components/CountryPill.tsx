@@ -26,26 +26,52 @@ export function savedCountry(): Country | undefined {
     return undefined;
   }
 }
+// Two picks since v3.5.5. The theme is the look and the cast: the scene. the
+// colours. the villains. the Santa and the samples. The country is where you
+// are: the official sources and the reporting steps. Each follows the other
+// until it is picked itself.
+export const THEME_KEY = "nn-theme";
+const SKIN: Record<Country, string> = { AU: "au", US: "us", UK: "uk", OTHER: "world" };
+export function savedTheme(): Country | undefined {
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    return isCountry(v) ? v : undefined;
+  } catch {
+    return undefined;
+  }
+}
+// With nothing to go on the theme is World.
+const themeNow = (): Country => savedTheme() ?? savedCountry() ?? browserCountry() ?? "OTHER";
+function paint() {
+  try {
+    document.documentElement.dataset.theme = SKIN[themeNow()];
+  } catch {}
+  listeners.forEach((fn) => fn());
+}
+export function saveTheme(c: Country) {
+  try {
+    localStorage.setItem(THEME_KEY, c);
+  } catch {}
+  paint();
+}
 export function saveCountry(c: Country | undefined) {
   try {
     if (c) localStorage.setItem(COUNTRY_KEY, c);
     else localStorage.removeItem(COUNTRY_KEY);
   } catch {}
-  // The whole page changes skin with the country.
-  try {
-    document.documentElement.dataset.theme = c === "US" ? "us" : c === "UK" ? "uk" : c === "OTHER" ? "world" : c === "AU" ? "au" : themeOfLocale();
-  } catch {}
-  listeners.forEach((fn) => fn());
+  paint();
 }
-function themeOfLocale(): string {
-  const c = browserCountry();
-  return c === "US" ? "us" : c === "UK" ? "uk" : c === "OTHER" ? "world" : "au";
-}
+// What is sent with a check: the country you said. else the theme you picked. else nothing and the brain works it out.
+export const effectiveCountry = (): Country | undefined => savedCountry() ?? savedTheme();
 
-// Where the person is, for parts of the page that change with it: their pick,
-// else the browser's language. Australia until the page has loaded.
+// Where the person is. for the sources and reporting steps: their answer. else
+// their theme. else the browser's clock and language. Undefined until the page has loaded.
 export function useCountry(): Country | undefined {
-  return useSyncExternalStore(subscribe, () => savedCountry() ?? browserCountry(), () => undefined);
+  return useSyncExternalStore(subscribe, () => savedCountry() ?? savedTheme() ?? browserCountry(), () => undefined);
+}
+// The theme on show. for the cast and the samples. Undefined until the page has loaded.
+export function useTheme(): Country | undefined {
+  return useSyncExternalStore(subscribe, themeNow, () => undefined);
 }
 
 export function CountryPill() {

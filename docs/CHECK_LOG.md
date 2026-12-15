@@ -620,3 +620,18 @@ Which note drove it: Bella's build list (15 Dec) and her two phone notes the sam
 What changed: the words every character says. and two new NOT SURE rules.
 How to test: on the home page tap Parcel fee in the phone and read the Elf's line under the verdict. Do it again with Toll fine for a different line. Paste "Hi this is your boss. Are you at your desk?".
 Which note drove it: Bella's final polish list and copy brief (15 Dec).
+
+## v3.5.5 Pick Your Christmas · theme chips. tabs and the country question at the top
+
+- [x] Four theme chips with character art at the very top. 67 px tall. They fit at 360. 390 and 430 with no sideways scroll. US shows "Art coming" (no Porch Pirate picture).
+- [x] A tap changes the scene. colours. villains. Santa name. Elf tip and the phone samples. Checked by clicking through in a phone sized browser.
+- [x] Tabs moved to the top. "What country are you in?" under them with what each country gets. Theme and country are two picks (nn-theme and nn-country).
+- [x] Default: saved theme. else the clock and language. else World. ?theme=uk in a link sets it. The report link the Elf texts carries it.
+- [x] Loops: heat shimmer (AU). snow (US UK). aurora (World). Only the scene on show animates. All stop for Reduce Motion.
+- [x] Fixed the empty gap: the scene was painted over the old country pills. Guided tour bar is in the page. no longer fixed. and stays dismissed.
+- [x] START button bottom edge at 496 px (360 wide) and 463 px (390 wide). Before and after shots in docs/evidence/v3.5.5.
+- [~] Porch Pirate. Card Shark. Catfish. Tax Weasel. Snake Oil Snake and Parcel Fox still need art.
+
+What changed: the top of the home page. the four scenes and where the guided tour sits.
+How to test: open the home page on a phone. Tap US then UK then World and watch the scene. the "Who the Elf is after" row and the phone's sample chips. Reload: the theme stays. Open /?theme=au.
+Which note drove it: Bella's theme switcher brief (15 Dec) and "move the tab names like progress on the bottom to the top and have the theme switcher on top of that".
