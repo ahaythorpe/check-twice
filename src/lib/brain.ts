@@ -5,6 +5,7 @@
 import contactsData from "../../data/contacts.json";
 import redFlags from "../../data/red-flags.json";
 import { chatDemo } from "./demo";
+import { samplesFor, type Sample } from "./samples";
 import scripts from "../../data/scripts.json";
 import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
@@ -251,6 +252,16 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   if (brand && LOGO.test(text)) add(1, "none", "A logo did not load and left only its label. Copied scam emails often break like that.", hit(LOGO));
   const TYPO = /\b[A-Za-z]+_[A-Za-z]+\b|\b(reveiw|recieve[ds]?|acount|verfy|verifcation|suspeneded|notifcation|goverment|informations|kindly (click|verify|confirm|update))\b/i;
   if (brand && TYPO.test(text)) add(2, "none", "It has spelling mistakes a real company would have fixed.", hit(TYPO));
+
+  // Fake boss and favour openers (v3.5.3). The first text only checks that you will answer. The ask for gift cards or money comes next.
+  const BOSS = /\b(boss|ceo|director|manager|principal|pastor)\b[^.!?\n]{0,40}\b(meeting|task|errand|favou?r|needs? you|asked me|arranging)\b/i;
+  const FAVOUR = /\b(need|ask(ing)?( you)?|do me) (a|an|you a|you for a) (quick |small |urgent |big |little )?favou?r\b/i;
+  const FREE = /^\W*(hi|hey|hello)?[\s,.!]*are you (free|available|there|around|busy)( right now| now| at the moment| today)?\W*$/i;
+  if (BOSS.test(text)) add(3, "family_impersonation", "It opens the way fake boss scams do. The ask for gift cards or money comes in the next message.", hit(BOSS));
+  else if (FAVOUR.test(text) || FREE.test(text.trim())) add(2, "family_impersonation", "It only checks that you will answer. Favour scams open like this and ask for money next.", hit(FAVOUR) ?? text.trim());
+  // Cut off: it stops at a colon or dots. or it is only a company's name. The part that matters is missing.
+  const CUT_OFF = /[:…]\s*$|\.\.\.\s*$/;
+  if (CUT_OFF.test(text.trim()) || (brand && text.trim().split(/\s+/).length <= 2)) add(2, "none", "The message looks cut off. Send me the whole thing. with any link in it. and I will check it again.", hit(/\S+\s*$/));
 
   const URGENT = /\b(urgent|immediately|asap|final (notice|warning)|overdue|suspend(ed)?|locked|expires?|within \d+ ?(h|hrs?|hours?|days?)|\d+ ?h\b|avoid (a|an)\b.*\b(fine|penalty|fee)|legal action|arrest)/i;
   if (URGENT.test(text)) add(2, "none", "It pushes you to act fast, a classic pressure tactic.", hit(URGENT));
@@ -561,7 +572,8 @@ export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
-  const reply = `🟢 NICE: no red flags found. That's not a guarantee. ${next_step} Forward anything else weird anytime.`;
+  // No emoji: the wax seal picture follows as its own message and the Elf's face sits beside the bubble on the web.
+  const reply = `NICE: no red flags found. That is not a guarantee. ${next_step} Forward anything else weird anytime.`;
   return { reply, next_step, actions: ["HELP"] };
 }
 
@@ -594,6 +606,20 @@ function toFlags(reasons: string[], signals: Signal[], text: string, country: Co
 // Follow-ups: 1 / REPORT, 2 / REAL, 3 / FAMILY / WARN, BLOCK, STOP IT (or YES)
 // for all the steps, and START / HELP. A bare "STOP" is left alone: it is the word people
 // use to opt out, not a request for the checklist.
+// iMessage has no buttons. so the samples the web chat shows as chips are reply words there:
+// PARCEL. MUM. TOLL and so on (Bella. 15 Dec). The word is the main word of the chip's label.
+const FILLER = new Set(["HI", "FEE", "FINE", "ALERT", "REFUND", "DREAM"]);
+const sampleKey = (label: string) => label.toUpperCase().split(/\s+/).find((w) => !FILLER.has(w)) ?? label.toUpperCase();
+export const sampleWords = (country?: Country): string[] => samplesFor(country).map((s) => sampleKey(s.label));
+export function sampleFor(text: string, country?: Country): Sample | undefined {
+  const word = text.trim().toUpperCase().replace(/[^A-Z]/g, "").replace(/^MOM$/, "MUM").replace(/^HIMOM$/, "HIMUM");
+  if (!word) return undefined;
+  return samplesFor(country).find((s) => {
+    const label = s.label.toUpperCase().replace(/MOM/, "MUM");
+    return word === sampleKey(label) || word === label.replace(/[^A-Z]/g, "");
+  });
+}
+
 export function parseCommand(text: string, ctx: CheckContext = {}): Command | undefined {
   const t = text.trim().toUpperCase();
   const word = t.replace(/[^A-Z0-9]/g, "");
@@ -604,6 +630,7 @@ export function parseCommand(text: string, ctx: CheckContext = {}): Command | un
   if (word === "REAL") return "REAL";
   if (word === "BLOCK" || word === "BLOCKIT") return "BLOCK";
   if (word === "DEMO") return "DEMO";
+  if (!flagged && sampleFor(text, ctx.country)) return "DEMO"; // a sample by name. After a warning the same words can be answers (BANK)
   // Already paid: ask which bank, then give that bank's own fraud number.
   if (flagged && /^(PAID|IPAID|ALREADYPAID|IPAIDIT|IPAIDTHEM)$/.test(word)) return "PAID";
   if (flagged && (word === "OTHER" || word === "OTHERBANK" || bankNamed(text) || unconfirmedBankNamed(text))) return "BANK";
@@ -681,7 +708,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
       reply = "🔴 NAUGHTY: you don't know the sender, so treat it as a scam. Don't reply, tap or pay. If it matters, the real person or company will reach you another way.";
     } else if (personal) {
       restamp = "NICE";
-      reply = "🟢 NICE: you know the sender and I found nothing else. One habit worth keeping: if they ever ask for money from a new number, call their old one first.";
+      reply = "NICE: you know the sender and I found nothing else. One habit worth keeping: if they ever ask for money from a new number, call their old one first.";
     } else {
       restamp = "NOT_SURE";
       reply = "🟡 Still NOT SURE: even from someone you know, an account can be taken over. Don't use the link or number in the message. Ask them another way, or open the real app yourself.";
@@ -714,7 +741,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   } else {
     reply = ctx.last
       ? "Forward or paste any weird text and I'll check it twice. After a check, reply STOP IT for the steps or FAMILY for a warning to forward."
-      : `🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"\n\nOr reply DEMO to see a real scam caught.`;
+      : `🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"\n\nOr reply ${sampleWords(country).slice(0, 3).join(". ").replace(/\. ([A-Z]+)$/, " or $1")} to try a sample.\nOr reply DEMO to see a real scam caught.\n\nGot a screenshot or a photo of one? Send the picture and I will read it.`;
   }
   return {
     verdict: restamp ?? last?.verdict ?? "NOT_SURE",
@@ -744,6 +771,11 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   // DEMO: show a scam being caught. The demo message has no link in it, and the
   // result is a normal verdict, so Santa's pick and the follow-ups work on it.
   if (parseCommand(text, ctx) === "DEMO") {
+    const sample = sampleFor(text, ctx.country);
+    if (sample) {
+      const r = checkMessageRules(sample.text, { noLinks: ctx.noLinks, country: ctx.country, hint: ctx.hint });
+      return { ...r, command: "DEMO", reply: `🎬 Sample. This one is made up:\n"${ctx.noLinks ? stripLinks(sample.text) : sample.text}"\n\n${r.reply}` };
+    }
     const d = chatDemo(ctx.demoTurn);
     const r = checkMessageRules(d.text, { noLinks: ctx.noLinks });
     return { ...r, command: "DEMO", reply: `🎬 Demo. Here is one like the scams ${d.based_on} warns about:\n"${d.text}"\n\n${r.reply}` };

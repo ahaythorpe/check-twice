@@ -46,7 +46,7 @@ describe("reply 1: verdict and why, no links", () => {
 
   it("NICE stays calm and offers no steps", () => {
     const r = checkMessageRules("Running 10 min late, see you soon", { noLinks: true });
-    expect(r.reply).toMatch(/^🟢 NICE: no red flags found\./);
+    expect(r.reply).toMatch(/^NICE: no red flags found\. That is not a guarantee\./);
     expect(r.reply).not.toContain("STOP IT");
   });
 });

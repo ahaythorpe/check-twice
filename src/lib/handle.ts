@@ -77,6 +77,7 @@ export async function handleInbound(msg: Inbound, send: Sender = sendText, check
   }
 }
 
+export const NEW_HERE = "New here? Text START and I will show you how I work.";
 export const ASK_COUNTRY = "🌏 Not in Australia? Reply US or UK and I'll point you to the right place to report.";
 
 async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal, read: Reader) {
@@ -147,6 +148,9 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
     const line = crowd && crowdLine(crowd.people, crowd.fp);
     if (line) result.reply = `${result.reply}\n${line}`;
   }
+
+  // Someone who sends a message without texting START first still gets it checked. plus one line on how to begin. No link in it: this is a first reply.
+  if (noLinks && !result.command) result.reply = `${result.reply}\n\n${NEW_HERE}`;
 
   await working; // capped at 2 s; the reply itself clears the typing bubble
   let sent = { ok: false, status: 0 };
