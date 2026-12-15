@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.5.6 "New Faces" - 2026-12-15
+
+Driven by: four new pictures from Bella on 15 Dec: the Porch Pirate. Elf blink frames. Santa frames and Krampus.
+
+- 🏴‍☠️ The Porch Pirate has his picture. The US theme chip and the US duel show him. no more "Art coming" there.
+- 👀 The Elf beside the phone blinks every few seconds (three frames) while it bobs.
+- 🎅 In the US duel Santa looks about and winks once as he answers (four frames).
+- 😈 Krampus is the boss of every Scam Squad on the home page. He hops in. sways with his sack and brags. six lines of his own. A tap gives the next one. The Elf has the last word: "check twice and his sack stays empty."
+- Reduce Motion stops all of it and shows stills.
+- Not done: Card Shark. Catfish. Tax Weasel. Snake Oil Snake and Parcel Fox still need pictures. The other three Santas have no frames so only the US Santa winks.
+
 ## v3.5.5 "Pick Your Christmas" - 2026-12-15
 
 Driven by: Bella's theme switcher brief of 15 Dec and her follow up the same day: tabs to the top. the theme switcher above them. and "what country are you in" under it. because each country has its own cited sources.
