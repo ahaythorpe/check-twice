@@ -700,3 +700,17 @@ Which note drove it: Jay (15 Dec) after testing another builder's app: "i want t
 What changed: page background tint. two labels. the 3D Elf model.
 How to test: scroll the home page in the Australia theme: the beach stays in view behind the cards. Look at the Elf beside the title. then Try it here. Parcel fee. Ask the Elf for a plan.
 Which note drove it: Bella's three notes of 16 Dec.
+
+## v3.6.4 Money Guard · a money ask is never NICE. 30 agent cases
+
+- [x] S2: money ask rules in src/lib/brain.ts (amount or app. bare "send money". owe plus app. secrecy. gift card codes. pay to return a parcel). moneyGuard() as the last check.
+- [x] S6: mergeVerdict(): the AI layer only makes a verdict stricter.
+- [x] data/eval-agents.json: 30 rows. tests/v3.6.4-money-guard.test.ts: 30 of 30 verdicts. country and villain where the cast has one.
+- [x] npm run eval: 106/113. precision 100%. no genuine message flagged. Same as before.
+- [~] Villain names follow data/cast.json where the plan differed (UK parcel is the Parcel Fox. not the Seagull. Other has no Krampus verdict villain).
+- [~] "Mum can you send me the money for the excursion" stays NICE (labelled genuine. @conrs). Open decision for Bella.
+- [~] v3.6.2 and v3.6.3 patches are not on this Mac yet. /api/turns still shows the two old NICE turns until new real texts push them out: only Bella can send those.
+
+What changed: detection rules and a new 30 row test file. No Linq. page or art files.
+How to test: paste "Send money to me asap, I'm broke" then "IRS: You owe $900, send it by Zelle to 555 0100" under Try it here.
+Which note drove it: docs/PRD-agents-full.md (16 Dec). sections 6 and 7.

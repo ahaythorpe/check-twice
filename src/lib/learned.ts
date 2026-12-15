@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.6.4",
+    name: "Money Guard",
+    date: "2026-12-16",
+    shipped: ["A message that asks you for money is never NICE", "Secrecy. an authority that says you owe. gift card codes or a fee to return a parcel make it NAUGHTY", "30 agent cases test the verdict. the country and the villain together"],
+    drivenBy: "Two money asks showed as NICE in the public chat log. Bella's agents plan of 16 Dec made that safety rule S2.",
+    source: "own testing",
+  },
+  {
     tag: "v3.6.1",
     name: "Show the Scene",
     date: "2026-12-16",
