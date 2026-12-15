@@ -6,6 +6,7 @@ import { ElfChat } from "@/components/ElfChat";
 import { GuideBar } from "@/components/GuideBar";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
 import { HeroScene } from "@/components/HeroScene";
+import { Elf3D } from "@/components/Elf3D";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PasteHelp } from "@/components/PasteHelp";
 import { ScanBox } from "@/components/ScanBox";
@@ -78,6 +79,8 @@ export default function Home() {
                 <span className="sticker -rotate-2 text-[1.35rem] sm:text-[1.7rem]">Naughty or Nice?</span>
                 <span className="hero-kicker text-[10px] font-bold tracking-[0.2em] uppercase sm:text-xs">Santa&apos;s Scam Desk</span>
               </span>
+              {/* v3.6: the 3D Elf. Loads after first paint. the drawn Elf shows until then. */}
+              <Elf3D size={64} />
             </div>
             <h1 className="display sticker text-[1.9rem] leading-[1.08] font-bold sm:text-5xl">Is that message a scam?</h1>
             {/* The one line a visitor gets in three seconds: what to do. what you get. what it costs. */}
