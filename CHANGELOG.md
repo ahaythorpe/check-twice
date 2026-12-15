@@ -2,6 +2,18 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.6.4 "Money Guard" - 2026-12-16
+
+Driven by: Bella's agents plan of 16 Dec (docs/PRD-agents-full.md. safety rules S2 and S6) after two money asks showed as NICE in the public chat log: "Send money to me asap, I'm broke" and "IRS: You owe $900, send it by Zelle".
+
+- 💸 A message that asks you for money is never NICE. An ask with an amount or a payment app. or a bare "send money". is NOT SURE at least.
+- 🔴 It is NAUGHTY with pressure. secrecy ("don't tell Mum"). an authority that says you owe and wants an app payment. gift card codes. or a fee to get a parcel returned.
+- ⏰ A prize with a deadline ("claim within 1 hour") is NAUGHTY. A wrong number that keeps chatting is NOT SURE.
+- 🧪 30 agent cases in data/eval-agents.json test the verdict. the country and the villain together. All 30 pass. The 113 labelled texts are unchanged: no genuine message flagged.
+- 🔒 The AI layer can only make a verdict stricter (mergeVerdict) and moneyGuard checks any verdict last.
+- Numbered 3.6.4 to match the plan. v3.6.2 and v3.6.3 are patches that have not been applied yet.
+- Not done: one money request stays NICE on purpose: "Mum can you send me the money for the excursion, its due today". It is a labelled genuine message from @conrs's note of 13 Dec and has no amount and no payment app. Bella to decide whether the money rule or that note wins.
+
 ## v3.6.1 "Show the Scene" - 2026-12-16
 
 Driven by: three notes from Bella on 16 Dec: "the background cannot be seen". "can we change the world theme to other". and "the elf looks too much like a toy".
