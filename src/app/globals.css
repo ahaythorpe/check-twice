@@ -626,11 +626,11 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
    everywhere. Cards stay light with dark ink in every theme. */
 :root { --panel: rgb(255 255 255 / 0.06); --on-accent: #2a1a06; --accent2: #c8102e; --link: var(--gold); --kick: var(--gold); --h1c: #ffffff; --h1s: #7a1520; }
 
-/* Australia: a sunny Aussie Christmas. Cream sand. warm orange and sea teal. */
+/* Australia: an evergreen Christmas night with snow (Bella. 15 Dec: "green background with snow and Christmas tree"). Warm orange and sea teal stay as the Aussie accents. */
 :root[data-theme="au"] {
-  --night: #fff3da; --evergreen: #0e6f80; --fg: #3b2410; --muted: #5e4126; --line: #e2b970;
-  --gold: #f5a524; --on-accent: #2e1c0c; --accent2: #138a9e; --paper: #ffffff; --ink: #2e1c0c;
-  --panel: rgb(255 255 255 / 0.62); --link: #0e6f80; --kick: #7a3e0a; --h1c: #ffffff; --h1s: #3b2410;
+  --night: #0e3a2b; --evergreen: #14503b; --fg: #fff6e6; --muted: #e3d8c2; --line: rgb(245 165 36 / 0.42);
+  --gold: #f5a524; --on-accent: #2e1c0c; --accent2: #138a9e; --paper: #fffaf0; --ink: #2e1c0c;
+  --link: #ffc46b; --kick: #ffc46b; --h1c: #ffffff; --h1s: #0a2a1f;
   --hf: var(--font-fredoka);
 }
 /* USA: a snowy Christmas night. Deep navy. candle gold and a warm red. */
@@ -660,13 +660,7 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 /* The page sky. one per theme. Fixed behind everything. */
 :root[data-theme] body { background: var(--night); color: var(--fg); }
 .theme-sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-:root[data-theme="au"] .theme-sky {
-  background:
-    radial-gradient(240px 160px at 20% 6%, rgb(255 214 102 / 0.55), transparent 70%),
-    radial-gradient(260px 220px at 92% 30%, rgb(255 180 90 / 0.3), transparent 70%),
-    radial-gradient(300px 200px at 10% 80%, rgb(19 138 158 / 0.14), transparent 70%);
-  animation: sky-heat 12s ease-in-out infinite alternate;
-}
+:root[data-theme="au"] .theme-sky,
 :root[data-theme="us"] .theme-sky,
 :root[data-theme="uk"] .theme-sky {
   background:
@@ -685,8 +679,7 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 }
 @keyframes sky-heat { to { transform: translateY(40px); opacity: 0.75; } }
 @keyframes sky-aurora { to { opacity: 0.7; } }
-/* Snow belongs to the cold places. Not to an Australian summer. and the World theme has stars. */
-:root[data-theme="au"] .snow,
+/* Snow falls in Australia. the USA and the UK. The World theme has stars. */
 :root[data-theme="world"] .snow { display: none; }
 @media (prefers-reduced-motion: reduce) { .theme-sky { animation: none !important; } }
 
@@ -697,31 +690,32 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
   letter-spacing: 0;
 }
 .card .sticker { color: inherit; text-shadow: none; }
-/* Gold text on the sunny cream page would be too pale to read: use the theme's dark warm tone there. */
-:root[data-theme="au"] .text-gold:not(.card *, [data-guide-bar] *, .phone-silver *) { color: var(--kick); }
-:root[data-theme="au"] a:not(.card *, .seal-btn, [data-guide-bar] *, .phone-silver *):hover { color: var(--link); }
 
 /* The chat you type in is a little bigger than the preview so the buttons are easy to tap. */
 .phone-silver-chat { max-width: min(22rem, calc((100dvh - 9rem) * 0.466)); min-width: 17.5rem; }
 
-/* ===== The home page hero scene (one per theme) ===== */
-.hero-card { position: relative; overflow: hidden; border-radius: 32px; box-shadow: 0 18px 44px rgb(0 0 0 / 0.35), 0 0 0 1.5px var(--line); }
-/* The scene ends above the buttons. which stand on the scene's own ground colour. so nothing drawn is hidden behind them. */
-.hero-scene { position: absolute; inset: 0 0 7.4rem 0; z-index: 0; }
-.hero-card { background: var(--ground, #ffffff); }
-:root[data-theme="au"] { --ground: #ffe7b8; }
-:root[data-theme="us"] { --ground: #ffffff; }
-:root[data-theme="uk"] { --ground: #e3ecf5; }
-:root[data-theme="world"] { --ground: #131d52; }
-.hero-scene .scene { display: none; width: 100%; height: 100%; }
+/* ===== The home page scene (one per theme). The full page background since 15 Dec ===== */
+/* Fixed behind the whole page. On a tall screen the drawing is as wide as the screen and stands on the bottom edge with its sky colour above it.
+   On a wide screen it covers the screen: the tree and the cabin stand either side of the page column. */
+.hero-scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--sky, var(--night)); }
+:root[data-theme="au"] { --sky: #0e3a2b; }
+:root[data-theme="us"] { --sky: #4fa9e8; }
+:root[data-theme="uk"] { --sky: #14263f; }
+:root[data-theme="world"] { --sky: #0a1030; }
+.hero-scene .scene { display: none; position: absolute; left: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 343 / 420; }
+@media (min-aspect-ratio: 1/1) { .hero-scene .scene { height: 100%; aspect-ratio: auto; } }
 :root[data-theme="au"] .scene-au,
 :root[data-theme="us"] .scene-us,
 :root[data-theme="uk"] .scene-uk,
 :root[data-theme="world"] .scene-world { display: block; }
-/* Words on the scene always sit on a soft dark veil at the top so they read in every theme. */
-.hero-veil { position: absolute; inset: 0 0 auto 0; height: 62%; z-index: 1; background: linear-gradient(180deg, rgb(10 20 40 / 0.5), rgb(10 20 40 / 0.22) 60%, transparent); }
-:root[data-theme="au"] .hero-veil { background: linear-gradient(180deg, rgb(20 80 110 / 0.42), rgb(20 80 110 / 0.14) 60%, transparent); }
-.hero-card .sticker { color: #ffffff; }
+.hero-scene .scene-snow { position: absolute; }
+/* A soft dark veil at the top so the title reads on every sky. */
+.scene-top { position: absolute; inset: 0 0 auto 0; height: 60%; background: linear-gradient(180deg, rgb(8 16 32 / 0.42), rgb(8 16 32 / 0.16) 60%, transparent); }
+/* The top of the page stands straight on the scene. */
+.hero-open .sticker { color: #ffffff; }
+/* Everything under it sits on a see-through sheet in the theme's night colour so words read on snow and sky alike. */
+.scene-sheet { background: color-mix(in srgb, var(--night) 86%, transparent); border: 1.5px solid var(--line); border-radius: 32px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.scene-note { background: color-mix(in srgb, var(--night) 82%, transparent); border-radius: 9999px; padding: 0.3rem 0.85rem; }
 /* Gentle loops only: lights twinkle. the aurora breathes. the sleigh crosses. */
 .tw { animation: tw 2.8s ease-in-out infinite; }
 .tw1 { animation-delay: 0.9s; }
