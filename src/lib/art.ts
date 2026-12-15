@@ -38,6 +38,7 @@ export const CHARACTERS = {
   "wrong-number-imp": "Wrong-Number Imp",
   "refund-troll": "Refund Troll",
   "jackpot-jester": "Jackpot Jester",
+  krampus: "Krampus",
 } as const;
 export type CharacterSlug = keyof typeof CHARACTERS;
 

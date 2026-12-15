@@ -44,6 +44,8 @@ function build(country: CastCountry): Cast {
       }),
   };
 }
+// Krampus: the guest boss of every Scam Squad. He is on the home page in every theme.
+export const KRAMPUS = { slug: "krampus", name: "Krampus", brags: lines("krampus", "excuse") };
 export const CASTS: Record<CastCountry, Cast> = { AU: build("AU"), US: build("US"), UK: build("UK"), OTHER: build("OTHER") };
 export const castFor = (country: CastCountry = "AU") => CASTS[country];
 

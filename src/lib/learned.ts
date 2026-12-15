@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.5.6",
+    name: "New Faces",
+    date: "2026-12-15",
+    shipped: ["The Porch Pirate has his picture", "The Elf blinks and the US Santa winks once", "Krampus is the boss of the Scam Squad with six brags of his own"],
+    drivenBy: "Four new pictures from Bella on 15 Dec.",
+    source: "own testing",
+  },
+  {
     tag: "v3.5.5",
     name: "Pick Your Christmas",
     date: "2026-12-15",

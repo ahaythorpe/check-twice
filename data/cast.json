@@ -1,5 +1,5 @@
 {
- "note": "The cast: good versus bad for each country. Shaped like two database tables (characters and phrases) so it can move to Supabase unchanged. Each country has a Santa and an Elf and five villains: one per kind of scam. Each villain has six brags it blurts when it is caught and each Santa has six comebacks. Plain Words: no commas and no dashes.",
+ "note": "The cast: good versus bad for each country. Shaped like two database tables (characters and phrases) so it can move to Supabase unchanged. Each country has a Santa and an Elf and five villains: one per kind of scam. Each villain has six brags it blurts when it is caught and each Santa has six comebacks. Krampus is the guest boss of every squad with six brags of his own. Plain Words: no commas and no dashes.",
  "characters": [
   {
    "slug": "aussie-santa",
@@ -264,6 +264,12 @@
     "prize",
     "gift_card_or_crypto"
    ]
+  },
+  {
+   "slug": "krampus",
+   "country": "ALL",
+   "role": "guest",
+   "name": "Krampus"
   }
  ],
  "phrases": [
@@ -986,6 +992,36 @@
    "character": "captain-phish",
    "kind": "excuse",
    "text": "Nobody ever calls the number on the back of the card."
+  },
+  {
+   "character": "krampus",
+   "kind": "excuse",
+   "text": "I fill my sack with the fees nobody checked."
+  },
+  {
+   "character": "krampus",
+   "kind": "excuse",
+   "text": "Every villain here learned the small fee trick from me."
+  },
+  {
+   "character": "krampus",
+   "kind": "excuse",
+   "text": "My sack gets heavy when people tap before they think."
+  },
+  {
+   "character": "krampus",
+   "kind": "excuse",
+   "text": "I love a rushed shopper on Christmas Eve."
+  },
+  {
+   "character": "krampus",
+   "kind": "excuse",
+   "text": "Nobody ever rings the real company so my sack stays full."
+  },
+  {
+   "character": "krampus",
+   "kind": "excuse",
+   "text": "One little link and your presents ride home with me."
   }
  ]
 }

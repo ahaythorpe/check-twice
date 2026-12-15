@@ -635,3 +635,14 @@ Which note drove it: Bella's final polish list and copy brief (15 Dec).
 What changed: the top of the home page. the four scenes and where the guided tour sits.
 How to test: open the home page on a phone. Tap US then UK then World and watch the scene. the "Who the Elf is after" row and the phone's sample chips. Reload: the theme stays. Open /?theme=au.
 Which note drove it: Bella's theme switcher brief (15 Dec) and "move the tab names like progress on the bottom to the top and have the theme switcher on top of that".
+
+## v3.5.6 New Faces · Porch Pirate. a blinking Elf. a winking Santa and Krampus
+
+- [x] Porch Pirate picture in public/art/chatgpt. US chip and US duel show it.
+- [x] Elf blink strip and Santa wink strip cut from Bella's frames (background removed. feet lined up) in public/art/web.
+- [x] Krampus card on the home page: six brags in data/cast.json. hop in. sway. tap for the next line.
+- [x] Reduce Motion: stills only. Shots in docs/evidence/v3.5.6.
+
+What changed: four characters got their pictures and their movement.
+How to test: open /?theme=us. Watch the Elf above the phone blink. Tap Parcel fee under Try it here and watch Santa wink. Scroll to Krampus and tap him.
+Which note drove it: Bella's four pictures (15 Dec) and "implement krampus if you can think of lines to say and animations".

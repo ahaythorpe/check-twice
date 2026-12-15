@@ -1,5 +1,4 @@
 // Art for the iMessage mockup: the brand wax seal and Bella's Elf detective.
-import Image from "next/image";
 import { WaxSeal } from "./WaxSeal";
 
 export function SealArt() {
@@ -7,7 +6,8 @@ export function SealArt() {
 }
 
 export function ElfArt() {
-  return <Image src="/art/web/elf-detective.webp" alt="The Detective Elf with a magnifying glass" width={560} height={560} className="h-auto w-full drop-shadow-[0_8px_12px_rgb(0_0_0/0.45)]" />;
+  // Bella's three blink frames (15 Dec) as one strip. CSS steps through them: eyes open. half. shut. Reduce Motion gets the open eyes.
+  return <span role="img" aria-label="The Detective Elf with a magnifying glass" className="sprite-elf block w-full drop-shadow-[0_8px_12px_rgb(0_0_0/0.45)]" />;
 }
 
 // The phone mockup with the art around it: the seal floats on the top corner
