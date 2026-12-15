@@ -2,6 +2,19 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.5.5 "Pick Your Christmas" - 2026-12-15
+
+Driven by: Bella's theme switcher brief of 15 Dec and her follow up the same day: tabs to the top. the theme switcher above them. and "what country are you in" under it. because each country has its own cited sources.
+
+- 🎄 Four theme chips at the very top of the home page: Australia with the Bin Chicken. US. UK with the Chip-Thief Seagull and Father Christmas. and World. The Porch Pirate has no picture yet so the US chip says "Art coming".
+- 🔀 Tapping a chip changes the scene. the colours. the villains. the Santa. the Elf and its tip. and the samples in the phone. all at once.
+- 🗂 The page tabs (What we learned. Progress. Naughty List. Trust) moved from the foot of the page to the top. under the chips.
+- 🌏 "What country are you in?" sits under the tabs. It picks the official sources and the reporting steps and says what you get. It follows the theme until you answer it yourself.
+- 🏖 Australia is a sunny gold beach with a gum tree and a slow heat shimmer. The US is snow and a lit tree at dusk. The UK has a frosted cottage and a post box. The World keeps its aurora.
+- 💾 The theme is remembered in the browser. A link with ?theme=uk opens in that theme and the report link the Elf texts now carries it. With nothing to go on the theme is World. not Australia.
+- 🩹 Fixed: the old country pills were painted behind the scene and left an empty gap at the top of the page. The guided tour bar now sits in the page under the START button and never covers anything. The cross puts it away for good.
+- Not done: Porch Pirate art. The clock and language still guess a first theme before World is used.
+
 ## v3.5.4 "Tinsel Detective" - 2026-12-15
 
 Driven by: Bella's final polish list and her copy brief of 15 Dec: funnier and more Christmas. with the advice kept serious.

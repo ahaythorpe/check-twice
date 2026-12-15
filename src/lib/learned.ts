@@ -31,6 +31,19 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.5.5",
+    name: "Pick Your Christmas",
+    date: "2026-12-15",
+    shipped: [
+      "Four theme chips at the top of the home page change the scene and the cast at once",
+      "The page tabs moved to the top and the country question sits under them",
+      "Australia is a sunny beach. The US is snow at dusk. The UK has a frosted cottage",
+      "The guided tour bar sits in the page and never covers anything",
+    ],
+    drivenBy: "Bella's theme switcher brief of 15 Dec and her note to move the tabs to the top.",
+    source: "own testing",
+  },
+  {
     tag: "v3.5.4",
     name: "Tinsel Detective",
     date: "2026-12-15",
