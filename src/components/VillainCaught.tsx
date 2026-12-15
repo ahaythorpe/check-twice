@@ -103,7 +103,12 @@ export function VillainCaught({ villain, calm, country = "AU" }: { villain: Vill
                 }
           }
         >
-          <CharacterArt slug={santa.slug} name={santa.name} size={76} className="drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)]" />
+          {santa.slug === "santa" ? (
+            // Bella's four Santa frames (15 Dec): he looks about and winks once as he answers. Reduce Motion or a skip shows him still.
+            <span role="img" aria-label={santa.name} data-santa-wink className={`sprite-santa block drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)] ${still ? "sprite-still" : ""}`} style={{ height: 84, animationDelay: `${at(1.7)}s` }} />
+          ) : (
+            <CharacterArt slug={santa.slug} name={santa.name} size={76} className="drop-shadow-[0_3px_4px_rgb(0_0_0/0.35)]" />
+          )}
         </motion.div>
       </div>
 
