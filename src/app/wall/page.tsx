@@ -97,7 +97,7 @@ async function Wall() {
             ))}
           </ol>
         ) : (
-          <p className="mt-2 text-[15px]">Nobody on the Naughty List yet. The Scam Squad is suspiciously quiet.</p>
+          <p className="mt-2 text-[15px]">Nobody on the Naughty List yet. The Scam Squad is as quiet as snow and the Elf does not trust it.</p>
         )}
         <p className="mt-2 text-[12px] text-muted">Links are shown broken up like [.] this so nobody can tap them. No message text or names or numbers are kept here.</p>
       </section>
@@ -126,7 +126,7 @@ async function Wall() {
                   </p>
                 ))
               ) : (
-                <p className="m-auto text-center text-[14px] text-[#5b6b64]">No chats yet. Be the first: text START.</p>
+                <p className="m-auto text-center text-[14px] text-[#5b6b64]">No chats yet and the Elf is polishing the magnifying glass. Be the first: text START.</p>
               )}
             </div>
           </div>

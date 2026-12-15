@@ -52,7 +52,7 @@ describe("/api/brain: 30 an hour per IP", () => {
     const r = await POST(req("203.0.113.7"));
     expect(r.status).toBe(429);
     expect(Number(r.headers.get("retry-after"))).toBeGreaterThan(0);
-    expect((await r.json()).error).toMatch(/Slow down/);
+    expect((await r.json()).error).toMatch(/Try again soon/);
     expect((await POST(req("198.51.100.9"))).status).toBe(200);
   });
 });

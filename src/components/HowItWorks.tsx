@@ -1,7 +1,7 @@
 // Three steps, so a first-time visitor knows what this is in five seconds.
 const STEPS = [
-  { title: "Paste it or text it", detail: "Any text or email or link that feels off." },
-  { title: "The Elf checks it twice", detail: "It never opens the link." },
+  { title: "Paste it or text it", detail: "Any text or email or link that feels off this Christmas." },
+  { title: "The Elf checks it twice", detail: "Just like the list. It never opens the link." },
   { title: "Get a verdict and what to do", detail: "Scam or not. Why. And how to stop it." },
 ];
 
