@@ -1,0 +1,111 @@
+"use client";
+// The very top of the home page (Bella. 15 Dec): the theme switcher. then the
+// page tabs. then "What country are you in?". The theme is the look and the
+// cast. The country is the official sources and the reporting steps. Tapping
+// a theme changes the scene. the colours. the villains. the Santa. the Elf's
+// tip and the samples in the phone. all at once and with no reload.
+import Link from "next/link";
+import { characterArt } from "@/lib/art";
+import { COUNTRIES, REPORT_PLACE, SOURCES, type Country } from "@/lib/country";
+import { castFor } from "@/lib/villains";
+import { saveCountry, saveTheme, useCountry, useTheme } from "./CountryPill";
+
+// One chip per theme with its characters. A character with no picture yet shows "Art coming". never an emoji.
+const THEMES: { c: Country; label: string; who: { slug: string; name: string }[] }[] = [
+  { c: "AU", label: "Australia", who: [{ slug: "bin-chicken", name: "Bin Chicken" }] },
+  { c: "US", label: "US", who: [{ slug: "porch-pirate", name: "Porch Pirate" }] },
+  { c: "UK", label: "UK", who: [{ slug: "chip-thief-seagull", name: "Chip-Thief Seagull" }, { slug: "father-christmas", name: "Father Christmas" }] },
+  { c: "OTHER", label: "World", who: [{ slug: "world-santa", name: "Santa on the sleigh route" }] },
+];
+
+function Face({ slug, name }: { slug: string; name: string }) {
+  const src = characterArt(slug);
+  if (!src)
+    return (
+      <span data-art-coming role="img" aria-label={`${name}. Art coming.`} className="theme-face grid place-items-center rounded-lg bg-[#f4ecd8] text-center text-[8.5px] leading-[1.05] font-extrabold text-[#5a3a12]" style={{ outline: "1.5px dashed #F2C14E", outlineOffset: -3 }}>
+        Art
+        <br />
+        coming
+      </span>
+    );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" width={40} height={40} className="theme-face object-contain" />;
+}
+
+export function ThemeSwitcher() {
+  const theme = useTheme();
+  return (
+    <div role="group" aria-label="Pick your theme" data-theme-switcher className="grid w-full grid-cols-4 gap-1.5">
+      {THEMES.map((t) => (
+        <button key={t.c} type="button" data-theme-chip={t.c} className="theme-chip" aria-pressed={theme === t.c} onClick={() => saveTheme(t.c)}>
+          <span className="flex items-end justify-center -space-x-2">
+            {t.who.map((w) => (
+              <Face key={w.slug} {...w} />
+            ))}
+          </span>
+          <span>{t.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// The page tabs. moved up from the foot of the page.
+export function TopTabs() {
+  return (
+    <nav aria-label="Pages" data-top-tabs className="top-tabs flex w-full flex-wrap items-center justify-center gap-x-1 text-[13px] font-bold">
+      <Link href="/learned">What we learned</Link>
+      <Link href="/progress">Progress</Link>
+      <Link href="/wall">Naughty List</Link>
+      <Link href="/trust">Trust</Link>
+    </nav>
+  );
+}
+
+const PLACE: Record<Country, string> = { AU: "Australia", UK: "UK", US: "US", OTHER: "World" };
+// What changes with the country. in one line. Counted from the source files. never typed in.
+function whatYouGet(c: Country): string {
+  if (c === "OTHER") return "No single country's agency. The Elf points you to your own fraud line and your bank.";
+  const n = SOURCES[c].length;
+  const place = REPORT_PLACE[c];
+  return `${n} official ${n === 1 ? "source" : "sources"} cited. Report to ${place.name.replace(/^the /, "")} at ${place.site}.${place.forward ? ` Forward scam texts to ${place.forward.replace(/ \(.*\)$/, "")}.` : ""}`;
+}
+
+export function CountryQuestion() {
+  const country = useCountry();
+  return (
+    <div role="group" aria-labelledby="country-q" data-country-question className="flex w-full flex-col gap-1">
+      <p id="country-q" className="text-center text-[13px] font-extrabold">
+        What country are you in?
+      </p>
+      <div className="grid grid-cols-4 gap-1.5">
+        {(["AU", "UK", "US", "OTHER"] as const).filter((c) => COUNTRIES.includes(c)).map((c) => (
+          <button key={c} type="button" data-country={c} className="pick" aria-pressed={country === c} onClick={() => saveCountry(c)}>
+            {PLACE[c]}
+          </button>
+        ))}
+      </div>
+      {/* Each country has its own cited sources and reporting steps. */}
+      <p role="status" data-country-info className="min-h-[2.1em] text-center text-[11.5px] leading-tight font-semibold opacity-90">
+        {country ? whatYouGet(country) : ""}
+      </p>
+    </div>
+  );
+}
+
+// The Elf's tip. in the theme's own words. The advice is the same everywhere.
+const TIPS: Record<Country, string> = {
+  AU: "Elf tip: a real courier never texts you a fee. Not even between the prawns and the pavlova.",
+  UK: "Elf tip: put the kettle on before you tap. A real courier never texts you a fee.",
+  US: "Elf tip: sip your cocoa before you tap. A real carrier never texts you a fee.",
+  OTHER: "Elf tip: in every time zone a real courier never texts you a fee.",
+};
+export function ThemeTip() {
+  const theme = useTheme() ?? "OTHER";
+  const santa = castFor(theme).santa.name;
+  return (
+    <p data-theme-tip className="max-w-md text-center text-[14px] font-semibold text-muted">
+      {TIPS[theme]} {santa} agrees.
+    </p>
+  );
+}
