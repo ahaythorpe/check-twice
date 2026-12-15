@@ -123,7 +123,7 @@ const RULE_OF: [RegExp, string][] = [
   [/subject line/, "R2"],
   [/open an attachment/, "R4"],
   [/act fast|rushes you/, "R2"],
-  [/small, unexpected fee|couriers don't text|pay to get a parcel returned/, "R10"],
+  [/small, unexpected fee|couriers don't text|pay to get a parcel returned|pay money to get or return a parcel/, "R10"],
   [/Toll companies/, "R3"],
   [/update payment or account|code or password|verify your identity|password or code \(in|account is locked and asks/, "R7"],
   [/parcel message \(in/, "R4"],
@@ -289,6 +289,19 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
 
   if (/\b(parcel|package|delivery|redeliver\w*)\b/i.test(text) && /\b(on hold|held|failed|unpaid|missed)\b/i.test(text))
     add(2, "parcel_fee", "Real couriers don't text you a link to pay to release a parcel.", hit(/\b(on hold|held|failed|unpaid|missed)\b/i));
+
+  // Any parcel. delivery. customs or return text that asks you to pay (v3.6.2. Jay's test on 15 Dec:
+  // "need to pay $10 for return parcel" came back NICE because it had no word like "fee").
+  const PARCEL = /\b(parcels?|packages?|delivery|redeliver\w*|couriers?|shipments?|customs|postage|shipping|post office)\b/i;
+  const AMOUNT = /[$£€¥]\s?\d+(?:\.\d{2})?|\b\d+(?:\.\d{2})?\s?(?:yen|dollars?|aud|usd|gbp|eur|euros?|pounds?)\b/i;
+  const PAY_ASK = /\b(?:need|needs|have|has|must|asked) to pay\b[^.!?\n]{0,30}|\b(?:please|kindly|must) pay\b[^.!?\n]{0,30}|\bpay(?:ing)?\s+(?:a |an |the |your )?(?:[$£€¥]\s?\d+(?:\.\d{2})?|\d+(?:\.\d{2})?\s?(?:yen|dollars?|aud|usd|gbp|eur|euros?|pounds?)\b|\w+ (?:fee|charge|duty|postage)\b)[^.!?\n]{0,30}|\bpay (?:now|today|here|online|to (?:release|return|rebook|redeliver|receive|get))\b[^.!?\n]{0,30}/i;
+  if (PARCEL.test(text) && PAY_ASK.test(text) && !/toll/i.test(text)) {
+    const sure = AMOUNT.test(text) || /\b(fee|charge|duty)\b/i.test(text);
+    // Already named as a small fee (with its quote and source): only make it count as NAUGHTY.
+    const fee = signals.find((x) => x.type === "parcel_fee" && /small, unexpected fee/.test(x.reason));
+    if (fee) fee.weight = Math.max(fee.weight, sure ? 5 : 3);
+    else add(sure ? 5 : 3, "parcel_fee", "It asks you to pay money to get or return a parcel. Real couriers and customs do not ask for a fee by text.", hit(PAY_ASK));
+  }
 
   if (/\btoll\b|\blinkt\b|\be-?toll\b/i.test(text) && /\b(overdue|unpaid|fine|penalty|outstanding)\b/i.test(text))
     add(2, "toll_fine", "Toll companies don't text links demanding payment of fines.", hit(/\$\s?\d+ (fine|penalty)|\b(fine|penalty)\b/i) ?? hit(/\b(overdue|unpaid|outstanding)\b/i));
@@ -650,11 +663,13 @@ export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string
 // What a NICE says about links must be true. "No lookalike links found" is only
 // said when there is no link. A link to a site we do not know is named as that.
 export const UNKNOWN_LINK = "It has a link to a site I do not know. Check it another way before you tap.";
-function padReasons(reasons: string[], verdict: Verdict, hosts: string[] = []): [string, string, string] {
+// A NICE never says "no request for money" when the message names a price or asks to pay.
+const MONEY_WORDS = /[$£€¥]\s?\d|\b\d+(?:\.\d{2})?\s?(?:yen|dollars?|aud|usd|gbp|eur|euros?|pounds?)\b|\bpay\b/i;
+function padReasons(reasons: string[], verdict: Verdict, hosts: string[] = [], text = ""): [string, string, string] {
   const linkLine = !hosts.length ? "No links in it." : hosts.every((h) => isRealSite(h)) ? "Its link goes to a real company's own site." : UNKNOWN_LINK;
   const fillers =
     verdict === "NICE"
-      ? ["No pressure to act fast.", "No request for money, codes or card details.", linkLine]
+      ? ["No pressure to act fast.", MONEY_WORDS.test(text) ? "It mentions money. Check with the sender on a number you already have before you pay." : "No request for money, codes or card details.", linkLine]
       : FILLERS;
   const out = [...new Set(reasons)];
   for (const f of fillers) if (out.length < 3) out.push(f);
@@ -858,7 +873,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const verdict = verdictFromScore(score);
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
   const sorted = [...signals].sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
-  const reasons = padReasons(sorted, verdict, hosts);
+  const reasons = padReasons(sorted, verdict, hosts, text);
   // Where the brand is from decides the sources and the villain; where the person is decides the reporting steps.
   const where = whereFor(text, ctx.country, ctx.hint);
   const world = brand ? undefined : brandOf(text);
@@ -904,7 +919,7 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const llmWins = verdict !== rules.verdict;
   const scam_type = verdict === "NICE" ? "none" : llmWins || rules.scam_type === "suspicious_link" ? (llm.scam_type === "none" ? rules.scam_type : llm.scam_type) : rules.scam_type;
   const merged = verdict === rules.verdict ? [...rules.reasons.filter((r) => !llm.reasons.includes(r))] : [];
-  const reasons = padReasons([...llm.reasons.map(NO_SAFE), ...merged], verdict);
+  const reasons = padReasons([...llm.reasons.map(NO_SAFE), ...merged], verdict, [], text);
   // The AI's own reasons carry no quote; any rule reason that survives keeps its highlight.
   const flags = reasons.map((reason, i) => ({ ...(rules.flags.find((f) => f.reason === reason) ?? { reason }), n: (i + 1) as Flag["n"] }));
   const where = whereFor(text, ctx.country, ctx.hint);
