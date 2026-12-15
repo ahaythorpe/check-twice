@@ -128,7 +128,7 @@ describe("Nerd Elf's sources: a numbered citation for every reason, and a list u
   });
   it("the list cites each page once and numbers them in order", () => {
     const { cites, of } = bibliography(checkMessageRules(USPS).flags);
-    expect(of).toEqual([1, 2, 2]);
+    expect(of).toEqual([1, 2, 1]); // since v3.5.8 "to avoid return" counts as pressure. which the FTC page backs
     expect(cites.map((c) => c.source)).toEqual(["FTC", "USPS Inspection Service"]);
     expect(bibliography(checkMessageRules("Running late, see you soon").flags).cites).toEqual([]);
   });

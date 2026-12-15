@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.5.8",
+    name: "Straight Verdict",
+    date: "2026-12-15",
+    shipped: ["The World parcel fee sample is NAUGHTY. not NOT SURE", "Every verdict says how sure the Elf is: high. medium or low risk and how many warning signs", "A fee with no currency sign and \"pay now to avoid return\" both count"],
+    drivenBy: "A tester's note passed on by Bella on 15 Dec: NOT SURE on a message with several red flags left them unsure how much to trust it.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.5.7",
     name: "Meet the Cast",
     date: "2026-12-15",

@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.5.8 "Straight Verdict" - 2026-12-15
+
+Driven by: a tester's note passed on by Bella on 15 Dec. The name is held until they agree to be quoted. "The main friction was the verdict: it said NOT SURE for a message with several classic red flags, so I was unsure how much to trust it. A stronger risk label or confidence explanation would make the result feel more decisive and helpful."
+
+- 🔴 The World "Parcel fee" sample is now NAUGHTY. It was NOT SURE because the fee had no currency sign ("an unpaid 1.99 delivery fee") and "Pay now to avoid return" was not counted as pressure. Both are now caught in any message.
+- 📊 Every verdict says how sure the Elf is and why. in one line: "High risk: 3 warning signs found. Treat it as a scam." or "Medium risk: 1 warning sign found. Not enough to be sure. Treat it as a scam until you have checked." or "Low risk: no warning signs found. That is not a guarantee."
+- 💬 A NOT SURE reply in iMessage and the chat carries the same line. so it is never a shrug.
+- 🧪 New test: every sample chip in every country is stamped NAUGHTY. Eval unchanged: no genuine message flagged.
+- Found on the way: v3.5.5 made World the theme when nothing is known. so more first visitors were shown this weak sample.
+
 ## v3.5.7 "Meet the Cast" - 2026-12-15
 
 Driven by: Bella on 15 Dec: "maybe some animations with the characters introducing themselves" and "put the villains together and good guys separate".
