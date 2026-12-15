@@ -2,6 +2,19 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.5.4 "Tinsel Detective" - 2026-12-15
+
+Driven by: Bella's final polish list and her copy brief of 15 Dec: funnier and more Christmas. with the advice kept serious.
+
+- 🎭 Every villain now brags about its fake trick and every Santa answers. 144 new lines. each one short sentence. with prawns and pavlova for Australia. tea and mince pies for the UK. hot cocoa and snow for the US and the sleigh route for the world.
+- 🧝 The Elf adds its own line to every verdict: four for each verdict in each country. so repeats feel fresh. The advice is unchanged and still comes first on NICE.
+- ❄️ Loading. error and empty lines are in the Elf's voice. No emoji stands in for the Elf in the welcome.
+- 🕵️ "This is your boss" and "it's the CEO" texts are NOT SURE at least. A street address with a change of plan from a sender we cannot place is NOT SURE and the Elf asks who sent it.
+- 🧪 New tests: a moved meeting address. boss texts. myGov sent from cbboxing.com (NAUGHTY) and a sagawa-redeliver.top link (never NICE).
+- 🎞 Krampus swings his sack once. not for ever. Reduce Motion gets a still. Headings are rounder.
+- 🔗 "Try it" link at the top of the README. "Progress on GitHub" link in the footer. Character and art list in docs/evidence/v3.5.4.
+- Not done: the home page phone is still the live chat from v3.5.1. not a looping demo. so a long verdict scrolls inside the phone (no scroll bar shows). The Elf has no blink frames and Santa has no GIF yet.
+
 ## v3.5.3 "Straight Answers" - 2026-12-15
 
 Driven by: a build list from Bella on 15 Dec. and two notes from her own phone the same day.

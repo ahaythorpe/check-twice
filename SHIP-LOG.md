@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.5.4](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.4) | Tinsel Detective | Tue 15 Dec | Bella's final polish list and copy brief: funnier and more Christmas lines for every character. with the advice kept serious. and four detection checks. |
 | [v3.5.3](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.3) | Straight Answers | Tue 15 Dec | A build list from Bella on 15 Dec and two notes from her own phone: the chat must fit the phone. and iMessage needs sample words and a line about photos. |
 | [v3.5.2](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.2) | Sender Check | Tue 15 Dec 11:46 | Three testers on 15 Dec: a fake myGov email was not flagged. and two people could not tell how to text the Elf. |
 | [v3.5.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.1) | Real Chat | Tue 15 Dec 11:04 | Bella on her laptop: the phone looked like a demo and the scene sat in a box. |

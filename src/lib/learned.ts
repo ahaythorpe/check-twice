@@ -31,6 +31,19 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.5.4",
+    name: "Tinsel Detective",
+    date: "2026-12-15",
+    shipped: [
+      "Every villain brags about its fake trick and every Santa answers: 144 new lines by country",
+      "The Elf adds one of four lines to each verdict. The advice stays the same",
+      "A boss who names themself and a new address from a stranger are NOT SURE",
+      "Krampus swings his sack once and the headings are rounder",
+    ],
+    drivenBy: "Bella's final polish list and copy brief of 15 Dec.",
+    source: "own testing",
+  },
+  {
     tag: "v3.5.3",
     name: "Straight Answers",
     date: "2026-12-15",
