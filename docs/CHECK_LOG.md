@@ -573,3 +573,8 @@ Which note drove it: Bella, 14 Dec: "check this UI is implemented" then "go with
 
 How to test: open / on a phone and a laptop. Tap each country at the top. Scroll down and check the words stay easy to read. Screenshots: docs/proof/v3.5/scene-mobile-all.jpg and scene-desk.jpg.
 Which note drove it: Bella, 15 Dec: "please put green background with snow and Christmas tree. also this should be the full background" and "make this full background".
+
+## 🔗 The link shows the Elf. not the Vercel triangle
+- What changed: the browser tab and home screen icon are the Detective Elf's face on a green and gold badge. A shared link now shows a picture card: the Elf. the title and a NAUGHTY seal on the evergreen snow scene. Before this the icon was the default Vercel triangle and a shared link had no picture.
+- How to test: open the site and look at the tab icon. Paste https://check-twice.vercel.app into a new iMessage and wait for the preview card. Messages keeps old previews for a while: add ?v=2 to the link if the old one shows. Picture: docs/proof/v3.5/link-preview.jpg.
+- Which note drove it: Bella, 15 Dec: "make sure the link has a nice design like an elf or background. right now it is showing the Vercel symbol".
