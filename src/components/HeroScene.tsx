@@ -6,6 +6,8 @@
 // rest of the world. All four are in the page and CSS shows the one for the
 // theme. so the right scene is there on the first paint. Decoration only.
 
+import { Floaters } from "./Floaters";
+
 function Tree({ x, y, s = 1, snow = true, glow = false }: { x: number; y: number; s?: number; snow?: boolean; glow?: boolean }) {
   const tiers = [
     { w: 30, top: -150, bottom: -112 },
@@ -59,6 +61,8 @@ const SVG = { viewBox: "0 0 343 420", preserveAspectRatio: "xMidYMax slice", "ar
 export function HeroScene() {
   return (
     <div aria-hidden className="hero-scene">
+      {/* v3.6.3: the theme's characters drift slowly behind the page. */}
+      <Floaters />
       {/* Snow falls in front of the scene and behind the page. CSS hides it for the World theme and for Reduce Motion. */}
       {/* USA: snow and a lit tree at dusk */}
       <svg {...SVG} className="scene scene-us">

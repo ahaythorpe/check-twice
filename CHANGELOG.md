@@ -2,6 +2,22 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.6.7 "Elf Guide" - 2026-12-16
+
+Driven by: Jay's iPhone test on 15 Dec. (Planned as v3.6.3. Numbered 3.6.7 because v3.6.4 to v3.6.6 were already out.) Then "some real movement like in Ghost Fees with the ghosts floating around" and "more spacing before the buttons so you can see the full theme of the background".
+
+First note: "I ticked plan elf. doesn't actually go and help me in any way. I need to know its function clearer and would rather have an agent guide through the checklist and some clever animation on catching the scammer in each region."
+
+- 🧝 The Plan Elf says what it is for: "The Elf goes step by step with you until this scam is stopped." The button is now "Walk me through it".
+- ❓ The Elf asks two yes or no questions first: did you tap the link or reply? did you pay or share a code? Your answers set the path. Paid puts "Call your bank now" and "Freeze your card" first in red.
+- ✅ One step card at a time with the real action for your country (report form link. free help line). Tap Done and it ticks off with a progress bar.
+- 🪤 When the last step is done the Elf's net drops over your region's villain and a CAUGHT stamp lands: Bin Chicken (Australia). Porch Pirate (US). Chip-Thief Seagull (UK). Krampus (Other). Reduced motion shows the still catch. Missing art shows an "Art coming" card. never an emoji.
+- 👻 Floaters. Each theme's characters drift slowly around the scene behind the page like the ghosts in Ghost Fees: Bin Chicken and friends for Australia. Porch Pirate for the US. Seagull and Magpie for the UK. Krampus for Other. CSS only. Still and faint for reduced motion.
+- 🎄 More room to see the scene. A gap between the words and the buttons and a clear window before the sheet so the tree and snow or the sun and surfboard show on a phone.
+- 🧪 New tests: tests/v3.6.3-elf-guide.test.ts (purpose line. questions. paid path first. each country's report link. the right villain with real art. no guide after NICE. Plain Words in every line. no AI key).
+
+## v3.6.2 "Pay to Return" - 2026-12-15
+
 ## v3.6.6 "Pay to Return" - 2026-12-16
 
 Driven by: Jay's own phone test on 15 Dec. (Planned as v3.6.2. Numbered 3.6.6 because v3.6.4 and v3.6.5 were already out. v3.6.4 had caught Jay's exact text: this covers the rest of the family.) "I got a parcel from Sagawa for $1.99 and need to pay $10 for return parcel." came back NICE and said "No request for money".

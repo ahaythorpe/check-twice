@@ -100,9 +100,10 @@ export default function Home() {
         <p data-promises className="scene-note text-center text-[13px] font-semibold text-fg">Free · No sign-up · Never opens links · Never stores your number</p>
         {/* The guided tour sits in the page. It never floats over anything (v3.5.5). */}
         <GuideBar />
-        {/* And a clear window below them: only the scene. no panel. */}
-        <div aria-hidden data-scene-window="below" className="scene-window-below" />
       </div>
+
+      {/* v3.6.3: a clear window so the whole scene shows (the tree and snow. or the sun and surfboard) before the sheet starts. */}
+      <div data-scene-window aria-hidden className="h-[clamp(160px,42svh,420px)] w-full" />
 
       {/* Everything else sits on a see-through sheet so the words read on any part of the scene. */}
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
