@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.6.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.0) | Elf Agent | Wed 16 Dec | Bella after testing another builder's app: "3d animation and planning agents is a good idea. i want to implement agents and 3d animation". |
 | [v3.5.8](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.8) | Straight Verdict | Tue 15 Dec | A tester: the parcel fee sample said NOT SURE with several red flags. so they could not tell how far to trust it. |
 | [v3.5.7](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.7) | Meet the Cast | Tue 15 Dec | Bella: characters introducing themselves. villains together and good guys apart. and a subtitle that reads over the surfboard. |
 | [v3.5.6](https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.6) | New Faces | Tue 15 Dec | Four new pictures from Bella: the Porch Pirate. Elf blink frames. Santa frames and Krampus. |

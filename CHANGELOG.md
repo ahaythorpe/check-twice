@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.6.0 "Elf Agent" - 2026-12-15
+
+Driven by: Jay on 15 Dec after testing another builder's app: "3d animation and planning agents is a good idea. i want to implement agents and 3d animation".
+
+- 🧝 A 3D Elf. Built from simple shapes in three.js. no model file. It stands beside the title on the home page and on every NAUGHTY or NOT SURE result. It idles. tilts its head while it thinks. and hops to stamp when the plan is ready.
+- ⚡ It never slows the page. three.js loads only after the page has painted and only while the Elf is on screen. Until then. and always with Reduce Motion or no WebGL. the drawn Elf shows instead.
+- 🗺️ The Plan Elf. Tap "Ask the Elf for a plan" and the Elf visibly runs three steps: read the message. check where you are. find your bank fraud line. Then it hands you a numbered plan with a link straight to the official report form.
+- 💳 Tick "I already paid or shared details" and calling your bank moves to step 1.
+- 🔒 The plan uses the country and bank data already checked on official sites. It needs no AI key and does not touch the iMessage webhook. so texting the Elf stays as fast as before.
+- 🧪 New tests: tests/v3.6-elf-agent.test.ts (plan order. paid first. right country. no plan after NICE. Plain Words in every line. three.js loaded late with a fallback).
+
 ## v3.5.8 "Straight Verdict" - 2026-12-15
 
 Driven by: a tester's note passed on by Bella on 15 Dec. The name is held until they agree to be quoted. "The main friction was the verdict: it said NOT SURE for a message with several classic red flags, so I was unsure how much to trust it. A stronger risk label or confidence explanation would make the result feel more decisive and helpful."

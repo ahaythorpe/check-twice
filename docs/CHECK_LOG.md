@@ -679,3 +679,13 @@ Which note drove it: Bella (15 Dec): "maybe some animations with the characters 
 What changed: two detection rules and one new line on the verdict.
 How to test: pick World at the top of the home page. Tap Parcel fee under Try it here. It reads REJECT: NAUGHTY with "High risk: 3 warning signs found."
 Which note drove it: a tester (15 Dec. name held): "it said NOT SURE for a message with several classic red flags".
+
+## v3.6.0 Elf Agent · a 3D Elf and a Plan Elf that hands you a numbered plan
+
+- [x] 3D Elf on the home page and the result card. three.js loads after first paint and only on screen. Drawn Elf with Reduce Motion or no WebGL.
+- [x] Plan Elf runs three visible steps then gives a numbered plan from the checked country and bank data. No AI key. Webhook untouched.
+- [x] Checked at 360. 390 and 430 px: no sideways scroll. no page errors.
+
+What changed: two new components (Elf3D. ElfPlan) and one new lib (plan-agent).
+How to test: Try it here. tap Parcel fee. then tap "Ask the Elf for a plan". Watch the Elf think. then stamp. Tick "I already paid" first to see the bank step move to 1.
+Which note drove it: Jay (15 Dec) after testing another builder's app: "i want to implement agents and 3d animation".

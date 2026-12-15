@@ -15,6 +15,7 @@ import type { CheckResult, Verdict } from "@/lib/brain";
 import { highlight } from "@/lib/highlight";
 import { SealStamp } from "./SealStamp";
 import { StopIt } from "./StopIt";
+import { ElfPlan } from "./ElfPlan";
 
 export const VERDICT_STYLE: Record<
   Verdict,
@@ -270,7 +271,11 @@ export function VerdictCard({
             {result.next_step}
           </p>
         ) : (
-          <StopIt key={result.reply} result={result} />
+          <>
+            {/* v3.6 Elf Agent: the 3D Elf runs its tools and hands over a short plan. */}
+            <ElfPlan key={`plan-${result.reply}`} result={result} />
+            <StopIt key={result.reply} result={result} />
+          </>
         )}
       </motion.div>
       <span aria-hidden className="scroll-rod" />

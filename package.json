@@ -1,6 +1,6 @@
 {
   "name": "check-twice",
-  "version": "3.5.8",
+  "version": "3.6.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -15,13 +15,15 @@
     "predev": "node scripts/art-manifest.mjs"
   },
   "dependencies": {
+    "@types/three": "^0.187.0",
     "@upstash/redis": "1.41.1",
     "canvas-confetti": "1.9.3",
     "motion": "^15.0.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tesseract.js": "^7.0.0"
+    "tesseract.js": "^7.0.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
