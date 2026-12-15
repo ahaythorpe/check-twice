@@ -406,10 +406,12 @@ body {
     font-family: var(--hf, var(--font-fraunces)), Georgia, serif;
     letter-spacing: -0.01em;
     text-wrap: balance;
+    font-variation-settings: "SOFT" 100; /* rounder headings where the face is Fraunces. Other faces ignore it */
   }
   /* Sticker title: white with a 2px dark outline, like a cut-out sticker. */
   .sticker {
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--hf, var(--font-fraunces)), Georgia, serif;
+    font-variation-settings: "SOFT" 100;
     font-weight: 700;
     line-height: 1;
     color: #fff;

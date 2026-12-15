@@ -8,7 +8,7 @@ Run: python3 scripts/gif_once.py
 """
 from PIL import Image, ImageSequence
 
-GIFS = ["seal-naughty", "seal-nice", "seal-not-sure", "seal-caught-one", "elf-stamp"]
+GIFS = ["seal-naughty", "seal-nice", "seal-not-sure", "seal-caught-one", "elf-stamp", "krampus-sack"]
 for name in GIFS:
     src = Image.open(f"public/art/gif/{name}.gif")
     frames = [f.convert("RGBA") for f in ImageSequence.Iterator(src)]
