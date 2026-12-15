@@ -803,3 +803,14 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 @keyframes cast-stride { 0% { transform: translateX(-90px); opacity: 0; } 40% { transform: translateX(-30px) translateY(-5px); opacity: 1; } 70% { transform: translateX(-8px); } 100% { transform: none; opacity: 1; } }
 .cast-on { outline: 3px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .cast-hop, .cast-slide, .cast-thud, .cast-stride { animation: none; } }
+
+/* The scene shows through the page (Bella. 16 Dec: "the background cannot be seen"). The sheet under the
+   content was 86% solid and blurred. so below the first screen the scene was hidden. Now it is a light tint
+   with no blur. Words that sit straight on it get a soft dark edge so they still read on sand. sea or snow. */
+.scene-sheet { background: color-mix(in srgb, var(--night) 38%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.scene-sheet > section > p, .scene-sheet > footer > p, .scene-sheet [data-theme-tip], .scene-sheet > section > div > p { color: #ffffff; text-shadow: 0 1px 2px rgb(0 0 0 / 0.85), 0 0 10px rgb(0 0 0 / 0.55); font-weight: 600; }
+.scene-sheet .card p, .scene-sheet .card [data-theme-tip] { color: inherit; text-shadow: none; }
+.top-panel { background: color-mix(in srgb, var(--night) 62%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Panels that sit on the see-through sheet keep a solid dark back so their words read on a bright scene. */
+.scene-sheet { --panel: color-mix(in srgb, var(--night) 90%, transparent); }
+.scene-sheet summary, .scene-sheet > section > div > p, .scene-sheet [data-chat-link] { text-shadow: 0 1px 2px rgb(0 0 0 / 0.85); }
