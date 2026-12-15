@@ -31,6 +31,20 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.5.3",
+    name: "Straight Answers",
+    date: "2026-12-15",
+    shipped: [
+      "Fake boss and favour openers are never stamped NICE",
+      "A cut off message is NOT SURE and the Elf asks for the whole thing",
+      "Text PARCEL or MUM or TOLL in iMessage to try a sample. The welcome says you can send a photo",
+      "Text without START first and your message is still checked",
+      "The chat fits the phone with no scroll bars",
+    ],
+    drivenBy: "Bella's build list of 15 Dec and two notes from her own phone.",
+    source: "own testing",
+  },
+  {
     tag: "v3.5.2",
     name: "Sender Check",
     date: "2026-12-15",

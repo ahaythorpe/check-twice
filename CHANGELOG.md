@@ -2,6 +2,19 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.5.3 "Straight Answers" - 2026-12-15
+
+Driven by: a build list from Bella on 15 Dec. and two notes from her own phone the same day.
+
+- 🕴 Fake boss and favour openers ("the boss is arranging a meeting". "are you free". "I need a favour") are NOT SURE at least. never NICE.
+- ✂️ A message that stops at a colon or is only a company's name is NOT SURE. The Elf asks for the whole message.
+- 👋 Someone who texts without START first still gets their message checked. plus one line on how to begin.
+- ✅ The NICE reply reads "NICE: no red flags found. That is not a guarantee." with no green emoji. The wax seal picture follows it.
+- 💬 iMessage has no buttons so samples are reply words: PARCEL. MUM. TOLL (MOM and BANK in the US). The welcome also says you can send a screenshot or a photo.
+- 📱 Nothing in the home page phone shows a scroll bar and the typing box stays on one line.
+- 📒 SHIP-LOG.md lists every release with its notes and how they line up with the Merry Shipmas ships.
+- Already done in v3.5.2 and v3.2.1: the sender check. and risky link endings and unknown languages never being NICE.
+
 ## v3.5.2 "Sender Check" - 2026-12-15
 
 Driven by: three tester notes passed on by Bella on 15 Dec. Names are held until each tester agrees to be quoted.

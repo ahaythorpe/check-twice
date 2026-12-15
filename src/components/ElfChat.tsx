@@ -152,7 +152,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
           </span>
         </div>
 
-        <div role="log" aria-live="polite" aria-label="Chat with the Elf" className="flex flex-1 flex-col gap-2 overflow-y-auto bg-[#fbf3e1] px-2.5 py-2.5 text-[15px] leading-snug">
+        <div role="log" aria-live="polite" aria-label="Chat with the Elf" className="no-bar flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto bg-[#fbf3e1] px-3 py-2.5 text-[15px] leading-snug">
           <span className="self-center pb-0.5 text-[11px] font-semibold text-black/45">Today</span>
           {lines.map((line) =>
             line.kind === "image" ? (
@@ -202,7 +202,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
             e.preventDefault();
             send(draft);
           }}
-          className="flex items-end gap-2 bg-[#fbf3e1] px-3.5 pt-2 pb-5"
+          className="flex items-end gap-2 bg-[#fbf3e1] px-4 pt-2 pb-6"
         >
           {/* File and camera in one: a phone offers "Take Photo" and "Photo Library". */}
           <input ref={photo} id="chat-photo" type="file" accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => { void sendPhoto(e.target.files?.[0]); e.target.value = ""; }} />
@@ -227,8 +227,8 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
             }}
             rows={1}
             maxLength={2000}
-            placeholder={home ? "Paste a message" : "Paste a weird message"}
-            className="max-h-24 min-h-10 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
+            placeholder={home ? "Message" : "Paste a weird message"}
+            className="no-bar max-h-24 min-h-10 min-w-0 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
           />
           <button type="submit" disabled={busy || !draft.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">
             <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor">

@@ -591,3 +591,18 @@ Which note drove it: Bella, 15 Dec: "please put green background with snow and C
 
 How to test: paste this into the phone on the home page: "From: myGov <myGov@cbboxing.com> You have a new secure message from the ATO. View Message". It should be NAUGHTY and name cbboxing.com. Then look under the red START button for the number.
 Which note drove it: three tester notes passed on by Bella on 15 Dec.
+
+## v3.5.3 Straight Answers · openers. cut off messages. sample words in iMessage. and the ship log
+- [x] Release notes: checked on 15 Dec. The repo is public and all 21 tags already had a GitHub Release with notes. None was missing so none was made. SHIP-LOG.md now lists them all with links and lines them up with the Merry Shipmas ships.
+- [x] Fake boss and favour openers: NOT SURE at least. A plan with a time and place ("Are you free on Saturday for dinner at ours?") is still NICE.
+- [x] Cut off messages (end in a colon or dots. or only a company name): NOT SURE and "Send me the whole thing".
+- [x] No START first: the message is checked and the reply ends "New here? Text START and I will show you how I work." No link in it.
+- [x] NICE wording: "That is not a guarantee". No green emoji. The seal picture follows as its own message.
+- [x] iMessage samples: reply PARCEL. MUM or TOLL (by country) and the Elf runs that sample. The welcome says a screenshot or photo can be sent.
+- [x] Home page phone: no scroll bar in the chat or the typing box. Shorter hint so it stays on one line.
+- [~] iMessage cannot show tap buttons: Linq sends text and pictures only. Reply words are the nearest thing.
+- [~] "Very short messages with no clear request are NOT SURE" from the list is not built as written: an ordinary short message ("See you at 7") stays NICE. That was the fix for @conrs's note on 13 Dec.
+- [~] Photo reading in iMessage has been in since v3.0.0 but has not been confirmed on a real phone in this log.
+
+How to test: text START to the Elf and read the welcome. Reply PARCEL. Then text "Hi the boss is arranging a meeting. Are you free?". Then send a screenshot of a scam.
+Which note drove it: Bella's build list (15 Dec) and her two phone notes the same day: "make the phone fit in the outline" and "can I have the pre filled message options like the examples as well as the option to upload a photo".
