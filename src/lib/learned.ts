@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.6.0",
+    name: "Elf Agent",
+    date: "2026-12-15",
+    shipped: ["A 3D Elf that idles. thinks and hops to stamp", "The Plan Elf runs three visible steps and hands you a numbered plan", "Tick \"I already paid\" and calling your bank moves to step 1"],
+    drivenBy: "Bella on 15 Dec after testing another builder's app: she wanted agents and 3D animation.",
+    source: "own testing",
+  },
+  {
     tag: "v3.5.8",
     name: "Straight Verdict",
     date: "2026-12-15",
