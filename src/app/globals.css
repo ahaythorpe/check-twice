@@ -731,3 +731,7 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 /* Country pills at the top of the page. */
 .pick { display: flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 44px; border-radius: 9999px; border: 2px solid var(--line); background: var(--panel); color: var(--fg); font-family: var(--hf, var(--font-fraunces)), sans-serif; font-weight: 700; font-size: 15px; }
 .pick[aria-pressed="true"] { background: var(--gold); color: var(--on-accent); border-color: var(--gold); box-shadow: 0 4px 0 rgb(0 0 0 / 0.18); }
+
+/* Inside the phone nothing shows a scroll bar: the chat still scrolls by touch. wheel or keys. A grey bar down the side broke the look of the glass (Bella. 15 Dec). */
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
