@@ -19,7 +19,7 @@ describe("v3.5.5 theme switcher", () => {
     expect(at("<CountryQuestion />")).toBeLessThan(at("<StartButton />"));
   });
   it("has four themes. each with art from public/art or an Art coming chip. never an emoji", () => {
-    for (const label of ["Australia", "US", "UK", "World"]) expect(switcher).toContain(`label: "${label}"`);
+    for (const label of ["Australia", "US", "UK", "Other"]) expect(switcher).toContain(`label: "${label}"`);
     for (const slug of ["bin-chicken", "chip-thief-seagull", "father-christmas", "world-santa"]) expect([slug, Boolean(characterArt(slug))]).toEqual([slug, true]);
     expect(switcher).toContain("data-art-coming");
     expect(switcher).not.toMatch(/\p{Extended_Pictographic}/u);

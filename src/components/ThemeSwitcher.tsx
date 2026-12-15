@@ -15,7 +15,7 @@ const THEMES: { c: Country; label: string; who: { slug: string; name: string }[]
   { c: "AU", label: "Australia", who: [{ slug: "bin-chicken", name: "Bin Chicken" }] },
   { c: "US", label: "US", who: [{ slug: "porch-pirate", name: "Porch Pirate" }] },
   { c: "UK", label: "UK", who: [{ slug: "chip-thief-seagull", name: "Chip-Thief Seagull" }, { slug: "father-christmas", name: "Father Christmas" }] },
-  { c: "OTHER", label: "World", who: [{ slug: "world-santa", name: "Santa on the sleigh route" }] },
+  { c: "OTHER", label: "Other", who: [{ slug: "world-santa", name: "Santa on the sleigh route" }] },
 ];
 
 function Face({ slug, name }: { slug: string; name: string }) {
@@ -62,7 +62,7 @@ export function TopTabs() {
   );
 }
 
-const PLACE: Record<Country, string> = { AU: "Australia", UK: "UK", US: "US", OTHER: "World" };
+const PLACE: Record<Country, string> = { AU: "Australia", UK: "UK", US: "US", OTHER: "Other" };
 // What changes with the country. in one line. Counted from the source files. never typed in.
 function whatYouGet(c: Country): string {
   if (c === "OTHER") return "No single country's agency. The Elf points you to your own fraud line and your bank.";
