@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import cast from "../data/cast.json";
-import { checkMessageRules, countryWord } from "../src/lib/brain";
+import elfLines from "../data/elf-lines.json";
+import { checkMessageRules, countryWord, elfLine } from "../src/lib/brain";
 import { localeCountry, phoneCountry } from "../src/lib/country";
 import { characterArt } from "../src/lib/art";
 import { hasCommaOrDash } from "../src/lib/plain-words";
@@ -93,5 +94,38 @@ describe("Other: everywhere else in the world", () => {
   });
   it("a brand from Japan or France gets the Other cast, not Australia's", () => {
     expect(checkMessageRules("佐川急便よりお荷物のお届けにあがりましたが不在の為持ち帰りました。再配達はこちら: https://sagawa-redeliver.top").cast).toBe("OTHER");
+  });
+});
+
+// Bella. 15 Dec: "Give 4 variants per verdict and rotate them so repeats feel fresh."
+describe("the Elf's own line on every verdict", () => {
+  const VERDICTS = ["NAUGHTY", "NICE", "NOT_SURE"] as const;
+  it("has four lines for each verdict in each country: one short sentence. Plain Words. never the word safe", () => {
+    for (const m of MODES)
+      for (const v of VERDICTS) {
+        const set = (elfLines.lines as Record<string, Record<string, string[]>>)[m][v];
+        expect([m, v, new Set(set).size]).toEqual([m, v, 4]);
+        for (const line of set) {
+          expect([line, hasCommaOrDash(line), /\bsafe/i.test(line), line.split(".").length - 1]).toEqual([line, false, false, 1]);
+          expect(line.length).toBeLessThan(80);
+        }
+      }
+  });
+  it("rotates: different messages reach all four and the same message always gets the same one", () => {
+    const seen = new Set(Array.from({ length: 40 }, (_, i) => elfLine("NAUGHTY", "UK", `message ${i}`)));
+    expect(seen.size).toBe(4);
+    expect(elfLine("NICE", "AU", "See you at 7")).toBe(elfLine("NICE", "AU", "See you at 7"));
+    expect(elfLine("NOT_SURE", undefined, "x")).toBe(elfLine("NOT_SURE", "OTHER", "x")); // country not known: the World set
+  });
+  it("is in the reply and never replaces the advice", () => {
+    const r = checkMessageRules(SCAMS.parcel, { country: "UK" });
+    expect(r.reply).toContain(r.quip!);
+    expect(r.reply).toContain("Do this now: Don't tap the link or pay.");
+    const nice = checkMessageRules("See you at 7 for dinner", { country: "US" });
+    expect(nice.reply).toContain("That is not a guarantee.");
+    expect(nice.reply).toContain(nice.quip!);
+  });
+  it("every villain line and Santa line is one short sentence and never says safe", () => {
+    for (const p of cast.phrases) expect([p.text, p.text.split(".").length - 1, /\bsafe/i.test(p.text), p.text.length < 75]).toEqual([p.text, 1, false, true]);
   });
 });

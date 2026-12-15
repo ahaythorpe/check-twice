@@ -135,7 +135,7 @@ export function ScanBox({
   const check = (message: string) => {
     if (message.trim()) return scan({ text: message });
     // Nothing to check yet: say what to do rather than showing a dead button.
-    setError("Paste a message first, or tap a sample above.");
+    setError("My desk is empty. Paste a message first or tap a sample above.");
     textarea.current?.focus();
   };
 

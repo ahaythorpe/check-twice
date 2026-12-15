@@ -29,7 +29,7 @@ async function shrink(file: File): Promise<string> {
   canvas.getContext("2d")!.drawImage(picture, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL("image/jpeg", 0.85);
 }
-const NOT_A_PICTURE = "That file is not a picture I can open. Try a screenshot or a photo.";
+const NOT_A_PICTURE = "That file is not a picture so my magnifying glass is no help. Try a screenshot or a photo.";
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -175,7 +175,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
             <div role="status" data-reading className="flex flex-col items-center gap-1 self-center py-1 text-[12px] font-semibold text-black/55">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={NERD_ELF_SRC} alt="" width={96} height={96} className="nerd-bob size-24 object-contain" />
-              The Elf is reading your photo.
+              The Elf is reading your photo by candlelight.
             </div>
           )}
           {typing && (

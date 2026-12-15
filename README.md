@@ -1,5 +1,7 @@
 # Naughty or Nice? 🔏 Santa's Scam Desk (formerly Check Twice)
 
+**Try it: https://check-twice.vercel.app** (no login. On an iPhone tap **Text START**. On anything else use the chat on the page.)
+
 **Don't click it. Text it.**
 
 Got a weird text about a parcel fee, a toll fine or "Hi Mum, new number"? Forward it to Check Twice in iMessage. An Elf checks it and stamps it **NAUGHTY**, **NOT SURE** or **NICE** with 3 plain reasons, then finishes the job: a warning for your family group, a ready-to-paste report, or the company's real contact details.

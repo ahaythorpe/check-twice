@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   const limit = await rateLimit(`ip:${clientIp(request)}`, BRAIN_IP_LIMIT, HOUR);
   if (!limit.ok) {
     return Response.json(
-      { error: "Slow down a little: that's 30 checks this hour. Try again soon, or text us instead." },
+      { error: "Even the reindeer rest after 30 checks in an hour. Try again soon or text the Elf instead." },
       { status: 429, headers: { "retry-after": String(limit.retryAfterS) } },
     );
   }
@@ -41,12 +41,12 @@ export async function POST(request: Request) {
       return Response.json({ error: "\"image\" must be a PNG, JPEG or WebP data URL" }, { status: 400 });
     }
     if (image.length > MAX_IMAGE_CHARS) {
-      return Response.json({ error: "That screenshot is too big. Crop it to just the message and try again." }, { status: 413 });
+      return Response.json({ error: "That screenshot is bigger than the sack on the sleigh. Crop it to just the message and try again." }, { status: 413 });
     }
     // The same reader as a photo sent in iMessage (src/lib/ocr.ts). No key needed.
     scanned_text = await readDataUrl(image);
     if (!scanned_text) {
-      return Response.json({ error: "The Elf couldn't read that screenshot. Type or paste the words from it instead." }, { status: 422 });
+      return Response.json({ error: "The Elf couldn't read that screenshot through the snow. Type or paste the words from it instead." }, { status: 422 });
     }
     text = scanned_text;
   }

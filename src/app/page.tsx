@@ -39,8 +39,12 @@ async function LiveCounts() {
         </Link>
         {wall.askedThisWeek > 0 && (
           <div data-sack className="card flex flex-col items-center gap-1 !p-4 text-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/art/gif/krampus-sack.gif" alt="" width={56} height={56} className="size-14 object-contain" />
+            <picture>
+              {/* Krampus swings his sack once. Reduce Motion gets the still. */}
+              <source srcSet="/art/gif/krampus-sack-still.png" media="(prefers-reduced-motion: reduce)" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/art/gif/krampus-sack-once.gif" alt="" width={56} height={56} className="size-14 object-contain" />
+            </picture>
             <span className="display text-3xl font-bold">${wall.askedThisWeek.toLocaleString("en-AU")}</span>
             <span className="text-[13px] font-semibold">in Krampus&apos;s sack: what those scams asked for</span>
           </div>
@@ -143,6 +147,9 @@ export default function Home() {
           <Link href="/trust" className="underline underline-offset-4">
             Trust
           </Link>
+          <a href="https://github.com/ahaythorpe/check-twice" data-github-progress className="underline underline-offset-4">
+            Progress on GitHub
+          </a>
         </nav>
       </footer>
       </div>

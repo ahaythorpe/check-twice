@@ -53,7 +53,7 @@ describe("highlight", () => {
 
 describe("Scam Squad", () => {
   it("a fake parcel fee is a classic Bin Chicken trick", () => {
-    expect(checkMessageRules(PARCEL).villain).toMatchObject({ name: "Bin Chicken", trick: "Classic Bin Chicken trick", excuse: "I only wanted a chip." });
+    expect(checkMessageRules(PARCEL).villain).toMatchObject({ name: "Bin Chicken", trick: "Classic Bin Chicken trick", excuse: "My fake parcel text is so good it fooled me twice." });
     expect(villainFor("toll_fine")?.name).toBe("Bin Chicken");
   });
 

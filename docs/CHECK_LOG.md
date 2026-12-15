@@ -606,3 +606,17 @@ Which note drove it: three tester notes passed on by Bella on 15 Dec.
 
 How to test: text START to the Elf and read the welcome. Reply PARCEL. Then text "Hi the boss is arranging a meeting. Are you free?". Then send a screenshot of a scam.
 Which note drove it: Bella's build list (15 Dec) and her two phone notes the same day: "make the phone fit in the outline" and "can I have the pre filled message options like the examples as well as the option to upload a photo".
+
+## v3.5.4 Tinsel Detective · new lines for every character. four detection checks. final polish
+
+- [x] Copy: 144 villain and Santa lines rewritten (data/cast.json). Elf verdict lines in data/elf-lines.json: 4 for each verdict in each country. picked by the message so repeats rotate. Loading. error and empty lines too.
+- [x] Detection tests added and passing (tests/v3.5.4-detection.test.ts): moved meeting address NOT SURE. boss texts NOT SURE. myGov from cbboxing.com NAUGHTY. sagawa-redeliver.top never NICE. Eval unchanged: 106/113 and no genuine message flagged.
+- [x] Safety checked on the built site: / 200. /api/health 200. /api/turns redacted. Dedupe and the fallback reply are covered in tests/reliability.test.ts. No keys found in the repo.
+- [x] Krampus plays once with a still for Reduce Motion. Rounder headings. README "Try it". Footer "Progress on GitHub".
+- [x] Phone shots at 360. 390 and 430 in docs/evidence/v3.5.4. Character and art list in docs/evidence/v3.5.4/characters.md.
+- [~] Phone mock as a looping demo is not built: Bella asked for the live chat on 15 Dec (v3.5.1). A long verdict scrolls inside the phone with no scroll bar showing.
+- [~] Elf blink and a Santa GIF need new art.
+
+What changed: the words every character says. and two new NOT SURE rules.
+How to test: on the home page tap Parcel fee in the phone and read the Elf's line under the verdict. Do it again with Toll fine for a different line. Paste "Hi this is your boss. Are you at your desk?".
+Which note drove it: Bella's final polish list and copy brief (15 Dec).

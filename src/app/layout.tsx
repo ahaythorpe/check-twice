@@ -6,7 +6,7 @@ import { Snow } from "@/components/Snow";
 import { MS_PROJECT_ID } from "@/lib/track";
 import "./globals.css";
 
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], axes: ["SOFT"] }) // SOFT rounds the serifs: see .display;
 // One layout and four skins (docs/design/regional-themes). Nunito for body
 // everywhere. A round heading face per country. Only Fraunces and Nunito are
 // preloaded: the others load when their theme is on.

@@ -12,7 +12,7 @@ import type { Villain } from "./villains";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
 import { catchUpUsers, trackLinqUser } from "./track";
 
-export const SLOW_DOWN = "Whoa, that's a lot of checks! 🦌 Give me a little while and send it again. If something looks urgent, don't tap anything and call the company using their official app.";
+export const SLOW_DOWN = "Whoa that is a lot of checks for one sleigh. Give me a little while and send it again. If something looks urgent do not tap anything and call the company using their official app.";
 
 // Sent when anything at all goes wrong, so nobody is left waiting. PRD Update 3, "Error" line.
 export const FOGGED = "My magnifying glass fogged up. Send it again?";
@@ -42,9 +42,9 @@ export function stickerUrl(villain?: Villain): string | undefined {
 
 // No link: this can be the first reply in a chat.
 // A picture the Elf could not read (or a file that is not a picture). Plain words: no commas and no dashes.
-export const PICTURE_ONLY = "I could not read that picture. Press and hold the message. Tap Copy. Paste the words here and I will check them twice.";
+export const PICTURE_ONLY = "That picture was foggier than a snow globe. Press and hold the message. Tap Copy. Paste the words here and I will check them twice.";
 // Sent only when the reading is slow so nobody stares at a silent chat.
-export const HOLDING = "Got your screenshot. The Elf is reading it.";
+export const HOLDING = "Got your picture. I am reading it with my best magnifying glass.";
 export const HOLD_AFTER_MS = 3000; // say "reading it" if the words are not out by now
 export const READ_CAP_MS = 8500; // download plus reading. Leaves time to send the verdict inside 15 s
 
