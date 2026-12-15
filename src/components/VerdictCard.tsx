@@ -125,6 +125,12 @@ export function VerdictCard({
             <h3 className="display text-xl leading-tight font-semibold">
               {s.headline}
             </h3>
+            {/* The Elf's own line. Voice only: the advice is the headline above and the steps below. */}
+            {result.quip && (
+              <p data-quip className="mt-1 text-[14px] leading-snug font-semibold text-muted italic">
+                The Elf says: {result.quip}
+              </p>
+            )}
           </div>
         </div>
 

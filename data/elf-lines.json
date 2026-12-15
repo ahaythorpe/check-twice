@@ -1,0 +1,85 @@
+{
+ "note": "What the Elf adds to a verdict: four lines for each verdict in each country. One short sentence each. Plain Words: no commas and no dashes. The advice stays in the fixed part of the reply. These only add the voice.",
+ "lines": {
+  "AU": {
+   "NAUGHTY": [
+    "This one goes straight on the Naughty List with no pavlova.",
+    "I have seen fresher tricks on a prawn left in the sun.",
+    "Case closed and it is as dodgy as a snowman in Sydney.",
+    "My magnifying glass nearly cracked at this one."
+   ],
+   "NICE": [
+    "It looks as calm as Boxing Day at the beach but stay sharp.",
+    "Even Santa checks his list twice so you can too.",
+    "I found no clues but a good detective keeps one eye open.",
+    "No alarm bells yet so enjoy the pavlova and stay alert."
+   ],
+   "NOT_SURE": [
+    "My tinsel is tingling so check before you tap.",
+    "This one smells like prawns on day three so go slow.",
+    "I can not crack this case yet so keep your thongs on and wait.",
+    "Something is off like a snowman at the beach so check another way."
+   ]
+  },
+  "UK": {
+   "NAUGHTY": [
+    "This one is on the Naughty List and not getting a mince pie.",
+    "The plot is thinner than the joke in a Christmas cracker.",
+    "Case closed before my tea went cold.",
+    "My magnifying glass nearly cracked at this one."
+   ],
+   "NICE": [
+    "It looks as cosy as tea by the fire but stay sharp.",
+    "Even Father Christmas checks his list twice so you can too.",
+    "I found no clues but a good detective keeps one eye open.",
+    "No alarm bells yet so enjoy the mince pie and stay alert."
+   ],
+   "NOT_SURE": [
+    "My tinsel is tingling so check before you tap.",
+    "This one is as odd as a cracker with no joke so go slow.",
+    "I can not crack this case yet so put the kettle on and wait.",
+    "Something is off like a mince pie in July so check another way."
+   ]
+  },
+  "US": {
+   "NAUGHTY": [
+    "This one is on the Naughty List and getting no hot cocoa.",
+    "This trick is colder than a handshake from a snowman.",
+    "Case closed before my cocoa went cold.",
+    "My magnifying glass nearly cracked at this one."
+   ],
+   "NICE": [
+    "It looks as cozy as cocoa by the fire but stay sharp.",
+    "Even Santa checks his list twice so you can too.",
+    "I found no clues but a good detective keeps one eye open.",
+    "No alarm bells yet so enjoy the snow and stay alert."
+   ],
+   "NOT_SURE": [
+    "My tinsel is tingling so check before you tap.",
+    "The tracks in this snow look odd so go slow.",
+    "I can not crack this case yet so sip your cocoa and wait.",
+    "Something is off like a snowman in July so check another way."
+   ]
+  },
+  "OTHER": {
+   "NAUGHTY": [
+    "This one is on the Naughty List in every time zone.",
+    "This trick would not fool a reindeer.",
+    "Case closed before the sleigh left the roof.",
+    "My magnifying glass nearly cracked at this one."
+   ],
+   "NICE": [
+    "The sleigh route looks clear but stay sharp.",
+    "Even Santa checks his list twice so you can too.",
+    "I found no clues but a good detective keeps one eye open.",
+    "No alarm bells yet in any time zone so stay alert."
+   ],
+   "NOT_SURE": [
+    "My tinsel is tingling so check before you tap.",
+    "This one is off the sleigh route so go slow.",
+    "I can not crack this case yet so wait before you tap.",
+    "Something is off like a reindeer on a bus so check another way."
+   ]
+  }
+ }
+}

@@ -7,6 +7,7 @@ import redFlags from "../../data/red-flags.json";
 import { chatDemo } from "./demo";
 import { samplesFor, type Sample } from "./samples";
 import scripts from "../../data/scripts.json";
+import elfLines from "../../data/elf-lines.json";
 import { IDCARE_PHONE, familyWarning } from "./stopit";
 import { villainFor, type Villain } from "./villains";
 
@@ -34,6 +35,7 @@ export type ScamType =
 export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY" | "KNOWN" | "UNKNOWN" | "PAID" | "BANK";
 
 export interface CheckResult {
+  quip?: string; // the Elf's own line for this verdict (data/elf-lines.json). Voice only: the advice is in reply and next_step
   verdict: Verdict;
   scam_type: ScamType;
   reasons: [string, string, string];
@@ -558,22 +560,33 @@ const DO_NOW: Partial<Record<ScamType, string>> = {
   prize: "Don't reply, and never pay a fee to claim a prize.",
 };
 
+// The Elf's own line for a verdict: four for each verdict in each country. The
+// same message always gets the same line and different messages move through
+// all four so repeats feel fresh. Somewhere we do not know gets the World set.
+export function elfLine(verdict: Verdict, country: Country | undefined, seed: string): string {
+  const set = (elfLines.lines as Record<string, Record<Verdict, string[]>>)[country ?? "OTHER"][verdict];
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return set[h % set.length];
+}
+
 // The first reply: verdict, whose trick it is, the warning signs in the person's
 // own words, and the one thing to do now. No links.
-export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) })), other?: string): { reply: string; next_step: string; actions: string[] } {
+export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) })), other?: string, quip?: string): { reply: string; next_step: string; actions: string[] } {
+  const say = quip ? `${quip}\n` : "";
   if (verdict === "NAUGHTY") {
     const next_step = DO_NOW[scamType] ?? `Don't tap the link or pay. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n${signsBlock(flags)}Do this now: ${next_step}`;
+    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n${say}${signsBlock(flags)}Do this now: ${next_step}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   if (verdict === "NOT_SURE") {
     const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🟡 NOT SURE: if in doubt, don't.\n${signsBlock(flags)}Do this now: ${next_step}\n${WHAT_CHANGES}`;
+    const reply = `🟡 NOT SURE: if in doubt, don't.\n${say}${signsBlock(flags)}Do this now: ${next_step}\n${WHAT_CHANGES}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
   // No emoji: the wax seal picture follows as its own message and the Elf's face sits beside the bubble on the web.
-  const reply = `NICE: no red flags found. That is not a guarantee. ${next_step} Forward anything else weird anytime.`;
+  const reply = `NICE: no red flags found. That is not a guarantee. ${next_step}${quip ? ` ${quip}` : ""} Forward anything else weird anytime.`;
   return { reply, next_step, actions: ["HELP"] };
 }
 
@@ -741,7 +754,7 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   } else {
     reply = ctx.last
       ? "Forward or paste any weird text and I'll check it twice. After a check, reply STOP IT for the steps or FAMILY for a warning to forward."
-      : `🧝 Elf on duty. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"\n\nOr reply ${sampleWords(country).slice(0, 3).join(". ").replace(/\. ([A-Z]+)$/, " or $1")} to try a sample.\nOr reply DEMO to see a real scam caught.\n\nGot a screenshot or a photo of one? Send the picture and I will read it.`;
+      : `Detective Elf on duty with tinsel on my hat. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"\n\nOr reply ${sampleWords(country).slice(0, 3).join(". ").replace(/\. ([A-Z]+)$/, " or $1")} to try a sample.\nOr reply DEMO to see a real scam caught.\n\nGot a screenshot or a photo of one? Send the picture and I will read it.`;
   }
   return {
     verdict: restamp ?? last?.verdict ?? "NOT_SURE",
@@ -798,8 +811,9 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const foreign = world !== undefined && !isCountry(world.country);
   const flags = toFlags(reasons, signals, text, where.about, other).map((f) => (foreign ? { n: f.n, reason: f.reason, ...(f.quote ? { quote: f.quote } : {}) } : f));
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other);
-  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
+  const quip = elfLine(verdict, where.known ? where.country : undefined, text);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other, quip);
+  return withLinkRule({ quip, verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
@@ -830,8 +844,9 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const flags = reasons.map((reason, i) => ({ ...(rules.flags.find((f) => f.reason === reason) ?? { reason }), n: (i + 1) as Flag["n"] }));
   const where = whereFor(text, ctx.country, ctx.hint);
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags, rules.brand ? undefined : brandOf(text)?.name);
-  return withLinkRule({ verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
+  const quip = elfLine(verdict, where.known ? where.country : undefined, text);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags, rules.brand ? undefined : brandOf(text)?.name, quip);
+  return withLinkRule({ quip, verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
 }
 
 // Linq go-live rule: no links or domains in the first message of a conversation.

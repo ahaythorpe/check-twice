@@ -1,7 +1,7 @@
 import { plainWords as pw } from "../src/lib/plain-words";
 import { existsSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { checkMessage, checkMessageRules, hasLink, shortReason } from "../src/lib/brain";
+import { checkMessage, checkMessageRules, elfLine, hasLink, shortReason } from "../src/lib/brain";
 import { handleInbound, sealUrl, stickerUrl } from "../src/lib/handle";
 import { sendText } from "../src/lib/linq";
 import { SAMPLE_SCAMS } from "../src/lib/samples";
@@ -18,6 +18,7 @@ describe("reply 1: verdict and why, no links", () => {
     expect(checkMessageRules(PARCEL, { noLinks: true }).reply).toBe(
       [
         "🔴 NAUGHTY: reject it. Classic Bin Chicken: fake parcel fee.",
+        elfLine("NAUGHTY", "AU", PARCEL),
         "Warning signs:",
         "1) the link imitates Australia Post (Scamwatch)",
         '2) "$1.99": asks for a small fee (Australia Post)',
