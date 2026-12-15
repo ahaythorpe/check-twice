@@ -668,3 +668,14 @@ Which note drove it: Bella's screenshot (15 Dec): "put the villains together and
 What changed: the cast section on the home page.
 How to test: open the home page on a phone and scroll to "Meet the cast". Watch it. Tap it to skip. Tap the Bin Chicken. Switch to UK.
 Which note drove it: Bella (15 Dec): "maybe some animations with the characters introducing themselves" then "go do the meet cast".
+
+## v3.5.8 Straight Verdict · the parcel sample is NAUGHTY and every verdict says how sure it is
+
+- [x] Cause found: the World "Parcel fee" sample scored NOT SURE (one warning sign). A fee with no currency sign and "pay now to avoid return" were not counted.
+- [x] Fixed in the rules. not by special casing the sample. Every sample chip in every country is now NAUGHTY (tests/v3.5.8-verdict.test.ts).
+- [x] Risk line on every verdict: high. medium or low and the number of real warning signs. On the card and in a NOT SURE reply.
+- [x] Eval: 106/113. no genuine message flagged. same as before.
+
+What changed: two detection rules and one new line on the verdict.
+How to test: pick World at the top of the home page. Tap Parcel fee under Try it here. It reads REJECT: NAUGHTY with "High risk: 3 warning signs found."
+Which note drove it: a tester (15 Dec. name held): "it said NOT SURE for a message with several classic red flags".
