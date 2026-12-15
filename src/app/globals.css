@@ -772,3 +772,18 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 .hero-scene { z-index: -1; }
 :root[data-theme="au"] .scene-top { opacity: 0.45; }
 @media (max-width: 380px) { .top-tabs { font-size: 12px; } .top-tabs a { padding: 0 0.3rem; } }
+
+/* ===== v3.5.6: Bella's new frames. The Elf blinks. Santa winks once. Krampus sways ===== */
+.sprite-elf { aspect-ratio: 359 / 440; background: url("/art/web/elf-blink-sprite.webp") 0 0 / 300% 100% no-repeat; animation: elf-blink 4.6s step-end infinite; }
+@keyframes elf-blink { 0%, 88% { background-position: 0 0; } 90% { background-position: 50% 0; } 92% { background-position: 100% 0; } 96% { background-position: 50% 0; } 98%, 100% { background-position: 0 0; } }
+.sprite-santa { aspect-ratio: 317 / 440; background: url("/art/web/santa-wink-sprite.webp") 0 0 / 400% 100% no-repeat; animation: santa-wink 1.8s step-end 1 both; }
+@keyframes santa-wink { 0% { background-position: 0 0; } 22% { background-position: 33.333% 0; } 44% { background-position: 66.667% 0; } 62% { background-position: 100% 0; } 88%, 100% { background-position: 33.333% 0; } }
+.sprite-still { animation: none; background-position: 33.333% 0; }
+.krampus-sway { animation: krampus-sway 3.6s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes krampus-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(-2px); } }
+.krampus-hop { display: block; animation: krampus-hop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 1 both; }
+@keyframes krampus-hop { 0% { transform: translateY(14px) scale(0.9); opacity: 0; } 60% { transform: translateY(-8px) scale(1.04); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .sprite-elf, .sprite-santa, .krampus-sway, .krampus-hop { animation: none; }
+  .sprite-santa { background-position: 33.333% 0; }
+}
