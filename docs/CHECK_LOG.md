@@ -898,3 +898,9 @@ Which note drove it: Bella (17 Dec).
 What changed: a message in another language gets no points for its language.
 How to test: paste a Chinese parcel scam: NAUGHTY with no point for Chinese. Paste a real pickup notice: no warning signs found.
 Which note drove it: a builder (17 Dec).
+
+## v3.17.0 Candy Cane Timeline · Progress as a candy cane
+
+What changed: Progress is a candy cane timeline. The candy bar is the main menu again. The Elf introduces itself. The numbers show their source.
+How to test: open Progress and scroll: ornaments swing on the pole. Open Where these numbers come from. On the home page wait two seconds for the Elf.
+Which note drove it: Bella (17 Dec).

@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.17.0",
+    name: "Candy Cane Timeline",
+    date: "2026-12-17",
+    shipped: ["Progress is a candy cane pole with an ornament for every version", "The candy cane bar and the theme pictures are back on the home page", "The Elf says hello and every number shows where it comes from"],
+    drivenBy: "Bella on 17 Dec: a candy cane pole with ornaments. her buttons back and proof for the numbers.",
+    source: "own testing",
+  },
+  {
     tag: "v3.16.8",
     name: "Any Language",
     date: "2026-12-17",
