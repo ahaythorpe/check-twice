@@ -24,15 +24,15 @@ describe("reply 1: verdict and why, no links", () => {
         '2) "$1.99": asks for a small fee (Australia Post)',
         '3) "within 24h": pushes you to act fast (Scamwatch)',
         "Do this now: Don't tap the link or pay. Open the AusPost app yourself to check.",
-      ].join("\n"),
+      ].join("\n\n"),
     );
   });
 
   it.each(SAMPLE_SCAMS)("$label: verdict first, numbered warning signs, one action, no link", (s) => {
     const r = checkMessageRules(s.text, { noLinks: true });
     expect(r.reply).toMatch(/^(🔴 NAUGHTY: reject it\.|🟡 NOT SURE: if in doubt, don't\.)/);
-    expect(r.reply).toMatch(/\nWarning signs:\n1\) .+\n(2\) .+\n)?(3\) .+\n)?Do this now: .+$/);
-    expect(r.santa).toMatch(/^🎅 Santa's pick: reply [123] .+\nOr .+ BLOCK for how to block\.$/);
+    expect(r.reply).toMatch(/\n\nWarning signs:\n\n1\) .+\n\n(2\) .+\n\n)?(3\) .+\n\n)?Do this now: .+$/);
+    expect(r.santa).toMatch(/^🎅 Santa's pick: reply [123] .+\n\nOr .+ BLOCK for how to block\.$/);
     expect(hasLink(r.santa!)).toBe(false);
     expect(hasLink(r.reply)).toBe(false);
     expect(r.reply.length).toBeLessThanOrEqual(480);
@@ -63,7 +63,7 @@ describe("reply 2: STOP IT sends the steps", () => {
     await handleInbound(inbound("FAMILY", "i3"), send);
 
     expect(hasLink(sent[0])).toBe(false);
-    expect(sent[1]).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\nOr 2 for the real number and what to say, 3 to warn family, BLOCK for how to block."));
+    expect(sent[1]).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\n\nOr 2 for the real number and what to say, 3 to warn family, BLOCK for how to block."));
     expect(sent[2]).toBe(
       "🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) Check with the real Australia Post: the AusPost app or auspost.com.au.\n5) Already paid or shared details? Reply PAID for your bank's number. IDCARE: 1800 595 160.\nNot in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.\n\nReply FAMILY and I'll write a warning for your group chat.",
     );
