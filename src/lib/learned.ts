@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.6.6",
+    name: "Pay to Return",
+    date: "2026-12-16",
+    shipped: ["Any parcel. delivery. customs or return text that asks you to pay is NAUGHTY", "A NICE never says \"No request for money\" when the message names a price", "The Plan Elf shows for these texts too"],
+    drivenBy: "Bella's own phone test on 15 Dec: a Sagawa text asking $10 to return a parcel came back NICE.",
+    source: "own testing",
+  },
+  {
     tag: "v3.6.5",
     name: "Open Window",
     date: "2026-12-16",
