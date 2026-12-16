@@ -10,7 +10,7 @@ import { Suspense } from "react";
 import { StartButton } from "@/components/StartButton";
 import { safeWall, type WallEntry } from "@/lib/crowd";
 import cast from "../../../data/cast.json";
-import { CastParade } from "@/components/CastParade";
+import { NaughtyScroll } from "@/components/NaughtyScroll";
 import { SnowDayScene } from "@/components/HeroScene";
 import { characterArt } from "@/lib/art";
 import { lastTurns } from "@/lib/store";
@@ -153,15 +153,12 @@ export default function WallPage() {
         <h1 className="display candy-title text-4xl leading-tight font-bold sm:text-5xl">The Naughty List</h1>
         <p className="text-base text-muted">Scams the Elf stamped in real chats this week. Counted from real checks only.</p>
       </header>
-      <section aria-label="Meet the whole cast" className="card w-full">
-        <CastParade faces={cast.characters.filter((c) => characterArt(c.slug)).map((c) => ({ slug: c.slug, src: characterArt(c.slug) }))} />
-      </section>
+      <NaughtyScroll faces={cast.characters.filter((c) => characterArt(c.slug)).map((c) => ({ slug: c.slug, src: characterArt(c.slug) }))} />
       <Suspense fallback={<p className="card w-full text-center text-[15px]">📜 Unrolling the list...</p>}>
         <Wall />
       </Suspense>
       <div className="flex w-full flex-col items-center gap-1.5">
         <StartButton />
-        <p className="text-[13px] text-muted">Got a weird text? Forward it to the Elf.</p>
       </div>
     </main>
   );
