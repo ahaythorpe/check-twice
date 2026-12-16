@@ -545,21 +545,35 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
   margin-inline: auto;
   filter: drop-shadow(0 22px 34px rgb(0 0 0 / 0.45));
 }
-.phone-silver::after {
+.phone-silver::before {
+  /* v3.16.6: the rim is drawn in CSS. whole on every side and corner at any size (Bella. 16 Dec: the picture frame looked cut off). */
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 30;
+  border-radius: 48px;
+  background: linear-gradient(135deg, #f5f5f7 0%, #b8bcc2 22%, #e9eaee 42%, #8d9198 62%, #f1f2f4 80%, #a7abb2 100%);
+  box-shadow: inset 0 1px 1px #ffffff, inset 0 -1px 2px rgb(0 0 0 / 0.45), inset 0 0 0 6px rgb(255 255 255 / 0.12);
+}
+.phone-silver::after {
+  /* Side buttons: two on the left and one on the right. */
+  content: "";
+  position: absolute;
+  inset: 0 -3px;
+  z-index: -1;
   pointer-events: none;
-  background: url("/art/phone-silver-frame.png") center / 100% 100% no-repeat;
+  background:
+    linear-gradient(90deg, #8d9198, #e9eaee) 0 19% / 5px 7% no-repeat,
+    linear-gradient(90deg, #8d9198, #e9eaee) 0 30% / 5px 11% no-repeat,
+    linear-gradient(270deg, #8d9198, #e9eaee) 100% 26% / 5px 15% no-repeat;
 }
 .phone-silver-screen {
   position: absolute;
-  inset: 1.75% 3.7% 1.5% 4.05%;
+  inset: 10px;
+  box-shadow: 0 0 0 2px #1b1b1b;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 12.7% / 5.65%;
+  border-radius: 38px;
   background: #fbf3e1;
   height: auto !important;
   min-height: 0 !important;
@@ -619,8 +633,8 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
   border-radius: 9999px;
   background-color: #f4ecd8;
   background-repeat: no-repeat;
-  background-size: 215%;
-  background-position: 50% 9%;
+  background-size: 160%;
+  background-position: 50% 12%;
 }
 
 /* ===== Four country skins. one layout (docs/design/regional-themes) =====
@@ -1211,3 +1225,15 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 :root:not([data-fun="1"]) .fun-only { display: none; }
 .fun-only { display: flex; justify-content: center; }
 :root:not([data-fun="1"]) .fun-only { display: none; }
+
+/* v3.16.6 Room for the Globe. */
+.scene-gap { width: 100%; height: clamp(140px, 32svh, 320px); pointer-events: none; }
+.scene-gap-sm { height: clamp(96px, 18svh, 180px); }
+.scene-gap-tall { height: clamp(200px, 52svh, 520px); }
+@media (max-aspect-ratio: 1/1) {
+  /* On a phone the whole globe shows: both sides of the glass. the gold base and at least 12 px around it. */
+  .scene-img-globe { --gw: min(100cqw - 24px, (100cqh - 156px) * 0.5628); }
+  .scene-img-globe::after { --gw: min(100cqw - 24px, (100cqh - 156px) * 0.5628); background-size: var(--gw) auto; background-position: center; -webkit-mask-image: linear-gradient(transparent calc(50% - var(--gw) * 0.888), #000 calc(50% - var(--gw) * 0.74), #000 calc(50% + var(--gw) * 0.86), transparent calc(50% + var(--gw) * 0.888)); mask-image: linear-gradient(transparent calc(50% - var(--gw) * 0.888), #000 calc(50% - var(--gw) * 0.74), #000 calc(50% + var(--gw) * 0.86), transparent calc(50% + var(--gw) * 0.888)); }
+  .scene-img-globe .scene-life { width: min(100cqw - 24px, (100cqh - 156px) * 0.5628); bottom: auto; top: 50%; transform: translate(-50%, -50%); }
+  :root[data-scene="globe"] .scene-gap-tall { height: calc(min(100vw - 24px, (100svh - 120px) * 0.5628) * 1.16 + 48px); }
+}
