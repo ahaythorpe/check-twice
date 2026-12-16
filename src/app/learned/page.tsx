@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
+import { VersionLinks } from "@/components/VersionLinks";
 
 export const metadata: Metadata = {
   title: "What we learned · Naughty or Nice?",
@@ -46,9 +47,7 @@ export default function Learned() {
                 <strong>What drove it ({v.source}): </strong>
                 {v.drivenBy}
               </p>
-              <a href={`${REPO_URL}/releases/tag/${v.tag}`} className="text-sm font-semibold underline underline-offset-4">
-                Release notes for {v.tag}
-              </a>
+              <VersionLinks tag={v.tag} />
             </li>
           ))}
         </ol>
