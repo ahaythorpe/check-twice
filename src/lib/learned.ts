@@ -31,12 +31,29 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.13.0",
+    name: "One Tap Report",
+    date: "2026-12-16",
+    shipped: ["One button copies the report the Elf wrote and opens the official form", "All five quick replies show as gift tags on two rows", "Check a message sits under the tabs and follows you down the page"],
+    drivenBy: "Two testers on 16 Dec: reporting took two hidden steps. the quick replies ran off the edge and the scan box was far down a long page.",
+    source: "peer builder",
+    shots: [
+      { what: "Report it in one tap", before: "before-report.jpg", after: "after-report.jpg", beforeAt: "16 Dec 5:33 pm", afterAt: "16 Dec" },
+      { what: "The quick replies in the phone chat", before: "before-replies.jpg", after: "after-replies.jpg", beforeAt: "16 Dec 5:31 pm", afterAt: "16 Dec" },
+      { what: "A way to the scan box at the top", before: "before-home.jpg", after: "after-home.jpg", beforeAt: "16 Dec 5:35 pm", afterAt: "16 Dec" },
+    ],
+  },
+  {
     tag: "v3.12.0",
     name: "Action First",
     date: "2026-12-16",
     shipped: ["Do this now sits straight under the verdict and above the red flags", "One button copies a checklist to send to family", "What counted most shows every warning sign and the points it added"],
     drivenBy: "A tester on 16 Dec: put the safest action above the flags. add a checklist for family and show which signals counted most.",
     source: "peer builder",
+    shots: [
+      { what: "The parcel fee verdict", before: "before-verdict.jpg", after: "after-verdict.jpg", beforeAt: "16 Dec 5:18 pm", afterAt: "16 Dec 5:18 pm" },
+      { what: "What counted most", after: "after-score.jpg", afterAt: "16 Dec" },
+    ],
   },
   {
     tag: "v3.11.0",
@@ -539,6 +556,22 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-16",
+    who: "A tester",
+    source: "peer builder",
+    words: "Suggestion: the scan box sits far down a long page, so a sticky 'Check a message' shortcut near the top would help first-time visitors.",
+    change: "Check a message sits under the tabs and a small copy follows you down the page until the scan box is on screen.",
+    pr: 123,
+  },
+  {
+    date: "2026-12-16",
+    who: "A tester. written in Chinese",
+    source: "peer builder",
+    words: "建议：把举报做成 verdict 下方一个按钮——点一下同时复制举报摘要并打开 Scamwatch 表单；现在摘要和表单链接分别藏在 Report it 清单项里，要找两步。另有一个小问题：手机框里快捷回复一排会超出右边缘，BLOCK 和 DEMO 需要横向滑动才看得到。",
+    change: "In English: make reporting one button and fix the quick replies that run off the edge. One button now copies the report and opens the Scamwatch form. All five quick replies show on two rows.",
+    pr: 123,
+  },
   {
     date: "2026-12-16",
     who: "A tester",

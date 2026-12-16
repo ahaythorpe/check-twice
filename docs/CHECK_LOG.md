@@ -814,3 +814,9 @@ Which note drove it: Bella (16 Dec): "choose your Christmas theme" and her three
 What changed: "Do this now" moved above the flags. a button copies a checklist for family. "What counted most" shows the points behind the verdict.
 How to test: tap the Parcel fee sample. "Do this now" is under the verdict. Tap Copy checklist for family and paste it in a note. Scroll to What counted most: 12 points.
 Which note drove it: a tester (16 Dec): "move the safest action above the flag list for stressed users".
+
+## v3.13.0 One Tap Report · report. reply and check without hunting
+
+What changed: one button copies the report and opens the official form. The quick replies wrap onto two rows. "Check a message" sits under the tabs and follows the scroll.
+How to test: tap Check a message. tap the Parcel fee sample. tap Report it: Scamwatch and paste into a note. In the phone chat tap Parcel fee: all five replies show.
+Which note drove it: two testers (16 Dec): a one tap report button and the cut off replies. and a sticky shortcut to the scan box.
