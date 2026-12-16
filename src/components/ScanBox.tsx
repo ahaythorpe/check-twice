@@ -88,7 +88,7 @@ export function ScanBox({
       });
       const next = await res.json();
       if (!res.ok || !next.verdict) return;
-      setResult({ ...result, verdict: next.verdict, scam_type: next.verdict === "NICE" ? "none" : result.scam_type, villain: undefined, ask: undefined, change: undefined, followup: next.reply });
+      setResult({ ...result, verdict: next.verdict, scam_type: next.verdict === "NICE" ? "none" : result.scam_type, villain: undefined, ask: undefined, change: undefined, score: undefined, risk: undefined, ...(next.verdict === "NICE" ? { next_step: "If it asks for money or details check with them another way first." } : {}), followup: next.reply });
       window.dispatchEvent(new CustomEvent("elf:result", { detail: next.verdict }));
     } catch {
       // the question stays up; nothing is lost
