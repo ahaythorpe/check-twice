@@ -61,10 +61,10 @@ export default function Home() {
       <HeroScene />
       {/* The first screen is the scene itself: the words and the two buttons at the top. the tree and the snow below them. */}
       <div className="flex w-full flex-col items-center gap-3">
-        {/* The very top: theme. then the page tabs. then your country (Bella. 15 Dec). */}
+        {/* The very top: the page tabs. then the theme. then your country (Bella. 16 Dec: tabs first and more gaps). */}
         <div data-top className="top-panel flex w-full max-w-xl flex-col gap-1.5">
-          <ThemeSwitcher />
           <TopTabs />
+          <ThemeSwitcher />
           <CountryQuestion />
         </div>
 
