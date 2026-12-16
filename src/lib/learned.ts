@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.9.0",
+    name: "One Picker",
+    date: "2026-12-16",
+    shipped: ["One picker at the top: Where are you? One tap sets the country and the look", "The twelve sample cards fold under their heading so the page is a third shorter", "The verdict comes to the top of the screen when it lands"],
+    drivenBy: "A tester on Merry Shipmas on 16 Dec: two similar pickers confused them. the page was very long and the verdict landed below the fold.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.8.1",
     name: "Every Commit",
     date: "2026-12-16",

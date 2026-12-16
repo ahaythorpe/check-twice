@@ -790,3 +790,9 @@ What changed: /progress shows total versions. commits and merged pull requests. 
 How to test: open /progress. Read the totals under the heading. Tap the dark commit chip on any card: GitHub lists that version's commits.
 Which note drove it: Bella (16 Dec): "make clear all the commits and versions in my app".
 
+## v3.9.0 One Picker · a tester's three friction points
+
+What changed: one "Where are you?" picker sets country and look. the country only choice and the twelve sample cards are drop downs. the verdict scrolls to the top when it lands.
+How to test: on a phone tap UK: the scene and the sources line both change. Tap the "Parcel fee" sample: the verdict is at the top of the screen without scrolling.
+Which note drove it: a tester on Merry Shipmas (16 Dec): two pickers. a very long page. verdict below the fold. Measured: 8226 px to 5536 px. verdict top at 12 px on a 390 by 780 screen.
+
