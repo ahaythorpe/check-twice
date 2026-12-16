@@ -783,3 +783,10 @@ What changed: FeedbackForm at the foot of the home page. /api/feedback keeps not
 How to test: scroll to "Tell the Elf what to fix". pick a score. write a note. tap Preview my feedback then Send it. Read notes with node --env-file=.env.local scripts/read-feedback.mjs
 Which note drove it: Bella (16 Dec): "I like this. let's integrate a feedback form on my web".
 - [~] Saving was not tried on this computer: it has no store keys. so the form showed its "notebook is shut" line here.
+
+## v3.8.1 Every Commit · commit counts on every version card
+
+What changed: /progress shows total versions. commits and merged pull requests. Each version card on /progress and /learned shows its commit count with a link to those commits.
+How to test: open /progress. Read the totals under the heading. Tap the dark commit chip on any card: GitHub lists that version's commits.
+Which note drove it: Bella (16 Dec): "make clear all the commits and versions in my app".
+

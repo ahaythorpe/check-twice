@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.8.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.8.1) | Every Commit | Wed 16 Dec | Bella: make clear all the commits and versions in the app. |
 | [v3.8.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.8.0) | Tell the Elf | Wed 16 Dec | Bella after using another builder's feedback form: a form on the home page with a score. a note and a preview. |
 | [v3.7.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.7.1) | Parcel Fox | Wed 16 Dec | Bella: the animations were too small to notice on her phone. and her Parcel Fox picture arrived. |
 | [v3.7.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.7.0) | Elf Alive | Wed 16 Dec | Bella after seeing better 3D and video elsewhere: the Elf and the catch should move like a hand animated character. not a toy. |
