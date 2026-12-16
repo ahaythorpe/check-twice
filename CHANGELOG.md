@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.6.5 "Open Window" - 2026-12-16
+
+Driven by: Bella's audit list of 16 Dec ("No money request may ever be NICE") and her note the same day: "more space and clear background behind the buttons so that you can see the festive background theme better".
+
+- 🪟 The top of the home page is open. The dark panel behind the theme chips. tabs and country buttons is gone: each one carries its own back. so the scene shows between them. There is a clear window onto the scene under the buttons and. on a tall screen. above them too. START still fits on a small phone.
+- 💸 No money request is NICE. "Mum can you send me the money for the excursion" is now NOT SURE and the Elf asks who sent it. "Send money to me asap" is NAUGHTY: money and a rush together.
+- 📊 The honest cost: that excursion text is a labelled genuine message. so one of the 45 genuine texts is now NOT SURE. None is NAUGHTY. The README and the eval say so.
+- 📁 docs/progress.json: the draft data for the story video. with testers shown as "A tester" until they agree to be named.
+- Audit results that could not pass: the Guide Elf (yes or no questions. one card at a time) is in the v3.6.3 patch. which is not applied yet. Krampus and the Chip-Thief Seagull are not the verdict villains the plan names for Other and UK parcels. Bank of America. Citi and Lloyds have no confirmed fraud line and stay hidden.
+
 ## v3.6.4 "Money Guard" - 2026-12-16
 
 Driven by: Bella's agents plan of 16 Dec (docs/PRD-agents-full.md. safety rules S2 and S6) after two money asks showed as NICE in the public chat log: "Send money to me asap, I'm broke" and "IRS: You owe $900, send it by Zelle".

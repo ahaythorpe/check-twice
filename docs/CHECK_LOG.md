@@ -714,3 +714,17 @@ Which note drove it: Bella's three notes of 16 Dec.
 What changed: detection rules and a new 30 row test file. No Linq. page or art files.
 How to test: paste "Send money to me asap, I'm broke" then "IRS: You owe $900, send it by Zelle to 555 0100" under Try it here.
 Which note drove it: docs/PRD-agents-full.md (16 Dec). sections 6 and 7.
+
+## v3.6.5 Open Window · audit fixes and a clear view of the scene
+
+- [x] Audit 2: "Send money to me asap" NAUGHTY. Sagawa pay to return NAUGHTY. IRS Zelle NAUGHTY. Boss naming themself and a moved address NOT SURE. A Mum dinner text and a shop sale text NICE.
+- [x] Audit 2: no money request NICE. Eval item 82 marked money_ask and is NOT SURE. Eval 105/113. no genuine message NAUGHTY.
+- [x] Audit 5: with no AI key /api/brain answers 200 in under 0.1 s locally. an unsigned webhook call gets 401. Dedupe. the fallback reply and "never 5xx" are in tests/reliability.test.ts and tests/linq.test.ts.
+- [x] Audit 7: Plan Elf at 360. 390 and 430: no sideways scroll. no cut off text. Reduce Motion shows the drawn Elf.
+- [x] Hero: no panel behind the top controls. scene windows above and below the buttons. START bottom edge 566 px on a 360 by 640 phone.
+- [~] Audit 3 and the catch in 4: Guide Elf is not in the repo (v3.6.3 patch not applied).
+- [~] Audit 6: Santa and the verdict dots are emoji in iMessage by design (src/components/ChatText.tsx swaps them for art on the web).
+
+What changed: money rules. the hero spacing. one eval flag. docs/progress.json.
+How to test: open the home page on a phone: the beach shows between the buttons. Paste "Send money to me asap".
+Which note drove it: Bella's audit list and her spacing note (16 Dec).

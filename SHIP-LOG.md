@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.6.5](https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.5) | Open Window | Wed 16 Dec | Bella's audit: no money request may be NICE. And her note: more space and a clear background behind the buttons. |
 | [v3.6.4](https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.4) | Money Guard | Wed 16 Dec | Two money asks showed as NICE in the public chat log. Bella's agents plan made "a money ask is never NICE" a safety rule. |
 | [v3.6.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.1) | Show the Scene | Wed 16 Dec | Bella: the background could not be seen. World should be Other. and the 3D Elf looked like a toy. |
 | [v3.6.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.0) | Elf Agent | Wed 16 Dec | Bella after testing another builder's app: "3d animation and planning agents is a good idea. i want to implement agents and 3d animation". |
