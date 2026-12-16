@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.6.8 "Clear Cards" - 2026-12-16
+
+Driven by: three notes from Bella on 16 Dec with screenshots: "make these clear white cards". "lighter snowy tree tab please". and "can we have these buttons at the top of the page and more gaps to see the beautiful UI".
+
+- 🗂 The page tabs (What we learned. Progress. Naughty List. Trust) are the first thing on the home page. above the theme chips. with more room between the rows.
+- 🃏 The cast cards are solid white on every scene and are never faded while the cast is being introduced.
+- 🌨 The Progress page stands on a light snowy day with two Christmas trees. not the dark starry sky. Its loose words are dark ink on a soft white back.
+- Not done: the other pages (What we learned. Naughty List. Trust) keep the dark sky.
+
 ## v3.6.7 "Elf Guide" - 2026-12-16
 
 Driven by: Jay's iPhone test on 15 Dec. (Planned as v3.6.3. Numbered 3.6.7 because v3.6.4 to v3.6.6 were already out.) Then "some real movement like in Ghost Fees with the ghosts floating around" and "more spacing before the buttons so you can see the full theme of the background".

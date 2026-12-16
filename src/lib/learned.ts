@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.6.8",
+    name: "Clear Cards",
+    date: "2026-12-16",
+    shipped: ["The page tabs are first on the home page with more room between the rows", "The cast cards are solid white and never faded", "The Progress page stands on a light snowy day with two trees"],
+    drivenBy: "Three notes from Bella on 16 Dec with screenshots of the cast cards. the Progress page and the tabs.",
+    source: "own testing",
+  },
+  {
     tag: "v3.6.7",
     name: "Elf Guide",
     date: "2026-12-16",

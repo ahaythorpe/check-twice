@@ -752,3 +752,9 @@ Which note drove it: Bella's phone test of 15 Dec. Numbered 3.6.6 because v3.6.4
 What changed: the Plan Elf became a guide. plus floaters and scene windows.
 How to test: Try it here. Parcel fee. Walk me through it. Answer twice. Tap Done on each step.
 Which note drove it: Bella's iPhone test of 15 Dec. Numbered 3.6.7 because v3.6.4 to v3.6.6 were already out.
+
+## v3.6.8 Clear Cards · tabs first. white cast cards. a light snowy Progress page
+
+What changed: the order and spacing of the top controls. the cast tiles. and the background of /progress.
+How to test: open the home page: the tabs are the first row. Scroll to "Who the Elf is after": every card is white. Open /progress on a phone and a laptop.
+Which note drove it: Bella's three screenshots of 16 Dec. START bottom edge is 582 px on a 360 by 640 phone.
