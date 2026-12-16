@@ -1,6 +1,6 @@
 {
  "upTo": "v3.19.0",
- "commits": 489,
+ "commits": 491,
  "pullRequests": 140,
  "versions": {
   "v1.0.0": {
@@ -351,7 +351,7 @@
    "prev": "v3.17.0"
   },
   "v3.19.0": {
-   "commits": 16,
+   "commits": 18,
    "prev": "v3.18.0"
   }
  }
