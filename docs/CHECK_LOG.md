@@ -734,3 +734,9 @@ Which note drove it: Bella's audit list and her spacing note (16 Dec).
 What changed: docs/outreach/swap-tracker.md and an outreach block in docs/progress.json: 13 builders invited to swap. 4 accepted. 0 reviews in. Nothing on the site reads it yet.
 How to test: open docs/outreach/swap-tracker.md. The counts match docs/progress.json.
 Which note drove it: Bella's swap tracker of 16 Dec. An invite or an accept is not counted as feedback or as a user.
+
+## v3.6.6 Pay to Return · the v3.6.2 patch. applied on top of v3.6.5
+
+What changed: the patch from the cloud project went in with three small conflicts (version number. changelog order. one rule line). Any parcel or customs text that asks you to pay is NAUGHTY and a NICE never says "No request for money" when a price is named.
+How to test: paste "Your customs duty of 12 euros must be paid before delivery". then "Your parcel was delivered to your front door at 2pm".
+Which note drove it: Bella's phone test of 15 Dec. Numbered 3.6.6 because v3.6.4 and v3.6.5 were already out.

@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.6.6 "Pay to Return" - 2026-12-16
+
+Driven by: Jay's own phone test on 15 Dec. (Planned as v3.6.2. Numbered 3.6.6 because v3.6.4 and v3.6.5 were already out. v3.6.4 had caught Jay's exact text: this covers the rest of the family.) "I got a parcel from Sagawa for $1.99 and need to pay $10 for return parcel." came back NICE and said "No request for money".
+
+- 📦 Any parcel. delivery. customs or return text that asks you to pay is now NAUGHTY. Before. the Elf only caught it when the text used a word like fee.
+- 🧾 A NICE never says "No request for money" when the message names a price or asks you to pay.
+- 🗺️ The Plan Elf now shows for this text. as it does for every NAUGHTY.
+- 🧪 New tests: tests/v3.6.2-parcel-pay.test.ts (Jay's text and 4 close ones. 2 real parcel texts stay NICE. the web tester. /api/brain and a Linq text all say NAUGHTY).
+
 ## v3.6.5 "Open Window" - 2026-12-16
 
 Driven by: Bella's audit list of 16 Dec ("No money request may ever be NICE") and her note the same day: "more space and clear background behind the buttons so that you can see the festive background theme better".
