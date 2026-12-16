@@ -31,24 +31,31 @@ function copyNow(text: string): Promise<boolean> {
   return navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
 }
 
-export function ReportNow({ result }: { result: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "country"> }) {
+export function ReportNow({ result, onBlock }: { result: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "country">; onBlock: () => void }) {
   const [state, setState] = useState<"idle" | "copied" | "blocked">("idle");
   const place = agentFor(result.country).report.places[0]; // none for the rest of the world: copy only
   const report = reportText(result);
   const tap = () => void copyNow(report).then((ok) => setState(ok ? "copied" : "blocked"));
-  const look = "chip relative mt-2 min-h-11 w-full justify-center border-ink bg-[#b3202a] text-[14px] font-bold text-white";
+  const look = "chip min-h-11 w-full justify-center border-ink px-2 text-[14px] font-bold whitespace-nowrap";
+  const red = `${look} bg-[#b3202a] text-white`;
   return (
     <div data-report-now>
-      {place ? (
-        <a href={place.url} target="_blank" rel="noopener noreferrer" onClick={tap} className={`${look} no-underline`}>
-          Report it: {place.name}
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      ) : (
-        <button type="button" onClick={tap} className={look}>
-          Copy my report
+      <h4 className="mt-2.5 text-xs font-bold tracking-wider text-muted uppercase">What to do next</h4>
+      <div data-next-line className="mt-1 grid grid-cols-2 gap-2">
+        <button type="button" onClick={onBlock} className={`${look} bg-white`}>
+          Block sender
         </button>
-      )}
+        {place ? (
+          <a href={place.url} target="_blank" rel="noopener noreferrer" onClick={tap} className={`${red} no-underline`}>
+            Report it
+            <span className="sr-only"> to {place.name} (opens in a new tab)</span>
+          </a>
+        ) : (
+          <button type="button" onClick={tap} className={red}>
+            Copy report
+          </button>
+        )}
+      </div>
       <p role="status" className="mt-1 text-[13px] leading-snug text-muted">
         {state === "copied" ? (
           <>
@@ -60,7 +67,7 @@ export function ReportNow({ result }: { result: Pick<CheckResult, "verdict" | "s
         ) : state === "blocked" ? (
           "Your browser blocked the copy. Hold the words below to copy them."
         ) : place ? (
-          "One tap copies your report and opens the form. You paste it in and send it."
+          `Report it copies your report and opens ${place.name}. You paste it in and send it.`
         ) : (
           "The Elf wrote your report. Give it to your own country's fraud line."
         )}
