@@ -1295,3 +1295,35 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 .snowday .scene-img-snow .scene-life { display: block; }
 .snowday::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(238 246 255 / 0.5), rgb(238 246 255 / 0.72)); }
 @media (min-aspect-ratio: 1/1) { .snowday .scene-img-snow { --img: url("/art/scenes/snow-wide.webp"); --at: 0.6; } }
+
+/* v3.18.0 Progress by the marking key. */
+.key-card { display: flex; align-items: center; gap: 10px; min-height: 76px; border-radius: 18px; border: 3px solid #2a120a; padding: 8px 12px; color: #ffffff; text-decoration: none; font-weight: 800; font-size: 15px; line-height: 1.15; box-shadow: 0 4px 0 #2a120a; }
+.key-card b { font-size: 30px; line-height: 1; }
+.key-moved, .key-people { background: #b3202a; } .key-works, .key-remember { background: #1f6b3a; }
+.key-title { display: flex; align-items: center; gap: 12px; width: fit-content; border-radius: 16px; background: #ffffff; padding: 6px 18px 6px 6px; box-shadow: 0 3px 12px rgb(0 0 0 / 0.18); }
+.key-title b { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 12px; background: #b3202a; color: #ffffff; font-size: 24px; }
+.key-title span { font-size: 1.6rem; line-height: 1.1; font-weight: 700; }
+.part { border-radius: 24px; padding: 16px; border: 3px solid; color: #1b1b1b; }
+.part .display { color: #1b1b1b; text-shadow: none; }
+.part-outside { background: #fff4d6; border-color: #d99a1c; } .part-builder { background: #e4f3e9; border-color: #1f7a44; } .part-own { background: #eceef8; border-color: #5b68b0; }
+.note-card { display: flex; gap: 12px; border-radius: 18px; background: #ffffff; padding: 14px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); }
+.note-back { margin-left: 8px; border-radius: 99px; background: #f7c02f; color: #2a120a; padding: 2px 9px; font-size: 12px; }
+.tag-was, .tag-now { border-radius: 99px; padding: 2px 10px; color: #ffffff; background: #7a4a12; } .tag-now { background: #1b1b1b; }
+.pair { display: flex; gap: 8px; flex: none; align-items: flex-start; }
+.pair figcaption { font-size: 11px; font-weight: 800; text-align: center; margin-bottom: 4px; }
+.pair img { width: 104px; height: 168px; object-fit: cover; object-position: top; border-radius: 12px; border: 2.5px solid #2a120a; }
+.pair-now img { border-color: #1f7a44; }
+.card > .pair img { width: 140px; height: 240px; }
+@media (max-width: 480px) { .note-card { flex-direction: column; } .pair { justify-content: center; } .pair img { width: 128px; height: 200px; } }
+.whose { display: inline-block; margin-right: 8px; border-radius: 99px; padding: 2px 10px; font-size: 12px; font-weight: 800; color: #ffffff; }
+.whose-outside { background: #a86a00; } .whose-peer { background: #1f7a44; } .whose-own { background: #5b68b0; }
+.parade { overflow: hidden; margin: 0 -8px; } .parade > div { display: flex; gap: 14px; width: max-content; animation: parade 46s linear infinite; }
+.parade img { width: 96px; height: 96px; object-fit: contain; animation: parade-hop 1.1s ease-in-out infinite alternate; } .parade img:nth-child(odd) { animation-delay: -0.55s; }
+@keyframes parade { to { transform: translateX(-50%); } } @keyframes parade-hop { to { transform: translateY(-8px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .parade > div, .parade img { animation: none; } }
+/* The five Elves have faces and you check their work at the end. */
+.agent-dot { position: relative; width: 52px; height: 52px; background-color: #ffffff; background-repeat: no-repeat; background-size: 165%; background-position: 50% 12%; }
+.agent-dot i { position: absolute; right: -5px; bottom: -3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 99px; background: #5b4a2c; color: #ffffff; font-size: 11px; font-style: normal; font-weight: 900; }
+.agent-lit .agent-dot { background-color: #cfe9d6; } .agent-lit .agent-dot i { background: #1f6b3a; }
+.agent-now .agent-dot { animation: ask-wave 0.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .agent-now .agent-dot { animation: none; } }

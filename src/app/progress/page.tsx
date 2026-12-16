@@ -7,10 +7,12 @@ import { SnowDayScene } from "@/components/HeroScene";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { siteCounts } from "@/lib/visits";
 import { characterArt } from "@/lib/art";
-import { FEEDBACK, REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
+import { EVAL_ITEMS, score } from "@/lib/evalscore";
+import { KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
+import { REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
 import { COMMIT_TOTALS } from "@/lib/version-commits";
 import { GitHubMark } from "@/components/GitHubMark";
 import { VersionLinks } from "@/components/VersionLinks";
@@ -26,7 +28,7 @@ function Shot({ src, label, alt }: { src: string; label: string; alt: string }) 
       <figcaption className="text-[11px] font-bold tracking-wider text-muted uppercase">{label}</figcaption>
       <a href={src} className="block overflow-hidden rounded-xl ring-1 ring-line">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} loading="lazy" className="max-h-80 w-full object-cover object-top" />
+        <img src={src} alt={alt} loading="lazy" className="mx-auto aspect-[10/16] w-full max-w-[190px] object-cover object-top" />
       </a>
     </figure>
   );
@@ -90,6 +92,80 @@ async function UseCountsPanel() {
   );
 }
 
+const DAYS = new Set(VERSIONS.map((v) => v.date)).size;
+const CAME_BACK = new Set(NOTES.filter((n) => n.back).map((n) => n.who)).size;
+const OUTSIDE = ["Shane", "Delia", "Ragen", "Shri"];
+const RIGHT = EVAL_ITEMS.length - score((v) => v === "NAUGHTY").fn - score((v) => v !== "NICE").fp;
+const PARADE = ["santa", "porch-pirate", "bin-chicken", "postie-elf", "card-shark", "father-christmas", "krampus", "catfish", "sheriff-elf", "drop-bear", "snake-oil-snake", "parcel-fox", "tax-weasel", "world-santa", "chip-thief-seagull", "nerd-elf"];
+const WHOSE = { "outside user": "Outside person", "peer builder": "Builder", "own testing": "My own test" } as const;
+
+// Two phone-sized pictures side by side. Tap one to see it whole.
+function Pair({ before, after, what, beforeLabel = "Before", afterLabel = "After" }: { before?: string; after: string; what: string; beforeLabel?: string; afterLabel?: string }) {
+  return (
+    <div className="pair">
+      {[[before, beforeLabel, "was"], [after, afterLabel, "now"]].map(
+        ([file, label, when]) =>
+          file && (
+            <figure key={when} className={`pair-${when}`}>
+              <figcaption>{label}</figcaption>
+              <a href={`/progress/story/${file}.jpg`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/progress/story/${file}.jpg`} alt={`${what}. ${label}`} width={150} height={240} loading="lazy" />
+              </a>
+            </figure>
+          ),
+      )}
+    </div>
+  );
+}
+
+function NoteCard({ n }: { n: Note }) {
+  return (
+    <li data-note={n.part} className="note-card">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <p className="text-[13px] font-bold">
+          {n.who} · <time dateTime={n.date}>{day(n.date)}</time>
+          {n.back && <span className="note-back">Came back</span>}
+        </p>
+        {n.words && <blockquote className="display text-[17px] leading-snug">“{n.words}”</blockquote>}
+        {n.summary && <p className="text-[14px] leading-snug">{n.summary}</p>}
+        <p className="text-[14px] leading-snug">
+          <strong>Fixed: </strong>
+          {n.fix}
+        </p>
+        {n.was && (
+          <p className="flex flex-wrap items-center gap-1.5 text-[13px] font-bold">
+            <span className="tag-was">{n.was}</span> then <span className="tag-now">{n.now}</span>
+          </p>
+        )}
+        <p className="mt-auto flex flex-wrap gap-x-3 gap-y-1 text-[13px] font-semibold">
+          <a href={`${REPO_URL}/releases/tag/${n.tag}`} className="underline underline-offset-2">
+            {n.tag} on GitHub ↗
+          </a>
+          {n.pr && (
+            <a href={`${REPO_URL}/pull/${n.pr}/files`} className="underline underline-offset-2">
+              The code change ↗
+            </a>
+          )}
+        </p>
+      </div>
+      {n.shots && <Pair before={n.shots[0]} after={n.shots[1]} what={n.fix} />}
+    </li>
+  );
+}
+
+function KeySection({ k, children }: { k: (typeof KEY)[number]; children: ReactNode }) {
+  return (
+    <section id={k.id} aria-labelledby={`key-${k.id}`} className="flex scroll-mt-4 flex-col gap-4">
+      <h2 id={`key-${k.id}`} className="key-title">
+        <b>{k.points}</b>
+        <span className="display">{k.ask}</span>
+      </h2>
+      {children}
+    </section>
+  );
+}
+
 // One ornament on the candy cane pole: the version. what drove it. its pictures and what shipped.
 // Every fifth one is carried by a character. The first version of each day gets a gold star.
 const CARRIERS = ["bin-chicken", "santa", "porch-pirate", "postie-elf", "card-shark", "father-christmas", "krampus", "sheriff-elf", "snake-oil-snake", "world-santa", "parcel-fox", "nerd-elf"];
@@ -122,7 +198,8 @@ function Ornament({ v, i, latest = false }: { v: Version; i: number; latest?: bo
           </time>
         </div>
         <p className="rounded-xl bg-white p-3 text-[15px] ring-1 ring-line">
-          <strong>What drove it ({v.source}): </strong>
+          <span className={`whose whose-${v.source.split(" ")[0]}`}>{WHOSE[v.source]}</span>
+              <strong>What drove it: </strong>
           {v.drivenBy}
           {v.noteAt && <span className="text-muted"> Note received {v.noteAt}.</span>}
         </p>
@@ -173,7 +250,7 @@ export default function Progress() {
           ← Naughty or Nice?
         </Link>
         <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">Progress</h1>
-        <p className="text-base text-muted">How it changed, version by version. Every picture is a real screenshot of that version.</p>
+        <p className="text-base text-muted">Every fix links to its release on GitHub. Every picture is a real screenshot.</p>
         <div data-github-card className="card mt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[16px] leading-snug">
             <strong className="block text-[18px]">Built in the open on GitHub</strong>
@@ -202,15 +279,124 @@ export default function Progress() {
         </p>
       </header>
 
-      <section aria-labelledby="used-heading" className="flex flex-col gap-2">
-        <h2 id="used-heading" className="display text-2xl font-semibold">
-          Who has used it
-        </h2>
+
+
+
+      {/* The marking key. word for word. and where each answer is (Bella. 17 Dec). */}
+      <nav aria-label="The marking key" data-marking-key className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {KEY.map((k) => (
+          <a key={k.id} href={`#${k.id}`} className={`key-card key-${k.id}`}>
+            <b>{k.points}</b>
+            <span>{k.ask}</span>
+          </a>
+        ))}
+      </nav>
+      <p className="-mt-4 text-[13px] text-muted">
+        The questions are from the{" "}
+        <a href={KEY_SOURCE} className="font-semibold underline underline-offset-2">
+          official scoring
+        </a>
+        . Each one is answered below in the same order.
+      </p>
+
+      <KeySection k={KEY[0]}>
+        <div className="card grid items-center gap-5 sm:grid-cols-[1fr_auto]">
+          <div className="flex flex-col gap-3 text-[16px] leading-snug">
+            <p className="display text-2xl leading-tight font-semibold">
+              From one plain page on 13 December to {VERSIONS[0].tag} today.
+            </p>
+            <ul className="flex flex-col gap-1.5">
+              <li>
+                <strong>{VERSIONS.length} versions</strong> in {DAYS} days. Each one is a release on GitHub.
+              </li>
+              <li>
+                <strong>{NOTES.length} notes</strong> shown here with what changed. {NOTES.filter((n) => n.part !== "own").length} came from other people.
+              </li>
+              <li>
+                <strong>{CAME_BACK} people came back</strong> and used it again.
+              </li>
+            </ul>
+            <a href="#versions" className="chip w-fit border-ink bg-white text-[15px] font-bold text-ink no-underline">
+              See every version on the candy cane
+            </a>
+          </div>
+          <Pair before="v1-home" after="now-home" beforeLabel="13 Dec · v1.0.0" afterLabel="Today" what="The home page" />
+        </div>
+        {PARTS.map((p) => (
+          <section key={p.id} aria-labelledby={`part-${p.id}`} data-part={p.id} className={`part part-${p.id}`}>
+            <h3 id={`part-${p.id}`} className="display text-xl font-semibold">
+              {p.title}
+            </h3>
+            <p className="text-[14px]">{p.line}</p>
+            <ul className="mt-3 grid gap-4 md:grid-cols-2">
+              {NOTES.filter((n) => n.part === p.id).map((n) => (
+                <NoteCard key={`${n.who}-${n.fix}`} n={n} />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </KeySection>
+
+      <KeySection k={KEY[1]}>
+        <div className="card grid gap-4 md:grid-cols-[1.4fr_1fr]">
+          <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-xl bg-black" aria-label="A silent demo made from clips of this site">
+            <source src="/progress/demo-home.mp4" type="video/mp4" />
+          </video>
+          <ul className="flex flex-col gap-2 text-[15px] leading-snug">
+            <li>
+              <strong>{RIGHT} of {EVAL_ITEMS.length} test messages right.</strong> No real message is stamped NAUGHTY.{" "}
+              <Link href="/trust" className="font-semibold underline underline-offset-2">
+                See the misses too
+              </Link>
+            </li>
+            <li>
+              <strong>Works in iMessage and on the web.</strong> The same Elf answers both.
+            </li>
+            <li>
+              <strong>No login.</strong> Nothing is behind a wall.
+            </li>
+            <li>
+              <Link href="/#scan-top" className="chip mt-1 border-ink bg-[#b3202a] text-[15px] font-bold text-white no-underline">
+                Try it now
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </KeySection>
+
+      <KeySection k={KEY[2]}>
         <Suspense fallback={<p className="card text-[15px]">Counting.</p>}>
           <UseCountsPanel />
         </Suspense>
-      </section>
+        <p className="card text-[15px] leading-snug">
+          <strong>Who they are: </strong>
+          {OUTSIDE.join(". ")}. They are people Bella knows outside the hackathon. Their notes are in part 1 above. Other builders are kept apart because the rules do not count them.
+        </p>
+      </KeySection>
 
+      <KeySection k={KEY[3]}>
+        <div className="card flex flex-col gap-3 overflow-hidden">
+          <p className="text-[16px] leading-snug">
+            <strong>Every country has its own Santa. Elf and villains.</strong> Every scam has a face you remember.
+          </p>
+          <div aria-hidden className="parade">
+            <div>
+              {[...PARADE, ...PARADE].map((c, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={i} src={characterArt(c)} alt="" width={96} height={96} loading="lazy" />
+              ))}
+            </div>
+          </div>
+          <p className="text-[15px]">
+            The snow. beach and snow globe are Bella&apos;s own paintings.{" "}
+            <Link href="/wall" className="font-semibold underline underline-offset-2">
+              Meet the Naughty List
+            </Link>
+          </p>
+        </div>
+        <details className="card">
+          <summary className="cursor-pointer text-[15px] font-bold">Older videos from 13 and 14 December</summary>
+          <div className="mt-4 flex flex-col gap-6">
       <section aria-labelledby="journey-heading" className="mx-auto flex w-full max-w-2xl flex-col gap-2">
         <h2 id="journey-heading" className="display text-2xl font-semibold">
           The first day in one minute
@@ -223,7 +409,6 @@ export default function Progress() {
           A silent one-minute slideshow: where it started, each tester&apos;s note with the time it arrived, a tester&apos;s reply after trying the fix, the before and after picture for each fix, and the test score. Everything in it is also written out below.
         </p>
       </section>
-
       <section aria-labelledby="demo-heading" className="mx-auto flex w-full max-w-2xl flex-col gap-2">
         <h2 id="demo-heading" className="display text-2xl font-semibold">
           See it on a real phone
@@ -239,6 +424,9 @@ export default function Progress() {
           </a>
         </p>
       </section>
+          </div>
+        </details>
+      </KeySection>
 
       <section id="versions" aria-labelledby="versions-heading" className="flex scroll-mt-4 flex-col gap-4">
         <h2 id="versions-heading" className="display text-2xl font-semibold">
@@ -263,32 +451,6 @@ export default function Progress() {
         </div>
       </section>
 
-      <section aria-labelledby="said-heading" className="flex flex-col gap-3">
-        <h2 id="said-heading" className="display text-2xl font-semibold">
-          What testers said
-        </h2>
-        {FEEDBACK.length === 0 ? (
-          <p className="card text-[15px]">No outside tester notes yet. So far every change came from Bella&apos;s own testing on her phone. The first real quotes will go here, word for word, with the fix they caused.</p>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {FEEDBACK.map((f) => (
-              <li key={`${f.pr}-${f.words}`} className="card flex flex-col gap-2 text-[15px]">
-                <p className="text-sm text-muted">
-                  <time dateTime={f.date}>{day(f.date)}</time> · {f.who} ({f.source})
-                </p>
-                <blockquote className="display text-lg leading-snug">“{f.words}”</blockquote>
-                <p>
-                  <strong>What we changed: </strong>
-                  {f.change}{" "}
-                  <a href={`${REPO_URL}/pull/${f.pr}`} className="font-semibold underline underline-offset-4">
-                    PR #{f.pr}
-                  </a>
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
     </main>
   );
 }
