@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.10.0",
+    name: "Candy Cane Tabs",
+    date: "2026-12-16",
+    shipped: ["One big tab bar with a turning candy cane frame", "Five glossy bubbles in bubble writing and the page you are on is gold", "The same bar is on every page"],
+    drivenBy: "Bella on 16 Dec: a big tab bar in candy cane stripes and bubble writing. something different and fun.",
+    source: "own testing",
+  },
+  {
     tag: "v3.9.0",
     name: "One Picker",
     date: "2026-12-16",

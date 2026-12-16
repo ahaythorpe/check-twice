@@ -796,3 +796,9 @@ What changed: one "Where are you?" picker sets country and look. the country onl
 How to test: on a phone tap UK: the scene and the sources line both change. Tap the "Parcel fee" sample: the verdict is at the top of the screen without scrolling.
 Which note drove it: a tester on Merry Shipmas (16 Dec): two pickers. a very long page. verdict below the fold. Measured: 8226 px to 5536 px. verdict top at 12 px on a 390 by 780 screen.
 
+## v3.10.0 Candy Cane Tabs · one fun tab bar on every page
+
+What changed: TopTabs is a candy cane framed bar of five bubble tabs. on the home page and on /learned. /progress. /wall and /trust.
+How to test: open the home page on a phone. Tap Progress: the same bar is there with Progress in gold. Tap Home to come back.
+Which note drove it: Bella (16 Dec): "a big tab bar in candy cane striped bubble writing. something different and fun".
+
