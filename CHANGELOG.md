@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.9.0 "One Picker" - 2026-12-16
+
+Driven by: a tester on Merry Shipmas on 16 Dec: "two similar pickers at the top (theme + country) confused me. the page is very long. and the verdict lands below the fold after scanning." They also said the verdict. the WHY and the What to do now list are useful and to keep that structure. so those are untouched.
+
+- 👆 One picker at the top: "Where are you?" with four chips. One tap sets your country and the look together.
+- 🔽 The country only choice is folded into a small drop down beside the sources line. for someone who wants one country's look with another's reporting steps.
+- 📏 The twelve sample cards are folded under their "Try a real scam" heading. The home page is about a third shorter on a phone (8226 px to 5536 px at 390 wide).
+- 🎯 When a verdict lands the page brings it to the top of the screen. No glide for Reduce Motion.
+- 🧪 New tests: tests/v3.9.0-one-picker.test.ts.
+
 ## v3.8.1 "Every Commit" - 2026-12-16
 
 Driven by: Bella on 16 Dec: "make clear all the commits and versions in my app".

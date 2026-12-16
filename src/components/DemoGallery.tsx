@@ -48,21 +48,28 @@ function Card({ d }: { d: DemoItem }) {
   );
 }
 
+// v3.9.0: the twelve cards were a third of the page (a tester. 16 Dec: "the page
+// is very long"). They now sit in a drop down under their heading.
 export function DemoGallery() {
   return (
-    <section aria-labelledby="demo-heading" className="mt-8 flex w-full flex-col items-center gap-3">
-      <h2 id="demo-heading" className="display text-center text-[2rem] leading-[1.05] font-bold sm:text-4xl">
-        Try a real scam
-      </h2>
-      <p className="max-w-xl text-center text-base text-muted">Twelve messages like the ones going round Australia. Two are genuine. Tap one and the Elf checks it for real.</p>
-      <ul className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {DEMO_ITEMS.map((d) => (
-          <Card key={d.id} d={d} />
-        ))}
-      </ul>
-      <p className="max-w-xl text-center text-[12px] text-muted">
-        Written for this demo. They are based on the kinds of scam that Scamwatch and the ACMA and Services Australia and Australia Post warn about. They are not real people&apos;s messages and the links in them are made up.
-      </p>
+    <section aria-labelledby="demo-heading" className="mt-4 flex w-full max-w-xl flex-col items-center gap-3 lg:max-w-none">
+      <details data-demo-drop className="page-drop w-full">
+        <summary>
+          <h2 id="demo-heading" className="display text-[1.35rem] leading-tight font-bold">
+            Try a real scam
+          </h2>
+          <span className="text-[13px] font-semibold opacity-80">Twelve sample messages. Two are genuine. Tap to open</span>
+        </summary>
+        <p className="mx-auto mt-3 max-w-xl text-center text-base text-muted">Messages like the ones going round Australia. Tap one and the Elf checks it for real.</p>
+        <ul className="mt-3 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {DEMO_ITEMS.map((d) => (
+            <Card key={d.id} d={d} />
+          ))}
+        </ul>
+        <p className="mx-auto mt-3 max-w-xl text-center text-[12px] text-muted">
+          Written for this demo. They are based on the kinds of scam that Scamwatch and the ACMA and Services Australia and Australia Post warn about. They are not real people&apos;s messages and the links in them are made up.
+        </p>
+      </details>
     </section>
   );
 }
