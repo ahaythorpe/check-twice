@@ -1,4 +1,5 @@
 // What happens when a real person texts us: check the message, remember it, reply.
+import { MESSAGE_MAX } from "./limits";
 import { checkMessage } from "./brain";
 import { hashSender } from "./hash";
 import { redactForPublic } from "./redact";
@@ -132,7 +133,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
   const last = await getLast(who);
   const noLinks = await isFirstContact(who); // Linq: no links or domains in a first message
   const prefs = await getPrefs(who);
-  const result = await check(msg.text.slice(0, 2000), { mode: msg.isGroup ? "family" : "solo", last, noLinks, country: prefs.country, hint });
+  const result = await check(msg.text.slice(0, MESSAGE_MAX), { mode: msg.isGroup ? "family" : "solo", last, noLinks, country: prefs.country, hint });
   if (result.command === "COUNTRY" && result.country) await setPrefs(who, { ...prefs, country: result.country });
 
   await addTurn({ at: new Date(started).toISOString(), direction: "in", text: fromPicture ? "[picture]" : redactForPublic(msg.text).slice(0, 500), verdict: result.command ? undefined : result.verdict });
@@ -178,7 +179,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
     // the full report page. Saving it must never cost the message.
     const site = siteUrl();
     if (!noLinks && site && !result.command) {
-      const id = await saveResult(msg.text.slice(0, 2000), result).catch(() => undefined);
+      const id = await saveResult(msg.text.slice(0, MESSAGE_MAX), result).catch(() => undefined);
       if (id) santa = `${santa}\n${reportLine(site, id, result.country)}`;
     }
     // Nothing told us where they are: ask once, then never again.

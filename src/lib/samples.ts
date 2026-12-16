@@ -5,6 +5,7 @@ export const SAMPLE_SCAMS = [
   { label: "Toll fine", colour: "#e0a100", text: "Your Linkt toll account is overdue. Avoid a $150 fine: linkt-payments.info" },
   { label: "Dream job", colour: "#7c4ddb", text: "Congrats! You've been selected for a remote job paying $450/day. Reply YES on WhatsApp" },
   { label: "Netflix", colour: "#1e8e5a", text: "Your Netflix payment failed. Update your card here: netf1ix-billing.com" },
+  { label: "Bonus email", colour: "#2b6cb0", text: "Dear team member, your $2,500 bonus has been approved. Confirm your details today to release the payment. HR Rewards Desk" },
 ] as const;
 
 // Outside Australia the chips never mention AusPost or Linkt (tester note from @elodie).
@@ -14,6 +15,7 @@ export const SAMPLE_SCAMS_US = [
   { label: "Bank alert", colour: "#e0a100", text: "Chase Fraud Alert: did you attempt a $1,204.00 Zelle transfer? If not, verify your identity at chase-alerts-verify.com" },
   { label: "Tax refund", colour: "#7c4ddb", text: "IRS Notice: you are eligible for a $1,400 tax refund. Claim it before it expires: irs-refund-claims.com" },
   { label: "Netflix", colour: "#1e8e5a", text: "Your Netflix payment failed. Update your card here: netf1ix-billing.com" },
+  { label: "Bonus email", colour: "#2b6cb0", text: "Dear team member, your $2,500 bonus has been approved. Confirm your details today to release the payment. HR Rewards Desk" },
 ] as const;
 export const SAMPLE_SCAMS_UK = [
   { label: "Parcel fee", colour: "#c8102e", text: "Royal Mail: your parcel is awaiting delivery. Please pay the £1.45 shipping fee: royalmail-redelivery.co/pay" },
@@ -21,6 +23,7 @@ export const SAMPLE_SCAMS_UK = [
   { label: "Bank alert", colour: "#e0a100", text: "Barclays: a new payee was set up on your account. If this was not you, confirm your passcode at barclays-secure-review.co.uk" },
   { label: "Tax refund", colour: "#7c4ddb", text: "HMRC: you are due a tax refund of £276.40. Claim now at hmrc-refunds.claim-portal.com" },
   { label: "Netflix", colour: "#1e8e5a", text: "Your Netflix payment failed. Update your card here: netf1ix-billing.com" },
+  { label: "Bonus email", colour: "#2b6cb0", text: "Dear team member, your £2,500 bonus has been approved. Confirm your details today to release the payment. HR Rewards Desk" },
 ] as const;
 export type Sample = { label: string; colour: string; text: string };
 // The rest of the world: no one country's brands.
@@ -30,6 +33,7 @@ export const SAMPLE_SCAMS_WORLD = [
   { label: "Bank alert", colour: "#e0a100", text: "Your account is locked. Confirm your card PIN now at secure-account-check.com" },
   { label: "Prize", colour: "#7c4ddb", text: "Congratulations! You won 5,000. Claim your prize now at prize-claim-now.com" },
   { label: "Netflix", colour: "#1e8e5a", text: "Your Netflix payment failed. Update your card here: netf1ix-billing.com" },
+  { label: "Bonus email", colour: "#2b6cb0", text: "Dear team member, your €2,500 bonus has been approved. Confirm your details today to release the payment. HR Rewards Desk" },
 ] as const;
 export function samplesFor(country: "AU" | "US" | "UK" | "OTHER" | undefined): readonly Sample[] {
   return country === "US" ? SAMPLE_SCAMS_US : country === "UK" ? SAMPLE_SCAMS_UK : country === "OTHER" ? SAMPLE_SCAMS_WORLD : SAMPLE_SCAMS;

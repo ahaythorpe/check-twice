@@ -64,6 +64,7 @@
    "scam_types": [
     "job_scam",
     "prize",
+    "investment",
     "gift_card_or_crypto"
    ]
   },
@@ -130,6 +131,7 @@
    "scam_types": [
     "job_scam",
     "prize",
+    "investment",
     "gift_card_or_crypto"
    ]
   },
@@ -196,6 +198,7 @@
    "scam_types": [
     "job_scam",
     "prize",
+    "investment",
     "gift_card_or_crypto"
    ]
   },
@@ -262,6 +265,7 @@
    "scam_types": [
     "job_scam",
     "prize",
+    "investment",
     "gift_card_or_crypto"
    ]
   },

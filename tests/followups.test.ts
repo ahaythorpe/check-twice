@@ -7,7 +7,7 @@ const nice = checkMessageRules("Running 10 min late, see you at the cafe");
 
 describe("follow-ups", () => {
   it("flagged verdicts come with Santa's pick, and the verdict bubble stays short", () => {
-    expect(scam.santa).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\nOr 2 for the real number and what to say, 3 to warn family, BLOCK for how to block."));
+    expect(scam.santa).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\n\nOr 2 for the real number and what to say, 3 to warn family, BLOCK for how to block."));
     expect(scam.reply.length).toBeLessThanOrEqual(480);
   });
 

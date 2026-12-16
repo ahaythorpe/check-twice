@@ -2,6 +2,7 @@
 // The scan box: THE product. Paste a text, an email or a link, or add a
 // screenshot, and the Elf checks it twice. Calls POST /api/brain; nothing is
 // sent to anyone else and nothing is kept.
+import { MESSAGE_MAX } from "@/lib/limits";
 import { nextLast } from "@/lib/webchat";
 import { effectiveCountry, useTheme } from "./CountryPill";
 import { browserCountry } from "@/lib/country";
@@ -67,7 +68,7 @@ export function ScanBox({
   // A demo card elsewhere on the page asks for a check: same flow as a sample chip.
   useEffect(() => {
     const onDemo = (e: Event) => {
-      const message = String((e as CustomEvent<string>).detail ?? "").slice(0, 2000);
+      const message = String((e as CustomEvent<string>).detail ?? "").slice(0, MESSAGE_MAX);
       if (!message.trim()) return;
       setText(message);
       scan({ text: message });
@@ -150,7 +151,7 @@ export function ScanBox({
       setBusy(true);
       setError(null);
       setResult(null);
-      const words = (await readInBrowser(file)).slice(0, 2000);
+      const words = (await readInBrowser(file)).slice(0, MESSAGE_MAX);
       if (words.replace(/\s/g, "").length < 12) {
         setBusy(false);
         return setError(NO_SCREENSHOTS);
@@ -169,7 +170,7 @@ export function ScanBox({
     try {
       const pasted = await navigator.clipboard.readText();
       if (pasted.trim()) {
-        setText(pasted.slice(0, 2000));
+        setText(pasted.slice(0, MESSAGE_MAX));
         return;
       }
     } catch {
@@ -262,7 +263,7 @@ export function ScanBox({
                 addScreenshot(image);
               }
             }}
-            maxLength={2000}
+            maxLength={MESSAGE_MAX}
             rows={2}
             placeholder="A text, an email, a link, or a screenshot"
             className="block min-h-[4.75rem] w-full resize-none rounded-2xl border-2 border-dashed border-line bg-white p-3 text-[16px] placeholder:text-muted"

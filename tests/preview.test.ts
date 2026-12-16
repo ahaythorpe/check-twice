@@ -15,7 +15,7 @@ describe("home page phone preview", () => {
   });
   it("keeps the line breaks and the numbered warning signs", () => {
     const reply = lines[3].kind === "text" ? lines[3].text : "";
-    expect(reply).toContain("Warning signs:\n1) ");
+    expect(reply).toContain("Warning signs:\n\n1) ");
     expect(reply).toContain("\nDo this now: ");
   });
   it("the first reply (to START) has no link in it", () => {

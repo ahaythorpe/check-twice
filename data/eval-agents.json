@@ -1,5 +1,5 @@
 {
- "note": "Agent cases (docs PRD agents. section 7): 30 made up messages that test the verdict. the country and the villain together. They add to the 113 labelled texts in data/eval.json. None is a real person's message. The phone number in row 2 is a fiction number. Villain names follow data/cast.json: where the PRD named a villain the cast does not use for that kind of scam the cast wins. Row 25 may be NOT SURE because the Elf reads English best.",
+ "note": "Agent cases (docs PRD agents. section 7): 34 messages that test the verdict. the country and the villain together. They add to the 113 labelled texts in data/eval.json. None is a real person's message. The phone number in row 2 is a fiction number. Villain names follow data/cast.json: where the PRD named a villain the cast does not use for that kind of scam the cast wins. Row 25 may be NOT SURE because the Elf reads English best. Rows 31 to 33 are real misses found by testers on 16 and 17 Dec (an investor pitch and two prize texts). Row 34 is a real prize message that must never be NAUGHTY.",
  "checked": "2026-12-16",
  "items": [
   {
@@ -288,6 +288,43 @@
     "NICE"
    ],
    "why": "Real with a reply ask"
+  },
+  {
+   "n": 31,
+   "text": "Hi i am speeking with you as i heard you were an astute investor. I have limited spaces in a venture that will quadruple your money in 2 months. Are you interested?",
+   "country": "AU",
+   "verdicts": [
+    "NAUGHTY"
+   ],
+   "why": "Was NICE. A tester's investor pitch"
+  },
+  {
+   "n": 32,
+   "text": "You won a $500 gift card prize",
+   "country": "AU",
+   "verdicts": [
+    "NAUGHTY"
+   ],
+   "why": "Was NOT SURE. A tester's prize text"
+  },
+  {
+   "n": 33,
+   "text": "$500 gift card prize waiting for you, claim now",
+   "country": "AU",
+   "verdicts": [
+    "NAUGHTY"
+   ],
+   "why": "Was NOT SURE. The same prize with a claim now"
+  },
+  {
+   "n": 34,
+   "text": "Our book club voted. The $20 gift card prize for best review goes to Sam",
+   "country": "AU",
+   "verdicts": [
+    "NICE",
+    "NOT_SURE"
+   ],
+   "why": "A real prize for someone else"
   }
  ]
 }

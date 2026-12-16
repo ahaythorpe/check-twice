@@ -850,3 +850,9 @@ Which note drove it: a tester (16 Dec): a one line what to do next (block/report
 What changed: polished gold with a light that sweeps across.
 How to test: open the home page and watch the gold button for five seconds.
 Which note drove it: Bella (16 Dec): shiny gold for Check a message.
+
+## v3.16.1 Elf Desk · three kinds of scam the Elf missed
+
+What changed: investor pitches. gift card prizes and bonus emails are NAUGHTY. Long emails fit. Replies have blank lines. The whole snow globe shows on a laptop.
+How to test: tap the Bonus email sample. Paste "You won a $500 gift card prize". Paste a payslip note with a bonus: it stays NICE.
+Which note drove it: Shane and @dlong (16 Dec) and Bella's own email (17 Dec).

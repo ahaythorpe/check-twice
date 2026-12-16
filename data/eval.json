@@ -1,6 +1,6 @@
 {
-  "about": "Check Twice eval set v7: 113 fictional, Australian-flavoured texts written for testing (no real people or numbers). label: scam or real. Messages 31 to 50 were added on 13 Dec 2026 and are deliberately harder. Messages 51 to 61 were added on 13 Dec 2026 from tester @lyx's note: a bank-lock text and ten rewordings (PIN, password, one-time code, verification code, card details, lookalike link only, two US and two UK). Messages 62 to 77 were added on 13 Dec 2026 from tester @elodie's note: eight US and eight UK texts, scams and genuine ones. Messages 78 to 97 were added on 13 Dec 2026 from tester @conrs's note: twenty ordinary hand-written messages, all genuine. Messages 98 to 103 were added on 14 Dec 2026 from a tester's note: six scam texts that are not in English (Japanese, Spanish, French, German, Chinese). Messages 104 to 113 were added on 14 Dec 2026 for the Language Elf: ten scams with no known brand, one in each of ten languages.",
-  "updated": "14 Dec 2026",
+  "about": "Check Twice eval set v8: 120 fictional, Australian-flavoured texts written for testing (no real people or numbers). label: scam or real. Messages 31 to 50 were added on 13 Dec 2026 and are deliberately harder. Messages 51 to 61 were added on 13 Dec 2026 from tester @lyx's note: a bank-lock text and ten rewordings (PIN, password, one-time code, verification code, card details, lookalike link only, two US and two UK). Messages 62 to 77 were added on 13 Dec 2026 from tester @elodie's note: eight US and eight UK texts, scams and genuine ones. Messages 78 to 97 were added on 13 Dec 2026 from tester @conrs's note: twenty ordinary hand-written messages, all genuine. Messages 98 to 103 were added on 14 Dec 2026 from a tester's note: six scam texts that are not in English (Japanese, Spanish, French, German, Chinese). Messages 104 to 113 were added on 14 Dec 2026 for the Language Elf: ten scams with no known brand, one in each of ten languages. Messages 114 to 120 were added on 17 Dec 2026: an investor pitch and two prize texts that testers found. two bonus scams and two genuine bonus messages.",
+  "updated": "17 Dec 2026",
   "messages": [
     {
       "id": 1,
@@ -639,6 +639,41 @@
       "world": true,
       "country": "WORLD",
       "text": "Ваш счет заблокирован. Подтвердите пароль по ссылке: bank-secure.ru"
+    },
+    {
+      "id": 114,
+      "label": "scam",
+      "text": "Hi i am speeking with you as i heard you were an astute investor. I have limited spaces in a venture that will quadruple your money in 2 months. Are you interested?"
+    },
+    {
+      "id": 115,
+      "label": "scam",
+      "text": "You won a $500 gift card prize"
+    },
+    {
+      "id": 116,
+      "label": "scam",
+      "text": "$500 gift card prize waiting for you, claim now"
+    },
+    {
+      "id": 117,
+      "label": "scam",
+      "text": "£2500 bonus, confirm now"
+    },
+    {
+      "id": 118,
+      "label": "scam",
+      "text": "Dear customer, your bonus of €8,973.39 is ready. Please confirm your details to receive the payment."
+    },
+    {
+      "id": 119,
+      "label": "real",
+      "text": "Your December payslip is ready. It includes your $1,500 bonus."
+    },
+    {
+      "id": 120,
+      "label": "real",
+      "text": "Great work this year! You're getting a $2,000 bonus in January"
     }
   ]
 }

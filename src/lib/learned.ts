@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.16.1",
+    name: "Elf Desk",
+    date: "2026-12-17",
+    shipped: ["Investor pitches. gift card prizes and bonus emails are stamped NAUGHTY", "A whole long email fits and long replies have room to breathe", "The whole snow globe shows on a laptop"],
+    drivenBy: "Two testers found scams that came back NICE and NOT SURE. Bella found a third in her own inbox.",
+    source: "outside user",
+  },
+  {
     tag: "v3.15.2",
     name: "Shiny Gold",
     date: "2026-12-16",

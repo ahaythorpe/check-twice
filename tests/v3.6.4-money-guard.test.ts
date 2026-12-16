@@ -8,8 +8,8 @@ import { hasCommaOrDash } from "../src/lib/plain-words";
 type Case = { n: number; text: string; country: "AU" | "US" | "UK" | "OTHER"; verdicts: string[]; villain?: string; why: string };
 const CASES = (cases.items as Case[]).filter((c) => c.text); // row 26 is a picture with no words: the picture path covers it
 
-describe("v3.6.4 agent cases: 30 of 30", () => {
-  it("has thirty rows", () => expect(cases.items).toHaveLength(30));
+describe("v3.6.4 agent cases: every row", () => {
+  it("has thirty four rows", () => expect(cases.items).toHaveLength(34));
   it.each(CASES)("#$n $why: $text", (c) => {
     const r = checkMessageRules(c.text, { hint: c.country });
     expect([c.n, r.verdict]).toEqual([c.n, expect.stringMatching(new RegExp(`^(${c.verdicts.join("|")})$`))]);

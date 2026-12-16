@@ -1048,7 +1048,7 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
    picture on a picture (Bella. 16 Dec). The wide files are the lower part of the same paintings. */
 @media (min-aspect-ratio: 1/1) {
   :root[data-scene="snow"] .scene-img-snow { --img: url("/art/scenes/snow-wide.webp"); --at: 0.6; }
-  :root[data-scene="globe"] .scene-img-globe { --img: url("/art/scenes/snow-globe-wide.webp"); --at: 0.4; }
+  :root[data-scene="globe"] .scene-img-globe { --img: url("/art/scenes/snow-globe-wide.webp"); --at: 0.5; }
   :root[data-scene="beach"] .scene-img-beach { --img: url("/art/scenes/beach-santa-wide.webp"); --at: 0.62; }
   .scene-img::after { background-position: center calc(var(--at) * 100%); }
 }
@@ -1165,3 +1165,15 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 @keyframes gold-sweep { 0%, 45% { transform: translateX(-130%) skewX(-18deg); } 85%, 100% { transform: translateX(420%) skewX(-18deg); } }
 .check-shortcut:active { filter: brightness(0.95); }
 @media (prefers-reduced-motion: reduce) { .check-shortcut::after { display: none; } }
+
+/* v3.15.3: on a wide screen the whole snow globe shows. The wide picture is 2585 by 1055 of the
+   painting's own units with the globe in the middle and two small globes (Snow and Beach) on the shelf. */
+.globe-mini { display: none; }
+@media (min-aspect-ratio: 1/1) {
+  .scene-img-globe .scene-life { --u: max(100cqh / 1055, 100cqw / 2585); left: 50%; width: calc(941 * var(--u)); top: calc(50% - 1072.5 * var(--u)); transform: translateX(-50%); overflow: visible; }
+  .globe-mini { display: block; left: -44.6%; top: 62.1%; width: 45.7%; height: 23.6%; }
+}
+.where-globe { width: 28px; height: 28px; flex: none; margin-right: 0.5rem; }
+.top-panel .top-drop { padding-left: 0.55rem; }
+.top-panel .top-drop > summary { justify-content: flex-start; gap: 0; }
+.top-panel .top-drop .top-drop-more { margin-left: auto; }

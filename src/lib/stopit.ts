@@ -18,6 +18,7 @@ export const SCAM_WORDS: Record<ScamType, string> = {
   code_theft: "security code",
   prize: "prize",
   gov_impersonation: "government refund",
+  investment: "investment",
   suspicious_link: "link",
   none: "scam",
 };
