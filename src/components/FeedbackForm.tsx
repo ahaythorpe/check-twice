@@ -43,7 +43,7 @@ export function FeedbackForm() {
       <p data-feedback-where className="-mt-2 text-[14px] leading-snug">
         Your feedback feeds{" "}
         <Link href="/learned#notes" className="font-bold underline underline-offset-2">
-          What we learned
+          Feedback
         </Link>
         . When we act on a note it goes there next to the fix.
       </p>
@@ -51,7 +51,7 @@ export function FeedbackForm() {
         <p data-feedback-thanks role="status" className="text-[15px] font-semibold">
           Thank you. Your note is in the Elf&apos;s notebook. When we act on it you will see it in{" "}
           <Link href="/learned#notes" className="underline underline-offset-2">
-            What we learned
+            Feedback
           </Link>
           .
         </p>
@@ -105,7 +105,7 @@ export function FeedbackForm() {
           {error}
         </p>
       )}
-      <p className="text-[12px] text-muted">No sign-up. A person reads every note first. If we use yours it can appear in What we learned with your name. Leave the name empty to stay anonymous. Phone numbers and emails are hidden before it is kept.</p>
+      <p className="text-[12px] text-muted">No sign-up. A person reads every note first. If we use yours it can appear in Feedback with your name. Leave the name empty to stay anonymous. Phone numbers and emails are hidden before it is kept.</p>
     </section>
   );
 }

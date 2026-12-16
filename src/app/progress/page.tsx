@@ -17,6 +17,7 @@ import { REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
 import { COMMIT_TOTALS, releaseTime } from "@/lib/version-commits";
 import { GitHubMark } from "@/components/GitHubMark";
 import { VersionLinks } from "@/components/VersionLinks";
+import { CastParade } from "@/components/CastParade";
 
 export const metadata: Metadata = {
   title: "Progress · Naughty or Nice?",
@@ -215,7 +216,14 @@ function Ornament({ v, i, latest = false }: { v: Version; i: number; latest?: bo
       )}
       <span aria-hidden className={`cane-bauble cane-${COLOURS[i % 3]}`}>
         <i />
-        <b>{v.tag.slice(1)}</b>
+        <b>
+          {v.tag}
+          <small className="block text-[10px] leading-tight font-bold">
+            {day(v.date)}
+            <br />
+            {releaseTime(v.tag)}
+          </small>
+        </b>
       </span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {who && <img src={who} alt="" width={92} height={92} loading="lazy" className="cane-who" />}
@@ -299,13 +307,19 @@ export default function Progress() {
             {/* Every number is counted from the code. The release script counts the commits again each time. */}
             <ul data-version-totals className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
               <li>
-                <b>{VERSIONS.length}</b> versions released in <b>{DAYS}</b> days
+                <a href={`${REPO_URL}/releases`} className="underline underline-offset-4">
+                  <b>{VERSIONS.length}</b> versions released in <b>{DAYS}</b> days ↗
+                </a>
               </li>
               <li>
-                <b>{COMMIT_TOTALS.commits}</b> commits
+                <a href={`${REPO_URL}/commits/main`} className="underline underline-offset-4">
+                  <b>{COMMIT_TOTALS.commits}</b> commits ↗
+                </a>
               </li>
               <li>
-                <b>{COMMIT_TOTALS.pullRequests}</b> merged pull requests
+                <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="underline underline-offset-4">
+                  <b>{COMMIT_TOTALS.pullRequests}</b> merged pull requests ↗
+                </a>
               </li>
             </ul>
           </div>
@@ -484,18 +498,11 @@ export default function Progress() {
           <p className="text-[16px] leading-snug">
             <strong>Every country has its own Santa. Elf and villains.</strong> Every scam has a face you remember.
           </p>
-          <div aria-hidden className="parade">
-            <div>
-              {[...PARADE, ...PARADE].map((c, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={characterArt(c)} alt="" width={96} height={96} loading="lazy" />
-              ))}
-            </div>
-          </div>
+          <CastParade faces={PARADE.map((slug) => ({ slug, src: characterArt(slug) }))} />
           <p className="text-[15px]">
             The snow. beach and snow globe are Bella&apos;s own paintings.{" "}
             <Link href="/wall" className="font-semibold underline underline-offset-2">
-              Meet the Naughty List
+              See the whole Naughty List
             </Link>
           </p>
         </div>

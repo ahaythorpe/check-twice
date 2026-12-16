@@ -111,7 +111,7 @@ export function ChristmasThemes() {
 // every page. The page you are on is the gold bubble.
 const TABS = [
   { href: "/", label: "Home" },
-  { href: "/learned", label: "What we learned" },
+  { href: "/learned", label: "Feedback" },
   { href: "/progress", label: "Progress" },
   { href: "/wall", label: "Naughty List" },
   { href: "/trust", label: "Trust" },

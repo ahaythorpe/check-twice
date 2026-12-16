@@ -79,7 +79,7 @@ describe("v3.8.0 Tell the Elf: the feedback form", () => {
   });
 });
 
-// Bella on 16 Dec: make it clear that feedback from the form goes to What we learned. with a link at the bottom.
+// Bella on 16 Dec: make it clear that feedback from the form goes to Feedback. with a link at the bottom.
 describe("v3.15.2 where a note goes", () => {
   it("says so. links there and no longer promises a note is never shown", () => {
     const form = readFileSync("src/components/FeedbackForm.tsx", "utf8");
