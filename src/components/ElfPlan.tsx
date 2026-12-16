@@ -13,6 +13,8 @@ import { GUIDE_PURPOSE, GUIDE_QUESTIONS, guideSteps, regionVillain, type GuideAn
 import { CATCH } from "@/lib/anim";
 import { isTicked, usePlanProgress } from "@/lib/plan-progress";
 import { stopSteps } from "@/lib/stopit";
+import { howTo } from "@/lib/step-how";
+import { ShowMeHow } from "./ShowMeHow";
 import { CatchScene } from "./CatchScene";
 import { FamilyWarning } from "./FamilyWarning";
 import { Elf3D, type ElfMood } from "./Elf3D";
@@ -22,14 +24,15 @@ type Phase = "start" | "ask" | "check" | "steps";
 
 // A step that points at the Stop it list opens that row.
 function openRow(href: string) {
-  const row = document.getElementById(href.slice(1));
+  const row = (document.querySelector("dialog[open]") ?? document).querySelector<HTMLElement>(href); // the Elf window has its own list
+  row?.closest("details")?.setAttribute("open", "");
   row?.querySelector("details")?.setAttribute("open", "");
   row?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
 }
 
-export function ElfPlan({ result, id }: { result: CheckResult; id: string }) {
+export function ElfPlan({ result, id, autoStart = false }: { result: CheckResult; id: string; autoStart?: boolean }) {
   const calm = !!useReducedMotion();
-  const [phase, setPhase] = useState<Phase>("start");
+  const [phase, setPhase] = useState<Phase>(autoStart ? "ask" : "start");
   const [q, setQ] = useState(0);
   const [answers, setAnswers] = useState<GuideAnswers>({});
   const [ran, setRan] = useState(0);
@@ -166,6 +169,7 @@ export function ElfPlan({ result, id }: { result: CheckResult; id: string }) {
                     {i + 1}. {s.title}
                   </p>
                   <p className="mt-1 text-[14px] leading-snug">{s.line}</p>
+                  <ShowMeHow how={howTo(result, s)} title={s.title} />
                   {s.key === "warn" && <FamilyWarning result={result} />}
                   <div className="mt-2 flex flex-wrap gap-2">
                     {[s.action, s.more].map(

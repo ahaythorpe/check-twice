@@ -276,8 +276,8 @@ export default function Progress() {
       <SnowDayScene />
       <TopTabs current="/progress" />
       <header className="flex flex-col gap-2">
-        <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
-          ← Naughty or Nice?
+        <Link href="/" className="back-home">
+          ← Home
         </Link>
         <h1 className="display candy-title text-4xl leading-tight font-bold sm:text-5xl">Progress</h1>
         <p className="text-base text-muted">Every fix links to its release on GitHub. Every picture is a real screenshot.</p>

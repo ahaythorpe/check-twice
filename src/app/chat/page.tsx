@@ -17,8 +17,8 @@ export default function Chat() {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-3 px-4 py-4 sm:py-8">
       <header className="flex w-full flex-col items-center gap-1 text-center">
-        <Link href="/" className="text-[13px] font-semibold tracking-wide text-muted uppercase hover:text-gold">
-          ← Naughty or Nice?
+        <Link href="/" className="back-home">
+          ← Home
         </Link>
         <h1 className="display text-[1.7rem] leading-tight font-bold sm:text-4xl">Chat with the Elf</h1>
         <p className="text-[15px] font-semibold sm:text-base">

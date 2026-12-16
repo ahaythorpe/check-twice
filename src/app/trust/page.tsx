@@ -31,8 +31,8 @@ export default function Trust() {
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-7 px-5 py-8 sm:py-14">
       <TopTabs current="/trust" />
       <header className="flex flex-col gap-2">
-        <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
-          ← Naughty or Nice?
+        <Link href="/" className="back-home">
+          ← Home
         </Link>
         <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">Trust</h1>
         <p className="text-base text-muted">How often the Elf gets it right, where it falls short, and what happens to your message.</p>

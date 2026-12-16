@@ -13,6 +13,9 @@ import { samplesFor } from "@/lib/samples";
 import { HELLO, HELLO_LINES } from "@/lib/elf-hello";
 import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
 import { MESSAGE_MAX } from "@/lib/limits";
+import { planId } from "@/lib/plan-progress";
+import { ElfPlan } from "./ElfPlan";
+import { StopIt } from "./StopIt";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { AgentTrace } from "./AgentTrace";
 import { ChatText } from "./ChatText";
@@ -66,7 +69,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
   }
 
   return (
-    <dialog ref={box} data-ask-panel aria-labelledby="ask-elf-title" className="ask-panel" onClose={onClose} onClick={(e) => e.target === box.current && box.current?.close()}>
+    <dialog ref={box} data-ask-panel aria-labelledby="ask-elf-title" className="ask-panel" onClose={(e) => e.target === box.current && onClose()} onClick={(e) => e.target === box.current && box.current?.close()}>
       <div className="ask-panel-body">
         <div className="flex items-start justify-between gap-3">
           <h2 id="ask-elf-title" className="display text-[1.35rem] leading-tight font-bold">
@@ -122,6 +125,16 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
                   ),
                 )}
                 {r.result && <AgentTrace result={r.result} />}
+                {r.result && r.result.verdict !== "NICE" && (
+                  // The team does not stop at the answer: it takes you through it one step at a time (Bella. 17 Dec).
+                  <div className="flex w-full flex-col gap-2">
+                    <ElfPlan result={r.result} id={planId(r.result.reply)} autoStart />
+                    <details className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#ead9b4]">
+                      <summary className="cursor-pointer text-[14px] font-bold">The whole Stop it list</summary>
+                      <StopIt result={r.result} id={planId(r.result.reply)} />
+                    </details>
+                  </div>
+                )}
                 {r.result && <CheckTheElf result={r.result} onFeedback={() => box.current?.close()} />}
               </div>
             ),

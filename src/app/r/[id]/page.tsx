@@ -54,8 +54,8 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-4 px-4 py-5 sm:py-10">
       <header className="flex w-full flex-col gap-1">
-        <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
-          ← Naughty or Nice?
+        <Link href="/" className="back-home">
+          ← Home
         </Link>
         <h1 className="display text-3xl leading-tight font-bold sm:text-4xl">Your full report</h1>
       </header>
