@@ -15,9 +15,10 @@ import { useEffect, useRef, useState } from "react";
 import type { CheckContext, CheckResult } from "@/lib/brain";
 import { samplesFor } from "@/lib/samples";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
-import { QUICK_REPLIES } from "@/lib/elf-replies";
+import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
+import { AgentTrace } from "./AgentTrace";
 
-type Line = Bubble & { id: number; from: "me" | "elf" };
+type Line = Bubble & { id: number; from: "me" | "elf"; checked?: CheckResult }; // checked: the last bubble of a verdict shows what each Elf agent did
 const FOGGED = "My magnifying glass fogged up. Send it again?";
 // A phone photo can be many megabytes. Shrink it in the browser before it is
 // sent so it uploads fast and fits the size limit. Text stays easy to read at 1600 px.
@@ -61,7 +62,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
     box?.scrollTo({ top: box.scrollHeight, behavior: calm.current ? "auto" : "smooth" });
   }, [lines, typing]);
 
-  const add = (from: Line["from"], bubble: Bubble) => setLines((all) => [...all, { ...bubble, from, id: nextId.current++ }]);
+  const add = (from: Line["from"], bubble: Bubble, checked?: CheckResult) => setLines((all) => [...all, { ...bubble, from, id: nextId.current++, ...(checked ? { checked } : {}) }]);
 
   function send(message: string) {
     const text = message.trim().slice(0, MESSAGE_MAX);
@@ -89,6 +90,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
     add("me", mine);
     setTyping(true);
     let bubbles: Bubble[];
+    let checked: CheckResult | undefined;
     try {
       const [res] = await Promise.all([
         fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(last ? { last } : {}), country: effectiveCountry(), hint: browserCountry() }) }),
@@ -99,6 +101,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
       const result = data as CheckResult;
       if (result.command === "COUNTRY" && result.country) saveCountry(result.country); // "US" typed in the chat is remembered
       bubbles = chatBubbles(result);
+      if (isVerdict(result) && !result.command) checked = result;
       setLast((before) => nextLast(result, before));
     } catch (e) {
       bubbles = [{ kind: "text", text: e instanceof Error && e.message ? e.message : FOGGED }];
@@ -111,7 +114,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         await wait(700);
       }
       setTyping(false);
-      add("elf", bubble);
+      add("elf", bubble, i === bubbles.length - 1 ? checked : undefined);
     }
     setBusy(false);
   }
@@ -160,7 +163,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
               // eslint-disable-next-line @next/next/no-img-element
               <img key={line.id} src={line.from === "me" ? line.src : `${webGif(line.src, still)}${still ? "" : `?m=${line.id}`}`} alt={line.alt} width={112} height={112} className={line.from === "me" ? "animate-pop max-h-40 w-auto max-w-[60%] self-end rounded-2xl" : "animate-pop size-28 self-start"} />
             ) : (
-              <div key={line.id} className={`animate-rise flex max-w-[92%] items-end gap-1.5 ${line.from === "me" ? "self-end" : "self-start"}`}>
+              <div key={line.id} className={`animate-rise flex max-w-[92%] items-end gap-1.5 ${line.from === "me" ? "self-end" : "self-start"} ${line.checked ? "flex-wrap" : ""}`}>
                 {line.from === "elf" && (
                   <span aria-hidden className="elf-face size-7 shrink-0 ring-1 ring-[#e6d3a8]" style={{ backgroundImage: `url(${face})` }} />
                 )}
@@ -168,6 +171,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
                   {line.from === "elf" && <span className="sr-only">Elf: </span>}
                   {line.from === "elf" ? <ChatText text={line.text} /> : line.text}
                 </p>
+                {line.checked && <AgentTrace result={line.checked} />}
               </div>
             ),
           )}
@@ -231,7 +235,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
             placeholder={home ? "Message" : "Paste a weird message"}
             className="no-bar max-h-24 min-h-10 min-w-0 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
           />
-          <button type="submit" disabled={busy || !draft.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">
+          <button type="submit" data-keep-clear disabled={busy || !draft.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">
             <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor">
               <path d="M3.4 20.4 21 12 3.4 3.6l1.9 6.9L14 12l-8.7 1.5z" />
             </svg>

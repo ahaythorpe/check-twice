@@ -16,6 +16,7 @@ import { highlight } from "@/lib/highlight";
 import { SealStamp } from "./SealStamp";
 import { StopIt } from "./StopIt";
 import { ElfPlan } from "./ElfPlan";
+import { AgentTrace } from "./AgentTrace";
 import { DoNow } from "./DoNow";
 import { ScoreBars } from "./ScoreBars";
 import { VERDICT_EVENT } from "./FloaterScatter";
@@ -210,6 +211,9 @@ export function VerdictCard({
             ))}
           </ol>
           {result.score && <ScoreBars score={result.score} />}
+          <div className="mt-2">
+            <AgentTrace result={result} />
+          </div>
           {biblio.cites.length > 0 && (
             // Nerd Elf's sources: every reason above points at the official page that says so.
             <details data-sources className="info-ring mt-3 rounded-xl bg-white/70 px-3 py-2" open>
