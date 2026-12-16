@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.14.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.14.0) | Living Scenes | Wed 16 Dec | Bella: theme buttons on the second row. falling snow. snow in the globe and waves that move. |
 | [v3.13.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.13.0) | One Tap Report | Wed 16 Dec | Two testers: reporting took two hidden steps. quick replies ran off the edge. and the scan box was far down a long page. |
 | [v3.12.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.12.0) | Action First | Wed 16 Dec | A tester: put the safest action above the flags. add a checklist to copy for family and show which signals counted most. |
 | [v3.11.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.11.0) | Christmas Themes | Wed 16 Dec | Bella: choose your Christmas theme. with three paintings she made. |

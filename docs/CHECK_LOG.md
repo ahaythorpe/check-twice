@@ -820,3 +820,9 @@ Which note drove it: a tester (16 Dec): "move the safest action above the flag l
 What changed: one button copies the report and opens the official form. The quick replies wrap onto two rows. "Check a message" sits under the tabs and follows the scroll.
 How to test: tap Check a message. tap the Parcel fee sample. tap Report it: Scamwatch and paste into a note. In the phone chat tap Parcel fee: all five replies show.
 Which note drove it: two testers (16 Dec): a one tap report button and the cut off replies. and a sticky shortcut to the scan box.
+
+## v3.14.0 Living Scenes · snow that falls and a sea that moves
+
+What changed: moving snow and waves in the three painted backdrops. The theme buttons are the second row.
+How to test: tap Snow Globe and scroll to the clear window: snow falls inside the glass. Tap Beach Santa: the wave moves. Turn on Reduce Motion: both hold still.
+Which note drove it: Bella (16 Dec): "especially the snow in the snow globes".

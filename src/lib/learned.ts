@@ -31,6 +31,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.14.0",
+    name: "Living Scenes",
+    date: "2026-12-16",
+    shipped: ["Snow falls over the Snow backdrop and inside the Snow Globe", "The wave and the shore on Beach Santa move", "The theme buttons are the second row again"],
+    drivenBy: "Bella on 16 Dec: theme buttons on the second row. with snow falling. waves rippling and snow in the snow globe.",
+    source: "own testing",
+    shots: [{ what: "Snow inside the globe", after: "after-globe.jpg", afterAt: "16 Dec" }],
+  },
+  {
     tag: "v3.13.0",
     name: "One Tap Report",
     date: "2026-12-16",
