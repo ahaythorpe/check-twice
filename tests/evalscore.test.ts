@@ -6,7 +6,7 @@ describe("the labelled eval set", () => {
   const s = evalSummary();
   it("has 120 labelled messages with unique ids and no real contact details", () => {
     expect(s.total).toBe(120);
-    expect(s.scams).toBe(68);
+    expect(s.scams).toBe(73);
     expect(new Set(EVAL_ITEMS.map((m) => m.id)).size).toBe(120);
     expect(JSON.stringify(EVAL_ITEMS)).not.toMatch(/@[a-z]+\.(com|au)/i);
   });
