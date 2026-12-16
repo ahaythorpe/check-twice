@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.8.1",
+    name: "Every Commit",
+    date: "2026-12-16",
+    shipped: ["The Progress page counts every version. commit and merged pull request", "Each version card shows how many commits it took", "Tap the count to see exactly those commits on GitHub"],
+    drivenBy: "Bella on 16 Dec: make clear all the commits and versions in the app.",
+    source: "own testing",
+  },
+  {
     tag: "v3.8.0",
     name: "Tell the Elf",
     date: "2026-12-16",

@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.8.1 "Every Commit" - 2026-12-16
+
+Driven by: Bella on 16 Dec: "make clear all the commits and versions in my app".
+
+- 🔢 The Progress page now says how many versions. commits and merged pull requests there are. counted from git.
+- 🔗 Every version card on Progress and What we learned shows how many commits it took. Tap the count to see exactly those commits on GitHub. next to the release notes.
+- 🧮 The counts come from scripts/version-commits.mjs at release time. Never typed in by hand.
+- 🧪 New tests: tests/v3.8.1-version-commits.test.ts.
+
 ## v3.8.0 "Tell the Elf" - 2026-12-16
 
 Driven by: Bella on 16 Dec after using another builder's feedback form: "I like this. let's integrate a feedback form on my web".

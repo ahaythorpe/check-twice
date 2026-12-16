@@ -9,6 +9,8 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { siteCounts } from "@/lib/visits";
 import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
+import { COMMIT_TOTALS } from "@/lib/version-commits";
+import { VersionLinks } from "@/components/VersionLinks";
 
 export const metadata: Metadata = {
   title: "Progress · Naughty or Nice?",
@@ -68,9 +70,12 @@ export default function Progress() {
         <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">Progress</h1>
         <p className="text-base text-muted">How it changed, version by version. Every picture is a real screenshot of that version.</p>
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-          <span>
-            {VERSIONS.length} versions released
+          <span data-version-totals>
+            {VERSIONS.length} versions released · {COMMIT_TOTALS.commits} commits · {COMMIT_TOTALS.pullRequests} merged pull requests
           </span>
+          <a href={`${REPO_URL}/commits/main`} className="underline underline-offset-4">
+            Every commit ↗
+          </a>
           <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="underline underline-offset-4">
             Every merged change ↗
           </a>
@@ -164,9 +169,7 @@ export default function Progress() {
                 <li key={s}>{s}</li>
               ))}
             </ul>
-            <a href={`${REPO_URL}/releases/tag/${v.tag}`} className="text-sm font-semibold underline underline-offset-4">
-              Release notes for {v.tag}
-            </a>
+            <VersionLinks tag={v.tag} />
           </li>
         ))}
       </ol>
