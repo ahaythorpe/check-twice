@@ -844,3 +844,9 @@ Which note drove it: Bella (16 Dec): "make the theme images cleaner not blurry".
 What changed: the sentence that wrapped is now one row with two buttons.
 How to test: on a phone tap the Parcel fee sample. Block sender and Report it sit side by side without scrolling.
 Which note drove it: a tester (16 Dec): a one line what to do next (block/report) above the fold on mobile.
+
+## v3.15.2 Shiny Gold · the Check a message button
+
+What changed: polished gold with a light that sweeps across.
+How to test: open the home page and watch the gold button for five seconds.
+Which note drove it: Bella (16 Dec): shiny gold for Check a message.

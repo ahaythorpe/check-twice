@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.15.2](https://github.com/ahaythorpe/check-twice/releases/tag/v3.15.2) | Shiny Gold | Wed 16 Dec | Bella: make the Check a message button shiny gold. |
 | [v3.15.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.15.1) | One Row | Wed 16 Dec | A tester: what to do next in one line. Block and report are now side by side. |
 | [v3.15.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.15.0) | Clear Backdrops | Wed 16 Dec | Bella: sharp backdrops. not a photo on a photo. a more detailed world and a cleaner country button. |
 | [v3.14.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.14.1) | Block and Report | Wed 16 Dec | A tester: one line on what to do next. block or report. above the fold on a phone. |
