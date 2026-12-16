@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.12.0 "Action First" - 2026-12-16
+
+Driven by: a tester on 16 Dec: "I would move the safest action above the flag list for stressed users, and add a copyable checklist they can send to a family member. Showing which signals affected the score most would also make the verdict easier to trust."
+
+- ☝️ "Do this now" sits straight under the verdict and above the red flags. On a 390 px phone it starts 333 px down. Before this the first steps started 1394 px down.
+- 📋 One button copies a checklist for family: the verdict. what to do now. tick boxes. where to report it and what gave it away. The scam's own link is never in it. If the browser blocks the copy the words appear to copy by hand.
+- 📊 "What counted most" lists every warning sign with the real points it added. biggest first. The card used to show three at most.
+- 🔢 The risk line now counts every sign found. The parcel sample says 4. It used to say 3.
+- 🧹 After you answer "Do you know who sent this?" the old risk line and points go away.
+- 🧪 New tests: tests/v3.12.0-action-first.test.ts.
+
 ## v3.11.0 "Christmas Themes" - 2026-12-16
 
 Driven by: Bella on 16 Dec: "choose your Christmas theme" with Christmas snow. a snow globe. beach Santa and one for global Christmas. with three paintings she made.
