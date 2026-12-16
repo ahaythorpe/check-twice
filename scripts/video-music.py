@@ -11,6 +11,13 @@ NAMES = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
 hz = lambda n: 440 * 2 ** ((NAMES[n[:-1]] + 12 * (int(n[-1]) + 1) - 69) / 12)
 def tone(f, d, kind):
     t = np.arange(int(R * d)) / R
+    if kind == "flute":  # the tune: a soft attack and a little vibrato
+        v = 2 * np.pi * f * t + .7 * np.sin(2 * np.pi * 5 * t) * np.minimum(1, t * 4)
+        return (np.sin(v) + .22 * np.sin(2 * v) + .08 * np.sin(3 * v)) * np.minimum(1, t / .035) * np.minimum(1, (d - t) / .09)
+    if kind == "piano":
+        return sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * k) for m, a, k in ((1, 1, 3), (2, .4, 4.5), (3, .18, 6), (4, .08, 8))) * np.minimum(1, t / .006)
+    if kind == "strings":
+        return sum(np.sin(2 * np.pi * f * m * t) for m in (.997, 1.0, 1.003)) / 3 * np.minimum(1, t / .25) * np.minimum(1, (d - t) / .25)
     if kind == "bell":
         return sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * k) for m, a, k in ((1, 1, 4), (2.0, .55, 6), (3.01, .3, 9), (4.2, .16, 13), (5.4, .08, 18)))
     if kind == "bass":
@@ -34,18 +41,18 @@ for s, (mel, ch) in enumerate(order):
     p = mel.split(); b = 0.
     for n, d in zip(p[::2], map(float, p[1::2])):
         swing = .04 * BEAT * rng.uniform(-.3, .3)
-        put(tone(hz(n) * 2, 1.5, "bell"), t0 + b * BEAT + swing, .17, -.12)
-        if mel is chorus: put(tone(hz(n), .7, "pluck"), t0 + b * BEAT, .1, .15)
+        put(tone(hz(n), max(.18, d * BEAT * .96), "flute"), t0 + b * BEAT + swing, .2, -.1)
+        put(tone(hz(n), 1.1, "piano"), t0 + b * BEAT + swing, .16 if mel is chorus else .11, .15)
         b += d
     for k, c in enumerate(ch):
         root, tri = TRIAD[c]
+        for m in tri.split(): put(tone(hz(m), 4 * BEAT, "strings"), t0 + k * 4 * BEAT, .035, -.2)
         for q in range(4):
             at = t0 + (k * 4 + q) * BEAT
             if q % 2 == 0: put(tone(hz(root), .5, "bass"), at, .3); put(tone(58, .18, "bass") * 1.2, at, .25)
             else:
-                for m in tri.split(): put(tone(hz(m), .3, "pluck"), at, .05, .25)
-                put(noise(.12, 38), at, .05)
-            for e in (0, .5): put(noise(.07, 60, 1), at + e * BEAT, .035 if e else .06, .3)  # sleigh bells
+                for m in tri.split(): put(tone(hz(m), .5, "piano"), at, .06, .25)
+                put(noise(.1, 45), at, .025)  # a soft brush. no sleigh bells (Bella. 17 Dec)
     t0 += len(ch) * 4 * BEAT
 mix = np.stack([L, RR], 1); echo = int(.11 * R); mix[echo:] += mix[:-echo] * .16; mix = np.tanh(mix * 1.1); mix /= abs(mix).max() / .8
 def save(x, name):

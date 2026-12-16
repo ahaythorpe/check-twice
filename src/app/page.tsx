@@ -11,6 +11,7 @@ import { PhoneStage, SealArt } from "@/components/HeroArt";
 import { HeroScene } from "@/components/HeroScene";
 import { Elf3D } from "@/components/Elf3D";
 import { FeedbackForm } from "@/components/FeedbackForm";
+import { FeedbackLog } from "@/components/FeedbackLog";
 import { HowItWorks } from "@/components/HowItWorks";
 import { HowItWorksSheet } from "@/components/HowItWorksSheet";
 import { PROMISES } from "@/lib/how-it-works";
@@ -41,7 +42,7 @@ async function LiveCounts() {
       <div className={`grid gap-2.5 ${wall.askedThisWeek > 0 ? "grid-cols-2" : "grid-cols-1"}`}>
         <Link href="/wall" className="card flex flex-col items-center gap-1 !p-4 text-center no-underline">
           <span className="display text-4xl font-bold text-naughty">{wall.caughtThisWeek}</span>
-          <span className="text-[13px] font-semibold">stamped NAUGHTY this week</span>
+          <span className="text-[13px] font-semibold">stamped NAUGHTY in iMessage this week</span>
           <span className="text-[13px] font-bold underline underline-offset-4">See the list</span>
         </Link>
         {wall.askedThisWeek > 0 && (
@@ -82,10 +83,12 @@ export default function Home() {
         {/* Check first (two testers. 16 Dec): the paste box and START are on the first phone screen. under the tabs and themes. */}
         <div data-check-first className="relative z-[2] flex w-full max-w-xl flex-col items-center gap-1">
           <h1 className="display sticker text-center text-[1.55rem] leading-[1.05] font-bold sm:text-5xl">Is that message a scam?</h1>
+          {/* Linq is the main way in: the real message in Messages. The box below is for everyone else (Bella. 17 Dec). */}
+          <StartButton />
+          <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? Paste it here and check it.</p>
           <div id="scan-top" className="w-full scroll-mt-12 pt-4 pb-1 sm:pt-14">
             <ScanBox canReadImages={canReadScreenshots()} />
           </div>
-          <StartButton />
           {/* Nothing important should be missed: one tap to each part (Bella. 17 Dec). */}
           <nav aria-label="Jump to" data-jump className="mt-2 grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
             {[["▶ Watch the demo", "#demo-heading"], ["📈 Progress", "/progress"], ["💬 Feedback", "/learned"], ["🛡️ Trust and tests", "/trust"]].map(([label, href]) => (
@@ -140,7 +143,7 @@ export default function Home() {
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
       <section aria-labelledby="demo-heading" data-home-demo className="flex w-full max-w-3xl flex-col items-center gap-3 text-center">
         <h2 id="demo-heading" className="display sticker text-[1.8rem] leading-[1.05] font-bold sm:text-4xl">
-          See it in under a minute
+          See it in action
         </h2>
         {/* Made from real clips of this site (video/edit/videos.json). The words are burnt into the picture. */}
         <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black shadow-[0_10px_30px_rgb(0_0_0/0.4)]" aria-label="A demo with music and captions. A parcel scam is stamped NAUGHTY with its reasons and what to do next. Real texts stay NICE. Each country has its own villain.">
@@ -195,6 +198,9 @@ export default function Home() {
       </Suspense>
 
       <FeedbackForm />
+      <Suspense fallback={null}>
+        <FeedbackLog />
+      </Suspense>
       </div>
 
       <div data-scene-gap aria-hidden className="scene-gap scene-gap-sm" />

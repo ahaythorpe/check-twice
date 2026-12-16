@@ -922,3 +922,9 @@ Which note drove it: @wang-5. @syahberry77. @tarwin (16 Dec). Bella (17 Dec).
 What changed: Clearer Elf stages with a light tree. A scam or real comparison. The whole cast on the Naughty List. Jump buttons on Home.
 How to test: tap Ask the Elf agent then Show me how and watch the tree. Then open Naughty List and tap Meet the Naughty List.
 Which note drove it: Bella (17 Dec).
+
+## v3.19.2 Linq First · Linq first and proof you can see
+
+What changed: iMessage leads the home page. Charts and photos as proof. Live commit totals. Ten language proof. A picture grid. a scroll Naughty List and a journey picture on Trust.
+How to test: open the home page on a phone. Then Progress and Trust.
+Which note drove it: Bella (17 Dec).

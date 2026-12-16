@@ -23,7 +23,7 @@ describe("v3.9.0 One Picker", () => {
   it("folds the twelve sample cards under their heading so the page is shorter", () => {
     const gallery = read("src/components/DemoGallery.tsx");
     expect(gallery).toMatch(/<details data-demo-drop/);
-    expect(gallery).toMatch(/<summary>[\s\S]*Try a real scam[\s\S]*<\/summary>/);
+    expect(gallery).toMatch(/<summary>[\s\S]*Try a fake scam text[\s\S]*<\/summary>/);
   });
 
   it("brings the verdict to the top of the screen when it lands. with no glide for Reduce Motion", () => {

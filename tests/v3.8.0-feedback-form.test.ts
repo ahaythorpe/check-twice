@@ -84,7 +84,7 @@ describe("v3.15.2 where a note goes", () => {
   it("says so. links there and no longer promises a note is never shown", () => {
     const form = readFileSync("src/components/FeedbackForm.tsx", "utf8");
     expect(form).toContain('href="/learned#notes"');
-    expect(form).toMatch(/A person reads every note first/);
+    expect(form).toMatch(/show on this page under Feedback form logs as soon as you send it/);
     expect(form).not.toMatch(/never shown on the site/);
     expect(readFileSync("src/app/page.tsx", "utf8")).toMatch(/href="\/learned#notes" data-learned-link/);
     expect(readFileSync("src/app/learned/page.tsx", "utf8")).toContain('id="notes"');

@@ -15,12 +15,12 @@ export function StartButton() {
         <a href={SMS_LINK} data-start className="seal-btn animate-glow-pulse w-full">
           <WaxSeal className="size-9 shrink-0" />
           <span className="flex flex-col text-left leading-tight">
-            <span className="text-xs font-semibold opacity-90">Prefer iMessage?</span>
+            <span className="text-xs font-semibold opacity-90">Got an iPhone? iMessage by Linq</span>
             <span className="text-[17px] font-bold">Text START to the Elf</span>
           </span>
         </a>
         {/* The number in plain sight and what to do with it (two tester notes. 15 Dec). Tapping it opens Messages too. */}
-        <span className="scene-note text-center text-[13px] font-semibold text-fg">
+        <span className="rounded-full border-2 border-[#2a120a] bg-white px-4 py-1.5 text-center text-[14px] font-bold text-[#1b1b1b]">
           Text START. Then paste your scam.{" "}
           <a href={SMS_LINK} data-start-number className="font-bold whitespace-nowrap underline underline-offset-2">
             {PRETTY}

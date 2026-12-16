@@ -5,6 +5,6 @@ export const HELLO_LINES = [
   "I work at Santa's Scam Desk.",
   "Paste a weird text or email. I look for the tricks scammers use.",
   "Then I stamp it NAUGHTY or NICE and tell you what to do next.",
-  "Four helpers work with me. Watch them light up.",
+  "I am your extra helper. After the check I guide you step by step to stop the scam.",
 ];
 export const MET_KEY = "nn-met-elf";

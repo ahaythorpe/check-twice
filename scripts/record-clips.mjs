@@ -192,7 +192,12 @@ const clips = {
       await js(`document.querySelector("[data-ask-elf]").click()`);
       await sleep(3600);
       await tap("[data-show-me]");
-      await sleep(3200);
+      // watch the Elves work and the tree light up. then the answer lands
+      await sleep(700);
+      await js(`document.querySelector("[data-ask-panel] [data-agents]").scrollIntoView({block:"start",behavior:"smooth"})`);
+      await until(`document.querySelector("[data-check-elf]")`);
+      await js(`document.querySelector("[data-light-tree]").scrollIntoView({block:"center",behavior:"smooth"})`);
+      await sleep(1800);
       await js(`document.querySelector("[data-check-elf]").scrollIntoView({block:"end",behavior:"smooth"})`);
       await sleep(900);
       for (let i = 0; i < 4; i++) {

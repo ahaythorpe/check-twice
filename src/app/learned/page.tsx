@@ -6,11 +6,14 @@ import Link from "next/link";
 import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
 import { VersionLinks } from "@/components/VersionLinks";
 import { SnowDayScene } from "@/components/HeroScene";
+import { characterArt } from "@/lib/art";
 
 export const metadata: Metadata = {
   title: "Feedback · Naughty or Nice?",
   description: "Every Naughty or Nice? version (formerly Check Twice), what shipped and the tester note that caused it.",
 };
+
+const FRIENDS = ["santa", "postie-elf", "bin-chicken", "nerd-elf", "porch-pirate", "sheriff-elf", "card-shark", "globe-elf"];
 
 export default function Learned() {
   return (
@@ -36,6 +39,8 @@ export default function Learned() {
             <li key={v.tag} className="card flex flex-col gap-3">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <h3 className="display text-xl font-semibold">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={characterArt(FRIENDS[VERSIONS.indexOf(v) % FRIENDS.length])} alt="" width={52} height={52} loading="lazy" className="mr-2 inline-block size-13 object-contain align-middle" />
                   {v.tag} <span className="text-muted">“{v.name}”</span>
                 </h3>
                 <time dateTime={v.date} className="text-sm text-muted">

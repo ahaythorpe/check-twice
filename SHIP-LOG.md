@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.19.2](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.2) | Linq First | Thu 17 Dec | Bella: Linq first. picture proof. live numbers. |
 | [v3.19.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.1) | Light Tree | Thu 17 Dec | Bella: lit Elf stages. scam or real. the whole cast and jump buttons. |
 | [v3.19.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.0) | Check First | Thu 17 Dec | Testers: check first and shorter results. Bella: videos with music and Progress in a clearer order. |
 | [v3.18.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.18.0) | Marking Key | Thu 17 Dec | Bella: Progress speaks to the marking key. outside people and builders kept apart. the Elf never turns anyone away. |

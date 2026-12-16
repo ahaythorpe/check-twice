@@ -18,14 +18,14 @@ describe("v3.16.3 Ask the Elf", () => {
   });
 
   it("names five agents in plain words", () => {
-    expect(ELF_AGENTS.map((a) => a.name)).toEqual(["Front Door", "Detective Elf", "Country Elf", "Guide Elf", "Reply"]);
+    expect(ELF_AGENTS.map((a) => a.name)).toEqual(["Front Door", "Detective Elf", "Country Elf", "Guide Elf", "Scribe Elf"]);
     for (const a of ELF_AGENTS) expect(`${a.name} ${a.does}`).not.toMatch(/[,—]|\bsafe\b/);
   });
 
   it("the trace uses the real result", () => {
     const r = checkMessageRules(SAMPLE_SCAMS[0].text, { country: "AU" });
     const n = r.score!.signals.length;
-    expect(traceLine(r)).toEqual(["Front Door read it", `Detective found ${n} signs`, "Country picked Australia", "Guide wrote your steps", "Reply sent"]);
+    expect(traceLine(r)).toEqual(["Front Door read it", `Detective found ${n} signs`, "Country picked Australia", "Guide wrote your steps", "Scribe sent"]);
     expect(agentTrace(checkMessageRules("See you at 6 for dinner")).find((s) => s.id === "detective")!.did).toBe("found no signs");
     for (const f of ["VerdictCard", "ElfChat", "AskElfPanel"]) expect(read(`src/components/${f}.tsx`)).toContain("<AgentTrace result=");
   });

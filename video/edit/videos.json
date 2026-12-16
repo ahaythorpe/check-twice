@@ -12,23 +12,23 @@
     "demo95"
   ],
   "maxSeconds": {
-    "demo60": 60,
-    "demo95": 110,
-    "progress": 125,
-    "learned": 100
+    "demo60": 90,
+    "demo95": 150,
+    "progress": 175,
+    "learned": 145
   },
   "music": {
     "_licence": "Jingle Bells. 1857. public domain. Every note is made by scripts/video-music.py",
     "file": "video/audio/music.mp3",
     "in": 0,
-    "volume": 0.5,
+    "volume": 0.15,
     "duckTo": 0.3,
     "fadeIn": 0.4,
     "fadeOut": 2
   },
   "sfx": {
     "seal": "video/audio/seal-thud.mp3",
-    "bell": "video/audio/sleigh-bell.mp3",
+    
     "whoosh": "video/audio/net-whoosh.mp3"
   },
   "seals": {
@@ -164,9 +164,7 @@
       "media": {
         "src": "video/clips/d-paste.mp4",
         "in": 0,
-        "fit": "cover",
-        "zoom": true,
-        "focus": 0.06
+        "fit": "cover"
       },
       "cast": [
         {
@@ -179,7 +177,11 @@
         "text": "Paste any message you are not sure about.",
         "file": "video/vo/d-paste.m4a"
       },
-      "bg": "night"
+      "bg": "night",
+      "punch": {
+        "y": 35,
+        "at": 1.8
+      }
     },
     "d-inspect": {
       "layout": "phone",
@@ -206,18 +208,16 @@
     },
     "d-agent": {
       "layout": "phone",
-      "dur": 6,
+      "dur": 7,
       "bg": "beach",
       "veil": "light",
       "caption": "Ask the Elf agent.",
-      "sub": "Five Elves check it. Then you check the Elf.",
+      "sub": "The tree lights up as five Elves check it.",
       "media": {
         "src": "video/clips/ask-elf.mp4",
-        "in": 1,
+        "in": 2,
         "fit": "cover",
-        "rate": 1.7,
-        "zoom": true,
-        "focus": 0.24
+        "rate": 1.6
       },
       "sfx": [
         {
@@ -228,6 +228,11 @@
       "vo": {
         "text": "Ask the Elf. Five helpers check it while you watch.",
         "file": "video/vo/d-agent.m4a"
+      },
+      "punch": {
+        "y": 45,
+        "at": 2.5,
+        "scale": 1.35
       }
     },
     "d-verdict": {
@@ -239,9 +244,7 @@
         "src": "video/clips/d-verdict.mp4",
         "in": 0,
         "fit": "cover",
-        "rate": 1.6,
-        "zoom": true,
-        "focus": 0
+        "rate": 1.6
       },
       "seal": "naughty",
       "sealAt": 1.2,
@@ -262,13 +265,17 @@
         "text": "Naughty. And it tells you why in plain words.",
         "file": "video/vo/d-verdict.m4a"
       },
-      "bg": "night"
+      "bg": "night",
+      "punch": {
+        "y": 30,
+        "at": 2.4
+      }
     },
     "d-bonus": {
       "layout": "split",
       "dur": 5,
       "flipAt": 2.2,
-      "caption": "A real scam email from my inbox. Now NAUGHTY.",
+      "caption": "A fake bonus email from my inbox. Now NAUGHTY.",
       "before": {
         "src": "docs/evidence/before/bonus-email-v3.15.2.jpg",
         "label": "BEFORE NOT SURE",
@@ -295,7 +302,7 @@
         }
       ],
       "vo": {
-        "text": "This real bonus email hit my inbox. Naughty.",
+        "text": "A fake bonus email hit my inbox. Naughty.",
         "file": "video/vo/d-bonus.m4a"
       },
       "bg": "globe"
@@ -341,9 +348,7 @@
         "src": "video/clips/d-nice.mp4",
         "in": 0,
         "fit": "cover",
-        "rate": 2.2,
-        "zoom": true,
-        "focus": 0
+        "rate": 2.2
       },
       "seal": "nice",
       "sealAt": 1.4,
@@ -364,7 +369,12 @@
         "text": "Real messages from Mum stay nice.",
         "file": "video/vo/d-nice.m4a"
       },
-      "bg": "beach"
+      "bg": "beach",
+      "punch": {
+        "y": 30,
+        "at": 2.5,
+        "scale": 1.35
+      }
     },
     "d-mygov": {
       "layout": "split",
@@ -640,7 +650,7 @@
         "Detective Elf",
         "Country Elf",
         "Guide Elf",
-        "Reply Elf"
+        "Scribe Elf"
       ],
       "sub": "Takes the text. Finds red flags. Picks your rules. Plans the steps. Writes it back."
     },
@@ -728,7 +738,7 @@
       "dur": 7,
       "bg": "beach",
       "flipAt": 3.6,
-      "caption": "A fake myGov from a boxing site. Now the sender must match the brand.",
+      "caption": "A myGov email from a boxing club. Now NAUGHTY.",
       "who": "Ragen",
       "before": {
         "src": "docs/evidence/before/mygov-v3.5.1.jpg",
@@ -749,7 +759,7 @@
         }
       ],
       "vo": {
-        "text": "Ragen sent a fake myGov email from a boxing site. It was not called a scam. Now the sender has to match the brand.",
+        "text": "Ragen sent a fake myGov email from a boxing club. It was not called a scam. Now it is.",
         "file": "video/vo/p-ragen.m4a"
       }
     },
@@ -1101,7 +1111,7 @@
       "layout": "split",
       "dur": 6,
       "flipAt": 2.8,
-      "caption": "Lesson 2. The sender has to match the brand.",
+      "caption": "Lesson 2. Check who really sent it.",
       "who": "From Ragen",
       "before": {
         "src": "docs/evidence/before/mygov-v3.5.1.jpg",
@@ -1205,7 +1215,7 @@
       "layout": "split",
       "dur": 6,
       "flipAt": 2.8,
-      "caption": "Lesson 6. Real scams land in my own inbox too.",
+      "caption": "Lesson 6. Fake emails reach my own inbox too.",
       "before": {
         "src": "docs/evidence/before/bonus-email-v3.15.2.jpg",
         "label": "NOT SURE",
@@ -1337,7 +1347,7 @@
       "layout": "count",
       "dur": 6,
       "bg": "night",
-      "chapter": "Since 13 December",
+      "chapter": "Since 12 December",
       "caption": "From one plain page to this",
       "counts": [
         {
@@ -1377,11 +1387,11 @@
       "dur": 5,
       "bg": "night",
       "flipAt": 2,
-      "chapter": "Since 13 December",
+      "chapter": "Since 12 December",
       "caption": "The same page. Five days apart.",
       "before": {
         "src": "public/progress/story/v1-home.jpg",
-        "label": "13 DECEMBER",
+        "label": "FIRST VERSION",
         "fit": "cover"
       },
       "after": {
@@ -1428,7 +1438,7 @@
       "flipAt": 1.8,
       "stamp": "FIXED",
       "chapter": "1. People outside the hackathon",
-      "caption": "Now the sender has to match the brand.",
+      "caption": "A myGov email from a boxing club is a fake.",
       "before": {
         "src": "public/progress/story/mygov-before.jpg",
         "label": "BEFORE",
@@ -1448,7 +1458,7 @@
         }
       ],
       "vo": {
-        "text": "Now the sender has to match the brand. Naughty.",
+        "text": "It came from a boxing club. Not myGov. Naughty.",
         "file": "video/vo/x-ragen2.m4a"
       }
     },
@@ -1665,7 +1675,7 @@
       "flipAt": 1.8,
       "stamp": "FIXED",
       "chapter": "3. What I caught myself",
-      "caption": "A real scam from my own inbox.",
+      "caption": "A fake email from my own inbox.",
       "before": {
         "src": "public/progress/story/real-bonus-notsure.jpg",
         "label": "MY IPHONE",
@@ -1685,7 +1695,7 @@
       ],
       "cast": [],
       "vo": {
-        "text": "Then a real bonus scam landed in my inbox. Naughty.",
+        "text": "Then a fake bonus email landed in my inbox. Naughty.",
         "file": "video/vo/x-own2.m4a"
       }
     },
@@ -1718,7 +1728,7 @@
         },
         {
           "who": "nerd-elf",
-          "name": "Reply",
+          "name": "Scribe",
           "does": "Writes it in plain words"
         }
       ],
@@ -1885,8 +1895,9 @@
     ]
   },
   "voice": "af_heart",
-  "voiceSpeed": 1.08,
+  "voiceSpeed": 0.93,
   "captions": true,
+  "hold": 2.2,
   "backgrounds": {
     "globe": "public/art/scenes/snow-globe-wide.webp",
     "beach": "public/art/scenes/beach-santa-wide.webp",

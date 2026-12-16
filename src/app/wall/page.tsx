@@ -10,7 +10,7 @@ import { Suspense } from "react";
 import { StartButton } from "@/components/StartButton";
 import { safeWall, type WallEntry } from "@/lib/crowd";
 import cast from "../../../data/cast.json";
-import { CastParade } from "@/components/CastParade";
+import { NaughtyScroll } from "@/components/NaughtyScroll";
 import { SnowDayScene } from "@/components/HeroScene";
 import { characterArt } from "@/lib/art";
 import { lastTurns } from "@/lib/store";
@@ -67,7 +67,7 @@ async function Wall() {
       <section aria-label="This week" className="grid w-full grid-cols-2 gap-3">
         <div className="card text-center">
           <p className="display text-4xl font-bold text-naughty">{wall.caughtThisWeek}</p>
-          <p className="text-[13px] font-semibold">stamped NAUGHTY this week</p>
+          <p className="text-[13px] font-semibold">stamped NAUGHTY in iMessage this week</p>
         </div>
         <div className="card flex flex-col items-center text-center">
           {/* Bella's Krampus sack beside the money counter. Only real numbers are ever shown here. */}
@@ -77,7 +77,7 @@ async function Wall() {
           <p className="text-[13px] font-semibold">asked for by those scams</p>
         </div>
       </section>
-      {wall.caughtThisWeek === 0 && <p className="text-center text-sm text-muted">Counting starts with the first real text. Nothing here is made up.</p>}
+      {wall.caughtThisWeek === 0 && <p className="rounded-xl bg-white px-3 py-1.5 text-center text-sm font-semibold text-[#14263f]">Only real iMessage texts are counted. Checks in the web box are not. Nothing here is made up.</p>}
 
       {wall.scamOfDay && (
         <section aria-labelledby="day-heading" className="card w-full border-2 border-gold">
@@ -153,15 +153,12 @@ export default function WallPage() {
         <h1 className="display candy-title text-4xl leading-tight font-bold sm:text-5xl">The Naughty List</h1>
         <p className="text-base text-muted">Scams the Elf stamped in real chats this week. Counted from real checks only.</p>
       </header>
-      <section aria-label="Meet the whole cast" className="card w-full">
-        <CastParade faces={cast.characters.filter((c) => characterArt(c.slug)).map((c) => ({ slug: c.slug, src: characterArt(c.slug) }))} />
-      </section>
+      <NaughtyScroll faces={cast.characters.filter((c) => characterArt(c.slug)).map((c) => ({ slug: c.slug, src: characterArt(c.slug) }))} />
       <Suspense fallback={<p className="card w-full text-center text-[15px]">📜 Unrolling the list...</p>}>
         <Wall />
       </Suspense>
       <div className="flex w-full flex-col items-center gap-1.5">
         <StartButton />
-        <p className="text-[13px] text-muted">Got a weird text? Forward it to the Elf.</p>
       </div>
     </main>
   );

@@ -2,6 +2,22 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.19.2 "Linq First" - 2026-12-17
+
+Driven by: Bella on 17 Dec: champion Linq. show proof with pictures not paragraphs. use the words of the marking key. keep the numbers current.
+
+- 📱 Text the Elf in iMessage comes first. The paste box for people without an iPhone sits right under it.
+- 🧝 The Elf window lists common scams to try and links the official proof for each warning sign.
+- 📊 A chart of real visitors each day. Commit totals are asked from GitHub.
+- 📸 Photos of the real messages on the feedback notes. Titles use the words of the marking key.
+- 🌏 Trust shows the test scams in ten languages with the verdict beside each one.
+- ▶ A button to the real iPhone recording under Does it work.
+- 🖼️ Progress shows the memorable things as a grid of pictures.
+- 📜 The Naughty List unrolls as a scroll by country and the good guys have their own place on Home.
+- 🗺️ Trust shows the journey of your message as a picture.
+- 🔢 The NAUGHTY count says it counts iMessage texts.
+- 📝 New notes from the feedback form show on Home under Feedback form logs. The form says so before you send.
+
 ## v3.19.1 "Light Tree" - 2026-12-17
 
 Driven by: Bella on 17 Dec: the Elves should light up clearly and act on the message. show how to tell a scam from the real thing. judges must not miss anything.

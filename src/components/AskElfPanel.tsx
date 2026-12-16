@@ -17,6 +17,7 @@ import { planId } from "@/lib/plan-progress";
 import { ElfPlan } from "./ElfPlan";
 import { LightTree } from "./LightTree";
 import { ScamOrReal } from "./ScamOrReal";
+import { Proof } from "./Proof";
 import { StopIt } from "./StopIt";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { AgentTrace } from "./AgentTrace";
@@ -140,6 +141,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
                 )}
                 {r.result && <AgentTrace result={r.result} />}
                 {r.result && r.result.verdict !== "NICE" && <ScamOrReal result={r.result} />}
+                {r.result && <Proof result={r.result} />}
                 {r.result && r.result.verdict !== "NICE" && (
                   // The team does not stop at the answer: it takes you through it one step at a time (Bella. 17 Dec).
                   <div className="flex w-full flex-col gap-2">
@@ -182,22 +184,35 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
           </label>
           <textarea id="ask-elf-text" value={text} onChange={(e) => setText(e.target.value)} rows={2} maxLength={MESSAGE_MAX} placeholder="Paste the message or ask the Elf" className="w-full resize-none rounded-2xl border border-[#dcc99c] bg-white p-3 text-[16px]" />
           {!rows.length && (
-            <button type="button" data-show-me disabled={busy} className="min-h-11 w-full rounded-full border-2 border-[#1b1b1b] bg-white text-[15px] font-bold" onClick={() => void ask(samplesFor(effectiveCountry())[0].text)}>
-              Show me how with a fake parcel text
+            // Common scams to try. The first is the parcel text.
+            <div role="group" aria-label="Common examples" className="flex flex-col gap-2">
+              <p className="text-[14px] font-bold">Try a common one:</p>
+              <div className="flex flex-wrap gap-2">
+                {samplesFor(effectiveCountry()).slice(0, 5).map((x, n) => (
+                  <button key={x.label} type="button" {...(n === 0 ? { "data-show-me": true } : {})} disabled={busy} className="min-h-11 rounded-full border-2 border-[#1b1b1b] bg-white px-4 text-[15px] font-bold" onClick={() => void ask(x.text)}>
+                    {x.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {/* The two ways to check sit together: here or in Messages. */}
+          <div className="flex flex-col gap-2">
+            {sms && (
+              // Linq is the hero: the real message in Messages comes first.
+              <a href={sms} data-panel-imessage className="flex min-h-14 w-full flex-col items-center justify-center rounded-full bg-[#b3202a] px-4 text-center leading-tight text-white no-underline shadow-[0_4px_0_#6d0f16]">
+                <span className="text-[18px] font-bold">Text it to the Elf</span>
+                <span className="text-[12px] font-semibold">Got an iPhone? iMessage by Linq</span>
+              </a>
+            )}
+            <button type="submit" disabled={busy} className="min-h-12 w-full rounded-full bg-[#1b1b1b] px-4 text-[16px] font-bold text-white disabled:opacity-60">
+              {sms ? "No iPhone? Check it here" : "Check it"}
             </button>
-          )}
-          <button type="submit" disabled={busy} className="min-h-12 w-full rounded-full bg-[#1b1b1b] text-[16px] font-bold text-white disabled:opacity-60">
-            Check it
-          </button>
+          </div>
         </form>
-        <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[14px] font-semibold">
-          {sms && (
-            <a href={sms} className="underline underline-offset-4">
-              Or text it to the Elf
-            </a>
-          )}
-          <HowItWorksSheet className="underline underline-offset-4" />
-          <Link href="/chat" className="underline underline-offset-4" onClick={() => box.current?.close()}>
+        <p className="flex flex-wrap justify-center gap-2">
+          <HowItWorksSheet className="min-h-11 flex-1 rounded-full border-2 border-[#1b1b1b] bg-white px-4 text-[15px] font-bold" />
+          <Link href="/chat" className="flex min-h-11 flex-1 items-center justify-center rounded-full border-2 border-[#1b1b1b] bg-white px-4 text-[15px] font-bold no-underline" onClick={() => box.current?.close()}>
             Open full chat
           </Link>
         </p>

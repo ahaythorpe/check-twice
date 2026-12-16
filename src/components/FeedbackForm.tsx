@@ -38,6 +38,8 @@ export function FeedbackForm() {
   return (
     <section data-no-shortcut id="feedback" data-feedback-form aria-labelledby="feedback-heading" className="card flex w-full max-w-xl flex-col gap-4 p-5 text-left">
       <h2 id="feedback-heading" className="display text-xl font-bold">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/web/elf-detective.webp" alt="" width={56} height={76} loading="lazy" className="mr-2 inline-block h-16 w-auto align-middle" />
         Tell the Elf what to fix
       </h2>
       <p data-feedback-where className="-mt-2 text-[14px] leading-snug">
@@ -105,7 +107,7 @@ export function FeedbackForm() {
           {error}
         </p>
       )}
-      <p className="text-[12px] text-muted">No sign-up. A person reads every note first. If we use yours it can appear in Feedback with your name. Leave the name empty to stay anonymous. Phone numbers and emails are hidden before it is kept.</p>
+      <p className="text-[12px] text-muted">No sign-up. Your note and score and name show on this page under Feedback form logs as soon as you send it. Leave the name empty to stay anonymous. Phone numbers and emails are hidden before it is kept.</p>
     </section>
   );
 }

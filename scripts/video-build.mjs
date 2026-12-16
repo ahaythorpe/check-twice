@@ -175,7 +175,7 @@ function sceneHtml(sid, s) {
     }
     case "said": {
       // a real message. big. with a character beside it
-      body = `<div class="saidbox"><img id="${sid}-p" class="saidpic" src="${asset(s.said)}" alt="" /></div><div class="bar up"><h2 id="${sid}-h">${cap}</h2>${who}</div>`;
+      body = `${s.who ? `<p id="${sid}-n" class="namebar">${esc(onScreen(String(s.who).split(" ")[0], `${sid} name`))}</p>` : ""}<div class="saidbox"><img id="${sid}-p" class="saidpic" src="${asset(s.said)}" alt="" /></div><div class="bar up"><h2 id="${sid}-h">${cap}</h2>${who}</div>`;
       tl.push(`tl.fromTo("#${sid}-p",{opacity:0,scale:0.7,rotation:-4,y:60},{opacity:1,scale:1,rotation:-1.5,y:0,duration:0.55,ease:"back.out(1.7)"},0.15);`);
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0,y:24},{opacity:1,y:0,duration:0.4},0.5);`);
       break;
@@ -259,6 +259,10 @@ function sceneHtml(sid, s) {
   for (const m of body.matchAll(/<div id="([^"]+)" class="phone/g)) {
     tl.push(`tl.fromTo("#${m[1]} .screen",{scale:1},{scale:1.04,duration:${Math.max(1, dur - 0.6)},ease:"none"},0.3);`);
   }
+  // punch: zoom the screen in on what matters. the phone keeps its shape
+  if (s.punch) {
+    for (const m of body.matchAll(/<(?:video|img) id="([^"]+-p-[vi])"/g)) tl.push(`tl.fromTo("#${m[1]}",{scale:1,transformOrigin:"50% ${s.punch.y}%"},{scale:${s.punch.scale ?? 1.45},duration:0.9,ease:"power2.inOut"},${s.punch.at ?? 2});`);
+  }
   if (s.seal && ["title", "card", "end", "phone"].includes(s.layout) && body.includes(`id="${sid}-seal"`)) {
     tl.push(`tl.fromTo("#${sid}-seal",{opacity:0,scale:2.6,rotation:-25},{opacity:1,scale:1,rotation:-8,duration:0.32,ease:"power4.in"},${s.sealAt ?? 1.2});`);
   }
@@ -298,6 +302,7 @@ for (const sid of cut) {
   // a scene is never shorter than its voice line
   if (s?.vo?.file && existsSync(join(ROOT, s.vo.file))) s.dur = Math.max(s.dur, r2(Math.ceil((seconds(s.vo.file) + (s.vo.at ?? 0.3) + 0.45) * 10) / 10));
   if (!s) throw new Error(`Cut ${cutName} names scene "${sid}" which is not in scenes`);
+  s.dur = r2(s.dur + (data.hold ?? 0)); // time to read before the next scene
   writeFileSync(join(OUT, "compositions", `${sid}.html`), sceneHtml(sid, s));
   hosts.push(
     `<div id="${sid}" data-composition-id="${sid}" data-composition-src="compositions/${sid}.html" data-start="${r2(t)}" data-duration="${s.dur}" data-track-index="1" data-track-kind="graphics" data-width="${W}" data-height="${H}"></div>`,

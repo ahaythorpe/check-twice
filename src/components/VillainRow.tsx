@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import { castFor, KRAMPUS } from "@/lib/villains";
 import { CharacterArt } from "./CharacterArt";
+import { GoodGuys } from "./GoodGuys";
 import { useTheme } from "./CountryPill";
 
 const TRICK: Record<string, string> = { parcel: "Fake parcel fees", bank: "Bank and PIN scams", family: "“Hi Mum” new number scams", tax: "Fake tax refunds", prize: "Fake jobs and prizes" };
@@ -155,6 +156,7 @@ function Cast({ theme }: { theme: ReturnType<typeof useTheme> }) {
         <li>{tile(cast.elf.slug, cast.elf.name, "Checks every text twice", true)}</li>
         <li>{tile(cast.santa.slug, cast.santa.name, "Stamps them all NAUGHTY", true)}</li>
       </ul>
+      <GoodGuys />
     </section>
   );
 }
