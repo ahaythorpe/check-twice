@@ -27,7 +27,7 @@ describe("home page phone preview", () => {
     expect(page).toContain('<ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />');
     expect(page).not.toContain("ChatPreview");
     const chat = readFileSync("src/components/ElfChat.tsx", "utf8");
-    expect(chat).toContain('fetch("/api/brain"');
+    expect(chat).toContain('askBrain(');
     expect(chat).toContain("<textarea");
   });
 });
