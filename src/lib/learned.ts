@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.19.0",
+    name: "Check First",
+    date: "2026-12-17",
+    shipped: ["The paste box and START are on the first phone screen", "The verdict is bigger and the extras start shut", "The Elf guides you step by step and shows you how"],
+    drivenBy: "Three builders on 16 Dec: check first and keep the answer short.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.18.0",
     name: "Marking Key",
     date: "2026-12-17",

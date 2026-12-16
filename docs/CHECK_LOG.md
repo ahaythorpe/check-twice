@@ -910,3 +910,9 @@ Which note drove it: Bella (17 Dec).
 What changed: Progress follows the marking key. The Elf always answers. You check the Elf's work at the end.
 How to test: open Progress and tap 40. Then tap Ask the Elf agent and Show me how. Tick the four checks.
 Which note drove it: Bella (17 Dec).
+
+## v3.19.0 Check First · Paste box first and a guide at every step
+
+What changed: Paste box first. Shorter result card. Step by step Elf guide. New videos and a reordered Progress page.
+How to test: open the home page on a phone and check the Parcel fee sample. Then tap Ask the Elf agent and Show me how.
+Which note drove it: @wang-5. @syahberry77. @tarwin (16 Dec). Bella (17 Dec).
