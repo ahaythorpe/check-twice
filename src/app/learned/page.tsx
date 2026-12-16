@@ -5,23 +5,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
 import { VersionLinks } from "@/components/VersionLinks";
+import { SnowDayScene } from "@/components/HeroScene";
 
 export const metadata: Metadata = {
-  title: "What we learned · Naughty or Nice?",
+  title: "Feedback · Naughty or Nice?",
   description: "Every Naughty or Nice? version (formerly Check Twice), what shipped and the tester note that caused it.",
 };
 
 export default function Learned() {
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-5 py-8 sm:py-14">
+    <main className="on-snow mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-5 py-8 sm:py-14">
+      <SnowDayScene />
       <TopTabs current="/learned" />
       <header className="flex flex-col gap-2">
-        <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
-          ← Naughty or Nice?
+        <Link href="/" className="back-home">
+          ← Home
         </Link>
-        <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">What we learned</h1>
+        <h1 className="display candy-title text-4xl leading-tight font-bold sm:text-5xl">Feedback</h1>
         <p className="text-base text-muted">
-          One version a day. Each one ships because of something a real person said, and their words go here.
+          What people told us and what we learned. Each version ships because of something a real person said, and their words go here.
         </p>
       </header>
 

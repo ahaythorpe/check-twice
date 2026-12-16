@@ -2,6 +2,18 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.19.0 "Check First" - 2026-12-17
+
+Driven by: Four builder notes on 16 Dec: put the paste box first. make the verdict and next step bigger and shut the extras. the page was busy and distracting. a language should not add points (fixed in v3.16.8). Bella on 17 Dec: better videos with music and a clearer Progress page.
+
+- 📋 The paste box and START are on the first phone screen under the candy cane bar and the themes.
+- 📏 The verdict and Do this now are bigger. Sources and scoring and step by step help start shut.
+- 🧝 The Elf agent window now takes you through one step at a time. Each step has its Elf and a Show me how window.
+- 🎬 Four videos with Jingle Bells. a voice and captions. painted scenes and a zoomed phone.
+- 🍭 Progress starts with the video. then the candy cane timeline with day and time and commits. then the marking key.
+- 🔮 Three snow globes side by side with a clear table.
+- 🐢 Meet the cast is slower to read and shows the Elf agent at work.
+
 ## v3.18.0 "Marking Key" - 2026-12-17
 
 Driven by: Bella on 17 Dec: the Progress page should speak directly to the marking key. outside people and builders kept apart. the Elf panel said "Even the reindeer rest after 30 checks" and a lottery text must be caught.

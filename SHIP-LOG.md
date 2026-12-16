@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.19.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.0) | Check First | Thu 17 Dec | Testers: check first and shorter results. Bella: videos with music and Progress in a clearer order. |
 | [v3.18.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.18.0) | Marking Key | Thu 17 Dec | Bella: Progress speaks to the marking key. outside people and builders kept apart. the Elf never turns anyone away. |
 | [v3.17.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.17.0) | Candy Cane Timeline | Thu 17 Dec | Bella: a candy cane timeline with ornaments. her candy bar and themes back. proof for the numbers and a hello from the Elf. |
 | [v3.16.8](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.8) | Any Language | Thu 17 Dec | A builder: 2 points for being in Chinese punished the language itself. Now it adds none. |

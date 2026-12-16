@@ -142,8 +142,8 @@ export default function WallPage() {
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-5 px-4 py-6 sm:py-12">
       <TopTabs current="/wall" />
       <header className="flex w-full flex-col gap-1.5">
-        <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
-          ← Naughty or Nice?
+        <Link href="/" className="back-home">
+          ← Home
         </Link>
         <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">The Naughty List</h1>
         <p className="text-base text-muted">Scams the Elf stamped in real chats this week. Counted from real checks only.</p>

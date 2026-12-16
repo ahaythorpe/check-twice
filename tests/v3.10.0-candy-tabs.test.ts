@@ -8,7 +8,7 @@ const tabs = read("src/components/ThemeSwitcher.tsx");
 
 describe("v3.10.0 Candy Cane Tabs", () => {
   it("is one bar with five bubbles: Home and the four pages", () => {
-    for (const label of ["Home", "What we learned", "Progress", "Naughty List", "Trust"]) expect(tabs).toContain(`label: "${label}"`);
+    for (const label of ["Home", "Feedback", "Progress", "Naughty List", "Trust"]) expect(tabs).toContain(`label: "${label}"`);
     expect(tabs).toMatch(/className="candy-bar/);
     expect(tabs).toMatch(/aria-current=\{t\.href === current \? "page" : undefined\}/);
   });

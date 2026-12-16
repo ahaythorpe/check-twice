@@ -111,7 +111,7 @@ export function ChristmasThemes() {
 // every page. The page you are on is the gold bubble.
 const TABS = [
   { href: "/", label: "Home" },
-  { href: "/learned", label: "What we learned" },
+  { href: "/learned", label: "Feedback" },
   { href: "/progress", label: "Progress" },
   { href: "/wall", label: "Naughty List" },
   { href: "/trust", label: "Trust" },
@@ -150,7 +150,7 @@ export function ThemeTip() {
   const theme = useTheme() ?? "OTHER";
   const santa = castFor(theme).santa.name;
   return (
-    <p data-theme-tip className="max-w-md text-center text-[14px] font-semibold text-muted">
+    <p data-theme-tip className="scene-note max-w-md !rounded-2xl text-center text-[14px] font-semibold text-fg">
       {TIPS[theme]} {santa} agrees.
     </p>
   );

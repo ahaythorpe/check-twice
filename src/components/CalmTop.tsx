@@ -72,7 +72,7 @@ export function CalmTop() {
       <details ref={more} data-calm-more className="calm-more">
         <summary className="calm-btn">More</summary>
         <div className="calm-list">
-          <Link href="/learned">What we learned</Link>
+          <Link href="/learned">Feedback</Link>
           <Link href="/trust">Trust</Link>
           <ThemeSwitcher />
           <FunSwitch className="calm-fun" />
