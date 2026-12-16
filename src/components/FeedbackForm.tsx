@@ -107,7 +107,7 @@ export function FeedbackForm() {
           {error}
         </p>
       )}
-      <p className="text-[12px] text-muted">No sign-up. Your note and score and name show on this page under Feedback form logs as soon as you send it. Leave the name empty to stay anonymous. Phone numbers and emails are hidden before it is kept.</p>
+      <p className="text-[12px] text-muted">No sign-up. Your note and score show on this page under Feedback form logs as soon as you send it. Your name is not shown there. Phone numbers and emails are hidden before it is kept.</p>
     </section>
   );
 }
