@@ -20,6 +20,7 @@ import { ElfPlan } from "./ElfPlan";
 import { AgentTrace } from "./AgentTrace";
 import { DoNow } from "./DoNow";
 import { ScoreBars } from "./ScoreBars";
+import { ScamOrReal } from "./ScamOrReal";
 import { VERDICT_EVENT } from "./FloaterScatter";
 
 export const VERDICT_STYLE: Record<
@@ -172,6 +173,8 @@ export function VerdictCard({
             )}
           </blockquote>
         )}
+
+        {result.verdict !== "NICE" && <ScamOrReal result={result} />}
 
         <div data-guide="why" className="scroll-mt-24">
           <h4 className="mb-1.5 text-xs font-bold tracking-wider text-muted uppercase">
