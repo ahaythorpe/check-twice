@@ -605,6 +605,17 @@
    "domains": [
     "poste.it"
    ]
+  },
+  {
+   "country": "AU",
+   "name": "Aramex",
+   "names": [
+    "aramex"
+   ],
+   "domains": [
+    "aramex.com.au",
+    "aramex.com"
+   ]
   }
  ]
 }

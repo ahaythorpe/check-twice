@@ -31,8 +31,8 @@ describe("@conrs: a NOT SURE never ends in a shrug", () => {
     expect(unsure.verdict).toBe("NOT_SURE");
     expect(unsure.change).toBe(WHAT_CHANGES);
     expect(unsure.ask).toBe(ASK_SENDER);
-    expect(unsure.reply).toContain(WHAT_CHANGES);
-    expect(unsure.santa).toContain("Do you know who sent this? Reply KNOWN or UNKNOWN");
+    expect(unsure.reply).toContain(ASK_SENDER); // v3.16.2: the question is in the verdict bubble. what would change it stays on the card
+    expect(unsure.reply).toContain("Reply KNOWN or UNKNOWN");
     expect(unsure.reply.length).toBeLessThanOrEqual(480);
   });
   it("NAUGHTY and NICE verdicts do not ask", () => {
@@ -58,8 +58,8 @@ describe("@conrs: a NOT SURE never ends in a shrug", () => {
     expect(r.verdict).toBe("NOT_SURE");
     expect(r.reply).toContain("Still NOT SURE");
   });
-  it("KNOWN means nothing without a NOT SURE before it", () => {
+  it("KNOWN means nothing on its own and never clears a NAUGHTY", () => {
     expect(checkMessageRules("known").command).toBeUndefined();
-    expect(checkMessageRules("known", { last: checkMessageRules("Enter your card PIN at anz-secure-login.com") }).command).toBeUndefined();
+    expect(checkMessageRules("known", { last: checkMessageRules("Enter your card PIN at anz-secure-login.com") }).verdict).toBe("NAUGHTY");
   });
 });

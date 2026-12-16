@@ -23,7 +23,7 @@ export type Sender = (chatId: string, text: string, idempotencyKey: string, serv
 // Bella's wax seals, sent as a second message after each text verdict. Never
 // after the first reply of a chat (Linq allows no links or media there) and
 // never with a follow-up like STOP IT. Needs the live site address to point at.
-const SEAL_FILE = { NAUGHTY: "seal-naughty.gif", NICE: "seal-nice.gif", NOT_SURE: "seal-not-sure.gif" } as const;
+const SEAL_FILE = { NAUGHTY: "seal-naughty.png", NICE: "seal-nice.png", NOT_SURE: "seal-not-sure.png" } as const;
 // The live site, for the seal picture and report links. Undefined in local dev.
 export function siteUrl(): string | undefined {
   // Vercel sets the first; the second covers production if that variable is ever missing.
@@ -32,7 +32,7 @@ export function siteUrl(): string | undefined {
 }
 export function sealUrl(verdict: keyof typeof SEAL_FILE): string | undefined {
   const site = siteUrl();
-  return site ? `${site}/art/gif/${SEAL_FILE[verdict]}` : undefined;
+  return site ? `${site}/art/chat/${SEAL_FILE[verdict]}` : undefined;
 }
 // The link carries the theme for the person's country so the page opens with the same look (v3.5.5).
 const LINK_THEME: Record<string, string> = { AU: "au", US: "us", UK: "uk", OTHER: "world" };
@@ -161,7 +161,8 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
     // What to send and in what order comes from the shared Elf brain (elf-replies.ts).
     // This channel only adds its own rules: full links and no media in a first reply.
     const site = siteUrl();
-    const seal = !noLinks && site && plan.seal ? `${site}${plan.seal.src}` : undefined;
+    // The clean picture: the chat GIFs have rough edges in iMessage (Bella. 16 Dec).
+    const seal = !noLinks && plan.seal ? sealUrl(result.verdict) : undefined;
     const sticker = seal && plan.sticker ? `${site}${plan.sticker.src}` : undefined;
     const art = seal && sticker ? [seal, sticker] : seal;
     sent = await send(msg.chatId, result.reply, `reply-${msg.eventId}`, msg.service, art);

@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.16.2 "Unknown Means Careful" - 2026-12-17
+
+Driven by: Bella on iMessage on 16 Dec replied "Unknown. 1" to a NOT SURE and got a NICE seal. Delia (came back) sent a fake Aramex text that came back NICE: 'Send "Y" to receive the link'. And Bella's real bonus email.
+
+- 🧭 A short reply is split into its words. "Unknown. 1" is NAUGHTY and writes the report. No short reply after a warning can ever come back NICE.
+- 📦 "Reply Y to get the link". a link dressed up with a fake ending and a short clock on a parcel are all warning signs. Aramex is a known brand now.
+- 💶 The bonus check names each sign: the claim. the big sum and the shouting.
+- 🕯️ One seal a turn. iMessage gets the clean picture with smooth edges. The question "Do you know who sent this?" sits in the verdict bubble.
+- 🧪 Seven more labelled messages: 120 of 127 right. No genuine message is stamped NAUGHTY.
+
 ## v3.16.1 "Elf Desk" - 2026-12-17
 
 Driven by: Shane (a returning tester) sent an investor pitch that came back NICE. @dlong typed "You won a $500 gift card prize" and got NOT SURE. Bella got a real bonus email that came back NOT SURE. And Bella on 17 Dec: "the globe is cut off please fix on laptop".
