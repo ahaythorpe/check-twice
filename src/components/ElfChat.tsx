@@ -169,7 +169,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
                 )}
                 <p className={`${line.from === "me" ? "elf-bubble-me" : "elf-bubble-us"} min-w-0 break-words whitespace-pre-wrap`}>
                   {line.from === "elf" && <span className="sr-only">Elf: </span>}
-                  {line.from === "elf" ? <ChatText text={line.text} /> : line.text}
+                  {line.from === "elf" ? <ChatText text={line.id === 0 ? line.text.replace(/^[A-Z][\w ]* Elf(?= on duty)/, elf.name) : line.text} /> : line.text}
                 </p>
                 {line.checked && <AgentTrace result={line.checked} />}
               </div>
