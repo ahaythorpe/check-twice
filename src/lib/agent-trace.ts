@@ -5,11 +5,11 @@ import type { CheckResult } from "./brain";
 import { COUNTRY_NAME } from "./country";
 
 export const ELF_AGENTS = [
-  { id: "door", name: "Front Door", does: "Takes your text or screenshot" },
-  { id: "detective", name: "Detective Elf", does: "Finds the warning signs" },
-  { id: "country", name: "Country Elf", does: "Picks your country's report line and bank" },
-  { id: "guide", name: "Guide Elf", does: "Walks you through what to do" },
-  { id: "reply", name: "Reply", does: "Writes your answer in plain words" },
+  { id: "door", face: "postie-elf", name: "Front Door", does: "Takes your text or screenshot" },
+  { id: "detective", face: "detective-elf-au", name: "Detective Elf", does: "Finds the warning signs" },
+  { id: "country", face: "globe-elf", name: "Country Elf", does: "Picks your country's report line and bank" },
+  { id: "guide", face: "sheriff-elf", name: "Guide Elf", does: "Walks you through what to do" },
+  { id: "reply", face: "nerd-elf", name: "Reply", does: "Writes your answer in plain words" },
 ] as const;
 
 export interface TraceStep { id: (typeof ELF_AGENTS)[number]["id"]; name: string; did: string; does: string }

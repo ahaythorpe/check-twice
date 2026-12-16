@@ -43,12 +43,12 @@ describe("per sender: 20 an hour", () => {
   });
 });
 
-describe("/api/brain: 30 an hour per IP", () => {
+describe("/api/brain: 300 an hour per IP", () => {
   const req = (ip: string) =>
     new Request("http://x/api/brain", { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": `${ip}, 10.0.0.1` }, body: JSON.stringify({ text: "hello" }) });
 
-  it("returns 429 with Retry-After on the 31st call", async () => {
-    for (let i = 0; i < 30; i++) expect((await POST(req("203.0.113.7"))).status).toBe(200);
+  it("returns 429 with Retry-After on the 301st call", async () => {
+    for (let i = 0; i < 300; i++) expect((await POST(req("203.0.113.7"))).status).toBe(200);
     const r = await POST(req("203.0.113.7"));
     expect(r.status).toBe(429);
     expect(Number(r.headers.get("retry-after"))).toBeGreaterThan(0);

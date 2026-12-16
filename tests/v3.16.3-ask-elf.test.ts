@@ -12,7 +12,7 @@ describe("v3.16.3 Ask the Elf", () => {
     expect(read("src/app/layout.tsx")).toMatch(/<AskElf sms=\{SMS_LINK\} \/>/);
     expect(read("src/components/AskElf.tsx")).toContain('aria-label="Ask the Elf agent"');
     const panel = read("src/components/AskElfPanel.tsx");
-    expect(panel).toContain('fetch("/api/brain"');
+    expect(panel).toContain('askBrain(');
     expect(panel).toContain("showModal()");
     expect(panel).toContain("Five Elves check every message");
   });

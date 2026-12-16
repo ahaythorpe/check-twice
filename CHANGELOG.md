@@ -2,6 +2,19 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.18.0 "Marking Key" - 2026-12-17
+
+Driven by: Bella on 17 Dec: the Progress page should speak directly to the marking key. outside people and builders kept apart. the Elf panel said "Even the reindeer rest after 30 checks" and a lottery text must be caught.
+
+- 🏅 Progress answers the four official questions in order: how far did you move. does it work. do real people use it. do I remember it.
+- 👥 Notes are in three parts that never mix: people outside the hackathon. other builders and Bella's own tests. Each has phone-sized before and after pictures and links to the code change.
+- 🛟 The Elf never turns anyone away. If the server is busy or out of reach the same rules run in the browser. The limit went from 30 to 300 checks an hour.
+- 🎰 A lottery or cash win you must answer for is NAUGHTY. A missing space after a full stop is no longer read as a link.
+- 🧝 The five Elves have faces. Show me how runs a fake parcel text. Then you check the Elf with a short list.
+- 🔮 The two small snow globes sit in their bases.
+- 🏷️ @taiga is a peer builder and no longer marked as an outside user.
+- 🧪 New tests: tests/v3.18.0-never-refuse.test.ts.
+
 ## v3.17.0 "Candy Cane Timeline" - 2026-12-17
 
 Driven by: Bella on 17 Dec: a candy cane pole down the Progress page with ornaments hanging off it. her candy cane bar and theme buttons back on the home page. prove where the numbers come from. and a hello from the Elf.

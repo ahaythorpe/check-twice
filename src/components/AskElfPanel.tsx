@@ -5,14 +5,18 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ELF_AGENTS } from "@/lib/agent-trace";
+import { askBrain } from "@/lib/ask-brain";
 import type { CheckContext, CheckResult } from "@/lib/brain";
+import { characterArt } from "@/lib/art";
 import { browserCountry } from "@/lib/country";
+import { samplesFor } from "@/lib/samples";
 import { HELLO, HELLO_LINES } from "@/lib/elf-hello";
 import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
 import { MESSAGE_MAX } from "@/lib/limits";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { AgentTrace } from "./AgentTrace";
 import { ChatText } from "./ChatText";
+import { CheckTheElf } from "./CheckTheElf";
 import { effectiveCountry } from "./CountryPill";
 import { HowItWorksSheet } from "./HowItWorksSheet";
 
@@ -47,13 +51,10 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
     setLit(calm ? ELF_AGENTS.length : 1);
     const lights = calm ? 0 : window.setInterval(() => setLit((n) => Math.min(n + 1, ELF_AGENTS.length - 1)), 320);
     try {
-      const [res] = await Promise.all([
-        fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: message, ...(last ? { last } : {}), country: effectiveCountry(), hint: browserCountry() }) }),
+      const [result] = await Promise.all([
+        askBrain({ text: message, ...(last ? { last } : {}), country: effectiveCountry(), hint: browserCountry() }),
         new Promise((done) => setTimeout(done, calm ? 0 : 1500)),
       ]);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      const result = data as CheckResult;
       setRows((r) => [...r, { id: ++id.current, bubbles: chatBubbles(result), ...(isVerdict(result) && !result.command ? { result } : {}) }]);
       setLast((before) => nextLast(result, before));
     } catch (e) {
@@ -93,8 +94,8 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
         <ol data-agents className="grid grid-cols-5 gap-1">
           {ELF_AGENTS.map((a, i) => (
             <li key={a.id} title={a.does} className={`agent-chip ${i < lit ? "agent-lit" : ""} ${busy && i === lit - 1 ? "agent-now" : ""}`}>
-              <span aria-hidden className="agent-dot">
-                {i + 1}
+              <span aria-hidden className="agent-dot" style={{ backgroundImage: `url(${characterArt(a.face)})` }}>
+                <i>{i < lit ? "✓" : i + 1}</i>
               </span>
               <span>{a.name}</span>
               <span className="sr-only">: {a.does}</span>
@@ -121,6 +122,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
                   ),
                 )}
                 {r.result && <AgentTrace result={r.result} />}
+                {r.result && <CheckTheElf result={r.result} onFeedback={() => box.current?.close()} />}
               </div>
             ),
           )}
@@ -151,6 +153,11 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
             Paste the message or ask the Elf
           </label>
           <textarea id="ask-elf-text" value={text} onChange={(e) => setText(e.target.value)} rows={2} maxLength={MESSAGE_MAX} placeholder="Paste the message or ask the Elf" className="w-full resize-none rounded-2xl border border-[#dcc99c] bg-white p-3 text-[16px]" />
+          {!rows.length && (
+            <button type="button" data-show-me disabled={busy} className="min-h-11 w-full rounded-full border-2 border-[#1b1b1b] bg-white text-[15px] font-bold" onClick={() => void ask(samplesFor(effectiveCountry())[0].text)}>
+              Show me how with a fake parcel text
+            </button>
+          )}
           <button type="submit" disabled={busy} className="min-h-12 w-full rounded-full bg-[#1b1b1b] text-[16px] font-bold text-white disabled:opacity-60">
             Check it
           </button>

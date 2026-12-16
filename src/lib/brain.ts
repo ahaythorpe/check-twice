@@ -171,7 +171,7 @@ const URL_RE = /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})(?:\/[^\s]*)?/gi;
 
 
 function hostsIn(text: string): string[] {
-  return [...text.matchAll(URL_RE)].map((m) => m[1].toLowerCase()).filter((h) => !/^\d+(\.\d+)+$/.test(h));
+  return [...text.matchAll(URL_RE)].filter((m) => !/[a-z]\.[A-Z][a-z]+$/.test(m[1])).map((m) => m[1].toLowerCase()) /* "lottery.Respond" is a missing space and not a link */.filter((h) => !/^\d+(\.\d+)+$/.test(h));
 }
 
 function isOfficial(host: string, brandKey: string): boolean {
@@ -461,6 +461,10 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   const PRIZE_CASH = new RegExp(`${MONEY_AMOUNT}[^.!?\\n]{0,20}\\b(?:prize|voucher|gift ?card)\\b|\\bprize\\b[^.!?\\n]{0,30}${MONEY_AMOUNT}`, "iu");
   const AT_YOU = /\byou(?:'ve| have)?(?: just)? won\b|\bclaim\b|\bwaiting for you\b|\bcollect your\b|\byour prize\b/i;
   if (/\bprize\b/i.test(text) && PRIZE_CASH.test(text) && AT_YOU.test(text)) add(/\bgift ?card\b/i.test(text) ? 5 : 3, "prize", "It offers you a cash or gift card prize out of the blue. You can not win what you did not enter.", hit(PRIZE_CASH));
+
+  // "You have won $10000 from the Christmas lottery. Respond to claim" (Bella. 17 Dec). Cash out of the blue that you must answer for.
+  const WON_CASH = new RegExp(`\\b(?:you(?:'ve| have)?(?: just)? won|winner of)\\b[^.!?\\n]{0,30}${MONEY_AMOUNT}|\\b(?:lottery|lotto|sweepstakes|jackpot)\\b[^!?\\n]{0,60}${MONEY_AMOUNT}`, "iu");
+  if (WON_CASH.test(text) && !signals.some((x) => /cash or gift card prize/.test(x.reason))) add(/\b(claim|respond|reply|contact|call|click|confirm|verify|collect)\b/i.test(text) ? 5 : 3, "prize", "It offers you a cash or gift card prize out of the blue. You can not win what you did not enter.", hit(WON_CASH));
 
   // v3.16.2 Bonus Check: a bonus with an amount that you must confirm or claim. in any currency.
   // Bella's own email said 8973.39 euros and came back NOT SURE. A short "2500 bonus. confirm now" came back NICE.

@@ -16,7 +16,7 @@ describe("v3.17.0 Candy Cane Timeline", () => {
   });
 
   it("links to GitHub near the top of Progress and on the home page", () => {
-    expect(page.indexOf("data-github-card")).toBeLessThan(page.indexOf('id="used-heading"'));
+    expect(page.indexOf("data-github-card")).toBeLessThan(page.indexOf('data-use-counts') === -1 ? 0 : page.indexOf('data-marking-key'));
     expect(home).toContain("data-github-home");
   });
 

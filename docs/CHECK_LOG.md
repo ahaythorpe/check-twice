@@ -904,3 +904,9 @@ Which note drove it: a builder (17 Dec).
 What changed: Progress is a candy cane timeline. The candy bar is the main menu again. The Elf introduces itself. The numbers show their source.
 How to test: open Progress and scroll: ornaments swing on the pole. Open Where these numbers come from. On the home page wait two seconds for the Elf.
 Which note drove it: Bella (17 Dec).
+
+## v3.18.0 Marking Key · Progress in the order it is marked
+
+What changed: Progress follows the marking key. The Elf always answers. You check the Elf's work at the end.
+How to test: open Progress and tap 40. Then tap Ask the Elf agent and Show me how. Tick the four checks.
+Which note drove it: Bella (17 Dec).

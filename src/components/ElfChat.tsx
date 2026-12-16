@@ -12,6 +12,7 @@ import { castFor } from "@/lib/villains";
 import { effectiveCountry, saveCountry, useTheme } from "./CountryPill";
 import { browserCountry } from "@/lib/country";
 import { useEffect, useRef, useState } from "react";
+import { askBrain } from "@/lib/ask-brain";
 import type { CheckContext, CheckResult } from "@/lib/brain";
 import { samplesFor } from "@/lib/samples";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
@@ -92,13 +93,10 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
     let bubbles: Bubble[];
     let checked: CheckResult | undefined;
     try {
-      const [res] = await Promise.all([
-        fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...(last ? { last } : {}), country: effectiveCountry(), hint: browserCountry() }) }),
+      const [result] = await Promise.all([
+        askBrain({ ...body, ...(last ? { last } : {}), country: effectiveCountry(), hint: browserCountry() }),
         wait(calm.current ? 0 : 900), // long enough to see the Elf typing
       ]);
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      const result = data as CheckResult;
       if (result.command === "COUNTRY" && result.country) saveCountry(result.country); // "US" typed in the chat is remembered
       bubbles = chatBubbles(result);
       if (isVerdict(result) && !result.command) checked = result;
