@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.8.0 "Tell the Elf" - 2026-12-16
+
+Driven by: Bella on 16 Dec after using another builder's feedback form: "I like this. let's integrate a feedback form on my web".
+
+- 📝 A feedback form at the foot of the home page: your name if you like. a score from 1 to 5. and "What should we improve or add?".
+- 👀 You see your note back before you send it. then a thank you.
+- 🔒 Notes are private. They are kept in the shared store and never shown on the site. Phone numbers and emails in a note are hidden before it is kept. /api/feedback gives only the count and the average score.
+- 🚦 Five notes an hour from one address. If the store is down the form says so. so a note is never lost without a word.
+- 📖 Bella reads the notes with scripts/read-feedback.mjs on her own computer.
+- 🧪 New tests: tests/v3.8.0-feedback-form.test.ts.
+
 ## v3.7.1 "Parcel Fox" - 2026-12-16
 
 Driven by: Bella on 16 Dec: "animations missing" on her phone. and the Parcel Fox picture she drew.
