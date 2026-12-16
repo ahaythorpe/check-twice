@@ -1,0 +1,195 @@
+{
+ "upTo": "v3.8.1",
+ "commits": 382,
+ "pullRequests": 118,
+ "versions": {
+  "v1.0.0": {
+   "commits": 62,
+   "sha": "58a0576"
+  },
+  "v1.1.0": {
+   "commits": 16,
+   "sha": "ad9ffc6",
+   "prev": "v1.0.0"
+  },
+  "v2.0.0": {
+   "commits": 129,
+   "sha": "a525f08",
+   "prev": "v1.1.0"
+  },
+  "v2.1.0": {
+   "commits": 30,
+   "sha": "5fd7f45",
+   "prev": "v2.0.0"
+  },
+  "v2.1.1": {
+   "commits": 6,
+   "sha": "6535483",
+   "prev": "v2.1.0"
+  },
+  "v2.2.0": {
+   "commits": 6,
+   "sha": "f5f6292",
+   "prev": "v2.1.1"
+  },
+  "v2.3.0": {
+   "commits": 3,
+   "sha": "2bc70f0",
+   "prev": "v2.2.0"
+  },
+  "v2.3.1": {
+   "commits": 2,
+   "sha": "1a8bd30",
+   "prev": "v2.3.0"
+  },
+  "v3.0.0": {
+   "commits": 12,
+   "sha": "6eeec12",
+   "prev": "v2.3.1"
+  },
+  "v3.0.1": {
+   "commits": 5,
+   "sha": "7873d54",
+   "prev": "v3.0.0"
+  },
+  "v3.1.0": {
+   "commits": 9,
+   "sha": "1caf217",
+   "prev": "v3.0.1"
+  },
+  "v3.2.0": {
+   "commits": 8,
+   "sha": "0614eb8",
+   "prev": "v3.1.0"
+  },
+  "v3.2.1": {
+   "commits": 3,
+   "sha": "e923c46",
+   "prev": "v3.2.0"
+  },
+  "v3.2.2": {
+   "commits": 3,
+   "sha": "0dfd9fe",
+   "prev": "v3.2.1"
+  },
+  "v3.3.0": {
+   "commits": 5,
+   "sha": "dba4c44",
+   "prev": "v3.2.2"
+  },
+  "v3.3.1": {
+   "commits": 1,
+   "sha": "158a550",
+   "prev": "v3.3.0"
+  },
+  "v3.3.2": {
+   "commits": 1,
+   "sha": "88eb313",
+   "prev": "v3.3.1"
+  },
+  "v3.4.0": {
+   "commits": 3,
+   "sha": "a5ef4c7",
+   "prev": "v3.3.2"
+  },
+  "v3.5.0": {
+   "commits": 2,
+   "sha": "7b59c3f",
+   "prev": "v3.4.0"
+  },
+  "v3.5.1": {
+   "commits": 11,
+   "sha": "c5a81da",
+   "prev": "v3.5.0"
+  },
+  "v3.5.2": {
+   "commits": 6,
+   "sha": "faadde1",
+   "prev": "v3.5.1"
+  },
+  "v3.5.3": {
+   "commits": 5,
+   "sha": "512617f",
+   "prev": "v3.5.2"
+  },
+  "v3.5.4": {
+   "commits": 7,
+   "sha": "07272a0",
+   "prev": "v3.5.3"
+  },
+  "v3.5.5": {
+   "commits": 5,
+   "sha": "633686e",
+   "prev": "v3.5.4"
+  },
+  "v3.5.6": {
+   "commits": 4,
+   "sha": "34e75cc",
+   "prev": "v3.5.5"
+  },
+  "v3.5.7": {
+   "commits": 3,
+   "sha": "ccc0568",
+   "prev": "v3.5.6"
+  },
+  "v3.5.8": {
+   "commits": 3,
+   "sha": "2c74b45",
+   "prev": "v3.5.7"
+  },
+  "v3.6.0": {
+   "commits": 2,
+   "sha": "d275bda",
+   "prev": "v3.5.8"
+  },
+  "v3.6.1": {
+   "commits": 4,
+   "sha": "4df91dc",
+   "prev": "v3.6.0"
+  },
+  "v3.6.4": {
+   "commits": 3,
+   "sha": "4115e6a",
+   "prev": "v3.6.1"
+  },
+  "v3.6.5": {
+   "commits": 4,
+   "sha": "836d38d",
+   "prev": "v3.6.4"
+  },
+  "v3.6.6": {
+   "commits": 4,
+   "sha": "36b8e96",
+   "prev": "v3.6.5"
+  },
+  "v3.6.7": {
+   "commits": 2,
+   "sha": "10dc705",
+   "prev": "v3.6.6"
+  },
+  "v3.6.8": {
+   "commits": 3,
+   "sha": "1f3b10b",
+   "prev": "v3.6.7"
+  },
+  "v3.7.0": {
+   "commits": 2,
+   "sha": "10c3003",
+   "prev": "v3.6.8"
+  },
+  "v3.7.1": {
+   "commits": 3,
+   "sha": "729f4d8",
+   "prev": "v3.7.0"
+  },
+  "v3.8.0": {
+   "commits": 4,
+   "sha": "169c2fc",
+   "prev": "v3.7.1"
+  },
+  "v3.8.1": {
+   "commits": 1,
+   "prev": "v3.8.0"
+  }
+ }
+}
