@@ -63,11 +63,11 @@ export default function Home() {
       <HeroScene />
       {/* The first screen is the scene itself: the words and the two buttons at the top. the tree and the snow below them. */}
       <div className="flex w-full flex-col items-center gap-3">
-        {/* The very top: the candy cane tabs. the Christmas theme cards. then one line for your country. */}
+        {/* The very top: the candy cane tabs. the Christmas theme cards (always the second row). the way to the scan box. then one line for your country. */}
         <div data-top className="top-panel flex w-full max-w-xl flex-col gap-1.5">
           <TopTabs />
-          <CheckShortcut />
           <ChristmasThemes />
+          <CheckShortcut />
           <ThemeSwitcher />
         </div>
 
