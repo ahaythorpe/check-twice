@@ -18,7 +18,7 @@ import { COMMIT_TOTALS, releaseTime } from "@/lib/version-commits";
 import { githubTotals } from "@/lib/github-totals";
 import { GitHubMark } from "@/components/GitHubMark";
 import { VersionLinks } from "@/components/VersionLinks";
-import { CastParade } from "@/components/CastParade";
+import { RememberGrid } from "@/components/RememberGrid";
 
 export const metadata: Metadata = {
   title: "Progress · Naughty or Nice?",
@@ -551,7 +551,10 @@ export default function Progress() {
           <p className="text-[16px] leading-snug">
             <strong>Every country has its own Santa. Elf and villains.</strong> Every scam has a face you remember.
           </p>
-          <CastParade faces={PARADE.map((slug) => ({ slug, src: characterArt(slug) }))} />
+          <RememberGrid />
+          <Link href="/wall" data-unroll className="btn btn-check w-full justify-center text-center text-[17px] no-underline">
+            📜 Unroll the Naughty List
+          </Link>
           <p className="text-[15px]">
             The snow. beach and snow globe are Bella&apos;s own paintings.{" "}
             <Link href="/wall" className="font-semibold underline underline-offset-2">
