@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.7.1",
+    name: "Parcel Fox",
+    date: "2026-12-16",
+    shipped: ["The Parcel Fox has its picture on the UK cast and on UK parcel verdicts", "The 3D Elf beside the title is half as big again so you can see it blink", "The floating characters are bigger and the scene moves twice as far as you scroll"],
+    drivenBy: "Bella on 16 Dec: the animations were too small to notice on her phone. and she drew the Parcel Fox.",
+    source: "own testing",
+  },
+  {
     tag: "v3.7.0",
     name: "Elf Alive",
     date: "2026-12-16",

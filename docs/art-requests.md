@@ -2,7 +2,7 @@
 
 **Delivered 14 Dec** (in `public/art/chatgpt/`): all four Santas. all five Elves. and Australia's five villains (bin-chicken. cane-toad. dodgy-galah. tax-croc. drop-bear).
 
-**Still needed: 6 villains**: the five US ones (Porch Pirate. Card Shark. Catfish. Tax Weasel. Snake Oil Snake) and the UK Parcel Fox. Nine arrived on 15 Dec (four UK and five World). Each shows an "Art coming" card until its file arrives.
+**Still needed: 4 villains**: the US Card Shark. Catfish. Tax Weasel and Snake Oil Snake. The Porch Pirate arrived on 15 Dec and the UK Parcel Fox on 16 Dec. Nine arrived on 15 Dec (four UK and five World). Each shows an "Art coming" card until its file arrives.
 
 How to use: open ChatGPT. Attach `docs/design/elf-peek.png`. Paste one prompt. Save the result with the exact file name. Drop it in `public/art/chatgpt/`. The next build picks it up with no code change. One sticker sheet per country works too: I can cut it up.
 
