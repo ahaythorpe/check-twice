@@ -1212,6 +1212,8 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 
 /* v3.16.5 Calm Top: four plain buttons. Christmas fun (data-fun on <html>) brings back the candy tabs and the themes. */
 .calm-top { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; position: relative; }
+/* The paste box sits right under the themes so the top button that jumps to it is not needed. */
+[data-top] .check-shortcut:not(.check-shortcut-follow) { display: none; }
 .fun-top { display: none; flex-direction: column; gap: inherit; width: 100%; }
 :root[data-fun="1"] .fun-top { display: flex; }
 :root[data-fun="1"] .calm-top { display: none; }

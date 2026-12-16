@@ -79,7 +79,16 @@ export default function Home() {
           </div>
         </div>
 
-        {/* The scene. what this is. and the two ways in. START stays near the top of a phone screen. */}
+        {/* Check first (two testers. 16 Dec): the paste box and START are on the first phone screen. under the tabs and themes. */}
+        <div data-check-first className="relative z-[2] flex w-full max-w-xl flex-col items-center gap-1">
+          <h1 className="display sticker text-center text-[1.55rem] leading-[1.05] font-bold sm:text-5xl">Is that message a scam?</h1>
+          <div id="scan-top" className="w-full scroll-mt-12 pt-4 pb-1 sm:pt-14">
+            <ScanBox canReadImages={canReadScreenshots()} />
+          </div>
+          <StartButton />
+        </div>
+
+        {/* The scene and what this is. */}
         <header aria-label="Christmas scene" className="hero-open animate-rise relative flex w-full max-w-xl flex-col gap-5 p-1 pt-1 text-center sm:gap-7 sm:pt-6">
           <div className="relative z-[2] flex flex-col items-center gap-1.5">
             <div className="flex items-center gap-2.5">
@@ -93,7 +102,6 @@ export default function Home() {
               {/* v3.6: the 3D Elf. Loads after first paint. the drawn Elf shows until then. */}
               <Elf3D size={96} />
             </div>
-            <h1 className="display sticker text-[1.9rem] leading-[1.08] font-bold sm:text-5xl">Is that message a scam?</h1>
             {/* The one line a visitor gets in three seconds: what to do. what you get. what it costs. */}
             {/* Black on white so it reads over any part of the scene: the white surfboard hid white words (Bella. 15 Dec). */}
             <p data-hero-sub className="hero-sub max-w-md text-base leading-snug font-bold sm:text-xl">Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free.</p>
@@ -101,10 +109,6 @@ export default function Home() {
           {/* A clear window onto the scene above the buttons (Bella. 16 Dec). It grows on a tall screen and never pushes START off a short one. */}
           <div aria-hidden data-scene-window="above" className="scene-window-above" />
           <div className="relative z-[2] flex flex-col items-center gap-3.5">
-            <StartButton />
-            <a href="#scan-top" data-try-link className="chip w-full max-w-xl justify-center border-gold bg-white text-[15px] font-bold text-ink">
-              Or try it here. No phone needed
-            </a>
           </div>
         </header>
         {/* Fear removers. right beside the buttons. Each one is true of the code: see README. Privacy. */}
@@ -159,11 +163,8 @@ export default function Home() {
 
       <section aria-labelledby="try-heading" className="flex w-full flex-col items-center gap-3.5">
         <h2 id="try-heading" className="display sticker text-center text-[2rem] leading-[1.05] font-bold sm:text-5xl">
-          Try it here
+          More ways to check
         </h2>
-        <div id="scan-top" className="w-full max-w-xl scroll-mt-12 pt-8 sm:pt-14">
-          <ScanBox canReadImages={canReadScreenshots()} />
-        </div>
         <div className="flex w-full max-w-xl flex-col items-center gap-1.5">
           <p className="text-[13px] text-muted">On your iPhone one tap opens iMessage with START typed in.</p>
           <PasteHelp />
