@@ -892,3 +892,9 @@ Which note drove it: Bella (16 Dec).
 What changed: a build script. a clip recorder and one JSON file make the videos. The README shows the number to text.
 How to test: npm run video:clips then npm run video:demo -- --ready.
 Which note drove it: Bella (17 Dec).
+
+## v3.16.8 Any Language · a language is never a warning sign
+
+What changed: a message in another language gets no points for its language.
+How to test: paste a Chinese parcel scam: NAUGHTY with no point for Chinese. Paste a real pickup notice: no warning signs found.
+Which note drove it: a builder (17 Dec).

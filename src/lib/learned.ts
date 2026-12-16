@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.16.8",
+    name: "Any Language",
+    date: "2026-12-17",
+    shipped: ["A language adds no points and is never a warning sign", "Scams in ten languages are NAUGHTY on their own signs", "A real notice says no warning signs found and what to do next"],
+    drivenBy: "A builder on 17 Dec: points for being in Chinese punish the language itself.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.16.7",
     name: "Video Kit",
     date: "2026-12-17",
@@ -653,6 +661,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-17",
+    who: "A builder",
+    source: "peer builder",
+    words: "+2pts for 'Chinese, I read English best' punishes language itself; a legit Chinese notice could tip to NOT SURE.",
+    change: "A language adds no points and is never listed as a warning sign. A Chinese parcel scam is NAUGHTY on its own signs. A real notice says no warning signs found and asks for it in English.",
+    pr: 137,
+  },
   {
     date: "2026-12-16",
     who: "A tester",

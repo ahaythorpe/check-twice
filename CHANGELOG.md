@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.16.8 "Any Language" - 2026-12-17
+
+Driven by: a builder on 17 Dec: "+2pts for 'Chinese, I read English best' punishes language itself; a legit Chinese notice could tip to NOT SURE."
+
+- 🌏 A language adds 0 points and is never listed as a warning sign.
+- 📦 The real tricks carry the weight in all ten languages. A parcel with a fee and an unknown link is NAUGHTY on its own.
+- 🟡 A real notice in Chinese says "No warning signs found" and that the limit is the Elf's reading and not the message. It is still NOT SURE and never NICE. An earlier tester showed why.
+- 💬 It tells you what to do: paste it in English.
+- 🧪 All 16 scams in other languages are still NAUGHTY. New tests: tests/v3.16.8-language.test.ts.
+
 ## v3.16.7 "Video Kit" - 2026-12-17
 
 Driven by: Bella on 17 Dec: demo. progress and what we learned videos that can be edited from one file.
