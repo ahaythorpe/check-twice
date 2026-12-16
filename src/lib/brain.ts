@@ -9,7 +9,7 @@ import { samplesFor, type Sample } from "./samples";
 import scripts from "../../data/scripts.json";
 import elfLines from "../../data/elf-lines.json";
 import { IDCARE_PHONE, familyWarning } from "./stopit";
-import { villainFor, type Villain } from "./villains";
+import { castFor, villainFor, type Villain } from "./villains";
 
 import { deLeet, isRealSite, lookalike, notReal, shortNameOk } from "./lookalike";
 import { cheapEnding, reading, worldSigns } from "./language";
@@ -945,7 +945,7 @@ function oneCommand(cmd: Command, text: string, ctx: CheckContext): CheckResult 
   } else {
     reply = ctx.last
       ? "Forward or paste any weird text and I'll check it twice. After a check, reply STOP IT for the steps or FAMILY for a warning to forward."
-      : `Detective Elf on duty with tinsel on my hat. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"\n\nOr reply ${sampleWords(country).slice(0, 3).join(". ").replace(/\. ([A-Z]+)$/, " or $1")} to try a sample.\nOr reply DEMO to see a real scam caught.\n\nGot a screenshot or a photo of one? Send the picture and I will read it.`;
+      : `${castFor(country).elf.name} on duty with tinsel on my hat. Forward me any weird text and I'll check it twice, then stamp it NAUGHTY or NICE. No links, no judgement.\n\nTry it: copy this fake one and send it back to me:\n"${WELCOME_SAMPLE}"\n\nOr reply ${sampleWords(country).slice(0, 3).join(". ").replace(/\. ([A-Z]+)$/, " or $1")} to try a sample.\nOr reply DEMO to see a real scam caught.\n\nGot a screenshot or a photo of one? Send the picture and I will read it.`;
   }
   return {
     verdict: restamp ?? last?.verdict ?? "NOT_SURE",

@@ -880,3 +880,9 @@ Which note drove it: Bella (16 Dec).
 What changed: the home page opens calm with four buttons. Christmas fun under More brings the old top back.
 How to test: open the home page: four buttons. Tap More then Christmas fun: the candy tabs and themes come back.
 Which note drove it: Shane and Delia (16 Dec).
+
+## v3.16.6 Room for the Globe · see the whole scene
+
+What changed: clear gaps between the parts of the home page. The globe fits on a phone. The phone rim is whole.
+How to test: pick Snow Globe under More and Christmas fun. scroll past the chat phone: the whole globe shows.
+Which note drove it: Bella (16 Dec).

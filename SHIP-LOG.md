@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.16.6](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.6) | Room for the Globe | Thu 17 Dec | Bella: room to see the whole snow globe and the trees. a full phone rim and the right Elf in the chat. |
 | [v3.16.5](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.5) | Calm Top | Thu 17 Dec | Shane: 8 buttons at the very top was daunting. Delia: maybe info overload with the tabs. Now there are four. |
 | [v3.16.4](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.4) | One List | Thu 17 Dec | Bella: the Elf said 4 of 4 and the list said 0 of 6. Now they are one list. And a How it works popup. |
 | [v3.16.3](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.3) | Ask the Elf | Thu 17 Dec | Bella: the app has agents but nobody can see that. A round button. five agents and a trace after every check. |

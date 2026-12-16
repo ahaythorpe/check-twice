@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.16.6",
+    name: "Room for the Globe",
+    date: "2026-12-17",
+    shipped: ["Clear gaps show the whole snow globe and the trees", "A full silver rim on the chat phone", "The chat names the right Elf for your country"],
+    drivenBy: "Bella on 16 Dec: she could not see the globe or the trees behind the cards.",
+    source: "own testing",
+  },
+  {
     tag: "v3.16.5",
     name: "Calm Top",
     date: "2026-12-17",

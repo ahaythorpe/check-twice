@@ -135,6 +135,12 @@ export default function Home() {
           <span aria-hidden>💬</span> Open the chat on its own page
         </Link>
       </section>
+      </div>
+
+      {/* v3.16.6 Room for the Globe: clear gaps between the sheets so the globe and the trees show whole. Never any words in a gap. */}
+      <div data-scene-gap aria-hidden className="scene-gap scene-gap-tall" />
+
+      <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
 
       <section aria-labelledby="try-heading" className="flex w-full flex-col items-center gap-3.5">
         <h2 id="try-heading" className="display sticker text-center text-[2rem] leading-[1.05] font-bold sm:text-5xl">
@@ -152,6 +158,11 @@ export default function Home() {
         </div>
         <DemoGallery />
       </section>
+      </div>
+
+      <div data-scene-gap aria-hidden className="scene-gap" />
+
+      <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
 
       <VillainRow />
 
@@ -160,6 +171,11 @@ export default function Home() {
       </Suspense>
 
       <FeedbackForm />
+      </div>
+
+      <div data-scene-gap aria-hidden className="scene-gap scene-gap-sm" />
+
+      <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
 
       <footer aria-labelledby="learn-heading" className="flex w-full max-w-xl flex-col items-center gap-3 border-t border-line pt-6">
         <h2 id="learn-heading" className="display sticker text-[1.6rem] font-bold">
