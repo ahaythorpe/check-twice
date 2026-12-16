@@ -15,6 +15,7 @@ import { EVAL_ITEMS, score } from "@/lib/evalscore";
 import { KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
 import { REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
 import { COMMIT_TOTALS, releaseTime } from "@/lib/version-commits";
+import { githubTotals } from "@/lib/github-totals";
 import { GitHubMark } from "@/components/GitHubMark";
 import { VersionLinks } from "@/components/VersionLinks";
 import { CastParade } from "@/components/CastParade";
@@ -49,7 +50,7 @@ const COUNT_PROOF = [
   ["Visitors", "Each browser gets a random id. We keep a scrambled copy and count it once a day. Robots are left out. The week adds up each day so one person on three days counts three times."],
   ["People who texted the Elf", "One phone is one person. Only a scrambled id is kept and never the number. Only real iMessages from Linq count."],
   ["Stamped NAUGHTY this week", "Real iMessages only. Checks on this website are not counted because judges and testers try samples here."],
-  ["Versions and commits and pull requests", "Counted from the project's own history on release day. GitHub shows the same list."],
+  ["Versions and commits and pull requests", "Commits and merged changes are asked from GitHub each hour. GitHub shows the same list."],
 ] as const;
 
 // Live counts from our own store. Real numbers only: if the store does not answer nothing is shown.
@@ -59,15 +60,29 @@ async function UseCountsPanel() {
   if (!c) return <p className="card text-[15px] text-muted">The counter is not answering right now. No number is shown rather than a guess.</p>;
   return (
     <div data-use-counts className="flex flex-col gap-3">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <Count n={c.visitorsToday} label="visitors today" />
-        <Count n={c.visitorsWeek} label="visits in the last 7 days" />
-        <Count n={c.visitorsAll} label={`visitors since ${day(c.since)}`} />
-        <Count n={c.texters} label="people who texted the Elf" />
-        <Count n={c.caughtWeek} label="texts stamped NAUGHTY this week" />
+      {/* A picture of the real counts (Bella. 17 Dec: less text). */}
+      <figure data-visit-chart className="card candy-frame flex flex-col gap-2">
+        <figcaption className="text-[17px] font-bold">
+          Visitors each day <span className="ml-1 rounded-full bg-nice/15 px-2 py-0.5 text-[12px] text-nice-ink">● live</span>
+        </figcaption>
+        <ol className="flex h-48 items-end gap-2">
+          {c.daily.map((d) => (
+            <li key={d.day} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
+              <b className="text-[15px]">{d.n}</b>
+              <span aria-hidden className="visit-bar w-full max-w-14" style={{ height: `${Math.max(4, (d.n / Math.max(1, ...c.daily.map((x) => x.n))) * 70)}%` }} />
+              <span className="text-[11px] font-semibold whitespace-nowrap text-muted">{day(d.day).split(" ").slice(0, 2).join(" ")}</span>
+            </li>
+          ))}
+        </ol>
+      </figure>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Count n={c.visitorsAll} label={`👥 visitors since ${day(c.since)}`} />
+        <Count n={c.visitorsWeek} label="📅 visits in 7 days" />
+        <Count n={c.texters} label="💬 people who texted the Elf" />
+        <Count n={c.caughtWeek} label="🚫 NAUGHTY texts this week" />
       </div>
       {/* Bella. 17 Dec: prove where these numbers come from. */}
-      <details data-count-proof className="card text-[14px]" open>
+      <details data-count-proof className="card text-[14px]">
         <summary className="cursor-pointer text-[15px] font-bold">Where these numbers come from</summary>
         <dl className="mt-2 flex flex-col gap-2 leading-snug">
           {COUNT_PROOF.map(([what, how]) => (
@@ -109,6 +124,32 @@ async function WebFormCount() {
       </Link>
     </p>
   );
+}
+
+function Totals({ commits, pullRequests }: { commits: number; pullRequests: number }) {
+  return (
+    <ul data-version-totals className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
+      <li>
+        <a href={`${REPO_URL}/releases`} className="underline underline-offset-4">
+          <b>{VERSIONS.length}</b> versions released in <b>{DAYS}</b> days ↗
+        </a>
+      </li>
+      <li>
+        <a href={`${REPO_URL}/commits/main`} className="underline underline-offset-4">
+          <b>{commits}</b> commits ↗
+        </a>
+      </li>
+      <li>
+        <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="underline underline-offset-4">
+          <b>{pullRequests}</b> merged pull requests ↗
+        </a>
+      </li>
+    </ul>
+  );
+}
+async function LiveTotals() {
+  const t = await githubTotals();
+  return <Totals commits={t.commits} pullRequests={t.pullRequests} />;
 }
 
 const DAYS = new Set(VERSIONS.map((v) => v.date)).size;
@@ -162,6 +203,13 @@ function NoteCard({ n }: { n: Note }) {
         </p>
         {n.words && <blockquote className="display text-[17px] leading-snug">“{n.words}”</blockquote>}
         {n.summary && <p className="text-[14px] leading-snug">{n.summary}</p>}
+        {n.proof?.map((file) => (
+          // Photo proof: the message as it arrived.
+          <a key={file} href={`/progress/${file}`} className="block overflow-hidden rounded-xl ring-1 ring-line">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/progress/${file}`} alt={`Photo of what ${n.who} wrote`} loading="lazy" className="w-full" />
+          </a>
+        ))}
         <p className="text-[14px] leading-snug">
           <strong>Fixed: </strong>
           {n.fix}
@@ -310,24 +358,10 @@ export default function Progress() {
         <div data-github-card className="card candy-frame mt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-[17px] leading-snug">
             <strong className="block text-[20px]">Built in the open on GitHub</strong>
-            {/* Every number is counted from the code. The release script counts the commits again each time. */}
-            <ul data-version-totals className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
-              <li>
-                <a href={`${REPO_URL}/releases`} className="underline underline-offset-4">
-                  <b>{VERSIONS.length}</b> versions released in <b>{DAYS}</b> days ↗
-                </a>
-              </li>
-              <li>
-                <a href={`${REPO_URL}/commits/main`} className="underline underline-offset-4">
-                  <b>{COMMIT_TOTALS.commits}</b> commits ↗
-                </a>
-              </li>
-              <li>
-                <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="underline underline-offset-4">
-                  <b>{COMMIT_TOTALS.pullRequests}</b> merged pull requests ↗
-                </a>
-              </li>
-            </ul>
+            {/* Commits and merged changes are asked from GitHub each hour. */}
+            <Suspense fallback={<Totals commits={COMMIT_TOTALS.commits} pullRequests={COMMIT_TOTALS.pullRequests} />}>
+              <LiveTotals />
+            </Suspense>
           </div>
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="chip min-h-12 shrink-0 justify-center border-ink bg-[#1b1b1b] px-5 text-[16px] font-bold text-white no-underline">
             <GitHubMark /> See the code
@@ -336,9 +370,9 @@ export default function Progress() {
         </div>
         <ul data-facts className="card grid grid-cols-2 gap-2 text-[14px] sm:grid-cols-4">
           {[
-            [NOTES.filter((n) => n.part === "outside").length, "notes from outside people", "#part-outside"],
-            [NOTES.filter((n) => n.part === "builder").length, "notes from builders", "#part-builder"],
-            [NOTES.filter((n) => n.part === "own").length, "from my own tests", "#part-own"],
+            [NOTES.filter((n) => n.part === "outside").length, "external: outside users", "#part-outside"],
+            [NOTES.filter((n) => n.part === "builder").length, "builder feedback", "#part-builder"],
+            [NOTES.filter((n) => n.part === "own").length, "internal testing", "#part-own"],
             [DAYS, `days. ${day(VERSIONS[VERSIONS.length - 1].date)} to ${day(VERSIONS[0].date)}`, "#versions"],
           ].map(([n, label, href]) => (
             <li key={label}>
@@ -426,7 +460,7 @@ export default function Progress() {
         <div className="card grid items-center gap-5 sm:grid-cols-[1fr_auto]">
           <div className="flex flex-col gap-3 text-[16px] leading-snug">
             <p className="display text-2xl leading-tight font-semibold">
-              From one plain page on 13 December to {VERSIONS[0].tag} today.
+              From a start on 12 December to {VERSIONS[0].tag} today.
             </p>
             <ul className="flex flex-col gap-1.5">
               <li>
@@ -484,6 +518,10 @@ export default function Progress() {
               <Link href="/#scan-top" className="chip mt-1 border-ink bg-[#b3202a] text-[15px] font-bold text-white no-underline">
                 Try it now
               </Link>
+              {/* The real thing on a real phone (Bella. 17 Dec). */}
+              <a href="/progress/demo.mp4" data-real-phone className="chip ml-2 mt-1 border-ink bg-white text-[15px] font-bold text-ink no-underline">
+                ▶ Watch it work on a real iPhone
+              </a>
             </li>
           </ul>
         </div>
@@ -493,10 +531,19 @@ export default function Progress() {
         <Suspense fallback={<p className="card text-[15px]">Counting.</p>}>
           <UseCountsPanel />
         </Suspense>
-        <p className="card text-[15px] leading-snug">
-          <strong>Who they are: </strong>
-          {OUTSIDE.join(". ")}. They are people Bella knows outside the hackathon. Their notes are in part 1 above. Other builders are kept apart because the rules do not count them.
-        </p>
+        <div className="card flex flex-col gap-2">
+          <p className="text-[16px] font-bold">People outside the hackathon who tested it</p>
+          <ul className="flex flex-wrap gap-2">
+            {OUTSIDE.map((n) => (
+              <li key={n}>
+                <a href="#part-outside" className="chip border-ink bg-gold/30 text-[15px] font-bold no-underline">
+                  🙋 {n}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[13px] text-muted">Builders are not counted.</p>
+        </div>
       </KeySection>
 
       <KeySection k={KEY[3]}>

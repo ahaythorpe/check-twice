@@ -34,6 +34,7 @@ export async function recordVisit(id: unknown, userAgent = "", now = new Date())
 
 export interface UseCounts {
   visitorsToday: number;
+  daily: { day: string; n: number }[]; // the last 7 days since counting began. oldest first
   visitorsWeek: number; // the sum of each day's visitors over the last 7 days
   visitorsAll: number;
   since: string; // the first day counted (Melbourne)
@@ -64,5 +65,7 @@ export async function siteCounts(now = new Date()): Promise<UseCounts | undefine
   if (!read.ok) return undefined;
   const v = read.value;
   const sum = (xs: (number | string | null)[]) => xs.reduce<number>((a, x) => a + (Number(x) || 0), 0);
-  return { visitorsToday: v.perDay[0] ?? 0, visitorsWeek: sum(v.perDay), visitorsAll: v.all ?? 0, since: v.since ?? dayKey(now), texters: v.texters, caughtWeek: sum(v.caught ?? []) };
+  const since = v.since ?? dayKey(now);
+  const daily = days.map((day, i) => ({ day, n: Number(v.perDay[i]) || 0 })).filter((d) => d.day >= since).reverse();
+  return { daily, visitorsToday: v.perDay[0] ?? 0, visitorsWeek: sum(v.perDay), visitorsAll: v.all ?? 0, since: v.since ?? dayKey(now), texters: v.texters, caughtWeek: sum(v.caught ?? []) };
 }

@@ -14,16 +14,17 @@ export interface Note {
   pr?: number;
   was?: string; // the verdict then
   now?: string; // and now
+  proof?: string[]; // a photo of the message as it arrived. in public/progress. no surnames or numbers
   shots?: [before: string | undefined, after: string]; // files in public/progress/story
   back?: boolean; // they came back and used it again
 }
 
 export const NOTES: Note[] = [
-  { part: "outside", who: "Shane", date: "2026-12-16", back: true, words: "do you want me to use the app with another possible scam message?", summary: "Shane came back and wrote an investor scam. The Elf let it through.", fix: "Pitches that promise fast money are a scam type of their own now.", tag: "v3.16.1", pr: 129, was: "NICE", now: "NAUGHTY", shots: ["investor-before", "investor-after"] },
-  { part: "outside", who: "Delia", date: "2026-12-16", back: true, summary: "Delia came back with a fake courier text that asks you to reply Y to get the link.", fix: "Reply to unlock the link is a warning sign. So is a link with a fake ending.", tag: "v3.16.2", pr: 131, was: "NICE", now: "NAUGHTY" },
-  { part: "outside", who: "Shane", date: "2026-12-16", words: "a bit vertigo in a tech way", summary: "So many buttons at the very top felt daunting.", fix: "One tap on Calm view leaves four plain buttons.", tag: "v3.16.5", pr: 134, shots: ["busy-before", "calm-after"] },
-  { part: "outside", who: "Ragen", date: "2026-12-15", summary: "A fake myGov email from a boxing club address was not called a scam.", fix: "The sender has to match the brand it says it is.", tag: "v3.5.2", was: "NOT SURE", now: "NAUGHTY", shots: ["mygov-before", "mygov-after"] },
-  { part: "outside", who: "Shri and Delia", date: "2026-12-15", summary: "They could not tell which number to text or what to send.", fix: "One tap texts START and the number is in plain sight.", tag: "v3.5.2", shots: ["start-before", "start-after"] },
+  { part: "outside", who: "Shane", date: "2026-12-16", back: true, words: "do you want me to use the app with another possible scam message?", summary: "Shane came back and wrote an investor scam. The Elf let it through.", fix: "Pitches that promise fast money are a scam type of their own now.", tag: "v3.16.1", pr: 129, was: "NICE", now: "NAUGHTY", shots: ["investor-before", "investor-after"], proof: ["story/said-shane.jpg"] },
+  { part: "outside", who: "Delia", date: "2026-12-16", back: true, summary: "Delia came back with a fake courier text that asks you to reply Y to get the link.", fix: "Reply to unlock the link is a warning sign. So is a link with a fake ending.", tag: "v3.16.2", pr: 131, was: "NICE", now: "NAUGHTY", proof: ["story/said-delia.jpg"] },
+  { part: "outside", who: "Shane", date: "2026-12-16", words: "a bit vertigo in a tech way", summary: "So many buttons at the very top felt daunting.", fix: "One tap on Calm view leaves four plain buttons.", tag: "v3.16.5", pr: 134, shots: ["busy-before", "calm-after"], proof: ["story/said-shane-buttons.jpg"] },
+  { part: "outside", who: "Ragen", date: "2026-12-15", summary: "A fake myGov email from a boxing club address was not called a scam.", fix: "An email that says it is myGov must come from a myGov address.", tag: "v3.5.2", was: "NOT SURE", now: "NAUGHTY", shots: ["mygov-before", "mygov-after"], proof: ["story/said-ragen.jpg"] },
+  { part: "outside", who: "Shri and Delia", date: "2026-12-15", summary: "They could not tell which number to text or what to send.", fix: "One tap texts START and the number is in plain sight.", tag: "v3.5.2", shots: ["start-before", "start-after"], proof: ["story/said-shri.jpg"] },
   { part: "builder", who: "@duc-34", date: "2026-12-16", words: "I would move the safest action above the flag list for stressed users", fix: "Do this now comes first. One tap copies a checklist for family.", tag: "v3.12.0", pr: 122, shots: ["action-before", "action-after"] },
   { part: "builder", who: "@dlong", date: "2026-12-16", summary: "Written in Chinese: reporting took two hidden steps and the quick replies ran off the edge.", fix: "One button copies the report and opens the form. Every reply shows.", tag: "v3.13.0", pr: 123, shots: ["replies-before", "replies-after"] },
   { part: "builder", who: "@s755102", date: "2026-12-16", words: "the scan box sits far down a long page", fix: "Check a message sits at the top and follows you down.", tag: "v3.13.0", pr: 123, shots: ["shortcut-before", "shortcut-after"] },
@@ -32,17 +33,17 @@ export const NOTES: Note[] = [
   { part: "builder", who: "@syahberry77", date: "2026-12-16", time: "18:53", words: "put verdict + Do this now first in larger type and collapse the extra sections", fix: "Both are bigger and the extras start shut.", tag: "v3.19.0" },
   { part: "builder", who: "@tarwin", date: "2026-12-16", time: "18:44", words: "it started to get way too distracting way too quickly", fix: "Checking a message now comes before the extras. The themes stay.", tag: "v3.19.0" },
   { part: "builder", who: "@taiga", date: "2026-12-14", words: "a wrong NICE is the costly mistake", fix: "A message the Elf cannot read is never NICE.", tag: "v3.2.1", pr: 79, was: "NICE", now: "NAUGHTY", shots: ["sagawa-before", "sagawa-after"] },
-  { part: "builder", who: "@elodie", date: "2026-12-13", back: true, words: "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect.", summary: "Said after trying the fix. A US text had cited Australia Post.", fix: "Sources. villains and reporting steps match your country.", tag: "v2.2.0", pr: 64, shots: ["usps-before", "usps-after"] },
+  { part: "builder", who: "@elodie", date: "2026-12-13", back: true, words: "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect.", summary: "Said after trying the fix. A US text had cited Australia Post.", fix: "Sources. villains and reporting steps match your country.", tag: "v2.2.0", pr: 64, shots: ["usps-before", "usps-after"], proof: ["v2.2.0/elodie-reply.jpg"] },
   { part: "builder", who: "@conrs", date: "2026-12-13", summary: "An ordinary message they wrote themselves was marked as a scam.", fix: "Everyday messages wrongly flagged went from 5 in 20 to 0 in 20.", tag: "v2.3.0", pr: 65, was: "NAUGHTY", now: "NICE", shots: ["dad-before", "dad-after"] },
   { part: "own", who: "Bella", date: "2026-12-16", summary: "I replied Unknown. 1 to a NOT SURE and the Elf said NICE.", fix: "A short reply can never turn a warning into a NICE.", tag: "v3.16.2", pr: 131, was: "NICE", now: "NAUGHTY", shots: ["unknown-before", "unknown-after"] },
-  { part: "own", who: "Bella", date: "2026-12-16", summary: "A real bonus scam landed in my own inbox.", fix: "A bonus you must confirm is NAUGHTY in any currency. Payslips stay NICE.", tag: "v3.16.1", pr: 129, was: "NOT SURE", now: "NAUGHTY", shots: ["bonus-before", "bonus-after"] },
+  { part: "own", who: "Bella", date: "2026-12-16", summary: "A fake bonus email landed in my own inbox.", fix: "A bonus you must confirm is NAUGHTY in any currency. Payslips stay NICE.", tag: "v3.16.1", pr: 129, was: "NOT SURE", now: "NAUGHTY", shots: ["bonus-before", "bonus-after"] },
   { part: "own", who: "Bella", date: "2026-12-16", summary: "The Plan Elf said 4 of 4 while the checklist under it said 0 of 6.", fix: "They are one list now.", tag: "v3.16.4", pr: 133 },
 ];
 
 export const PARTS: { id: Part; title: string; line: string }[] = [
-  { id: "outside", title: "1. People outside the hackathon", line: "These are the only people we count as real users." },
-  { id: "builder", title: "2. Other builders who tested it", line: "Merry Shipmas builders. They never count as real users." },
-  { id: "own", title: "3. What I caught myself", line: "I texted the Elf my own scams and fixed what it missed." },
+  { id: "outside", title: "External feedback: outside users", line: "Real people (20 points) and Progress (40 points). The only people we count as users." },
+  { id: "builder", title: "Builder feedback: other hackathon builders", line: "Progress (40 points): feedback fixes. Builders are not counted as users." },
+  { id: "own", title: "Internal testing: my own", line: "Progress (40 points): feedback fixes. I texted the Elf my own scams and fixed what it missed." },
 ];
 
 // The four questions judges score. word for word from merryshipmas.com/rules (read 17 Dec 2026).
