@@ -20,6 +20,7 @@ export interface FeedbackNote {
   name?: string;
   page?: string;
   mayShow?: true; // sent after the form said a note can appear in What we learned
+  onSite?: true; // sent after the form said a note shows on the home page straight away
 }
 
 const tidy = (s: string) => s.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim();
@@ -35,7 +36,7 @@ export function parseFeedback(body: unknown, now = new Date()): Parsed {
   if (note.length > NOTE_MAX) return { ok: false, error: `Keep it to ${NOTE_MAX} letters or fewer.` };
   const name = typeof b.name === "string" ? tidy(b.name).slice(0, NAME_MAX) : "";
   const page = typeof b.page === "string" && /^\/[a-z0-9/-]{0,40}$/.test(b.page) ? b.page : undefined;
-  return { ok: true, note: { at: now.toISOString(), score, note: redact(note), ...(name ? { name: redact(name) } : {}), ...(page ? { page } : {}), mayShow: true } };
+  return { ok: true, note: { at: now.toISOString(), score, note: redact(note), ...(name ? { name: redact(name) } : {}), ...(page ? { page } : {}), mayShow: true, onSite: true } };
 }
 
 /** True when the note reached the shared store. */
@@ -48,6 +49,16 @@ export async function saveFeedback(note: FeedbackNote): Promise<boolean> {
     return true;
   });
   return done.ok;
+}
+
+/** The notes for Feedback form logs, newest first. Only those whose sender was told they show on the site. Empty when the store did not answer. */
+export async function publicNotes(limit = 20): Promise<FeedbackNote[]> {
+  const read = await tryKv((r) => r.lrange<FeedbackNote | string>(LIST, 0, KEEP - 1));
+  if (!read.ok) return [];
+  return (read.value ?? [])
+    .map((n) => (typeof n === "string" ? (JSON.parse(n) as FeedbackNote) : n))
+    .filter((n) => n.onSite)
+    .slice(0, limit);
 }
 
 /** How many notes and the average score. Undefined when the store did not answer: no guess is shown. */

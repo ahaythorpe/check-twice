@@ -16,6 +16,7 @@ Driven by: Bella on 17 Dec: champion Linq. show proof with pictures not paragrap
 - 📜 The Naughty List unrolls as a scroll by country and the good guys have their own place on Home.
 - 🗺️ Trust shows the journey of your message as a picture.
 - 🔢 The NAUGHTY count says it counts iMessage texts.
+- 📝 New notes from the feedback form show on Home under Feedback form logs. The form says so before you send.
 
 ## v3.19.1 "Light Tree" - 2026-12-17
 

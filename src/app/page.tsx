@@ -11,6 +11,7 @@ import { PhoneStage, SealArt } from "@/components/HeroArt";
 import { HeroScene } from "@/components/HeroScene";
 import { Elf3D } from "@/components/Elf3D";
 import { FeedbackForm } from "@/components/FeedbackForm";
+import { FeedbackLog } from "@/components/FeedbackLog";
 import { HowItWorks } from "@/components/HowItWorks";
 import { HowItWorksSheet } from "@/components/HowItWorksSheet";
 import { PROMISES } from "@/lib/how-it-works";
@@ -197,6 +198,9 @@ export default function Home() {
       </Suspense>
 
       <FeedbackForm />
+      <Suspense fallback={null}>
+        <FeedbackLog />
+      </Suspense>
       </div>
 
       <div data-scene-gap aria-hidden className="scene-gap scene-gap-sm" />
