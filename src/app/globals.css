@@ -1158,3 +1158,10 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 .top-panel .top-drop .top-drop-more { background: #1b4a36; border-color: #1b4a36; color: #ffffff; padding: 0.35rem 0.9rem; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .scene-life .lit, .world-globe { animation: none; } .scene-life .lit { opacity: 0.4; } }
 .world-view .plx { position: absolute; inset: 0; }
+/* v3.15.2: Check a message is polished gold with a light that sweeps across (Bella. 16 Dec). */
+.check-shortcut { position: relative; isolation: isolate; overflow: hidden; border-color: #7a4d06; color: #2b1a00; text-shadow: 0 1px 0 rgb(255 246 200 / 0.75); background: linear-gradient(180deg, #fff6c8 0%, #ffe07a 16%, #f7c02f 44%, #dc960f 56%, #f3b728 78%, #ffe88f 100%); box-shadow: inset 0 2px 1px rgb(255 255 255 / 0.9), inset 0 -3px 4px rgb(140 82 0 / 0.45), 0 3px 0 #7a4d06, 0 4px 12px rgb(255 196 46 / 0.35); }
+.check-shortcut-follow { position: fixed; }
+.check-shortcut::after { content: ""; z-index: -1; position: absolute; inset: -20% auto -20% 0; width: 34%; background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.85) 50%, transparent); transform: translateX(-130%) skewX(-18deg); animation: gold-sweep 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes gold-sweep { 0%, 45% { transform: translateX(-130%) skewX(-18deg); } 85%, 100% { transform: translateX(420%) skewX(-18deg); } }
+.check-shortcut:active { filter: brightness(0.95); }
+@media (prefers-reduced-motion: reduce) { .check-shortcut::after { display: none; } }
