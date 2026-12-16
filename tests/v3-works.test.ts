@@ -116,7 +116,7 @@ describe("2. one shared Elf brain for both chats", () => {
 
     expect(texts[0]).toBe(webTexts[0]); // verdict, flags and joke
     expect(texts[1].split("\n📜")[0]).toBe(webTexts[1]); // Santa's pick and the numbered options. iMessage adds only its report link
-    expect(art.map((u) => u.replace("https://check-twice.vercel.app", ""))).toEqual(webArt); // the same seal
+    expect(art.map((u) => u.replace("https://check-twice.vercel.app", "").replace("/art/chat/", "").replace(".png", ""))).toEqual(webArt.map((u) => u.replace("/art/gif/", "").replace(".gif", ""))); // the same seal. iMessage gets the clean still
   });
   it("the web chat's bubbles are the shared module's, and the quick replies are 1 2 3 BLOCK DEMO", () => {
     expect(chatBubbles).toBe(elfMessages);

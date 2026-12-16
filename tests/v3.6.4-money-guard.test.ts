@@ -9,7 +9,7 @@ type Case = { n: number; text: string; country: "AU" | "US" | "UK" | "OTHER"; ve
 const CASES = (cases.items as Case[]).filter((c) => c.text); // row 26 is a picture with no words: the picture path covers it
 
 describe("v3.6.4 agent cases: every row", () => {
-  it("has thirty four rows", () => expect(cases.items).toHaveLength(34));
+  it("has forty two rows", () => expect(cases.items).toHaveLength(42));
   it.each(CASES)("#$n $why: $text", (c) => {
     const r = checkMessageRules(c.text, { hint: c.country });
     expect([c.n, r.verdict]).toEqual([c.n, expect.stringMatching(new RegExp(`^(${c.verdicts.join("|")})$`))]);

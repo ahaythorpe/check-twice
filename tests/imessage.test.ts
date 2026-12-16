@@ -92,7 +92,9 @@ describe("reply 2: STOP IT sends the steps", () => {
 
   it("a bare STOP is not treated as the checklist", () => {
     const last = checkMessageRules(PARCEL);
-    expect(checkMessageRules("STOP", { last }).command).toBeUndefined();
+    const r = checkMessageRules("STOP", { last });
+    expect(r.command).not.toBe("STOP");
+    expect(r.verdict).toBe("NAUGHTY"); // and it never turns the warning into a NICE
   });
 });
 
@@ -109,10 +111,10 @@ describe("Bella's seal art in the chat", () => {
   const quiet = async () => undefined;
   const imsg = (text: string, eventId: string) => ({ ...inbound(text, eventId), service: "iMessage" as const });
 
-  it("points at an animated GIF on the live site, one per verdict", () => {
-    expect(sealUrl("NAUGHTY")).toBe("https://example.test/art/gif/seal-naughty.gif");
-    expect(sealUrl("NICE")).toBe("https://example.test/art/gif/seal-nice.gif");
-    expect(sealUrl("NOT_SURE")).toBe("https://example.test/art/gif/seal-not-sure.gif");
+  it("points at the clean picture on the live site, one per verdict", () => {
+    expect(sealUrl("NAUGHTY")).toBe("https://example.test/art/chat/seal-naughty.png");
+    expect(sealUrl("NICE")).toBe("https://example.test/art/chat/seal-nice.png");
+    expect(sealUrl("NOT_SURE")).toBe("https://example.test/art/chat/seal-not-sure.png");
     delete process.env.VERCEL_PROJECT_PRODUCTION_URL; // local dev: no live site to point at, so no picture
     expect(sealUrl("NAUGHTY")).toBeUndefined();
   });
@@ -125,18 +127,18 @@ describe("Bella's seal art in the chat", () => {
     await handleInbound(imsg("STOP IT", "a3"), send, undefined, quiet);
     await handleInbound(imsg("Running late, see you soon", "a4"), send, undefined, quiet);
     // START, the verdict (with its seal), Santa's pick, STOP IT, a NICE verdict (with its seal)
-    expect(art).toEqual([undefined, "https://example.test/art/gif/seal-naughty.gif", undefined, undefined, "https://example.test/art/gif/seal-nice.gif"]);
+    expect(art).toEqual([undefined, "https://example.test/art/chat/seal-naughty.png", undefined, undefined, "https://example.test/art/chat/seal-nice.png"]);
   });
 
   it("sends the words first, then the seal as a second message, over iMessage only", async () => {
     process.env.LINQ_API_KEY = "test-key";
     const sent: { parts: { type: string }[]; idempotency_key: string }[] = [];
     vi.stubGlobal("fetch", vi.fn(async (_u: unknown, init?: RequestInit) => (sent.push(JSON.parse(String(init?.body)).message), new Response("{}", { status: 202 }))));
-    await sendText("c", "words", "k1", "iMessage", "https://example.test/art/gif/seal-naughty.gif");
+    await sendText("c", "words", "k1", "iMessage", "https://example.test/art/chat/seal-naughty.png");
     expect(sent.map((m) => m.parts.map((p) => p.type))).toEqual([["text"], ["media"]]);
     expect(sent.map((m) => m.idempotency_key)).toEqual(["k1", "k1-seal"]);
     sent.length = 0;
-    await sendText("c", "words", "k2", "SMS", "https://example.test/art/gif/seal-naughty.gif");
+    await sendText("c", "words", "k2", "SMS", "https://example.test/art/chat/seal-naughty.png");
     expect(sent.map((m) => m.parts.map((p) => p.type))).toEqual([["text"]]);
   });
 
@@ -155,7 +157,7 @@ describe("Bella's seal art in the chat", () => {
     await handleInbound(imsg(PARCEL, "s2"), send, withSticker, quiet);
     await handleInbound(imsg("Running late, see you soon", "s3"), send, withSticker, quiet);
     // START, the verdict (seal then sticker), Santa's pick, a NICE verdict (seal only: nobody was caught)
-    expect(art).toEqual([undefined, ["https://example.test/art/gif/seal-naughty.gif", "https://example.test/art/sticker/bin-chicken-caught.png"], undefined, "https://example.test/art/gif/seal-nice.gif"]);
+    expect(art).toEqual([undefined, ["https://example.test/art/chat/seal-naughty.png", "https://example.test/art/sticker/bin-chicken-caught.png"], undefined, "https://example.test/art/chat/seal-nice.png"]);
   });
 
   it("sends the seal and the sticker as two messages after the words, and stops at the first that fails", async () => {
