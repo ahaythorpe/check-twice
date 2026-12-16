@@ -80,7 +80,7 @@ export default function Home() {
                 <span className="hero-kicker text-[10px] font-bold tracking-[0.2em] uppercase sm:text-xs">Santa&apos;s Scam Desk</span>
               </span>
               {/* v3.6: the 3D Elf. Loads after first paint. the drawn Elf shows until then. */}
-              <Elf3D size={64} />
+              <Elf3D size={96} />
             </div>
             <h1 className="display sticker text-[1.9rem] leading-[1.08] font-bold sm:text-5xl">Is that message a scam?</h1>
             {/* The one line a visitor gets in three seconds: what to do. what you get. what it costs. */}
