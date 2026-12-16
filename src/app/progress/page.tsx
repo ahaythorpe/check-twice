@@ -145,11 +145,17 @@ function Pair({ before, after, what, beforeLabel = "Before", afterLabel = "After
   );
 }
 
+// Each note has a friend beside the name. A different one from card to card (Bella. 17 Dec).
+const NOTE_FRIENDS = ["postie-elf", "nerd-elf", "sheriff-elf", "globe-elf", "father-christmas", "bin-chicken", "parcel-fox", "catfish"];
+
 function NoteCard({ n }: { n: Note }) {
+  const friend = characterArt(NOTE_FRIENDS[NOTES.indexOf(n) % NOTE_FRIENDS.length]);
   return (
     <li data-note={n.part} className="note-card">
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <p className="text-[13px] font-bold">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={friend} alt="" width={56} height={56} loading="lazy" className="mr-2 inline-block size-14 object-contain align-middle" />
           {n.who} · <time dateTime={n.date}>{day(n.date)}</time>
           {n.time && ` · ${n.time}`}
           {n.back && <span className="note-back">Came back</span>}

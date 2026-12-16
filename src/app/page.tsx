@@ -140,7 +140,7 @@ export default function Home() {
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
       <section aria-labelledby="demo-heading" data-home-demo className="flex w-full max-w-3xl flex-col items-center gap-3 text-center">
         <h2 id="demo-heading" className="display sticker text-[1.8rem] leading-[1.05] font-bold sm:text-4xl">
-          See it in under a minute
+          See it in action
         </h2>
         {/* Made from real clips of this site (video/edit/videos.json). The words are burnt into the picture. */}
         <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black shadow-[0_10px_30px_rgb(0_0_0/0.4)]" aria-label="A demo with music and captions. A parcel scam is stamped NAUGHTY with its reasons and what to do next. Real texts stay NICE. Each country has its own villain.">

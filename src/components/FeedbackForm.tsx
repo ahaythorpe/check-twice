@@ -38,6 +38,8 @@ export function FeedbackForm() {
   return (
     <section data-no-shortcut id="feedback" data-feedback-form aria-labelledby="feedback-heading" className="card flex w-full max-w-xl flex-col gap-4 p-5 text-left">
       <h2 id="feedback-heading" className="display text-xl font-bold">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/web/elf-detective.webp" alt="" width={56} height={76} loading="lazy" className="mr-2 inline-block h-16 w-auto align-middle" />
         Tell the Elf what to fix
       </h2>
       <p data-feedback-where className="-mt-2 text-[14px] leading-snug">
