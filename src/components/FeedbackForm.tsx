@@ -34,7 +34,7 @@ export function FeedbackForm() {
   };
 
   return (
-    <section id="feedback" data-feedback-form aria-labelledby="feedback-heading" className="card flex w-full max-w-xl flex-col gap-4 p-5 text-left">
+    <section data-no-shortcut id="feedback" data-feedback-form aria-labelledby="feedback-heading" className="card flex w-full max-w-xl flex-col gap-4 p-5 text-left">
       <h2 id="feedback-heading" className="display text-xl font-bold">
         Tell the Elf what to fix
       </h2>
