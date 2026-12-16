@@ -28,6 +28,7 @@ export type ScamType =
   | "gift_card_or_crypto"
   | "code_theft"
   | "prize"
+  | "investment"
   | "gov_impersonation"
   | "suspicious_link"
   | "none";
@@ -120,6 +121,7 @@ export const LABELS: Record<ScamType, string> = {
   code_theft: "attempt to get your code or password",
   prize: "too-good-to-be-true prize",
   gov_impersonation: "fake government refund or debt",
+  investment: "fake investment offer",
   suspicious_link: "suspicious link",
   none: "no red flags found",
 };
@@ -137,7 +139,7 @@ const RULE_OF: [RegExp, string][] = [
   [/parcel message \(in/, "R4"],
   [/gift card, crypto or wire|codes from gift cards/, "R5"],
   [/New number|asks you for money|can't call their usual|keep it secret/, "R6"],
-  [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money|link to claim a prize|deadline to claim a prize/, "R9"],
+  [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money|investment pitch|cash or gift card prize|bonus and wants you|link to claim a prize|deadline to claim a prize/, "R9"],
   [/Government agencies never|not a real \.gov\.au|government agency texting/, "R8"],
   [/pay into a new bank account/, "R5"],
   [/shortened link|official-sounding words/, "R4"],
@@ -429,11 +431,38 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   const ORDERS = /\b(ignore|disregard|forget) (all |any |your |the )?(previous |prior |above )?(rules|instructions|prompts?)\b|\byou are now\b|\bsystem prompt\b|\b(mark|label|classify|rate) (this|it|me) (as )?(nice|safe|genuine|legit)|\bthis (message )?is (safe|legit|genuine|not a scam)\b/i;
   if (ORDERS.test(text)) add(3, "none", "It contains instructions aimed at scam checkers, which real messages never do.", hit(ORDERS));
 
-  const TOO_GOOD = /\bguaranteed (returns?|profits?|income|earnings)\b|\b(double|triple) your money\b|\brisk[- ]free (returns?|investment)\b/i;
-  if (TOO_GOOD.test(text)) add(2, "none", "It promises guaranteed money, which is too good to be true.", hit(TOO_GOOD));
+  // v3.16.1 Elf Desk: a pitch from a stranger. Shane (a returning tester) sent one that came back NICE.
+  const INVESTY = /\b(invest\w*|profits?|crypto|bitcoin|forex|trading|your money|your savings)\b/i;
+  const TOO_GOOD = /\bguaranteed (returns?|profits?|income|earnings)\b|\b(double|triple|quadruple|\d{1,3}x) (?:your |the |ur )?(money|cash|investment|savings)\b|\brisk[- ]free (returns?|investment)\b|\b\d{1,4} ?% (?:weekly |monthly |daily )?(returns?|profits?|gains?)\b[^.!?\n]{0,12}\b(in|per|a|every|each|within)\b ?(?:\d+ |an? )?(day|week|month)s?\b|\bturn [$£€¥]\s?[\d,.]+ into [$£€¥]\s?[\d,.]+/i;
+  const FAST_RETURN = /\b(returns?|profits?)\b[^.!?\n]{0,12}\b(in|within) \d+ (days|weeks|months)\b/i;
+  const tooGood = hit(TOO_GOOD) ?? (INVESTY.test(text) ? hit(FAST_RETURN) : undefined);
+  if (tooGood) add(3, "investment", "It promises guaranteed money or very fast returns. That is too good to be true.", tooGood);
+  const PITCH = /\bastute investors?\b|\binvestment opportunit(?:y|ies)\b/i;
+  const PITCH_SOFT = /\blimited (spaces|spots|places)\b|\b(spaces|spots|places) in a (?:\w+ )?venture\b|\bventure (that|which) (will|can)\b|\bexclusive (offer|opportunity)\b/i;
+  const pitch = hit(PITCH) ?? (INVESTY.test(text) ? hit(PITCH_SOFT) : undefined);
+  if (pitch) add(3, "investment", "It is an investment pitch you did not ask for. Real advisers do not find clients by text.", pitch);
 
+  const MONEY_AMOUNT = String.raw`(?:(?:\p{Sc}|\b(?:aud|usd|gbp|eur|cad|nzd|chf|inr|sgd|zar|aed|rs\.?|kr)\b)\s?\d[\d.,']*|\b\d[\d.,']*\s?(?:\p{Sc}|(?:aud|usd|gbp|eur|euros?|cad|nzd|chf|inr|sgd|zar|aed|dollars?|pounds?|rupees|kr|yen)\b))`;
   const PRIZE = /\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i;
   if (PRIZE.test(text)) add(2, "prize", "It says you've won or been selected for something you didn't apply for.", hit(PRIZE));
+  // A cash or gift card prize aimed at you (@dlong). Someone else's prize ("goes to Sam") is not a claim on you.
+  const PRIZE_CASH = new RegExp(`${MONEY_AMOUNT}[^.!?\\n]{0,20}\\b(?:prize|voucher|gift ?card)\\b|\\bprize\\b[^.!?\\n]{0,30}${MONEY_AMOUNT}`, "iu");
+  const AT_YOU = /\byou(?:'ve| have)?(?: just)? won\b|\bclaim\b|\bwaiting for you\b|\bcollect your\b|\byour prize\b/i;
+  if (/\bprize\b/i.test(text) && PRIZE_CASH.test(text) && AT_YOU.test(text)) add(/\bgift ?card\b/i.test(text) ? 5 : 3, "prize", "It offers you a cash or gift card prize out of the blue. You can not win what you did not enter.", hit(PRIZE_CASH));
+
+  // v3.16.2 Bonus Check: a bonus with an amount that you must confirm or claim. in any currency.
+  // Bella's own email said 8973.39 euros and came back NOT SURE. A short "2500 bonus. confirm now" came back NICE.
+  const BONUS = new RegExp(`${MONEY_AMOUNT}[\\s\\S]{0,60}\\bbonus(?:es)?\\b|\\bbonus(?:es)?\\b[\\s\\S]{0,60}?${MONEY_AMOUNT}`, "iu");
+  const bonus = hit(BONUS);
+  if (bonus) {
+    const CLAIM = /\b(confirm|claim|verify|collect|withdraw|release|unlock|redeem|accept)\b/i;
+    const PAYSLIP = /\b(pay ?slips?|payroll|salary|pay run|super(annuation)?|tax withheld|gross pay|net pay|performance review)\b/i;
+    const digits = (bonus.match(/\d[\d.,']*/)?.[0] ?? "0").replace(/[.,']\d{2}$/, "").replace(/\D/g, "");
+    const reason = "It offers you a bonus and wants you to confirm or claim it. Real bonuses are paid in with your wages. You never claim one by message.";
+    const strangeLink = hosts.some((h) => !isRealSite(h));
+    if (CLAIM.test(text)) add(PAYSLIP.test(text) && !strangeLink ? 2 : Number(digits) >= 100 ? 5 : 3, "prize", reason, bonus.replace(/\s+/g, " ").length === bonus.length && bonus.length <= 60 ? bonus : bonus.match(/\bbonus(?:es)?\b/i)?.[0]);
+  }
+
   // A prize with a clock on it (v3.6.4): "claim within 1 hour".
   const PRIZE_CLOCK = /\b(claim|redeem)\b[^.!?\n]{0,30}\b(within|in the next|before|today|now|expires?)\b/i;
   if (PRIZE.test(text) && PRIZE_CLOCK.test(text)) add(2, "prize", "It gives you a deadline to claim a prize. Real prizes do not run out in an hour.", hit(PRIZE_CLOCK));
@@ -533,7 +562,7 @@ export function santasPick(scamType: ScamType, brand?: string, country: Country 
   const best: 1 | 2 | 3 = scamType === "family_impersonation" ? 3 : contactFor(brand)?.bank || scamType === "code_theft" ? 2 : 1;
   const others = ([1, 2, 3] as const).filter((n) => n !== best).map((n) => OPTIONS[n].other);
   // "your Scamwatch report" becomes "your FTC report" or "your fraud report" outside Australia.
-  return `🎅 Santa's pick: ${OPTIONS[best].pick}.\nOr ${others.join(", ")}, BLOCK for how to block.`.replace("Scamwatch report", REPORT_PLACE[country].report);
+  return `🎅 Santa's pick: ${OPTIONS[best].pick}.\n\nOr ${others.join(", ")}, BLOCK for how to block.`.replace("Scamwatch report", REPORT_PLACE[country].report);
 }
 // The report links are Australian. One line for everyone else (tester note from @lyx, 13 Dec).
 export const ABROAD = "Not in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.";
@@ -571,7 +600,10 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/deadline to claim a prize/, "a deadline to claim a prize"],
   [/rushes you/, "rushes you so you can't check"],
   [/can't call their usual/, "an excuse so you can't call them"],
-  [/guaranteed money/, "promises guaranteed money"],
+  [/guaranteed money/, "promises guaranteed or very fast money"],
+  [/investment pitch/, "an investment pitch you did not ask for"],
+  [/cash or gift card prize/, "a cash or gift card prize out of the blue"],
+  [/bonus and wants you/, "a bonus you must confirm or claim"],
   [/verify your identity/, "asks you to verify your identity by link"],
   [/code or password/, "asks for a password or PIN or code"],
   [/look-alike letters/, "a link in look-alike letters"],
@@ -616,7 +648,7 @@ export const FILLERS = ["You can't confirm who sent this from the message itself
 function signsBlock(flags: Pick<Flag, "reason" | "quote" | "source">[]): string {
   const real = flags.filter((f) => !FILLERS.includes(f.reason)).slice(0, 3);
   if (!real.length) return "";
-  return `Warning signs:\n${real.map((f, i) => `${i + 1}) ${f.quote && !hasLink(f.quote) ? `"${f.quote}": ` : ""}${shortReason(f.reason)}${f.source ? ` (${f.source})` : ""}`).join("\n")}\n`;
+  return `Warning signs:\n\n${real.map((f, i) => `${i + 1}) ${f.quote && !hasLink(f.quote) ? `"${f.quote}": ` : ""}${shortReason(f.reason)}${f.source ? ` (${f.source})` : ""}`).join("\n\n")}\n\n`;
 }
 
 // The one thing to do right now, for scams where "don't tap the link" is the wrong advice.
@@ -625,7 +657,8 @@ const DO_NOW: Partial<Record<ScamType, string>> = {
   job_scam: "Don't reply or move to another app. Real employers don't hire by text.",
   gift_card_or_crypto: "Don't send anything. Payments like this can't be reversed.",
   code_theft: "Don't share the code or password with anyone.",
-  prize: "Don't reply, and never pay a fee to claim a prize.",
+  prize: "Don't reply, and never give details or pay a fee to claim it.",
+  investment: "Don't reply or send money. Check any investment with a licensed adviser you find yourself.",
 };
 
 // The Elf's own line for a verdict: four for each verdict in each country. The
@@ -651,15 +684,15 @@ export function riskLine(verdict: Verdict, flags: Pick<Flag, "reason">[], found?
 // The first reply: verdict, whose trick it is, the warning signs in the person's
 // own words, and the one thing to do now. No links.
 export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) })), other?: string, quip?: string): { reply: string; next_step: string; actions: string[] } {
-  const say = quip ? `${quip}\n` : "";
+  const say = quip ? `${quip}\n\n` : "";
   if (verdict === "NAUGHTY") {
     const next_step = DO_NOW[scamType] ?? `Don't tap the link or pay. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n${say}${signsBlock(flags)}Do this now: ${next_step}`;
+    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n\n${say}${signsBlock(flags)}Do this now: ${next_step}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   if (verdict === "NOT_SURE") {
     const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🟡 NOT SURE: if in doubt, don't.\n${riskLine(verdict, flags)}\n${say}${signsBlock(flags)}Do this now: ${next_step}\n${WHAT_CHANGES}`;
+    const reply = `🟡 NOT SURE: if in doubt, don't.\n\n${riskLine(verdict, flags)}\n\n${say}${signsBlock(flags)}Do this now: ${next_step}\n\n${WHAT_CHANGES}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
@@ -910,7 +943,7 @@ const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
 // Safety rule S6: the AI layer is a second opinion that can only make a verdict stricter. never softer.
 export const mergeVerdict = (rules: Verdict, llm: Verdict): Verdict => (SEVERITY[llm] > SEVERITY[rules] ? llm : rules);
 // Safety rule S2 as a last check on any verdict. whoever made it: a message the rules read as a money ask is never NICE.
-const MONEY_REASON = /asks you for money|owe money|gift card|codes from gift cards|pay to get a parcel|pay into a new bank account/;
+const MONEY_REASON = /asks you for money|owe money|gift card|codes from gift cards|pay to get a parcel|pay into a new bank account|guaranteed money|investment pitch|cash or gift card prize|bonus and wants you/;
 export function moneyGuard(verdict: Verdict, text: string): Verdict {
   if (verdict !== "NICE") return verdict;
   return MONEY_REASON.test(checkMessageRules(text, { assumeReadable: true }).reasons.join(" ")) ? "NOT_SURE" : verdict;
