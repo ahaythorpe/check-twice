@@ -2,6 +2,19 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.16.1 "Elf Desk" - 2026-12-17
+
+Driven by: Shane (a returning tester) sent an investor pitch that came back NICE. @dlong typed "You won a $500 gift card prize" and got NOT SURE. Bella got a real bonus email that came back NOT SURE. And Bella on 17 Dec: "the globe is cut off please fix on laptop".
+
+- 📈 A pitch from a stranger is NAUGHTY: fast returns. limited spaces. "astute investor". It has its own kind: fake investment offer.
+- 🎁 A cash or gift card prize aimed at you is NAUGHTY. A prize for someone else is not.
+- 💶 A bonus you must confirm or claim is NAUGHTY in any currency. A real payslip or bonus note stays NICE.
+- 📧 The Elf reads up to 6000 letters so a whole pasted email fits. It was 2000.
+- 🌬️ A blank line between every part of a long reply and every warning sign. On the web and in iMessage.
+- 🧪 A Bonus email sample in every country. Seven new labelled messages: 113 of 120 right. No genuine message is stamped NAUGHTY.
+- 🔮 On a laptop the whole snow globe shows with two little globes on the shelf. Snow and Beach.
+- 🌍 The "Where are you?" pill has a little globe.
+
 ## v3.15.2 "Shiny Gold" - 2026-12-16
 
 Driven by: Bella on 16 Dec: make the Check a message button shiny gold. and make it clear that feedback from the form goes to What we learned with a link at the bottom.
