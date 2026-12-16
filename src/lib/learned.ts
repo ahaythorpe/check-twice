@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.19.2",
+    name: "Linq First",
+    date: "2026-12-17",
+    shipped: ["Text the Elf in iMessage comes first", "A chart of real visitors and photos of real messages", "Ten language proof on the Trust page"],
+    drivenBy: "Bella on 17 Dec: champion Linq and show proof people can see.",
+    source: "own testing",
+  },
+  {
     tag: "v3.19.1",
     name: "Light Tree",
     date: "2026-12-17",
