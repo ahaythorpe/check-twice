@@ -67,7 +67,7 @@ async function Wall() {
       <section aria-label="This week" className="grid w-full grid-cols-2 gap-3">
         <div className="card text-center">
           <p className="display text-4xl font-bold text-naughty">{wall.caughtThisWeek}</p>
-          <p className="text-[13px] font-semibold">stamped NAUGHTY this week</p>
+          <p className="text-[13px] font-semibold">stamped NAUGHTY in iMessage this week</p>
         </div>
         <div className="card flex flex-col items-center text-center">
           {/* Bella's Krampus sack beside the money counter. Only real numbers are ever shown here. */}
@@ -77,7 +77,7 @@ async function Wall() {
           <p className="text-[13px] font-semibold">asked for by those scams</p>
         </div>
       </section>
-      {wall.caughtThisWeek === 0 && <p className="text-center text-sm text-muted">Counting starts with the first real text. Nothing here is made up.</p>}
+      {wall.caughtThisWeek === 0 && <p className="rounded-xl bg-white px-3 py-1.5 text-center text-sm font-semibold text-[#14263f]">Only real iMessage texts are counted. Checks in the web box are not. Nothing here is made up.</p>}
 
       {wall.scamOfDay && (
         <section aria-labelledby="day-heading" className="card w-full border-2 border-gold">

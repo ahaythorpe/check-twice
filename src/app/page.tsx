@@ -41,7 +41,7 @@ async function LiveCounts() {
       <div className={`grid gap-2.5 ${wall.askedThisWeek > 0 ? "grid-cols-2" : "grid-cols-1"}`}>
         <Link href="/wall" className="card flex flex-col items-center gap-1 !p-4 text-center no-underline">
           <span className="display text-4xl font-bold text-naughty">{wall.caughtThisWeek}</span>
-          <span className="text-[13px] font-semibold">stamped NAUGHTY this week</span>
+          <span className="text-[13px] font-semibold">stamped NAUGHTY in iMessage this week</span>
           <span className="text-[13px] font-bold underline underline-offset-4">See the list</span>
         </Link>
         {wall.askedThisWeek > 0 && (
