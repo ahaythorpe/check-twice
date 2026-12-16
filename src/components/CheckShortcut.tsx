@@ -1,6 +1,6 @@
 "use client";
 // "Check a message" (v3.13.0. a tester on 16 Dec: the scan box sits far down a
-// long page). It is under the tabs at the top. Once that one scrolls away a
+// long page). It is under the theme cards at the top. Once that one scrolls away a
 // small copy follows along at the top of the screen. It goes away while the scan
 // box or the feedback form is on screen so it never covers the box. the verdict or the form.
 import { useEffect, useRef, useState } from "react";

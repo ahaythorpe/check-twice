@@ -2,6 +2,18 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.14.0 "Living Scenes" - 2026-12-16
+
+Driven by: Bella on 16 Dec: "the second row should be the theme buttons" and "some animations of snow falling and waves rippling would be good especially the snow in the snow globes".
+
+- ❄️ Snow falls over the Snow painting in three depths.
+- 🔮 Snow falls inside the Snow Globe and stays inside the glass at every screen size.
+- 🌊 The wave and the shore on Beach Santa move and the water glints.
+- 🎴 The Snow and Snow Globe buttons have falling snow too.
+- ↕️ The theme buttons are the second row again. "Check a message" is under them.
+- ♿ Reduce Motion takes the snow away and holds the sea still.
+- 🧪 New tests: tests/v3.14.0-living-scenes.test.ts.
+
 ## v3.13.0 "One Tap Report" - 2026-12-16
 
 Driven by: two testers on 16 Dec. One wrote in Chinese: make reporting one button under the verdict that copies the summary and opens the Scamwatch form. and the quick replies run past the right edge. Another: "Suggestion: the scan box sits far down a long page, so a sticky 'Check a message' shortcut near the top would help first-time visitors."
