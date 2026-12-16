@@ -59,11 +59,12 @@ describe("v3.12.0 Action First", () => {
 
 // A tester on 16 Dec wanted "a one-line what to do next (block/report) above the fold on mobile".
 describe("v3.14.1 Block and Report", () => {
-  it("says block and report in one line. before the report button. and opens the block steps", () => {
+  it("puts block and report side by side in one row and opens the block steps", () => {
     const box = readFileSync("src/components/DoNow.tsx", "utf8");
-    expect(box.indexOf("data-next-line")).toBeGreaterThan(0);
-    expect(box.indexOf("data-next-line")).toBeLessThan(box.indexOf("<ReportNow"));
+    const row = readFileSync("src/components/ReportNow.tsx", "utf8");
+    expect(box).toMatch(/<ReportNow result=\{result\} onBlock=\{showBlock\} \/>/);
     expect(box).toContain('getElementById("stop-row-block")');
+    expect(row).toMatch(/What to do next[\s\S]*data-next-line className="mt-1 grid grid-cols-2[\s\S]*Block sender[\s\S]*Report it/);
     expect(readFileSync("src/components/StopIt.tsx", "utf8")).toContain("id={`stop-row-${s.key}`}");
   });
 });
