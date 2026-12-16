@@ -12,6 +12,10 @@ Driven by: Bella on 17 Dec: champion Linq. show proof with pictures not paragrap
 - 📸 Photos of the real messages on the feedback notes. Titles use the words of the marking key.
 - 🌏 Trust shows the test scams in ten languages with the verdict beside each one.
 - ▶ A button to the real iPhone recording under Does it work.
+- 🖼️ Progress shows the memorable things as a grid of pictures.
+- 📜 The Naughty List unrolls as a scroll by country and the good guys have their own place on Home.
+- 🗺️ Trust shows the journey of your message as a picture.
+- 🔢 The NAUGHTY count says it counts iMessage texts.
 
 ## v3.19.1 "Light Tree" - 2026-12-17
 

@@ -925,6 +925,6 @@ Which note drove it: Bella (17 Dec).
 
 ## v3.19.2 Linq First · Linq first and proof you can see
 
-What changed: iMessage leads the home page. Charts and photos as proof. Live commit totals. Ten language proof.
+What changed: iMessage leads the home page. Charts and photos as proof. Live commit totals. Ten language proof. A picture grid. a scroll Naughty List and a journey picture on Trust.
 How to test: open the home page on a phone. Then Progress and Trust.
 Which note drove it: Bella (17 Dec).
