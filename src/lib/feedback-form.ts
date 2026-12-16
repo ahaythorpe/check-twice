@@ -51,13 +51,13 @@ export async function saveFeedback(note: FeedbackNote): Promise<boolean> {
   return done.ok;
 }
 
-/** The notes for Feedback form logs, newest first. Only those whose sender was told they show on the site. Empty when the store did not answer. */
+/** The notes for Feedback form logs, newest first. Only those whose sender was told they can appear (mayShow). Empty when the store did not answer. */
 export async function publicNotes(limit = 20): Promise<FeedbackNote[]> {
   const read = await tryKv((r) => r.lrange<FeedbackNote | string>(LIST, 0, KEEP - 1));
   if (!read.ok) return [];
   return (read.value ?? [])
     .map((n) => (typeof n === "string" ? (JSON.parse(n) as FeedbackNote) : n))
-    .filter((n) => n.onSite)
+    .filter((n) => n.mayShow)
     .slice(0, limit);
 }
 
