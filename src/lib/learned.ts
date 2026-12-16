@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.15.0",
+    name: "Clear Backdrops",
+    date: "2026-12-16",
+    shipped: ["Sharp paintings edge to edge on a wide screen with no blur", "Windows. tree stars and baubles glow in the scene", "A detailed globe from real map data for World Santa"],
+    drivenBy: "Bella on 16 Dec: cleaner backdrops. motion in the background instead of a photo on a photo. and a more detailed world.",
+    source: "own testing",
+  },
+  {
     tag: "v3.14.1",
     name: "Block and Report",
     date: "2026-12-16",

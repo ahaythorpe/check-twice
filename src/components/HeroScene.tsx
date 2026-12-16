@@ -229,42 +229,18 @@ export function HeroScene() {
       </svg>
 
       {/* World: a night globe */}
-      <svg {...SVG} className="scene scene-world">
-        <defs>
-          <radialGradient id="aur1" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#7cf5c8" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#7cf5c8" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="aur2" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#b18cff" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#b18cff" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="343" height="420" fill="#0a1030" />
-        <g className="plx plx-far">
-        <ellipse className="aurora" cx="110" cy="110" rx="170" ry="60" fill="url(#aur1)" />
-        <ellipse className="aurora aurora2" cx="250" cy="150" rx="150" ry="52" fill="url(#aur2)" />
-        </g>
-        <Flakes fill="#eef4ff" />
-        <g className="plx plx-mid">
-        {/* sleigh */}
-        <g className="sleigh" fill="#eef4ff" opacity="0.95" transform="translate(150 150)">
-          <path d="M30 96 q10 -10 20 0 q-10 8 -20 0z M56 92 q10 -10 20 0 q-10 8 -20 0z" />
-          <path d="M92 86 h26 q8 0 8 8 v6 h-40 q-2 -8 6 -14z" />
-          <path d="M82 104 h48 q6 0 6 -6" fill="none" stroke="#eef4ff" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M40 98 L92 92" stroke="#eef4ff" strokeWidth="1.4" />
-          <circle cx="110" cy="80" r="6" fill="#b3202a" />
-        </g>
-        </g>
-        {/* the curve of the world with little lit towns */}
-        <circle cx="171" cy="690" r="390" fill="#131d52" stroke="#7cf5c8" strokeWidth="2" strokeOpacity="0.5" />
-        <path d="M-10 372 q60 -44 130 -50 q-30 30 -10 60 q-60 10 -120 30z M210 322 q70 4 140 52 v40 q-80 -30 -120 -50 q10 -22 -20 -42z" fill="#1c5a43" opacity="0.85" />
-        <g fill="#ffd98a">
-          {[[40, 356], [64, 344], [88, 350], [118, 336], [230, 340], [256, 352], [284, 362], [310, 380], [150, 318], [190, 314]].map(([x, y], i) => (
-            <circle key={i} className={`tw tw${i % 3}`} cx={x} cy={y} r="2.2" />
-          ))}
-        </g>
-      </svg>
+      {/* v3.15.0: the rest of the world. a globe drawn from real map data (Natural Earth. public domain) with city lights. stars. the northern lights and soft snow. */}
+      <div className="scene scene-world world-view">
+        <div className="plx plx-far">
+          <i className="world-aurora aurora" />
+        </div>
+        <i className="world-stars tw tw0" />
+        <i className="world-stars world-stars-2 tw tw1" />
+        <div className="plx plx-mid">
+          <i className="world-globe" />
+        </div>
+        <SceneLife kind="world" />
+      </div>
       <div className="snow scene-snow">
         <span className="snow-near" />
         <span className="snow-far" />

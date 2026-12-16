@@ -832,3 +832,9 @@ Which note drove it: Bella (16 Dec): "especially the snow in the snow globes".
 What changed: "Then block the sender and report it." sits under Do this now. The words "block the sender" open the steps.
 How to test: on a phone tap the Parcel fee sample. The line shows without scrolling. Tap block the sender: the steps open.
 Which note drove it: a tester (16 Dec): a one line what to do next above the fold on mobile.
+
+## v3.15.0 Clear Backdrops · sharp pictures edge to edge
+
+What changed: wide screens show one sharp painting with no blur. The world is a detailed globe. The country line is a white pill.
+How to test: on a computer tap each theme card. Nothing is blurred. Windows glow. snow falls and waves move. Tap Change: the four countries open.
+Which note drove it: Bella (16 Dec): "make the theme images cleaner not blurry".

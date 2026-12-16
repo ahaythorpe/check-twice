@@ -1044,10 +1044,13 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 :root[data-scene="globe"] .hero-scene:not(.snowday) { background: #1c2256; }
 :root[data-scene="beach"] .hero-scene:not(.snowday) { background: #f8c98f; }
 :root[data-scene="beach"] .scene-top { opacity: 0.35; }
-/* A wide screen crops a tall painting. so it is shown whole in the middle. fading into a soft blurred copy that fills the sides. */
+/* v3.15.0 Clear Backdrops: a wide screen gets one sharp picture edge to edge. No blur and no
+   picture on a picture (Bella. 16 Dec). The wide files are the lower part of the same paintings. */
 @media (min-aspect-ratio: 1/1) {
-  .scene-img::before { content: ""; position: absolute; inset: -40px; background-image: var(--img); background-size: cover; background-position: center 78%; filter: blur(26px) brightness(0.82); }
-  .scene-img::after { inset: 0 auto 0 50%; height: 100%; aspect-ratio: 941 / 1672; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  :root[data-scene="snow"] .scene-img-snow { --img: url("/art/scenes/snow-wide.webp"); --at: 0.6; }
+  :root[data-scene="globe"] .scene-img-globe { --img: url("/art/scenes/snow-globe-wide.webp"); --at: 0.4; }
+  :root[data-scene="beach"] .scene-img-beach { --img: url("/art/scenes/beach-santa-wide.webp"); --at: 0.62; }
+  .scene-img::after { background-position: center calc(var(--at) * 100%); }
 }
 
 /* The four picture cards. */
@@ -1123,5 +1126,35 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 /* The Snow and Snow Globe cards snow too. */
 .xmas-card-snow::before, .xmas-card-globe::before { content: ""; position: absolute; inset: -60px 0 0; background-size: 60px 60px; background-image: radial-gradient(circle at 15% 20%, rgb(255 255 255 / 0.95) 0 1.1px, transparent 1.9px), radial-gradient(circle at 50% 65%, rgb(255 255 255 / 0.95) 0 1.3px, transparent 2.1px), radial-gradient(circle at 82% 35%, rgb(255 255 255 / 0.95) 0 1.1px, transparent 1.9px), radial-gradient(circle at 30% 90%, rgb(255 255 255 / 0.95) 0 1.0px, transparent 1.8px); animation: card-fall 5s linear infinite; }
 @keyframes card-fall { to { transform: translate3d(0, 60px, 0); } }
-@media (min-aspect-ratio: 1/1) { .scene-life { width: 56.28cqh; } }
+@media (min-aspect-ratio: 1/1) {
+  .scene-img .scene-life { left: 0; bottom: auto; width: 100cqw; transform: none; top: calc(-68.01cqw - var(--at) * (102.02cqw - 100cqh)); }
+  .sea-wave { background-size: 165.38% 738.46%; background-position: 100.00% 50.60%; }
+  .sea-shore { background-size: 178.90% 1090.91%; background-position: 100.00% 61.93%; }
+  .sea { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 84%, transparent 95%), linear-gradient(transparent, #000 22%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 84%, transparent 95%), linear-gradient(transparent, #000 22%, #000 80%, transparent); }
+}
 @media (prefers-reduced-motion: reduce) { .scene-life .fall, .sea-glint, .xmas-card-snow::before, .xmas-card-globe::before { display: none; } .sea { animation: none; } }
+
+/* v3.15.0: warm lights that breathe in the paintings. */
+.scene-life .lit { aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 9999px; background: radial-gradient(closest-side, rgb(255 222 130 / 0.75), rgb(255 200 90 / 0.25) 55%, transparent); mix-blend-mode: screen; animation: lit 2.8s ease-in-out infinite alternate; }
+.scene-life .lit-1 { animation-duration: 3.7s; animation-delay: -1.2s; }
+.scene-life .lit-2 { animation-duration: 2.1s; animation-delay: -0.6s; }
+@keyframes lit { from { opacity: 0.15; } to { opacity: 0.95; } }
+/* v3.15.0: the world. */
+.hero-scene .scene.world-view { inset: 0; width: auto; height: auto; aspect-ratio: auto; container-type: size; background: linear-gradient(#060b24, #0f1c4d 62%, #16306b); }
+.world-view i { position: absolute; display: block; }
+.world-stars { inset: 0; background-size: 320px 320px; background-image: radial-gradient(circle at 12% 18%, #fff 0 1.4px, transparent 2px), radial-gradient(circle at 46% 62%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 78% 30%, #dff0ff 0 1.8px, transparent 2.4px), radial-gradient(circle at 88% 82%, #fff 0 1.1px, transparent 1.7px), radial-gradient(circle at 28% 88%, #ffe9b0 0 1.5px, transparent 2.1px); }
+.world-stars-2 { background-size: 250px 250px; background-position: 90px 60px; opacity: 0.7; }
+.world-aurora { inset: -10% -10% 35%; background: radial-gradient(45% 42% at 24% 40%, rgb(124 245 200 / 0.42), transparent), radial-gradient(42% 38% at 78% 32%, rgb(160 130 255 / 0.42), transparent), radial-gradient(34% 26% at 55% 20%, rgb(90 220 255 / 0.22), transparent); }
+.world-globe { --d: max(165cqw, 92cqh); left: 50%; top: 44cqh; width: var(--d); aspect-ratio: 1; margin-left: calc(var(--d) / -2); background-size: contain; background-repeat: no-repeat; animation: world-sway 16s ease-in-out infinite alternate; }
+@media (min-aspect-ratio: 1/1) { .world-globe { --d: 98cqw; top: 22cqh; } }
+:root[data-scene="world"] .world-globe, :root[data-theme="world"]:not([data-scene]) .world-globe { background-image: url("/art/scenes/world-globe.webp"); }
+@keyframes world-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+.world-view .scene-life { display: block; inset: 0; left: 0; width: auto; aspect-ratio: auto; transform: none; opacity: 0.7; }
+.xmas-card-world { background: url("/art/scenes/world-globe-thumb.webp") center 18px / 130% auto no-repeat, radial-gradient(60% 60% at 25% 15%, rgb(124 245 200 / 0.5), transparent 70%), radial-gradient(50% 50% at 80% 20%, rgb(160 130 255 / 0.5), transparent 70%), #0a1030; }
+/* v3.15.0: the country line is one clean white pill. */
+.top-panel .top-drop { border-radius: 24px; background: #ffffff; color: #1b1b1b; padding: 0.2rem 0.35rem 0.2rem 1.1rem; box-shadow: 0 3px 0 rgb(0 0 0 / 0.25); font-size: 14px; }
+.top-panel .top-drop[open] { padding: 0.2rem 0.6rem 0.7rem 1.1rem; }
+.top-panel .top-drop [data-country-info] { background: none; color: inherit; padding: 0; }
+.top-panel .top-drop .top-drop-more { background: #1b4a36; border-color: #1b4a36; color: #ffffff; padding: 0.35rem 0.9rem; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .scene-life .lit, .world-globe { animation: none; } .scene-life .lit { opacity: 0.4; } }
+.world-view .plx { position: absolute; inset: 0; }

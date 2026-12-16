@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.15.0 "Clear Backdrops" - 2026-12-16
+
+Driven by: Bella on 16 Dec: "make the theme images cleaner not blurry". "animation on the background instead of photo on a photo". "maybe the world more detailed" and the country button "could be slightly cleaner".
+
+- 🖼️ On a wide screen each painting is one sharp picture edge to edge. The blurred copy at the sides is gone.
+- ✨ The motion is in the scene itself: falling snow. waves. and windows. tree stars and baubles that glow.
+- 🌍 World Santa is a globe drawn from real map data (Natural Earth. public domain) with city lights. stars and northern lights. It sways slowly.
+- 📍 "Where are you?" is one clean white pill with a green Change button.
+- ♿ Reduce Motion holds all of it still.
+
 ## v3.14.1 "Block and Report" - 2026-12-16
 
 Driven by: a tester on 16 Dec: "I wanted a one-line “what to do next” (block/report) above the fold on mobile."
