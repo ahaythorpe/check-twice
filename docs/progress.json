@@ -25,19 +25,19 @@
     },
     {
       "ship": "TBD",
-      "repo": "v3.6.2",
+      "repo": "v3.6.6",
       "date": "2026-12-16",
-      "note": "",
+      "note": "https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.6",
       "_what": "Pay to Return",
-      "_status": "Patch not applied yet"
+      "_status": "Planned as v3.6.2"
     },
     {
       "ship": "TBD",
-      "repo": "v3.6.3",
+      "repo": "v3.6.7",
       "date": "2026-12-16",
-      "note": "",
+      "note": "https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.7",
       "_what": "Elf Guide one card at a time",
-      "_status": "Patch not applied yet"
+      "_status": "Planned as v3.6.3"
     },
     {
       "ship": "TBD",
@@ -217,7 +217,7 @@
     {
       "id": "tester-buttons",
       "ship": "TBD",
-      "repo": "v3.6.3",
+      "repo": "v3.6.7",
       "date": "2026-12-15",
       "tester": "A tester",
       "outside": true,
@@ -225,8 +225,8 @@
       "quote": "I was a bit confused with so many buttons to push. But it might be my inner boomer",
       "before": "video/frames-2026-12-15/v3.5-caught-seagull-stop-it.png",
       "changed": "Four buttons and six boxes became one yes or no question then one step card at a time.",
-      "after": "v3.6.3-elf-guide/step-390.png",
-      "release": "",
+      "after": "docs/evidence/v3.6.7/caught-uk-360.png",
+      "release": "https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.7",
       "cameBack": {
         "date": "",
         "quote": "",
@@ -265,10 +265,10 @@
       "frame": "v3.6-elf-agent/plan-390.png"
     },
     {
-      "repo": "v3.6.3",
+      "repo": "v3.6.7",
       "title": "One step at a time",
       "line": "Yes or no questions then one card. Ends with the villain caught.",
-      "frame": "v3.6.3-elf-guide/caught-390.png"
+      "frame": "docs/evidence/v3.6.7/caught-au-390.png"
     },
     {
       "repo": "v3.6.4",

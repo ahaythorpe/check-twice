@@ -272,7 +272,7 @@ export function VerdictCard({
           </p>
         ) : (
           <>
-            {/* v3.6 Elf Agent: the 3D Elf runs its tools and hands over a short plan. */}
+            {/* v3.6.3 Elf Guide: the Elf asks two questions then walks you through one step at a time. */}
             <ElfPlan key={`plan-${result.reply}`} result={result} />
             <StopIt key={result.reply} result={result} />
           </>
