@@ -17,7 +17,7 @@ export async function FeedbackLog() {
           {notes.map((n) => (
             <li key={n.at} className="rounded-xl border border-line bg-white p-3 text-[15px] text-[#1a1a1a]">
               <p className="font-bold">
-                {n.score} out of 5 · {n.name ?? "Anonymous"} · <time dateTime={n.at}>{day(n.at)}</time>
+                {n.score} out of 5 · <time dateTime={n.at}>{day(n.at)}</time>
               </p>
               <p className="mt-1 whitespace-pre-wrap break-words">{n.note}</p>
             </li>
