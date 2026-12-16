@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.15.1",
+    name: "One Row",
+    date: "2026-12-16",
+    shipped: ["What to do next is one row under the verdict", "Block sender and Report it sit side by side", "The row shows without scrolling on a small phone"],
+    drivenBy: "A tester on 16 Dec: a one line what to do next. block or report. above the fold on a phone.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.15.0",
     name: "Clear Backdrops",
     date: "2026-12-16",
@@ -586,7 +594,7 @@ export const FEEDBACK: FeedbackFix[] = [
     who: "A tester",
     source: "peer builder",
     words: "I wanted a one-line “what to do next” (block/report) above the fold on mobile.",
-    change: "One line under Do this now says to block the sender and report it. Tap it for the steps.",
+    change: "What to do next is one row under the verdict with two buttons: Block sender and Report it.",
     pr: 125,
   },
   {

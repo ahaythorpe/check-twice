@@ -838,3 +838,9 @@ Which note drove it: a tester (16 Dec): a one line what to do next above the fol
 What changed: wide screens show one sharp painting with no blur. The world is a detailed globe. The country line is a white pill.
 How to test: on a computer tap each theme card. Nothing is blurred. Windows glow. snow falls and waves move. Tap Change: the four countries open.
 Which note drove it: Bella (16 Dec): "make the theme images cleaner not blurry".
+
+## v3.15.1 One Row · block and report side by side
+
+What changed: the sentence that wrapped is now one row with two buttons.
+How to test: on a phone tap the Parcel fee sample. Block sender and Report it sit side by side without scrolling.
+Which note drove it: a tester (16 Dec): a one line what to do next (block/report) above the fold on mobile.
