@@ -1,7 +1,8 @@
 // v3.8.0 Tell the Elf: the feedback form on the home page. A visitor gives a
 // score from 1 to 5 and a note. and a name if they like. Notes are kept in the
-// shared store (Redis) and are never shown on the site: only how many there
-// are and the average score. Phone numbers. emails and links in a note are
+// shared store (Redis). Nothing goes on the site by itself: a person reads them
+// and adds the ones we acted on to What we learned. Notes sent before v3.15.2
+// were promised to stay private. so only notes marked mayShow can be used. Phone numbers. emails and links in a note are
 // masked before it is kept. Nothing is kept when the store is down. and the
 // visitor is told so. so a note is never lost without a word.
 import { redact } from "./redact";
@@ -18,6 +19,7 @@ export interface FeedbackNote {
   note: string;
   name?: string;
   page?: string;
+  mayShow?: true; // sent after the form said a note can appear in What we learned
 }
 
 const tidy = (s: string) => s.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim();
@@ -33,7 +35,7 @@ export function parseFeedback(body: unknown, now = new Date()): Parsed {
   if (note.length > NOTE_MAX) return { ok: false, error: `Keep it to ${NOTE_MAX} letters or fewer.` };
   const name = typeof b.name === "string" ? tidy(b.name).slice(0, NAME_MAX) : "";
   const page = typeof b.page === "string" && /^\/[a-z0-9/-]{0,40}$/.test(b.page) ? b.page : undefined;
-  return { ok: true, note: { at: now.toISOString(), score, note: redact(note), ...(name ? { name: redact(name) } : {}), ...(page ? { page } : {}) } };
+  return { ok: true, note: { at: now.toISOString(), score, note: redact(note), ...(name ? { name: redact(name) } : {}), ...(page ? { page } : {}), mayShow: true } };
 }
 
 /** True when the note reached the shared store. */

@@ -14,5 +14,5 @@ const notes = await new Redis({ url, token }).lrange("feedback:web", 0, 99);
 if (!notes.length) console.log("No notes yet.");
 for (const n of notes) {
   const f = typeof n === "string" ? JSON.parse(n) : n;
-  console.log(`${f.at}  ${f.score}/5  ${f.name ?? "no name"}\n  ${f.note}\n`);
+  console.log(`${f.at}  ${f.score}/5  ${f.name ?? "no name"}  ${f.mayShow ? "can go in What we learned" : "PRIVATE. do not publish"}\n  ${f.note}\n`);
 }
