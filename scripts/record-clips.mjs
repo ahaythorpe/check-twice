@@ -119,6 +119,7 @@ const toCard = () => jump(".scroll", 0.02);
 const SHANE = "Hi i am speeking with you as i heard you were an astute investor. I have limited spaces in a venture that will quadruple your money in 2 months. Are you interested?";
 const BONUS = "💰 Please Confirm Your €8973.39 Bonus Immediately\n✅ You're Approved! ✅\nCongratulations! 🎉 You've been selected for a **FREE chance to win €8973.39**! 💰\n🎉 Free Bonus Alert! 🎉\nYou have an **unclaimed bonus** waiting for you! Confirm now to unlock your €8973.39 prize opportunity!\n📝 Please confirm your bonus receipt below 📝\nPayment Confirmation\nYou have received a direct deposit";
 const FAKE_GOV = "From: myGov <myGov@cbboxing.com>\nSubject: You have a new message\n\nYou have a new tax message from the ATO in your myGov inbox. Please review it today.";
+const COURIER = `Parcel Delivery Alert. We attempted to drop off your parcel on 3 December but couldn't leave it as someone was required to sign for the delivery. https://aramex-en.qpon/com.au Send "Y" to receive the link. Your item will stay at the depot for one business day.`;
 const REAL_GOV = "myGov: You have a new message in your Inbox. Go to my.gov.au to read it.";
 const SAGAWA = "Sagawa Express. Your parcel could not be delivered. Please pay $10 for return parcel.";
 const NICE = ["Dinner at 6? I'll bring dessert", "Reminder: your dentist appointment is Tues 10am. Reply Y to confirm", "Our boxing day sale starts Friday. See you in store"];
@@ -172,6 +173,24 @@ const clips = {
   "d-mygov-fake": async (n) => (await open(), await check(FAKE_GOV), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
   "shane-investor-after": async (n) => (await open(), await check(SHANE), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
   "sagawa-after": async (n) => (await open(), await check(SAGAWA), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
+  "delia-courier-after": async (n) => (await open(), await check(COURIER), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
+  "ask-elf": async (n) =>
+    (await open(),
+    await js(`document.querySelector("style:last-of-type")?.remove()`),
+    await film(n, async () => {
+      await sleep(400);
+      await js(`document.querySelector("[data-ask-elf]").click()`);
+      await sleep(3600);
+      await tap("[data-show-me]");
+      await sleep(3200);
+      await js(`document.querySelector("[data-check-elf]").scrollIntoView({block:"end",behavior:"smooth"})`);
+      await sleep(900);
+      for (let i = 0; i < 4; i++) {
+        await js(`document.querySelectorAll("[data-check-elf] input")[${i}].click()`);
+        await sleep(380);
+      }
+      await sleep(900);
+    })),
   "unknown1-after": async (n) => {
     await open("/chat");
     for (const t of ["Congratulations! You have been selected for a reward", "Unknown. 1"]) {
