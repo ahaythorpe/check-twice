@@ -24,7 +24,7 @@ export function CastParade({ faces }: { faces: { slug: string; src?: string }[] 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={on.src} alt="" width={96} height={96} className="size-24 shrink-0 object-contain" />
           <span className="text-[17px] leading-relaxed">
-            <b className="block">{name(on.slug)}</b>“{HELLOS[on.slug]}”
+            <b className="block">{name(on.slug)}</b>“{HELLOS[on.slug] ?? cast.phrases.find((x) => x.character === on.slug)?.text}”
           </span>
         </p>
       )}

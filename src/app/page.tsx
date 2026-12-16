@@ -86,6 +86,14 @@ export default function Home() {
             <ScanBox canReadImages={canReadScreenshots()} />
           </div>
           <StartButton />
+          {/* Nothing important should be missed: one tap to each part (Bella. 17 Dec). */}
+          <nav aria-label="Jump to" data-jump className="mt-2 grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
+            {[["▶ Watch the demo", "#demo-heading"], ["📈 Progress", "/progress"], ["💬 Feedback", "/learned"], ["🛡️ Trust and tests", "/trust"]].map(([label, href]) => (
+              <Link key={href} href={href} className="chip min-h-12 justify-center border-ink bg-white text-center text-[15px] font-bold text-ink no-underline">
+                {label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         {/* The scene and what this is. */}

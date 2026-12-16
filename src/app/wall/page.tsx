@@ -9,6 +9,10 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { StartButton } from "@/components/StartButton";
 import { safeWall, type WallEntry } from "@/lib/crowd";
+import cast from "../../../data/cast.json";
+import { CastParade } from "@/components/CastParade";
+import { SnowDayScene } from "@/components/HeroScene";
+import { characterArt } from "@/lib/art";
 import { lastTurns } from "@/lib/store";
 import { safeTurns } from "@/lib/turns";
 
@@ -139,15 +143,19 @@ async function Wall() {
 
 export default function WallPage() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-5 px-4 py-6 sm:py-12">
+    <main className="on-snow mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-5 px-4 py-6 sm:py-12">
+      <SnowDayScene />
       <TopTabs current="/wall" />
       <header className="flex w-full flex-col gap-1.5">
         <Link href="/" className="back-home">
           ← Home
         </Link>
-        <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">The Naughty List</h1>
+        <h1 className="display candy-title text-4xl leading-tight font-bold sm:text-5xl">The Naughty List</h1>
         <p className="text-base text-muted">Scams the Elf stamped in real chats this week. Counted from real checks only.</p>
       </header>
+      <section aria-label="Meet the whole cast" className="card w-full">
+        <CastParade faces={cast.characters.filter((c) => characterArt(c.slug)).map((c) => ({ slug: c.slug, src: characterArt(c.slug) }))} />
+      </section>
       <Suspense fallback={<p className="card w-full text-center text-[15px]">📜 Unrolling the list...</p>}>
         <Wall />
       </Suspense>
