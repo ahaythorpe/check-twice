@@ -56,3 +56,14 @@ describe("v3.12.0 Action First", () => {
     for (const [, samples] of sets) for (const s of samples) for (const host of s.text.match(/[a-z0-9-]+\.(help|info|com|co|uk)\/?\w*/g) ?? []) expect(all.map((r) => familyChecklist(r)).join()).not.toContain(host);
   });
 });
+
+// A tester on 16 Dec wanted "a one-line what to do next (block/report) above the fold on mobile".
+describe("v3.14.1 Block and Report", () => {
+  it("says block and report in one line. before the report button. and opens the block steps", () => {
+    const box = readFileSync("src/components/DoNow.tsx", "utf8");
+    expect(box.indexOf("data-next-line")).toBeGreaterThan(0);
+    expect(box.indexOf("data-next-line")).toBeLessThan(box.indexOf("<ReportNow"));
+    expect(box).toContain('getElementById("stop-row-block")');
+    expect(readFileSync("src/components/StopIt.tsx", "utf8")).toContain("id={`stop-row-${s.key}`}");
+  });
+});
