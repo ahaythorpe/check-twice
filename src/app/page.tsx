@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { CalmTop, FunSwitch } from "@/components/CalmTop";
 import { CheckShortcut } from "@/components/CheckShortcut";
 import { DemoGallery } from "@/components/DemoGallery";
 import { ElfChat } from "@/components/ElfChat";
@@ -67,10 +68,15 @@ export default function Home() {
       <div className="flex w-full flex-col items-center gap-3">
         {/* The very top: the candy cane tabs. the Christmas theme cards (always the second row). the way to the scan box. then one line for your country. */}
         <div data-top className="top-panel flex w-full max-w-xl flex-col gap-1.5">
-          <TopTabs />
-          <ChristmasThemes />
-          <CheckShortcut />
-          <ThemeSwitcher />
+          {/* v3.16.5: four plain buttons. Christmas fun under More brings back the rows below. */}
+          <CalmTop />
+          <div className="fun-top">
+            <TopTabs />
+            <ChristmasThemes />
+            <CheckShortcut />
+            <ThemeSwitcher />
+            <FunSwitch className="chip mx-auto border-line bg-white text-[14px] font-bold text-ink" />
+          </div>
         </div>
 
         {/* The scene. what this is. and the two ways in. START stays near the top of a phone screen. */}
@@ -105,7 +111,9 @@ export default function Home() {
         <p data-promises className="scene-note text-center text-[13px] font-semibold text-fg">{PROMISES}</p>
         <HowItWorksSheet className="chip border-gold bg-white px-5 text-[15px] font-bold text-ink" />
         {/* The guided tour sits in the page. It never floats over anything (v3.5.5). */}
-        <GuideBar />
+        <div className="fun-only w-full">
+          <GuideBar />
+        </div>
       </div>
 
       {/* v3.6.3: a clear window so the whole scene shows (the tree and snow. or the sun and surfboard) before the sheet starts. */}

@@ -1194,3 +1194,20 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 .agent-lit .agent-dot { background: #1f6b3a; border-color: #f2c14e; color: #ffffff; }
 .agent-now .agent-dot { transform: scale(1.14); box-shadow: 0 0 0 4px rgb(242 193 78 / 0.5); }
 @media (prefers-reduced-motion: reduce) { .ask-elf, .agent-dot { transition: none; } .ask-elf-face { animation: none; } .agent-now .agent-dot { transform: none; } }
+
+/* v3.16.5 Calm Top: four plain buttons. Christmas fun (data-fun on <html>) brings back the candy tabs and the themes. */
+.calm-top { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; position: relative; }
+.fun-top { display: none; flex-direction: column; gap: inherit; width: 100%; }
+:root[data-fun="1"] .fun-top { display: flex; }
+:root[data-fun="1"] .calm-top { display: none; }
+.calm-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border-radius: 14px; border: 2px solid #1b1b1b; background: #ffffff; color: #1b1b1b; padding: 0 10px; font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; list-style: none; box-shadow: 0 2px 0 rgb(0 0 0 / 0.25); }
+.calm-btn::-webkit-details-marker { display: none; }
+.calm-more[open] > .calm-btn { background: #1b1b1b; color: #ffffff; }
+.calm-list { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 8px); display: flex; flex-direction: column; gap: 6px; border-radius: 18px; border: 2px solid #1b1b1b; background: #ffffff; padding: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.35); }
+.calm-list > a, .calm-fun { display: flex; align-items: center; min-height: 48px; width: 100%; border-radius: 12px; padding: 0 12px; background: #f4f1ea; color: #1b1b1b; font-size: 17px; font-weight: 700; text-align: left; text-decoration: none; }
+.top-panel .calm-list .top-drop { box-shadow: none; background: #f4f1ea; border-radius: 12px; font-size: 16px; }
+@media (min-width: 640px) { .calm-top { grid-template-columns: 1.35fr 1fr 1fr 1fr; } .calm-list { left: auto; width: 360px; } }
+/* Calm leaves the guided tour out: one thing fewer to read. */
+:root:not([data-fun="1"]) .fun-only { display: none; }
+.fun-only { display: flex; justify-content: center; }
+:root:not([data-fun="1"]) .fun-only { display: none; }

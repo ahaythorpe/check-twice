@@ -3,7 +3,7 @@
 // long page). It is under the theme cards at the top. Once that one scrolls away a
 // small copy follows along at the top of the screen. It goes away while the scan
 // box or the feedback form is on screen so it never covers the box. the verdict or the form.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 function Glass() {
   return (
@@ -20,12 +20,12 @@ const ready = () => {
 };
 
 export function CheckShortcut() {
-  const top = useRef<HTMLAnchorElement>(null);
-  const [follow, setFollow] = useState(false);
+    const [follow, setFollow] = useState(false);
   useEffect(() => {
     const box = document.getElementById("scan-top");
-    if (!top.current || !box) return;
-    const seen = new Map<Element, boolean>([[top.current, true], [box, false]]);
+    const start = document.querySelector("[data-start]"); // it waits until START has scrolled away (v3.16.5)
+    if (!start || !box) return;
+    const seen = new Map<Element, boolean>([[start, true], [box, false]]);
     for (const el of document.querySelectorAll("[data-no-shortcut]")) seen.set(el, false);
     const watch = new IntersectionObserver((entries) => {
       for (const e of entries) seen.set(e.target, e.isIntersecting);
@@ -36,7 +36,7 @@ export function CheckShortcut() {
   }, []);
   return (
     <>
-      <a ref={top} href="#scan-top" data-check-shortcut onClick={ready} className="check-shortcut w-full">
+      <a href="#scan-top" data-check-shortcut onClick={ready} className="check-shortcut w-full">
         <Glass /> Check a message
       </a>
       {follow && (
