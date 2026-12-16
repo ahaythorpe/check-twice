@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.16.5 "Calm Top" - 2026-12-17
+
+Driven by: Shane: "8 buttons at the very top" was daunting and "a bit vertigo in a tech way". Delia: "Maybe info overload with the tabs."
+
+- 🧘 The top of the home page is four plain buttons: Check a message. Naughty List. Progress and More.
+- 📱 START moved up. On a 390 by 844 phone its bottom edge is at 532 px. It was 739.
+- 🎄 Christmas fun is a switch under More. It brings back the candy cane tabs. the theme pictures and the tour. Your pick is remembered.
+- 🔎 The small Check a message that follows you waits until START has scrolled away.
+- 🧪 New tests: tests/v3.16.5-calm-top.test.ts.
+
 ## v3.16.4 "One List" - 2026-12-17
 
 Driven by: Bella on 16 Dec: the Plan Elf showed "Step 4 of 4" while the Stop it list under it said "0 of 6 done".
