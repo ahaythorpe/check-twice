@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.15.1 "One Row" - 2026-12-16
+
+Driven by: a tester on 16 Dec wanted a one line "what to do next" (block/report) above the fold on mobile. The first fix was a sentence that wrapped onto two lines on a small phone.
+
+- 👉 "What to do next" is one row with two buttons side by side: Block sender and Report it.
+- 📱 The whole row shows without scrolling on a 360 by 640 phone.
+
 ## v3.15.0 "Clear Backdrops" - 2026-12-16
 
 Driven by: Bella on 16 Dec: "make the theme images cleaner not blurry". "animation on the background instead of photo on a photo". "maybe the world more detailed" and the country button "could be slightly cleaner".
