@@ -33,7 +33,7 @@ export type ScamType =
   | "suspicious_link"
   | "none";
 
-export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY" | "KNOWN" | "UNKNOWN" | "PAID" | "BANK";
+export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY" | "KNOWN" | "UNKNOWN" | "PAID" | "BANK" | "UNCLEAR";
 
 export interface CheckResult {
   risk?: string; // how sure the Elf is and why. in one line (v3.5.8. after a tester could not tell how far to trust a NOT SURE)
@@ -142,7 +142,9 @@ const RULE_OF: [RegExp, string][] = [
   [/job offers|WhatsApp or Telegram|won or been selected|guaranteed money|investment pitch|cash or gift card prize|bonus and wants you|link to claim a prize|deadline to claim a prize/, "R9"],
   [/Government agencies never|not a real \.gov\.au|government agency texting/, "R8"],
   [/pay into a new bank account/, "R5"],
-  [/shortened link|official-sounding words/, "R4"],
+  [/shortened link|official-sounding words|link blocker|dressed up like a real web address|not a courier I know/, "R4"],
+  [/only hold your parcel/, "R2"],
+  [/dangles a big sum/, "R9"],
 ];
 const RULES = new Map(redFlags.rules.map((r) => [r.id, r]));
 
@@ -347,6 +349,16 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   // Pay to get a parcel back or released: couriers do not charge by message for that.
   const PAY_RETURN = /\b(pay|fee|charge)\b[^.!?\n]{0,30}\b(return|returned|release|re-?delivery|redeliver\w*)\b|\breturn (parcel|package|fee)\b/i;
   if (/\b(parcel|package|courier|delivery)\b/i.test(text) && /\bpay\b/i.test(text) && PAY_RETURN.test(text) && !signals.some((x) => /couriers don't text/.test(x.reason))) add(5, "parcel_fee", "It wants you to pay to get a parcel returned or released. Real couriers do not ask for that by message.", hit(PAY_RETURN));
+  // Delia's fake courier text (16 Dec) came back NICE with no signs at all.
+  const DELIVERY = /\b(parcel|package|courier|delivery|deliver|depot|drop off)\b/i;
+  const UNLOCK = /\b(send|reply|text|respond)\b[^.!?\n]{0,12}["'“”]?\b(y|yes|1)\b["'“”]?[^.!?\n]{0,12}\b(receive|get|open|activate|unlock|access)\b[^.!?\n]{0,24}\blink\b/i;
+  if (UNLOCK.test(text)) add(4, "suspicious_link", "It asks you to reply so the link starts working. That trick gets around your phone's link blocker.", hit(UNLOCK));
+  const unknownHost = hosts.find((h) => !isRealSite(h));
+  const fakePath = text.match(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\/(?:www\.)?(?:com|gov|net|org|co)\.[a-z]{2}\b/i)?.[0];
+  if (fakePath) add(3, "suspicious_link", "The end of the link is dressed up like a real web address. The real site is the part before the first slash.", fakePath);
+  const CLOCK = /\b(depot|warehouse|sent back|returned)\b[^.!?\n]{0,40}\b(one|1|24|48|two|2)\s?(business )?(days?|hours?|hrs?)\b|\b(one|1|24|48|two|2)\s?(business )?(days?|hours?)\b[^\n]{0,160}\b(sent back|returned to sender)\b/i;
+  if (CLOCK.test(text) && (unknownHost || UNLOCK.test(text))) add(2, "parcel_fee", "It says the depot will only hold your parcel for a day or so. Real couriers hold it longer and leave a card.", text.match(/\b(depot|warehouse|sent back|returned)\b/i)?.[0]);
+  if (DELIVERY.test(text) && unknownHost && !signals.some((x) => x.quote === unknownHost || x.type === "parcel_fee" || x.type === "suspicious_link")) add(2, "parcel_fee", "It is about a delivery but the link is not a courier I know. Track it in the courier's own app.", unknownHost);
   // A wrong number that keeps chatting is how romance and investment scams begin.
   const WRONG = /\bwrong number\b[^\n]{0,80}\b(lovely|nice|pleasure|great) to (meet|chat|talk)|\bwrong number\b[^\n]{0,80}\b(anyway|you seem|what is your name|where are you from)\b/i;
   if (WRONG.test(text) && !signals.length) add(2, "none", "A wrong number that keeps chatting is how romance and investment scams begin. Do not carry on the chat.", hit(WRONG));
@@ -443,7 +455,7 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   if (pitch) add(3, "investment", "It is an investment pitch you did not ask for. Real advisers do not find clients by text.", pitch);
 
   const MONEY_AMOUNT = String.raw`(?:(?:\p{Sc}|\b(?:aud|usd|gbp|eur|cad|nzd|chf|inr|sgd|zar|aed|rs\.?|kr)\b)\s?\d[\d.,']*|\b\d[\d.,']*\s?(?:\p{Sc}|(?:aud|usd|gbp|eur|euros?|cad|nzd|chf|inr|sgd|zar|aed|dollars?|pounds?|rupees|kr|yen)\b))`;
-  const PRIZE = /\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward))\b/i;
+  const PRIZE = /\b(congrat\w*|you('ve| have) (won|been selected)|selected for|winner|claim your (prize|reward)|you(?:'| a)re approved|unclaimed (bonus|prize|reward|funds)|free (bonus|chance to win)|(bonus|prize|reward) (alert|is waiting))\b/i;
   if (PRIZE.test(text)) add(2, "prize", "It says you've won or been selected for something you didn't apply for.", hit(PRIZE));
   // A cash or gift card prize aimed at you (@dlong). Someone else's prize ("goes to Sam") is not a claim on you.
   const PRIZE_CASH = new RegExp(`${MONEY_AMOUNT}[^.!?\\n]{0,20}\\b(?:prize|voucher|gift ?card)\\b|\\bprize\\b[^.!?\\n]{0,30}${MONEY_AMOUNT}`, "iu");
@@ -452,7 +464,8 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
 
   // v3.16.2 Bonus Check: a bonus with an amount that you must confirm or claim. in any currency.
   // Bella's own email said 8973.39 euros and came back NOT SURE. A short "2500 bonus. confirm now" came back NICE.
-  const BONUS = new RegExp(`${MONEY_AMOUNT}[\\s\\S]{0,60}\\bbonus(?:es)?\\b|\\bbonus(?:es)?\\b[\\s\\S]{0,60}?${MONEY_AMOUNT}`, "iu");
+  const BONUS = new RegExp(`${MONEY_AMOUNT}[\\s\\S]{0,60}\\b(?:bonus(?:es)?|rewards?)\\b|\\b(?:bonus(?:es)?|rewards?)\\b[\\s\\S]{0,60}?${MONEY_AMOUNT}`, "iu");
+  const WORD = /\b(?:bonus(?:es)?|rewards?)\b/i;
   const bonus = hit(BONUS);
   if (bonus) {
     const CLAIM = /\b(confirm|claim|verify|collect|withdraw|release|unlock|redeem|accept)\b/i;
@@ -460,7 +473,8 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
     const digits = (bonus.match(/\d[\d.,']*/)?.[0] ?? "0").replace(/[.,']\d{2}$/, "").replace(/\D/g, "");
     const reason = "It offers you a bonus and wants you to confirm or claim it. Real bonuses are paid in with your wages. You never claim one by message.";
     const strangeLink = hosts.some((h) => !isRealSite(h));
-    if (CLAIM.test(text)) add(PAYSLIP.test(text) && !strangeLink ? 2 : Number(digits) >= 100 ? 5 : 3, "prize", reason, bonus.replace(/\s+/g, " ").length === bonus.length && bonus.length <= 60 ? bonus : bonus.match(/\bbonus(?:es)?\b/i)?.[0]);
+    if (CLAIM.test(text)) add(PAYSLIP.test(text) && !strangeLink ? 2 : 3, "prize", reason, bonus.replace(/\s+/g, " ").length === bonus.length && bonus.length <= 60 ? bonus : bonus.match(WORD)?.[0]);
+    if (CLAIM.test(text) && Number(digits) >= 100 && (!PAYSLIP.test(text) || strangeLink)) add(2, "prize", "It dangles a big sum of money you were not expecting.", bonus.match(new RegExp(MONEY_AMOUNT, "iu"))?.[0]);
   }
 
   // A prize with a clock on it (v3.6.4): "claim within 1 hour".
@@ -469,6 +483,10 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   // A prize you must claim through a link to a site nobody knows is the whole scam.
   const prizeLink = PRIZE.test(text) ? hosts.find((h) => !isRealSite(h)) : undefined;
   if (prizeLink && !signals.some((x) => x.quote === prizeLink)) add(3, "prize", "It sends you to a link to claim a prize. Real prizes do not work that way.", prizeLink);
+
+  // Dressed up like a mass mailout. It only ever adds to another sign.
+  const emoji = text.match(/\p{Extended_Pictographic}/gu)?.length ?? 0;
+  if (signals.length && (emoji >= 4 || (text.match(/!/g)?.length ?? 0) >= 4)) add(1, "none", "It is dressed up with emoji and shouting like a mass mailout.");
 
   // Pressure words on their own ("urgently", "overdue", "asap") are how people
   // really write. With no link, no brand, no money, code or login ask, that is
@@ -603,7 +621,13 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/guaranteed money/, "promises guaranteed or very fast money"],
   [/investment pitch/, "an investment pitch you did not ask for"],
   [/cash or gift card prize/, "a cash or gift card prize out of the blue"],
-  [/bonus and wants you/, "a bonus you must confirm or claim"],
+  [/bonus and wants you/, "a bonus or reward you must confirm or claim"],
+  [/dangles a big sum/, "a big sum you were not expecting"],
+  [/mass mailout/, "emoji and shouting like a mass mailout"],
+  [/link blocker/, "asks you to reply so the link works"],
+  [/dressed up like a real web address/, "a link dressed up with a fake ending"],
+  [/only hold your parcel/, "a short clock on your parcel"],
+  [/not a courier I know/, "a delivery link to a site I do not know"],
   [/verify your identity/, "asks you to verify your identity by link"],
   [/code or password/, "asks for a password or PIN or code"],
   [/look-alike letters/, "a link in look-alike letters"],
@@ -692,7 +716,7 @@ export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string
   }
   if (verdict === "NOT_SURE") {
     const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🟡 NOT SURE: if in doubt, don't.\n\n${riskLine(verdict, flags)}\n\n${say}${signsBlock(flags)}Do this now: ${next_step}\n\n${WHAT_CHANGES}`;
+    const reply = `🟡 NOT SURE: if in doubt, don't.\n\n${riskLine(verdict, flags)}\n\n${say}${signsBlock(flags)}Do this now: ${next_step}\n\n${ASK_SENDER_CHAT}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   const next_step = "If it asks for money or details, check with the sender another way first.";
@@ -772,7 +796,8 @@ export function parseCommand(text: string, ctx: CheckContext = {}): Command | un
   if (flagged && (word === "OTHER" || word === "OTHERBANK" || bankNamed(text) || unconfirmedBankNamed(text))) return "BANK";
   if (countryWord(word)) return "COUNTRY";
   // The answer to "Do you know who sent this?" after a NOT SURE.
-  if (ctx.last?.verdict === "NOT_SURE") {
+  // After a NAUGHTY they can only keep it NAUGHTY (v3.16.2).
+  if (flagged) {
     if (/^(KNOWN|K|IKNOWTHEM|YESIKNOWTHEM|IKNOWTHESENDER)$/.test(word)) return "KNOWN";
     if (/^(UNKNOWN|U|STRANGER|IDONTKNOWTHEM|DONTKNOW|NOIDONT)$/.test(word)) return "UNKNOWN";
   }
@@ -820,9 +845,47 @@ export function realNumberReply(brand?: string, country: Country = "AU"): string
   return `📞 Phone Book Elf: ${check}${forward ? `\n${forward}` : ""}\n${paid}\n${idcare}`;
 }
 
+// v3.16.2 Unknown Means Careful. Bella replied "Unknown. 1" to a NOT SURE and the Elf read the
+// reply as a new message and stamped it NICE. A short reply is now split into its words and each
+// one is answered in order. "Unknown. 1" is UNKNOWN then REPORT.
+export const SHORT_REPLY = 25;
+const REPLY_FILLER = new Set(["OK", "OKAY", "PLEASE", "PLS", "THANKS", "THANK", "YOU", "TY", "YES", "YEP", "YEAH", "AND", "THEN", "THE", "IT", "NO", "HI", "HEY", "HELLO", "COOL", "GREAT", "REPLY"]);
+export const DID_NOT_CATCH = "I did not catch that so my answer stays the same. Reply 1 or 2 or 3 or BLOCK. Got a new message to check? Paste the whole thing.";
+
+export function parseCommands(text: string, ctx: CheckContext = {}): Command[] {
+  const whole = parseCommand(text, ctx);
+  if (whole) return [whole];
+  if (!ctx.last || ctx.last.verdict === "NICE" || text.trim().length > SHORT_REPLY) return [];
+  const words = text.toUpperCase().replace(/STOP\s+IT/g, "STOPIT").split(/[^A-Z0-9]+/).filter(Boolean);
+  const found: Command[] = [];
+  for (const w of words) {
+    if (REPLY_FILLER.has(w)) continue;
+    const cmd = parseCommand(w, ctx);
+    if (!cmd || cmd === "DEMO" || cmd === "HELP" || cmd === "COUNTRY") return []; // a word we do not know: not a list of replies
+    if (!found.includes(cmd)) found.push(cmd);
+  }
+  return found.length ? found : ["UNCLEAR"];
+}
+
 export function commandReply(text: string, ctx: CheckContext = {}): CheckResult | undefined {
-  const cmd = parseCommand(text, ctx);
-  if (!cmd) return undefined;
+  const cmds = parseCommands(text, ctx);
+  if (!cmds.length) return undefined;
+  // The answer to "who sent it" goes first. The rest then work from the new verdict.
+  cmds.sort((a, b) => Number(isAnswer(b)) - Number(isAnswer(a)));
+  const parts: CheckResult[] = [];
+  let last = ctx.last;
+  for (const cmd of cmds) {
+    const part = oneCommand(cmd, text, { ...ctx, last });
+    if (isAnswer(cmd) && last) last = { ...last, verdict: part.verdict };
+    parts.push(part);
+  }
+  if (parts.length === 1) return parts[0];
+  const reply = parts.map((p) => p.reply).join("\n\n");
+  return { ...parts[0], verdict: last?.verdict ?? parts[0].verdict, reply, next_step: reply };
+}
+const isAnswer = (cmd: Command) => cmd === "KNOWN" || cmd === "UNKNOWN";
+
+function oneCommand(cmd: Command, text: string, ctx: CheckContext): CheckResult {
 
   const last = ctx.last;
   const brand = last?.brand;
@@ -831,10 +894,12 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
   let picked: Country | undefined;
   let reply: string;
   let restamp: Verdict | undefined;
-  if (cmd === "PAID") {
+  if (cmd === "UNCLEAR") {
+    reply = DID_NOT_CATCH;
+  } else if (cmd === "PAID") {
     reply = whichBankReply(country);
   } else if (cmd === "BANK") {
-    reply = bankReply(bankNamed(text));
+    reply = bankReply(bankNamed(text) ?? text.split(/[^\p{L}\p{N}]+/u).map((w) => bankNamed(w)).find(Boolean));
   } else if (cmd === "KNOWN" || cmd === "UNKNOWN") {
     // One answer instead of a shrug: the verdict is stamped again.
     // A message that claims to be from a company is not settled by knowing the sender's name.
@@ -842,6 +907,9 @@ export function commandReply(text: string, ctx: CheckContext = {}): CheckResult 
     if (cmd === "UNKNOWN") {
       restamp = "NAUGHTY";
       reply = "🔴 NAUGHTY: you don't know the sender, so treat it as a scam. Don't reply, tap or pay. If it matters, the real person or company will reach you another way.";
+    } else if (last!.verdict === "NAUGHTY") {
+      restamp = "NAUGHTY";
+      reply = "🔴 Still NAUGHTY: the message itself is a scam. Someone you know can have their account taken over. Call them on a number you already have.";
     } else if (personal) {
       restamp = "NICE";
       reply = "NICE: you know the sender and I found nothing else. One habit worth keeping: if they ever ask for money from a new number, call their old one first.";
@@ -899,7 +967,7 @@ function extras(verdict: Verdict, scamType: ScamType, brand: string | undefined,
   if (verdict === "NICE") return {};
   const unsure = verdict === "NOT_SURE" ? { ask: ASK_SENDER, change: WHAT_CHANGES } : {};
   const signs = [...new Set(flags.map((f) => (f.rule ? RULES.get(f.rule)?.label.toLowerCase() : undefined)).filter((x): x is string => Boolean(x)))];
-  return { santa: verdict === "NOT_SURE" ? `${ASK_SENDER_CHAT}\n${santasPick(scamType, brand, country)}` : santasPick(scamType, brand, country), signs, ...unsure };
+  return { santa: santasPick(scamType, brand, country), signs, ...unsure };
 }
 
 // Rule layer only: synchronous, no keys, no network.
@@ -919,8 +987,11 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const cmd = commandReply(text, ctx);
   if (cmd) return withLinkRule(cmd, ctx);
 
+  text = text.replace(/\*\*/g, ""); // stray bold marks from a pasted email hide the words
   const { signals, brand, hosts } = collectSignals(text, ctx.assumeReadable);
   const verdict = verdictFromScore(signals.reduce((s, x) => s + x.weight, 0));
+  // A few words sent right after a warning never turn into a NICE. The warning stands.
+  if (verdict === "NICE" && ctx.last && ctx.last.verdict !== "NICE" && text.trim().length <= SHORT_REPLY) return withLinkRule(oneCommand("UNCLEAR", text, ctx), ctx);
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
   const sorted = [...signals].sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
   const reasons = padReasons(sorted, verdict, hosts, text);
@@ -943,7 +1014,7 @@ const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
 // Safety rule S6: the AI layer is a second opinion that can only make a verdict stricter. never softer.
 export const mergeVerdict = (rules: Verdict, llm: Verdict): Verdict => (SEVERITY[llm] > SEVERITY[rules] ? llm : rules);
 // Safety rule S2 as a last check on any verdict. whoever made it: a message the rules read as a money ask is never NICE.
-const MONEY_REASON = /asks you for money|owe money|gift card|codes from gift cards|pay to get a parcel|pay into a new bank account|guaranteed money|investment pitch|cash or gift card prize|bonus and wants you/;
+const MONEY_REASON = /asks you for money|owe money|gift card|codes from gift cards|pay to get a parcel|pay into a new bank account|guaranteed money|investment pitch|cash or gift card prize|bonus and wants you|not a courier I know/;
 export function moneyGuard(verdict: Verdict, text: string): Verdict {
   if (verdict !== "NICE") return verdict;
   return MONEY_REASON.test(checkMessageRules(text, { assumeReadable: true }).reasons.join(" ")) ? "NOT_SURE" : verdict;

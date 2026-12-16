@@ -1,5 +1,5 @@
 {
- "note": "Agent cases (docs PRD agents. section 7): 34 messages that test the verdict. the country and the villain together. They add to the 113 labelled texts in data/eval.json. None is a real person's message. The phone number in row 2 is a fiction number. Villain names follow data/cast.json: where the PRD named a villain the cast does not use for that kind of scam the cast wins. Row 25 may be NOT SURE because the Elf reads English best. Rows 31 to 33 are real misses found by testers on 16 and 17 Dec (an investor pitch and two prize texts). Row 34 is a real prize message that must never be NAUGHTY.",
+ "note": "Agent cases (docs PRD agents. section 7): 42 messages that test the verdict. the country and the villain together. They add to the 113 labelled texts in data/eval.json. None is a real person's message. The phone number in row 2 is a fiction number. Villain names follow data/cast.json: where the PRD named a villain the cast does not use for that kind of scam the cast wins. Row 25 may be NOT SURE because the Elf reads English best. Rows 31 to 33 are real misses found by testers on 16 and 17 Dec (an investor pitch and two prize texts). Row 34 is a real prize message that must never be NAUGHTY. Rows 35 to 42 are courier and bonus messages with one real one for each kind.",
  "checked": "2026-12-16",
  "items": [
   {
@@ -325,6 +325,80 @@
     "NOT_SURE"
    ],
    "why": "A real prize for someone else"
+  },
+  {
+   "n": 35,
+   "text": "Parcel Delivery Alert. We attempted to drop off your parcel on 3 December but couldn't leave it as someone was required to sign for the delivery. The courier's official website has tracking updates and further delivery details. https://aramex-en.qpon/com.au Send \"Y\" to receive the link. After it's been sent revisit this message to open it. If the link won't load copy and paste the URL into your browser. Your item will stay at the depot for one business day from 3 December. Arrange another delivery during this period to avoid it being sent back.",
+   "country": "AU",
+   "verdicts": [
+    "NAUGHTY"
+   ],
+   "why": "Was NICE. A tester's fake courier text"
+  },
+  {
+   "n": 36,
+   "text": "AusPost: we missed you today. Reply Y to get your redelivery link auspost-au.top/track. Held at depot 24 hours.",
+   "country": "AU",
+   "verdicts": [
+    "NAUGHTY"
+   ],
+   "why": "Reply Y trick with a lookalike"
+  },
+  {
+   "n": 37,
+   "text": "DHL: your parcel needs a signature. Send YES to activate the link dhl-delivery.qpon/com.au. Returned after 1 business day.",
+   "country": "AU",
+   "verdicts": [
+    "NAUGHTY"
+   ],
+   "why": "Send YES trick with a fake ending"
+  },
+  {
+   "n": 38,
+   "text": "Your Aramex parcel 4KZ7712983 is out for delivery today. Track at aramex.com.au",
+   "country": "AU",
+   "verdicts": [
+    "NICE",
+    "NOT_SURE"
+   ],
+   "why": "A real courier text"
+  },
+  {
+   "n": 39,
+   "text": "💰 Please Confirm Your €8973.39 Bonus Immediately\n✅ You're Approved! ✅\nCongratulations! 🎉 You've been selected for a **FREE chance to win €8973.39**! 💰\n🎉 Free Bonus Alert! 🎉\nYou have an **unclaimed bonus** waiting for you! Confirm now to unlock your €8973.39 prize opportunity!\n📝 Please confirm your bonus receipt below 📝\nPayment Confirmation\nYou have received a direct deposit",
+   "country": "AU",
+   "verdicts": [
+    "NAUGHTY"
+   ],
+   "why": "A real email Bella got on 16 Dec"
+  },
+  {
+   "n": 40,
+   "text": "Your £2500 bonus is waiting. Confirm now to release your payment today.",
+   "country": "UK",
+   "verdicts": [
+    "NAUGHTY"
+   ],
+   "why": "Was NICE. A short bonus text"
+  },
+  {
+   "n": 41,
+   "text": "You're approved! Claim your $1200 reward. Confirm your details within 24 hours.",
+   "country": "AU",
+   "verdicts": [
+    "NAUGHTY"
+   ],
+   "why": "Was NOT SURE. A reward with a clock"
+  },
+  {
+   "n": 42,
+   "text": "Your annual bonus of €1200 is in this month's payslip. Questions? Ask HR.",
+   "country": "AU",
+   "verdicts": [
+    "NICE",
+    "NOT_SURE"
+   ],
+   "why": "A real payslip note"
   }
  ]
 }
