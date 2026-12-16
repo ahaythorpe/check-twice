@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.14.1",
+    name: "Block and Report",
+    date: "2026-12-16",
+    shipped: ["One line says what to do next: block the sender and report it", "Tap block the sender to open the steps", "Both show without scrolling on a small phone"],
+    drivenBy: "A tester on 16 Dec: a one line what to do next. block or report. above the fold on a phone.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.14.0",
     name: "Living Scenes",
     date: "2026-12-16",
@@ -565,6 +573,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-16",
+    who: "A tester",
+    source: "peer builder",
+    words: "I wanted a one-line “what to do next” (block/report) above the fold on mobile.",
+    change: "One line under Do this now says to block the sender and report it. Tap it for the steps.",
+    pr: 125,
+  },
   {
     date: "2026-12-16",
     who: "A tester",

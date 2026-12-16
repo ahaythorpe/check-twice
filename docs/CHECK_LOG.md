@@ -826,3 +826,9 @@ Which note drove it: two testers (16 Dec): a one tap report button and the cut o
 What changed: moving snow and waves in the three painted backdrops. The theme buttons are the second row.
 How to test: tap Snow Globe and scroll to the clear window: snow falls inside the glass. Tap Beach Santa: the wave moves. Turn on Reduce Motion: both hold still.
 Which note drove it: Bella (16 Dec): "especially the snow in the snow globes".
+
+## v3.14.1 Block and Report · what to do next in one line
+
+What changed: "Then block the sender and report it." sits under Do this now. The words "block the sender" open the steps.
+How to test: on a phone tap the Parcel fee sample. The line shows without scrolling. Tap block the sender: the steps open.
+Which note drove it: a tester (16 Dec): a one line what to do next above the fold on mobile.
