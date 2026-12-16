@@ -12,7 +12,7 @@ import { FloaterScatter } from "./FloaterScatter";
 const SETS: Record<"au" | "us" | "uk" | "world", string[]> = {
   au: ["bin-chicken", "dodgy-galah", "cane-toad", "detective-elf-au"],
   us: ["porch-pirate", "card-shark", "parcel-gremlin", "sheriff-elf"],
-  uk: ["chip-thief-seagull", "thieving-magpie", "dodgy-pigeon", "postie-elf"],
+  uk: ["chip-thief-seagull", "parcel-fox", "thieving-magpie", "postie-elf"],
   world: ["krampus", "captain-phish", "jackpot-jester", "globe-elf"],
 };
 
