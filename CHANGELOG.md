@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.16.4 "One List" - 2026-12-17
+
+Driven by: Bella on 16 Dec: the Plan Elf showed "Step 4 of 4" while the Stop it list under it said "0 of 6 done".
+
+- ✅ The Plan Elf and the Stop it list share one list. Tap Done on one and the other ticks. They can never disagree.
+- 👉 Each step has its own button: how to block. the report form. your bank's number or the real company's checked number.
+- 💌 The last step writes the family warning with your region's villain in it. Change the words. then copy or share. The scam's link is never in it.
+- ℹ️ How it works opens as a popup from the home page and the Ask the Elf panel: 3 steps and the 5 Elf agents.
+- 🧪 New tests: tests/v3.16.4-one-list.test.ts.
+
 ## v3.16.3 "Ask the Elf" - 2026-12-17
 
 Driven by: Bella on 16 Dec: the app has agents but nobody can see that.

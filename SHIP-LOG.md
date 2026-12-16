@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.16.4](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.4) | One List | Thu 17 Dec | Bella: the Elf said 4 of 4 and the list said 0 of 6. Now they are one list. And a How it works popup. |
 | [v3.16.3](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.3) | Ask the Elf | Thu 17 Dec | Bella: the app has agents but nobody can see that. A round button. five agents and a trace after every check. |
 | [v3.16.2](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.2) | Unknown Means Careful | Thu 17 Dec | Bella: "Unknown. 1" came back NICE. Delia: a fake courier text came back NICE. |
 | [v3.16.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.1) | Elf Desk | Thu 17 Dec | Two testers and Bella: an investor pitch. a gift card prize and a bonus email were not stamped NAUGHTY. And the snow globe was cut off on a laptop. |
