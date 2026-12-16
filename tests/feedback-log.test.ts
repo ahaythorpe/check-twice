@@ -4,7 +4,7 @@ import { setKvForTests, type Kv } from "../src/lib/redis";
 
 afterEach(() => setKvForTests(undefined));
 
-it("shows every note and never a name", async () => {
+it("shows every note with the name its sender gave", async () => {
   const sent = parseFeedback({ score: 5, note: "Lovely. Ring 0412 345 678" });
   if (!sent.ok) throw new Error("not parsed");
   const older = { at: "2026-12-15T00:00:00Z", score: 4, note: "told it can appear", mayShow: true };
@@ -12,6 +12,6 @@ it("shows every note and never a name", async () => {
   setKvForTests({ lrange: async () => [JSON.stringify(sent.note), older, secret] } as unknown as Kv);
   const notes = await publicNotes();
   expect(notes.map((n) => n.note)).toEqual([sent.note.note, older.note, secret.note]);
-  expect(JSON.stringify(notes)).not.toContain("Sam Example");
+  expect(notes[2].name).toBe("Sam Example");
   expect(notes[0].note).not.toContain("0412 345 678");
 });

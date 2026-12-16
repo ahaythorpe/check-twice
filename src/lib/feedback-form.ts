@@ -51,13 +51,12 @@ export async function saveFeedback(note: FeedbackNote): Promise<boolean> {
   return done.ok;
 }
 
-/** The notes for Feedback form logs, newest first. Every note. without names (Bella. 17 Dec). Empty when the store did not answer. */
+/** The notes for Feedback form logs, newest first. Every note. with the name its sender gave (Bella. 17 Dec). Empty when the store did not answer. */
 export async function publicNotes(limit = 20): Promise<FeedbackNote[]> {
   const read = await tryKv((r) => r.lrange<FeedbackNote | string>(LIST, 0, KEEP - 1));
   if (!read.ok) return [];
   return (read.value ?? [])
     .map((n) => (typeof n === "string" ? (JSON.parse(n) as FeedbackNote) : n))
-    .map(({ name: _name, ...n }) => n)
     .slice(0, limit);
 }
 

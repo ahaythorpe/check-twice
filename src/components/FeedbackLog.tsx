@@ -2,6 +2,12 @@
 import { connection } from "next/server";
 import { publicNotes } from "@/lib/feedback-form";
 
+// Testers who agreed to be named. Outside people and platform builders stay apart. Anyone marked "name held" is left out.
+const TESTERS = [
+  ["Outside testers", ["Shane", "Delia", "Ragen", "Shri"]],
+  ["Builders on the platform", ["@conrs", "@dlong", "@duc-34", "@elodie", "@lyx", "@s755102", "@syahberry77", "@taiga", "@tarwin", "@wang-5"]],
+] as const;
+
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "short", timeZone: "Australia/Melbourne" });
 
 export async function FeedbackLog() {
@@ -17,7 +23,7 @@ export async function FeedbackLog() {
           {notes.map((n) => (
             <li key={n.at} className="rounded-xl border border-line bg-white p-3 text-[15px] text-[#1a1a1a]">
               <p className="font-bold">
-                {n.score} out of 5 · <time dateTime={n.at}>{day(n.at)}</time>
+                {n.score} out of 5 · {n.name ? `${n.name} · ` : ""}<time dateTime={n.at}>{day(n.at)}</time>
               </p>
               <p className="mt-1 whitespace-pre-wrap break-words">{n.note}</p>
             </li>
@@ -26,6 +32,18 @@ export async function FeedbackLog() {
       ) : (
         <p className="text-[15px]">No notes to show yet.</p>
       )}
+      {TESTERS.map(([title, names]) => (
+        <div key={title} className="flex flex-col gap-2">
+          <h3 className="text-[16px] font-bold">{title}</h3>
+          <ul className="flex flex-wrap gap-2">
+            {names.map((name) => (
+              <li key={name} className="chip border-ink bg-gold/30 text-[14px] font-bold">
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }
