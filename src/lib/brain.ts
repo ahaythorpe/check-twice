@@ -301,13 +301,15 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
 
   // ---- Money guard (v3.6.4. safety rule S2): a message that asks you for money is never NICE.
   // On its own it is NOT SURE. With pressure. secrecy. an authority. or a payment you can not get back it is NAUGHTY.
-  // An ask with an amount or a payment app in it ("can you PayID me $200"). or a bare order to send money ("Send money to me asap").
-  // A request with neither ("Mum can you send me the money for the excursion") stays as it was: NICE. That message is a labelled
-  // genuine text from @conrs's note of 13 Dec. From the words alone it can not be told from a scam. so this one gap is left for Bella to decide.
-  const MONEY_ASK = /(^|[.!?]\s+|\b(can|could|will|would) (you|u)\b[^.!?\n]{0,24}|\b(please|pls)\b[^.!?\n]{0,12}|\bneed you to\b[^.!?\n]{0,12}|\bmate\b[^.!?\n]{0,12})\b(send|transfer|wire|lend|loan|pay ?id|zelle|venmo|cash ?app)\b[^.!?\n]{0,30}([$£€]\s?\d|\b\d+ ?(dollars|bucks|quid|pounds|euros)\b)|(^|[.!?]\s+)(send|transfer|wire)\b[^.!?\n]{0,12}\b(money|cash|funds)\b/im;
+  // Any ask for money: with an amount or a payment app ("can you PayID me $200"). a bare order ("Send money to me asap").
+  // or a polite one with no amount ("can you send me the money for the excursion"). Bella's audit rule of 16 Dec: no money
+  // request may ever be NICE. From the words alone a real child and a "Hi Mum" scammer read the same. so the Elf asks who sent it.
+  const MONEY_ASK = /(^|[.!?]\s+|\b(can|could|will|would) (you|u)\b[^.!?\n]{0,24}|\b(please|pls)\b[^.!?\n]{0,12}|\bneed you to\b[^.!?\n]{0,12}|\bmate\b[^.!?\n]{0,12})\b(send|transfer|wire|lend|loan|pay ?id|zelle|venmo|cash ?app)\b[^.!?\n]{0,30}([$£€]\s?\d|\b\d+ ?(dollars|bucks|quid|pounds|euros)\b)|(^|[.!?]\s+)(send|transfer|wire)\b[^.!?\n]{0,12}\b(money|cash|funds)\b|\b(can|could|will|would) (you|u)\b[^.!?\n]{0,24}\b(send|transfer|wire|lend|loan|give|spot)\b[^.!?\n]{0,20}\b(money|cash|funds)\b/im;
   const NEEDS = /\b(need|needs|short of|out of)\b[^.!?\n]{0,16}\b(bail )?money\b|\bi'?m broke\b|\bbail money\b/i;
   const moneyAsk = hit(MONEY_ASK) ?? hit(NEEDS);
   if (moneyAsk && !signals.some((x) => /asks you for money|gift card, crypto or wire/.test(x.reason))) add(2, "family_impersonation", "It asks you for money. Check with the person on a number you already have before you send anything.", moneyAsk.trim());
+  // Money and a rush together is the scam itself: "Send money to me asap".
+  if (moneyAsk && URGENT.test(text)) add(1, "family_impersonation", "It wants the money in a hurry. Pressure is how money scams work.", hit(URGENT));
   // An authority that says you owe money and names how to pay it: tax offices and police do not text for payment.
   const OWE = /\byou owe\b[^.!?\n]{0,20}[$£€]\s?\d|\b(irs|hmrc|ato|tax office|police|court|sheriff|centrelink|medicare)\b[^.!?\n]{0,40}\b(owe|pay|fine|debt|arrest)\b/i;
   const BY_APP = /\b(zelle|venmo|cash ?app|pay ?id|western union|moneygram|bitcoin|crypto|gift cards?)\b/i;

@@ -62,7 +62,7 @@ No iPhone? Tap a sample on the home page, or use [/chat](https://check-twice.ver
 | **20 Memorable** | The wax seal that slams with a sparkle burst; "Don't click it. Text it." | Tap **Parcel fee** on the home page |
 | | Guided first run, the demo gallery, the Elf chat in an iPhone frame | **Lead me ▸** on the home page · [/chat](https://check-twice.vercel.app/chat) |
 
-**How good is the checker?** `npm run eval` scores it on 50 labelled Australian messages (31 scams, 19 genuine). Rule layer today: every scam gets a warning (NAUGHTY or NOT SURE), no genuine message is flagged, and 67.7% of scams are stamped NAUGHTY outright with no false NAUGHTY. The live number and its limits are on the `/trust` page.
+**How good is the checker?** `npm run eval` scores it on 113 labelled messages (68 scams, 45 genuine). Rule layer today: every scam gets a warning (NAUGHTY or NOT SURE), no genuine message is stamped NAUGHTY, and one genuine message is NOT SURE on purpose: it asks for money, and a money request is never waved through. The live number and its limits are on the `/trust` page.
 
 ```bash
 curl -s -X POST https://check-twice.vercel.app/api/brain \

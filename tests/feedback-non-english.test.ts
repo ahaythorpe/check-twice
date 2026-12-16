@@ -59,14 +59,22 @@ describe("links the Elf does not know", () => {
 });
 
 describe("English stays readable: no new shrugs (@conrs)", () => {
-  it.each(["lol ok c u at 7 then bring ur charger thx", "Hey mate footy tix sorted, ur shout for beers haha", "Running late, see you soon", "Happy birthday! Hope you have an amazing day, we should catch up soon.", "Mum can you send me the money for the excursion, its due today"])("%s", (t) => {
+  it.each(["lol ok c u at 7 then bring ur charger thx", "Hey mate footy tix sorted, ur shout for beers haha", "Running late, see you soon", "Happy birthday! Hope you have an amazing day, we should catch up soon."])("%s", (t) => {
     expect(reading(t).readable).toBe(true);
     expect(checkMessageRules(t).verdict).toBe("NICE");
   });
   it("the 20 everyday messages are all still NICE", () => {
-    for (const m of EVAL_ITEMS.filter((x) => (x as { everyday?: boolean }).everyday)) expect([m.id, checkMessageRules(m.text).verdict]).toEqual([m.id, "NICE"]);
+    for (const m of EVAL_ITEMS.filter((x) => (x as { everyday?: boolean }).everyday)) expect([m.id, checkMessageRules(m.text).verdict]).toEqual([m.id, (x(m)) ? "NOT_SURE" : "NICE"]);
+  });
+  it("a money request with no amount is readable and NOT SURE. never NICE and never NAUGHTY (v3.6.5)", () => {
+    const t = "Mum can you send me the money for the excursion, its due today";
+    expect(reading(t).readable).toBe(true);
+    expect(checkMessageRules(t).verdict).toBe("NOT_SURE");
   });
 });
+function x(m: unknown): boolean {
+  return Boolean((m as { money_ask?: boolean }).money_ask);
+}
 
 // v3.2.2 "Language Elf". Bella, 14 Dec: "what if other messages come in other
 // languages ... needs some sort of agent to identify them and say nice or

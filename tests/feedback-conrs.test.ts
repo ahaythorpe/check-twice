@@ -9,7 +9,7 @@ describe("@conrs: ordinary hand-written messages come back NICE", () => {
   const everyday = EVAL_ITEMS.filter((m) => (m as { everyday?: boolean }).everyday);
   it("20 everyday messages are in the eval, and none is flagged", () => {
     expect(everyday).toHaveLength(20);
-    for (const m of everyday) expect([m.id, checkMessageRules(m.text).verdict]).toEqual([m.id, "NICE"]);
+    for (const m of everyday) expect([m.id, checkMessageRules(m.text).verdict]).toEqual([m.id, (m as { money_ask?: boolean }).money_ask ? "NOT_SURE" : "NICE"]); // a money request is asked about. never waved through (v3.6.5)
   });
   it.each(["Can you call me urgently when you get this? Nothing bad, just need the car keys.", "Don't forget to pay the electricity bill today, it is overdue!", "I locked myself out again, are you home? Need the spare key asap", "Hello dad, can you help me with my tax return this weekend?"])("was flagged before, NICE now: %s", (t) => {
     expect(checkMessageRules(t).verdict).toBe("NICE");

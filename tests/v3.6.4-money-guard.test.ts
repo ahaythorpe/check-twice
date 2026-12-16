@@ -24,7 +24,7 @@ describe("v3.6.4 agent cases: 30 of 30", () => {
 });
 
 describe("S2 money guard: a money ask is never NICE", () => {
-  it.each(["Send money to me asap, I'm broke", "Mate can you PayID me $200 till Friday, lost my wallet", "Can you transfer $300 to me", "Please send $50 for the tickets", "I need money for rent"])("%s", (text) => {
+  it.each(["Send money to me asap, I'm broke", "Mum can you send me the money for the excursion, its due today", "Can you lend me some money", "Mate can you PayID me $200 till Friday, lost my wallet", "Can you transfer $300 to me", "Please send $50 for the tickets", "I need money for rent"])("%s", (text) => {
     expect(checkMessageRules(text).verdict).not.toBe("NICE");
   });
   it("pressure. secrecy. an authority or gift card codes make it NAUGHTY", () => {
@@ -33,8 +33,12 @@ describe("S2 money guard: a money ask is never NICE", () => {
   it("does not fire on ordinary talk about money", () => {
     for (const text of ["I owe you a coffee", "I'll transfer $50 for dinner tonight", "Thanks for sending the photos", "Paid the rent this morning", "Can you send me the address?", "Your one time code is 482913. Do not share it with anyone."]) expect([text, checkMessageRules(text).verdict]).toEqual([text, "NICE"]);
   });
-  it("no genuine message in the 113 labelled texts is flagged", () => {
-    for (const m of EVAL_ITEMS.filter((x) => x.label === "real")) expect([m.text.slice(0, 50), checkMessageRules(m.text).verdict]).toEqual([m.text.slice(0, 50), "NICE"]);
+  it("no genuine message in the 113 labelled texts is flagged. except the one that asks for money: NOT SURE", () => {
+    for (const m of EVAL_ITEMS.filter((x) => x.label === "real")) expect([m.text.slice(0, 50), checkMessageRules(m.text).verdict]).toEqual([m.text.slice(0, 50), (m as { money_ask?: boolean }).money_ask ? "NOT_SURE" : "NICE"]);
+  });
+  it("a bare order to send money in a hurry is NAUGHTY (audit. 16 Dec)", () => {
+    expect(checkMessageRules("Send money to me asap").verdict).toBe("NAUGHTY");
+    expect(checkMessageRules("IRS: You owe $900 send it by Zelle").verdict).toBe("NAUGHTY");
   });
   it("moneyGuard lifts a NICE from anywhere to NOT SURE when the message asks for money", () => {
     expect(moneyGuard("NICE", "Send money to me asap, I'm broke")).toBe("NOT_SURE");

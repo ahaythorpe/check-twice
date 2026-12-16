@@ -435,6 +435,7 @@
       "id": 82,
       "label": "real",
       "everyday": true,
+      "money_ask": true,
       "text": "Mum can you send me the money for the excursion, its due today"
     },
     {
