@@ -2,6 +2,7 @@
 // after screenshots and the note that drove each one. Static: the data lives in
 // src/lib/learned.ts and the pictures in public/progress. Nothing here is typed
 // in by hand that the repo does not back up.
+import { TopTabs } from "@/components/ThemeSwitcher";
 import { SnowDayScene } from "@/components/HeroScene";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -63,6 +64,7 @@ export default function Progress() {
   return (
     <main className="on-snow mx-auto flex w-full max-w-2xl flex-1 flex-col gap-7 px-5 py-8 sm:py-14">
       <SnowDayScene />
+      <TopTabs current="/progress" />
       <header className="flex flex-col gap-2">
         <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
           ← Naughty or Nice?

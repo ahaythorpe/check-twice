@@ -61,14 +61,27 @@ export function ThemeSwitcher() {
   );
 }
 
-// The page tabs. moved up from the foot of the page.
-export function TopTabs() {
+// The page tabs. v3.10.0 Candy Cane Tabs (Bella. 16 Dec: "a big tab bar in candy
+// cane stripes and bubble writing. something different and fun"). One bar on
+// every page. The page you are on is the gold bubble.
+const TABS = [
+  { href: "/", label: "Home" },
+  { href: "/learned", label: "What we learned" },
+  { href: "/progress", label: "Progress" },
+  { href: "/wall", label: "Naughty List" },
+  { href: "/trust", label: "Trust" },
+] as const;
+
+export function TopTabs({ current = "/" }: { current?: string }) {
   return (
-    <nav aria-label="Pages" data-top-tabs className="top-tabs flex w-full flex-wrap items-center justify-center gap-x-1 text-[13px] font-bold">
-      <Link href="/learned">What we learned</Link>
-      <Link href="/progress">Progress</Link>
-      <Link href="/wall">Naughty List</Link>
-      <Link href="/trust">Trust</Link>
+    <nav aria-label="Pages" data-top-tabs className="candy-bar w-full">
+      <div className="candy-tabs">
+        {TABS.map((t) => (
+          <Link key={t.href} href={t.href} aria-current={t.href === current ? "page" : undefined} className="candy-tab">
+            <span>{t.label}</span>
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 }

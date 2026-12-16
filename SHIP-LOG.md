@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.10.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.10.0) | Candy Cane Tabs | Wed 16 Dec | Bella: a big tab bar in candy cane stripes and bubble writing. something different and fun. |
 | [v3.9.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.9.0) | One Picker | Wed 16 Dec | A tester: two similar pickers confused them. the page was very long and the verdict landed below the fold. |
 | [v3.8.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.8.1) | Every Commit | Wed 16 Dec | Bella: make clear all the commits and versions in the app. |
 | [v3.8.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.8.0) | Tell the Elf | Wed 16 Dec | Bella after using another builder's feedback form: a form on the home page with a score. a note and a preview. |

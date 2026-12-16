@@ -2,6 +2,7 @@
 // week, with no message text and no personal details, plus the latest chat as
 // it happened (the same redacted turns as /api/turns). Every number is counted
 // from real checks; with none yet, the page says so.
+import { TopTabs } from "@/components/ThemeSwitcher";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -139,6 +140,7 @@ async function Wall() {
 export default function WallPage() {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-5 px-4 py-6 sm:py-12">
+      <TopTabs current="/wall" />
       <header className="flex w-full flex-col gap-1.5">
         <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
           ← Naughty or Nice?

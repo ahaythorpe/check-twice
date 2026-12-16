@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.10.0 "Candy Cane Tabs" - 2026-12-16
+
+Driven by: Bella on 16 Dec: "can we have What we learned. Progress etc as part of a big tab bar in candy cane striped bubble writing. something different and fun".
+
+- 🍭 One big tab bar with a candy cane frame that turns slowly like a barber pole. Still for Reduce Motion.
+- 🫧 Five glossy bubbles in bubble writing: Home. What we learned. Progress. Naughty List and Trust. Red then green. The page you are on is gold.
+- 🧭 The same bar is on every page. so you can hop between pages without going back home first.
+- 📱 Fits a 360 px phone with no clipped words. START is still on the first screen of a 360 by 640 phone (bottom edge at 627 px).
+- 🧪 New tests: tests/v3.10.0-candy-tabs.test.ts.
+
 ## v3.9.0 "One Picker" - 2026-12-16
 
 Driven by: a tester on Merry Shipmas on 16 Dec: "two similar pickers at the top (theme + country) confused me. the page is very long. and the verdict lands below the fold after scanning." They also said the verdict. the WHY and the What to do now list are useful and to keep that structure. so those are untouched.

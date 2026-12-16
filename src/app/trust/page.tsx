@@ -1,6 +1,7 @@
 // /trust: how good the checker is and how it treats people's data, in plain
 // words. The score is worked out from data/eval.json when the site is built, by
 // the same code as `npm run eval`. Static page.
+import { TopTabs } from "@/components/ThemeSwitcher";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { REPO_URL } from "@/lib/learned";
@@ -28,6 +29,7 @@ export default function Trust() {
   const unsure = s.caught.fn - s.flagged.fn; // scams that got NOT SURE instead of NAUGHTY
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-7 px-5 py-8 sm:py-14">
+      <TopTabs current="/trust" />
       <header className="flex flex-col gap-2">
         <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
           ← Naughty or Nice?
