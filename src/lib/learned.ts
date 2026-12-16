@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.7.0",
+    name: "Elf Alive",
+    date: "2026-12-16",
+    shipped: ["The 3D Elf breathes. blinks and follows your finger with its eyes", "The catch is a short scene: the villain dodges. the Elf throws the net and CAUGHT slams down", "The scene has depth as you scroll and the floating characters scatter on a verdict"],
+    drivenBy: "Bella on 16 Dec after seeing better 3D and video elsewhere: the Elf and the catch should move like a hand animated character.",
+    source: "own testing",
+  },
+  {
     tag: "v3.6.8",
     name: "Clear Cards",
     date: "2026-12-16",
