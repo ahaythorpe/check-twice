@@ -109,9 +109,9 @@
     "d-title": {
       "layout": "parade",
       "dur": 5,
-      "bg": "globe",
-      "caption": "Trying to scam Santa? The world's villains got you.",
-      "sub": "Check Twice. Don't click it. Text it.",
+      "bg": "beach",
+      "caption": "Watch Santa catch the villains.",
+      "sub": "Flip through the themes. Check the message twice.",
       "sfx": [
         {
           "kind": "bell",
@@ -119,7 +119,7 @@
         }
       ],
       "vo": {
-        "text": "Got a weird text? Don't click it. Text it to the Elf.",
+        "text": "Got a weird text? Watch Santa catch the villain.",
         "file": "video/vo/d-title.m4a"
       },
       "walkTo": -1500,
@@ -131,7 +131,31 @@
         "card-shark",
         "catfish",
         "snake-oil-snake"
-      ]
+      ],
+      "veil": "light"
+    },
+    "d-themes": {
+      "layout": "phone",
+      "dur": 4,
+      "bg": "night",
+      "veil": "light",
+      "caption": "Flip through the themes.",
+      "sub": "Snow. Snow globe. Beach Santa. World Santa.",
+      "media": {
+        "src": "video/clips/d-themes.mp4",
+        "in": 0,
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.3
+        }
+      ],
+      "vo": {
+        "text": "Pick your Christmas. Snow or beach or the whole world.",
+        "file": "video/vo/d-themes.m4a"
+      }
     },
     "d-paste": {
       "layout": "phone",
@@ -140,7 +164,9 @@
       "media": {
         "src": "video/clips/d-paste.mp4",
         "in": 0,
-        "fit": "cover"
+        "fit": "cover",
+        "zoom": true,
+        "focus": 0.06
       },
       "cast": [
         {
@@ -178,6 +204,32 @@
       },
       "bg": "night"
     },
+    "d-agent": {
+      "layout": "phone",
+      "dur": 6,
+      "bg": "beach",
+      "veil": "light",
+      "caption": "Ask the Elf agent.",
+      "sub": "Five Elves check it. Then you check the Elf.",
+      "media": {
+        "src": "video/clips/ask-elf.mp4",
+        "in": 1,
+        "fit": "cover",
+        "rate": 1.7,
+        "zoom": true,
+        "focus": 0.24
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.3
+        }
+      ],
+      "vo": {
+        "text": "Ask the Elf. Five helpers check it while you watch.",
+        "file": "video/vo/d-agent.m4a"
+      }
+    },
     "d-verdict": {
       "layout": "phone",
       "dur": 7,
@@ -187,7 +239,9 @@
         "src": "video/clips/d-verdict.mp4",
         "in": 0,
         "fit": "cover",
-        "rate": 1.6
+        "rate": 1.6,
+        "zoom": true,
+        "focus": 0
       },
       "seal": "naughty",
       "sealAt": 1.2,
@@ -287,7 +341,9 @@
         "src": "video/clips/d-nice.mp4",
         "in": 0,
         "fit": "cover",
-        "rate": 2.2
+        "rate": 2.2,
+        "zoom": true,
+        "focus": 0
       },
       "seal": "nice",
       "sealAt": 1.4,
@@ -1791,41 +1847,8 @@
     }
   },
   "cuts": {
-    "demo60": [
-      "d-title",
-      "d-paste",
-      "d-inspect",
-      "d-verdict",
-      "d-bonus",
-      "d-nice",
-      "d-regions-fast",
-      "d-guide",
-      "d-caught",
-      "d-shane",
-      "d-imessage",
-      "d-end"
-    ],
-    "demo95": [
-      "d-title",
-      "d-paste",
-      "d-inspect",
-      "d-verdict",
-      "d-bonus",
-      "d-samples",
-      "d-nice",
-      "d-mygov",
-      "d-regions",
-      "d-guide",
-      "d-caught",
-      "d-imessage",
-      "l1-texts-first",
-      "l2-linq",
-      "l3-reply",
-      "a1-five-elves",
-      "a2-same-elf",
-      "d-shane",
-      "d-end"
-    ],
+    "demo60": ["d-title", "d-themes", "d-paste", "d-agent", "d-verdict", "d-bonus", "d-nice", "d-regions-fast", "d-guide", "d-caught", "d-shane", "d-imessage", "d-end"],
+    "demo95": ["d-title", "d-themes", "d-paste", "d-inspect", "d-agent", "d-verdict", "d-bonus", "d-samples", "d-nice", "d-mygov", "d-regions", "d-guide", "d-caught", "d-imessage", "l1-texts-first", "l2-linq", "l3-reply", "a1-five-elves", "a2-same-elf", "d-shane", "d-end"],
     "progress": [
       "x-title",
       "x-count",

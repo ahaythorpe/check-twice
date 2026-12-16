@@ -101,7 +101,7 @@ function phone(id, media, dur, cls = "") {
     const fit = media.fit ?? (media.crop ? "cover" : "contain");
     inner = `<img id="${id}-i" class="shot" src="${src}" alt="" style="${fit === "cover" ? style : "height:100%;top:0"};object-fit:${fit}" />`;
   }
-  return `<div id="${id}" class="phone ${cls}"><div class="screen">${inner}</div></div>`;
+  return `<div id="${id}" class="phone ${cls}${media?.zoom ? " zoom" : ""}" style="--focus:${r2((media?.focus ?? 0) * -100)}%"><div class="screen">${inner}</div></div>`;
 }
 
 const SEALS = data.seals ?? {};
@@ -272,7 +272,7 @@ function sceneHtml(sid, s) {
 </style>
 <div id="root" data-composition-id="${sid}" data-width="${W}" data-height="${H}" data-layout-allow-overlap>
 <div class="scene bg-${esc(s.bg ?? "globe")}">
-<div id="${sid}-art" class="art"${data.backgrounds?.[s.bg ?? "globe"] ? ` style="background-image:url(${asset(data.backgrounds[s.bg ?? "globe"])})"` : ""}></div><div class="veil"></div>
+<div id="${sid}-art" class="art"${data.backgrounds?.[s.bg ?? "globe"] ? ` style="background-image:url(${asset(data.backgrounds[s.bg ?? "globe"])})"` : ""}></div><div class="veil${s.veil ? ` ${esc(s.veil)}` : ""}"></div>
 <div id="${sid}-snow0" class="flakes f0"></div><div id="${sid}-snow1" class="flakes f1"></div>
 <div id="${sid}-all" class="all">
 ${body}

@@ -142,6 +142,16 @@ async function guideTo(steps) {
 }
 
 const clips = {
+  // Flip through the four Christmas themes on the home page.
+  "d-themes": async (n) =>
+    (await open("/", { scene: "" }),
+    await film(n, async () => {
+      await sleep(400);
+      for (const id of await js(`return [...document.querySelectorAll(".fun-top [data-scene-card]")].map((e)=>e.dataset.sceneCard)`)) {
+        await tap(`.fun-top [data-scene-card=${id}]`);
+        await sleep(950);
+      }
+    })),
   "d-paste": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sleep(1500), await sample("Parcel fee"), await sleep(1600)))),
   "d-inspect": async (n) => (await open(), await jump("#scan-top", 0.12), await sample("Parcel fee"), await film(n, async () => await sleep(1500))),
   "d-verdict": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sample("Parcel fee"), await landed(), await sleep(3200), await glide("[data-guide=why]", 0.1, 1200), await sleep(1800), await glide("[data-score]", 0.3, 1000), await sleep(1500)))),
