@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.7.1 "Parcel Fox" - 2026-12-16
+
+Driven by: Bella on 16 Dec: "animations missing" on her phone. and the Parcel Fox picture she drew.
+
+- 🦊 The Parcel Fox has its picture: on the UK cast card. on a UK parcel verdict and floating behind the UK scene.
+- 🧝 The 3D Elf beside the title is half as big again (96 px. was 64) so its blink. breathing and glances are easy to see.
+- 👻 The floating characters are bigger (76 px. was 52) and less see-through.
+- 🏞️ The scene moves about twice as far as you scroll. so the depth is plain on a phone.
+- 🧪 No detector or Linq files changed. Reduce Motion still shows everything still.
+
 ## v3.7.0 "Elf Alive" - 2026-12-16
 
 Driven by: Jay on 16 Dec after seeing much better 3D and video elsewhere: the Elf and the catch should move like a hand animated character. not a toy.

@@ -770,3 +770,9 @@ Which note drove it: Bella's three screenshots of 16 Dec. START bottom edge is 5
 What changed: animation only. No detector or Linq files.
 How to test: the six phone steps in the patch notes. starting with the Elf beside "Naughty or Nice?".
 Which note drove it: Bella (16 Dec): the Elf and the catch should move like a hand animated character.
+
+## v3.7.1 Parcel Fox · the fox picture and bigger animations
+
+What changed: public/art/chatgpt/parcel-fox.png added. The home page Elf is 96 px. floaters 76 px. scene depth about doubled.
+How to test: open the home page and tap UK: the fox drifts behind the page and is on the cast card. Watch the Elf beside "Naughty or Nice?" blink. Scroll and watch the tree and moon move.
+Which note drove it: Bella (16 Dec): "animations missing" and the Parcel Fox image.
