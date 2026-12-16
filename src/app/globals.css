@@ -739,6 +739,8 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 @keyframes elf-step { to { background: #1c5a43; color: #ffffff; } }
 @media (prefers-reduced-motion: reduce) { .elf-step { animation: none; background: #1c5a43; color: #ffffff; } }
 .back-home { width: fit-content; border-radius: 99px; border: 2px solid #2a120a; background: #ffffff; color: #1b1b1b; padding: 8px 18px; font-size: 14px; font-weight: 800; text-decoration: none; box-shadow: 0 3px 0 #2a120a; }
+.card.candy-frame, .key-title.candy-frame { border: 8px solid transparent; background: linear-gradient(#fffdf6, #fffdf6) padding-box, repeating-linear-gradient(135deg, #d4142f 0 14px, #ffffff 14px 28px) border-box; }
+.key-head-works b, .key-head-remember b { background: #1f6b3a !important; }
 .scene-note { background: color-mix(in srgb, var(--night) 82%, transparent); border-radius: 9999px; padding: 0.3rem 0.85rem; }
 /* Gentle loops only: lights twinkle. the aurora breathes. the sleigh crosses. */
 .tw { animation: tw 2.8s ease-in-out infinite; }

@@ -183,9 +183,12 @@ function NoteCard({ n }: { n: Note }) {
 function KeySection({ k, children }: { k: (typeof KEY)[number]; children: ReactNode }) {
   return (
     <section id={k.id} aria-labelledby={`key-${k.id}`} className="flex scroll-mt-4 flex-col gap-4">
-      <h2 id={`key-${k.id}`} className="key-title">
+      <h2 id={`key-${k.id}`} className={`key-title candy-frame key-head-${k.id}`}>
         <b>{k.points}</b>
-        <span className="display">{k.ask}</span>
+        <span className="display">
+          {k.ask}
+          <small className="block font-sans text-[13px] font-bold">{k.points} of the 100 points</small>
+        </span>
       </h2>
       {children}
       <a href="#marking-key" className="self-start text-[13px] font-semibold underline underline-offset-2">
@@ -281,13 +284,31 @@ export default function Progress() {
         </Link>
         <h1 className="display candy-title text-4xl leading-tight font-bold sm:text-5xl">Progress</h1>
         <p className="text-base text-muted">Every fix links to its release on GitHub. Every picture is a real screenshot.</p>
-        <div data-github-card className="card mt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[16px] leading-snug">
-            <strong className="block text-[18px]">Built in the open on GitHub</strong>
-            <span data-version-totals>
-              {VERSIONS.length} versions released · {COMMIT_TOTALS.commits} commits · {COMMIT_TOTALS.pullRequests} merged pull requests
-            </span>
-          </p>
+        {/* Bella. 17 Dec: the video first. then the timeline. then the feedback boxes. */}
+        <section id="video" aria-labelledby="video-heading" className="flex scroll-mt-4 flex-col gap-2">
+          <h2 id="video-heading" className="display text-2xl font-semibold">
+            Before and after in two minutes
+          </h2>
+          <video controls preload="none" playsInline poster="/progress/progress-video-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black" aria-label="What testers said and what changed. With music. a voice and captions.">
+            <source src="/progress/progress-video.mp4" type="video/mp4" />
+          </video>
+        </section>
+        <div data-github-card className="card candy-frame mt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-[17px] leading-snug">
+            <strong className="block text-[20px]">Built in the open on GitHub</strong>
+            {/* Every number is counted from the code. The release script counts the commits again each time. */}
+            <ul data-version-totals className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
+              <li>
+                <b>{VERSIONS.length}</b> versions released in <b>{DAYS}</b> days
+              </li>
+              <li>
+                <b>{COMMIT_TOTALS.commits}</b> commits
+              </li>
+              <li>
+                <b>{COMMIT_TOTALS.pullRequests}</b> merged pull requests
+              </li>
+            </ul>
+          </div>
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="chip min-h-12 shrink-0 justify-center border-ink bg-[#1b1b1b] px-5 text-[16px] font-bold text-white no-underline">
             <GitHubMark /> See the code
             <span className="sr-only"> (opens in a new tab)</span>
@@ -350,15 +371,6 @@ export default function Progress() {
         . Each card jumps to its answer. The bar shows how many of the 100 points it is worth.
       </p>
 
-      {/* Bella. 17 Dec: the video first. then the timeline. then the feedback boxes. */}
-      <section id="video" aria-labelledby="video-heading" className="flex scroll-mt-4 flex-col gap-2">
-        <h2 id="video-heading" className="display text-2xl font-semibold">
-          Before and after in two minutes
-        </h2>
-        <video controls preload="none" playsInline poster="/progress/progress-video-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black" aria-label="What testers said and what changed. With music. a voice and captions.">
-          <source src="/progress/progress-video.mp4" type="video/mp4" />
-        </video>
-      </section>
 
       <section id="versions" aria-labelledby="versions-heading" className="flex scroll-mt-4 flex-col gap-4">
         <h2 id="versions-heading" className="display text-2xl font-semibold">
