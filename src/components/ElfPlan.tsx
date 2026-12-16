@@ -100,7 +100,7 @@ export function ElfPlan({ result, id, autoStart = false }: { result: CheckResult
           <h4 id="plan-heading" className="display text-lg leading-tight font-semibold">
             The Plan Elf
           </h4>
-          <p data-guide-say className="mt-0.5 text-[13px] font-semibold text-muted" aria-live="polite">
+          <p data-guide-say className="mt-0.5 text-[14px] leading-relaxed font-semibold text-[#4a4436]" aria-live="polite">
             {say}
           </p>
           {phase === "start" && !finished && (

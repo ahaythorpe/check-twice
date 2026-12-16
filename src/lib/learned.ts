@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.19.1",
+    name: "Light Tree",
+    date: "2026-12-17",
+    shipped: ["The Elves light a tree as they check your message", "Scam or real shows the difference side by side", "The whole cast introduces itself on the Naughty List"],
+    drivenBy: "Bella on 17 Dec: make the agents clear and show how to tell a scam from the real one.",
+    source: "own testing",
+  },
+  {
     tag: "v3.19.0",
     name: "Check First",
     date: "2026-12-17",
