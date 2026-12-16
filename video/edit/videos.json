@@ -1,0 +1,1262 @@
+{
+  "_readme": "The ONLY file you edit for the videos. One scene = one block under scenes. A cut = a list of scene ids. Change text. dur (seconds). media src. crop. seal. cast. vo. Then run: node scripts/video-build.mjs <cut>. No commas and no em dashes in caption sub who label says vo.text (the build stops if it finds one). quote is a tester's exact words and is exempt.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "version": "",
+  "badge": "New in {version}",
+  "badgeOn": [
+    "demo60",
+    "demo95"
+  ],
+  "maxSeconds": {
+    "demo60": 60,
+    "demo95": 100,
+    "progress": 100,
+    "learned": 75
+  },
+  "music": {
+    "_licence": "Pixabay Content License. Save the track page as video/audio/music-licence.pdf",
+    "file": "video/audio/music.mp3",
+    "in": 0,
+    "volume": 0.6,
+    "duckTo": 0.35,
+    "fadeIn": 1,
+    "fadeOut": 2
+  },
+  "sfx": {
+    "seal": "video/audio/seal-thud.mp3",
+    "bell": "video/audio/sleigh-bell.mp3",
+    "whoosh": "video/audio/net-whoosh.mp3"
+  },
+  "seals": {
+    "naughty": "public/art/web/seal-naughty.webp",
+    "nice": "public/art/web/seal-nice.webp",
+    "notsure": "public/art/web/seal-not-sure.webp",
+    "caught": "public/art/web/seal-caught-one.webp"
+  },
+  "cast": {
+    "nerd-elf": {
+      "art": "public/art/chatgpt/nerd-elf.png"
+    },
+    "father-christmas": {
+      "art": "public/art/chatgpt/father-christmas.png"
+    },
+    "postie-elf": {
+      "art": "public/art/chatgpt/postie-elf.png"
+    },
+    "sheriff-elf": {
+      "art": "public/art/chatgpt/sheriff-elf.png"
+    },
+    "krampus": {
+      "art": "public/art/chatgpt/krampus.png"
+    },
+    "seagull": {
+      "art": "public/art/chatgpt/chip-thief-seagull.png"
+    },
+    "tax-ferret": {
+      "art": "public/art/chatgpt/tax-ferret.png"
+    },
+    "bin-chicken": {
+      "art": "public/art/chatgpt/bin-chicken.png"
+    },
+    "porch-pirate": {
+      "art": "public/art/chatgpt/porch-pirate.png"
+    },
+    "dodgy-pigeon": {
+      "art": "public/art/chatgpt/dodgy-pigeon.png"
+    }
+  },
+  "scenes": {
+    "d-title": {
+      "layout": "title",
+      "dur": 4,
+      "bg": "globe",
+      "caption": "Trying to scam Santa? The world's villains got you.",
+      "sub": "Check Twice. Don't click it. Text it.",
+      "seal": "naughty",
+      "sealAt": 1.6,
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 1.6
+        }
+      ],
+      "cast": [
+        {
+          "who": "nerd-elf",
+          "at": "left",
+          "in": 0.4
+        },
+        {
+          "who": "krampus",
+          "at": "right",
+          "in": 0.7
+        }
+      ],
+      "vo": {
+        "text": "Got a weird text? Don't click it. Text it to the Elf.",
+        "file": "video/vo/d-title.m4a"
+      }
+    },
+    "d-paste": {
+      "layout": "phone",
+      "dur": 4,
+      "caption": "Got a weird text? Paste it.",
+      "media": {
+        "src": "video/clips/d-paste.mp4",
+        "in": 0,
+        "fit": "cover"
+      },
+      "cast": [
+        {
+          "who": "dodgy-pigeon",
+          "says": "No mum ever rings the old number to check.",
+          "in": 1.2
+        }
+      ],
+      "vo": {
+        "text": "Paste any text you are not sure about. Or tap a sample.",
+        "file": "video/vo/d-paste.m4a"
+      }
+    },
+    "d-inspect": {
+      "layout": "phone",
+      "dur": 4,
+      "caption": "The Elf inspects it.",
+      "media": {
+        "src": "video/clips/d-inspect.mp4",
+        "in": 0,
+        "fit": "cover",
+        "rate": 0.58
+      },
+      "cast": [
+        {
+          "who": "nerd-elf",
+          "says": "Hmm. Let me squint at that link.",
+          "in": 0.8
+        }
+      ],
+      "vo": {
+        "text": "The Elf checks the sender and the link and the ask.",
+        "file": "video/vo/d-inspect.m4a"
+      }
+    },
+    "d-verdict": {
+      "layout": "phone",
+      "dur": 7,
+      "caption": "Stamped NAUGHTY. Here is why.",
+      "sub": "Numbered reasons. Real sources. What to do first.",
+      "media": {
+        "src": "video/clips/d-verdict.mp4",
+        "in": 0,
+        "fit": "cover",
+        "rate": 1.6
+      },
+      "seal": "naughty",
+      "sealAt": 1.2,
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 1.2
+        }
+      ],
+      "cast": [
+        {
+          "who": "nerd-elf",
+          "says": "Straight on the Naughty List. No pavlova.",
+          "in": 2.2
+        }
+      ],
+      "vo": {
+        "text": "Naughty. And it tells you why in plain words.",
+        "file": "video/vo/d-verdict.m4a"
+      }
+    },
+    "d-bonus": {
+      "layout": "split",
+      "dur": 5,
+      "flipAt": 2.2,
+      "caption": "A real scam email from my inbox. Now NAUGHTY.",
+      "before": {
+        "src": "docs/evidence/before/bonus-email-v3.15.2.jpg",
+        "label": "BEFORE NOT SURE",
+        "seal": "notsure",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/d-bonus-after.mp4",
+        "label": "AFTER NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 2.6
+        }
+      ],
+      "cast": [
+        {
+          "who": "krampus",
+          "at": "right",
+          "in": 3
+        }
+      ],
+      "vo": {
+        "text": "A real bonus email I got this week. Screenshot it. Naughty.",
+        "file": "video/vo/d-bonus.m4a"
+      }
+    },
+    "d-samples": {
+      "layout": "phone",
+      "dur": 3,
+      "caption": "The samples work too.",
+      "media": {
+        "src": "video/clips/d-samples.mp4",
+        "in": 0,
+        "fit": "cover",
+        "rate": 3.5
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 0.8
+        },
+        {
+          "kind": "seal",
+          "at": 1.6
+        },
+        {
+          "kind": "seal",
+          "at": 2.4
+        }
+      ],
+      "cast": [
+        {
+          "who": "dodgy-pigeon",
+          "says": "This trick works every Christmas without fail.",
+          "in": 0.2
+        }
+      ]
+    },
+    "d-nice": {
+      "layout": "phone",
+      "dur": 5,
+      "caption": "Real texts stay NICE.",
+      "sub": "Dinner at 6. A shop sale. A dental reminder.",
+      "media": {
+        "src": "video/clips/d-nice.mp4",
+        "in": 0,
+        "fit": "cover",
+        "rate": 2.2
+      },
+      "seal": "nice",
+      "sealAt": 1.4,
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 1.4
+        }
+      ],
+      "cast": [
+        {
+          "who": "father-christmas",
+          "says": "Lovely. Pass the tea.",
+          "in": 2
+        }
+      ],
+      "vo": {
+        "text": "And real texts from Mum stay nice.",
+        "file": "video/vo/d-nice.m4a"
+      }
+    },
+    "d-mygov": {
+      "layout": "split",
+      "dur": 4,
+      "flipAt": 1.8,
+      "caption": "It knows the real myGov from the fake.",
+      "before": {
+        "src": "video/clips/d-mygov-real.png",
+        "label": "REAL NICE",
+        "seal": "nice",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/d-mygov-fake.png",
+        "label": "FAKE NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 2.2
+        }
+      ]
+    },
+    "d-regions": {
+      "layout": "grid4",
+      "dur": 8,
+      "stagger": 1.6,
+      "caption": "Every country has its own villain.",
+      "tiles": [
+        {
+          "src": "video/clips/d-region-au.mp4",
+          "label": "AU Bin Chicken",
+          "fit": "cover",
+          "rate": 0.6
+        },
+        {
+          "src": "video/clips/d-region-us.mp4",
+          "label": "US Porch Pirate",
+          "fit": "cover",
+          "rate": 0.6
+        },
+        {
+          "src": "video/clips/d-region-uk.mp4",
+          "label": "UK Seagull",
+          "fit": "cover",
+          "rate": 0.6
+        },
+        {
+          "src": "video/clips/d-region-other.mp4",
+          "label": "Other Krampus",
+          "fit": "cover",
+          "rate": 0.6
+        }
+      ],
+      "cast": [
+        {
+          "who": "seagull",
+          "says": "This winning ticket is totally real so do not check it.",
+          "at": "right",
+          "in": 5
+        }
+      ],
+      "vo": {
+        "text": "Pick your country. You get your own rules and your own villain.",
+        "file": "video/vo/d-regions.m4a"
+      }
+    },
+    "d-regions-fast": {
+      "layout": "grid4",
+      "dur": 4,
+      "stagger": 0.6,
+      "caption": "Every country has its own villain.",
+      "tiles": [
+        {
+          "src": "video/clips/d-region-au.mp4",
+          "label": "AU Bin Chicken",
+          "fit": "cover",
+          "rate": 1.25
+        },
+        {
+          "src": "video/clips/d-region-us.mp4",
+          "label": "US Porch Pirate",
+          "fit": "cover",
+          "rate": 1.25
+        },
+        {
+          "src": "video/clips/d-region-uk.mp4",
+          "label": "UK Seagull",
+          "fit": "cover",
+          "rate": 1.25
+        },
+        {
+          "src": "video/clips/d-region-other.mp4",
+          "label": "Other Krampus",
+          "fit": "cover",
+          "rate": 1.25
+        }
+      ]
+    },
+    "d-guide": {
+      "layout": "phone",
+      "dur": 5,
+      "caption": "The Elf walks you through it.",
+      "sub": "Did you tap it? Did you pay? Then one step at a time.",
+      "media": {
+        "src": "video/clips/d-guide.mp4",
+        "in": 0,
+        "fit": "cover",
+        "rate": 1.8
+      },
+      "cast": [
+        {
+          "who": "postie-elf",
+          "says": "One card at a time.",
+          "in": 1
+        }
+      ],
+      "vo": {
+        "text": "Already tapped it? The Elf walks you through what to do next.",
+        "file": "video/vo/d-guide.m4a"
+      }
+    },
+    "d-caught": {
+      "layout": "grid4",
+      "dur": 5,
+      "stagger": 0.3,
+      "caption": "Caught!",
+      "tiles": [
+        {
+          "src": "video/clips/d-caught-au.mp4",
+          "label": "AU",
+          "fit": "cover"
+        },
+        {
+          "src": "video/clips/d-caught-us.mp4",
+          "label": "US",
+          "fit": "cover"
+        },
+        {
+          "src": "video/clips/d-caught-uk.mp4",
+          "label": "UK",
+          "fit": "cover"
+        },
+        {
+          "src": "video/clips/d-caught-other.mp4",
+          "label": "Other",
+          "fit": "cover"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 0.4
+        },
+        {
+          "kind": "bell",
+          "at": 1.4
+        }
+      ]
+    },
+    "d-imessage": {
+      "layout": "phone",
+      "dur": 5,
+      "caption": "Or just text the Elf.",
+      "sub": "Tap START. Paste the text. The Elf replies.",
+      "media": {
+        "src": "video/clips/d-imessage.mp4",
+        "in": 0,
+        "crop": {
+          "top": 0.07,
+          "bottom": 0.02
+        }
+      },
+      "cast": [
+        {
+          "who": "nerd-elf",
+          "says": "Same Elf. Now in your texts.",
+          "in": 2
+        }
+      ],
+      "vo": {
+        "text": "No app. Just text the Elf on iMessage.",
+        "file": "video/vo/d-imessage.m4a"
+      }
+    },
+    "d-shane": {
+      "layout": "split",
+      "dur": 6,
+      "flipAt": 2.6,
+      "caption": "A real tester found a miss. Fixed.",
+      "who": "Shane",
+      "before": {
+        "src": "docs/evidence/before/investor-v3.15.2.jpg",
+        "label": "BEFORE NICE",
+        "seal": "nice",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/shane-investor-after.png",
+        "label": "AFTER NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 3
+        }
+      ],
+      "vo": {
+        "text": "Shane wrote his own investor scam. It slipped past. Now it is naughty.",
+        "file": "video/vo/d-shane.m4a"
+      }
+    },
+    "l1-texts-first": {
+      "layout": "phone",
+      "dur": 4,
+      "caption": "You text first. That is how Linq likes it.",
+      "media": {
+        "src": "video/clips/l1-start.mp4",
+        "in": 0,
+        "crop": {
+          "top": 0.07
+        }
+      }
+    },
+    "l2-linq": {
+      "layout": "diagram",
+      "dur": 4,
+      "stagger": 0.7,
+      "caption": "Linq passes your text to the Elf in a second.",
+      "boxes": [
+        "Your iPhone",
+        "Linq",
+        "Signature checked",
+        "The Elf"
+      ]
+    },
+    "l3-reply": {
+      "layout": "phone",
+      "dur": 3,
+      "caption": "The Elf replies in iMessage.",
+      "media": {
+        "src": "video/clips/l3-reply.mp4",
+        "in": 0,
+        "crop": {
+          "top": 0.07
+        }
+      }
+    },
+    "a1-five-elves": {
+      "layout": "diagram",
+      "dur": 5,
+      "stagger": 0.7,
+      "caption": "Five Elves share the job.",
+      "boxes": [
+        "Front Door",
+        "Detective Elf",
+        "Country Elf",
+        "Guide Elf",
+        "Reply Elf"
+      ],
+      "sub": "Takes the text. Finds red flags. Picks your rules. Plans the steps. Writes it back."
+    },
+    "a2-same-elf": {
+      "layout": "split",
+      "dur": 3,
+      "compare": true,
+      "caption": "Same Elf on the web and in iMessage.",
+      "before": {
+        "src": "video/clips/a2-web-step.png",
+        "label": "WEB",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/a2-imessage-step.png",
+        "label": "IMESSAGE"
+      }
+    },
+    "d-end": {
+      "layout": "end",
+      "dur": 4,
+      "caption": "Don't click it. Text it.",
+      "sub": "check-twice.vercel.app. Text START to +1 650 531 9005",
+      "cast": [
+        {
+          "who": "father-christmas",
+          "says": "Stamped and sorted. Tea time.",
+          "at": "right",
+          "in": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.3
+        }
+      ]
+    },
+    "p-title": {
+      "layout": "title",
+      "dur": 5,
+      "bg": "globe",
+      "caption": "How Check Twice got better",
+      "sub": "Every fix came from a real person. Don't click it. Text it.",
+      "cast": [
+        {
+          "who": "nerd-elf",
+          "at": "left",
+          "in": 0.3
+        },
+        {
+          "who": "father-christmas",
+          "at": "right",
+          "in": 0.6
+        }
+      ],
+      "vo": {
+        "text": "This is how Check Twice got better. One real person at a time.",
+        "file": "video/vo/p-title.m4a"
+      }
+    },
+    "p-part1": {
+      "layout": "card",
+      "dur": 4,
+      "bg": "beach",
+      "caption": "Part 1. People outside the hackathon",
+      "sub": "Friends and family who just wanted to know if a text was a scam.",
+      "cast": [
+        {
+          "who": "seagull",
+          "at": "right",
+          "in": 0.3
+        }
+      ]
+    },
+    "p-ragen": {
+      "layout": "split",
+      "dur": 7,
+      "bg": "beach",
+      "flipAt": 3.6,
+      "caption": "A fake myGov from a boxing site. Now the sender must match the brand.",
+      "who": "Ragen",
+      "before": {
+        "src": "docs/evidence/before/mygov-v3.5.1.jpg",
+        "label": "BEFORE v3.5.1 NOT SURE",
+        "seal": "notsure",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/d-mygov-fake.png",
+        "label": "AFTER v3.5.2 NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 4
+        }
+      ],
+      "vo": {
+        "text": "Ragen sent a fake myGov email from a boxing site. It was not called a scam. Now the sender has to match the brand.",
+        "file": "video/vo/p-ragen.m4a"
+      }
+    },
+    "p-start": {
+      "layout": "split",
+      "dur": 7,
+      "bg": "beach",
+      "flipAt": 3.4,
+      "caption": "They did not know what to text. Now one tap texts START.",
+      "who": "Delia and Shri",
+      "before": {
+        "src": "public/progress/v3.5.2/before-start.jpg",
+        "label": "BEFORE",
+        "fit": "contain"
+      },
+      "after": {
+        "src": "public/progress/v3.5.2/after-start.jpg",
+        "label": "AFTER v3.5.2",
+        "fit": "contain"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 6.5
+        }
+      ],
+      "vo": {
+        "text": "Delia and Shri did not know what to text. Now one tap texts START. Delia came back and said it makes sense.",
+        "file": "video/vo/p-start.m4a"
+      }
+    },
+    "p-shane-first": {
+      "layout": "split",
+      "dur": 7,
+      "bg": "beach",
+      "flipAt": 4.2,
+      "caption": "A fake bank alert got NAUGHTY. A shop ad got low risk.",
+      "who": "Shane. Outside tester",
+      "before": {
+        "src": "video/clips/shane-netbank-naughty-crop.png",
+        "label": "FAKE BANK NAUGHTY",
+        "seal": "naughty"
+      },
+      "after": {
+        "src": "video/clips/shane-works-well-crop.png",
+        "label": "HIS VERDICT"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 1.2
+        }
+      ],
+      "vo": {
+        "text": "Shane tried it on his own messages. A fake bank alert got naughty. A shop ad got low risk.",
+        "file": "video/vo/p-shane-first.m4a"
+      }
+    },
+    "p-shane-buttons": {
+      "layout": "split",
+      "dur": 8,
+      "bg": "beach",
+      "flipAt": 4.4,
+      "caption": "Too many buttons at the top. Now 4 plain ones.",
+      "who": "Shane",
+      "quote": "very useful for all ages",
+      "before": {
+        "src": "docs/evidence/before/home-top-v3.15.2.jpg",
+        "label": "BEFORE 8 BUTTONS",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/4-buttons-after.png",
+        "label": "AFTER v3.16.5 4 BUTTONS",
+        "fit": "cover"
+      },
+      "vo": {
+        "text": "He said eight buttons was too much. Now there are four plain ones.",
+        "file": "video/vo/p-shane-buttons.m4a"
+      }
+    },
+    "p-part2": {
+      "layout": "card",
+      "dur": 4,
+      "bg": "globe",
+      "caption": "Part 2. Builders who tested it",
+      "sub": "Other Merry Shipmas builders tried it and told me what broke.",
+      "cast": [
+        {
+          "who": "tax-ferret",
+          "at": "right",
+          "in": 0.3
+        }
+      ]
+    },
+    "p-duc": {
+      "layout": "phone",
+      "dur": 6,
+      "bg": "globe",
+      "caption": "Do this first now sits on top. Send the steps to family in one tap.",
+      "who": "duc-34. Builder",
+      "media": {
+        "src": "public/progress/v3.12.0/after-verdict.jpg",
+        "fit": "cover"
+      },
+      "vo": {
+        "text": "A builder asked for the first step on top. So it is.",
+        "file": "video/vo/p-duc.m4a"
+      }
+    },
+    "p-builders": {
+      "layout": "split",
+      "dur": 5,
+      "bg": "globe",
+      "compare": true,
+      "caption": "Builders in two languages. The parcel fee got NAUGHTY every time.",
+      "before": {
+        "src": "video/clips/review-dlong.png",
+        "label": "dlong"
+      },
+      "after": {
+        "src": "video/clips/review-s755102.png",
+        "label": "s755102"
+      }
+    },
+    "p-taiga": {
+      "layout": "split",
+      "dur": 7,
+      "bg": "globe",
+      "flipAt": 3.2,
+      "caption": "A Japanese scam got NICE. Now it is NAUGHTY.",
+      "who": "taiga. Builder",
+      "before": {
+        "src": "public/progress/v3.2.1/before-sagawa.jpg",
+        "label": "BEFORE NICE",
+        "seal": "nice",
+        "fit": "contain"
+      },
+      "after": {
+        "src": "public/progress/v3.2.1/after-sagawa.jpg",
+        "label": "AFTER v3.2.1 NAUGHTY",
+        "seal": "naughty",
+        "fit": "contain"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 3.6
+        }
+      ]
+    },
+    "p-part3": {
+      "layout": "card",
+      "dur": 4,
+      "bg": "night",
+      "caption": "Part 3. What I caught myself",
+      "sub": "Every day I texted the Elf my own scams and fixed what it missed.",
+      "cast": [
+        {
+          "who": "krampus",
+          "at": "right",
+          "in": 0.3
+        }
+      ]
+    },
+    "p-sagawa": {
+      "layout": "split",
+      "dur": 8,
+      "bg": "night",
+      "flipAt": 3.6,
+      "caption": "Pay to return a parcel? It said NICE. Now NAUGHTY.",
+      "before": {
+        "src": "docs/evidence/before/sagawa-return-v3.5.1.jpg",
+        "label": "BEFORE v3.5.1 NICE",
+        "seal": "nice",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/sagawa-after.png",
+        "label": "NOW NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 4
+        }
+      ]
+    },
+    "p-unknown1": {
+      "layout": "split",
+      "dur": 7,
+      "bg": "night",
+      "flipAt": 3.4,
+      "caption": "I replied Unknown. 1 and it said NICE. Now it stays NAUGHTY.",
+      "before": {
+        "src": "docs/evidence/before/unknown-1-v3.15.2.jpg",
+        "label": "BEFORE NICE",
+        "seal": "nice",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/unknown1-after.png",
+        "label": "AFTER v3.16.2 NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 3.8
+        }
+      ]
+    },
+    "p-montage": {
+      "layout": "grid4",
+      "dur": 7,
+      "bg": "night",
+      "stagger": 1.2,
+      "caption": "The Elf makes a plan. One step at a time. Then the catch.",
+      "tiles": [
+        {
+          "src": "video/clips/plan-390.png",
+          "label": "Plan",
+          "fit": "cover"
+        },
+        {
+          "src": "video/clips/step-390.png",
+          "label": "One step",
+          "fit": "cover"
+        },
+        {
+          "src": "video/clips/catch-frames-390.png",
+          "label": "Catch",
+          "fit": "cover"
+        },
+        {
+          "src": "video/clips/d-caught-au.mp4",
+          "label": "Caught",
+          "fit": "cover"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "whoosh",
+          "at": 4
+        },
+        {
+          "kind": "bell",
+          "at": 4.8
+        }
+      ]
+    },
+    "p-shane-back": {
+      "layout": "split",
+      "dur": 8,
+      "bg": "beach",
+      "flipAt": 3.8,
+      "caption": "He came back with his own scam. It missed. Now it is fixed.",
+      "who": "Shane came back",
+      "quote": "do you want me to use the app with another possible scam message?",
+      "before": {
+        "src": "docs/evidence/before/investor-v3.15.2.jpg",
+        "label": "BEFORE NICE",
+        "seal": "nice",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/shane-investor-after.png",
+        "label": "AFTER v3.16.1 NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.4
+        },
+        {
+          "kind": "seal",
+          "at": 4.2
+        }
+      ],
+      "vo": {
+        "text": "Then Shane came back with a scam of his own. It missed. I fixed it.",
+        "file": "video/vo/p-shane-back.m4a"
+      },
+      "_note": "Add \"He tried it again.\" only after Shane has really retested."
+    },
+    "p-end": {
+      "layout": "end",
+      "dur": 5,
+      "caption": "Don't click it. Text it.",
+      "sub": "check-twice.vercel.app. Text START to +1 650 531 9005. Every version is on GitHub.",
+      "cast": [
+        {
+          "who": "father-christmas",
+          "says": "Stamped and sorted. Tea time.",
+          "at": "right",
+          "in": 0.4
+        }
+      ]
+    },
+    "w-title": {
+      "layout": "title",
+      "dur": 4,
+      "bg": "night",
+      "caption": "What the Elf learned from real people",
+      "sub": "Every miss became a rule. Every rule got a test.",
+      "cast": [
+        {
+          "who": "nerd-elf",
+          "at": "left",
+          "in": 0.3
+        }
+      ],
+      "vo": {
+        "text": "Here is what the Elf learned. Every lesson came from a real miss.",
+        "file": "video/vo/w-title.m4a"
+      }
+    },
+    "w-unknown-brand": {
+      "layout": "split",
+      "dur": 6,
+      "flipAt": 2.8,
+      "caption": "Lesson 1. A scam in another language is never NICE.",
+      "who": "From taiga",
+      "before": {
+        "src": "public/progress/v3.2.1/before-sagawa.jpg",
+        "label": "NICE",
+        "seal": "nice",
+        "fit": "contain"
+      },
+      "after": {
+        "src": "public/progress/v3.2.1/after-sagawa.jpg",
+        "label": "NAUGHTY",
+        "seal": "naughty",
+        "fit": "contain"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 3.2
+        }
+      ]
+    },
+    "w-sender": {
+      "layout": "split",
+      "dur": 6,
+      "flipAt": 2.8,
+      "caption": "Lesson 2. The sender has to match the brand.",
+      "who": "From Ragen",
+      "before": {
+        "src": "docs/evidence/before/mygov-v3.5.1.jpg",
+        "label": "NOT SURE",
+        "seal": "notsure",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/d-mygov-fake.png",
+        "label": "NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 3.2
+        }
+      ]
+    },
+    "w-money": {
+      "layout": "split",
+      "dur": 6,
+      "flipAt": 2.8,
+      "caption": "Lesson 3. Any ask to pay is never NICE.",
+      "who": "From my own Sagawa test",
+      "before": {
+        "src": "docs/evidence/before/sagawa-return-v3.5.1.jpg",
+        "label": "NICE",
+        "seal": "nice",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/sagawa-after.png",
+        "label": "NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 3.2
+        }
+      ]
+    },
+    "w-short-reply": {
+      "layout": "split",
+      "dur": 6,
+      "flipAt": 2.8,
+      "caption": "Lesson 4. A short reply is still a reply.",
+      "who": "From my own iMessage test",
+      "before": {
+        "src": "docs/evidence/before/unknown-1-v3.15.2.jpg",
+        "label": "Unknown. 1 NICE",
+        "seal": "nice",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/unknown1-after.png",
+        "label": "Unknown. 1 NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 3.2
+        }
+      ]
+    },
+    "w-investor": {
+      "layout": "split",
+      "dur": 7,
+      "flipAt": 3.2,
+      "caption": "Lesson 5. Get rich quick is a scam even with no link.",
+      "who": "From Shane and dlong",
+      "before": {
+        "src": "docs/evidence/before/investor-v3.15.2.jpg",
+        "label": "Investor NICE",
+        "seal": "nice",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/shane-investor-after.png",
+        "label": "Investor NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 3.6
+        }
+      ],
+      "vo": {
+        "text": "Quadruple your money. A prize gift card. No link at all. Still a scam.",
+        "file": "video/vo/w-investor.m4a"
+      }
+    },
+    "w-bonus": {
+      "layout": "split",
+      "dur": 6,
+      "flipAt": 2.8,
+      "caption": "Lesson 6. Real scams land in my own inbox too.",
+      "before": {
+        "src": "docs/evidence/before/bonus-email-v3.15.2.jpg",
+        "label": "NOT SURE",
+        "seal": "notsure",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/bonus-after.png",
+        "label": "NAUGHTY",
+        "seal": "naughty",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 3.2
+        }
+      ]
+    },
+    "w-calm": {
+      "layout": "split",
+      "dur": 6,
+      "flipAt": 2.8,
+      "caption": "Lesson 7. Fewer buttons. Bigger words.",
+      "who": "Shane",
+      "quote": "very useful for all ages",
+      "before": {
+        "src": "docs/evidence/before/home-top-v3.15.2.jpg",
+        "label": "8 buttons",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "video/clips/4-buttons-after.png",
+        "label": "4 buttons",
+        "fit": "cover"
+      }
+    },
+    "w-text-first": {
+      "layout": "phone",
+      "dur": 5,
+      "caption": "Lesson 8. One tap to START beats a phone number.",
+      "who": "Delia",
+      "quote": "I just noticed in order to get it to work, you need to START.",
+      "media": {
+        "src": "public/progress/v3.5.2/after-start.jpg",
+        "fit": "contain"
+      }
+    },
+    "w-loop": {
+      "layout": "diagram",
+      "dur": 7,
+      "stagger": 0.8,
+      "caption": "How a miss becomes a fix",
+      "boxes": [
+        "Someone finds a miss",
+        "I add it as a test",
+        "Fix the rule",
+        "All tests pass",
+        "New version ships"
+      ],
+      "sub": "A tap never changes a verdict on its own. I review every one.",
+      "vo": {
+        "text": "A miss becomes a test first. Then a fix. Then a new version.",
+        "file": "video/vo/w-loop.m4a"
+      }
+    },
+    "w-came-back": {
+      "layout": "phone",
+      "dur": 6,
+      "bg": "beach",
+      "caption": "The best proof. Shane came back.",
+      "quote": "do you want me to use the app with another possible scam message?",
+      "media": {
+        "src": "video/clips/shane-came-back.png"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.4
+        }
+      ]
+    },
+    "w-end": {
+      "layout": "end",
+      "dur": 5,
+      "caption": "Keep the misses coming.",
+      "sub": "check-twice.vercel.app. Text START to +1 650 531 9005",
+      "cast": [
+        {
+          "who": "nerd-elf",
+          "says": "I am still learning.",
+          "at": "right",
+          "in": 0.4
+        }
+      ]
+    }
+  },
+  "cuts": {
+    "demo60": [
+      "d-title",
+      "d-paste",
+      "d-inspect",
+      "d-verdict",
+      "d-bonus",
+      "d-nice",
+      "d-regions-fast",
+      "d-guide",
+      "d-caught",
+      "d-shane",
+      "d-imessage",
+      "d-end"
+    ],
+    "demo95": [
+      "d-title",
+      "d-paste",
+      "d-inspect",
+      "d-verdict",
+      "d-bonus",
+      "d-samples",
+      "d-nice",
+      "d-mygov",
+      "d-regions",
+      "d-guide",
+      "d-caught",
+      "d-imessage",
+      "l1-texts-first",
+      "l2-linq",
+      "l3-reply",
+      "a1-five-elves",
+      "a2-same-elf",
+      "d-shane",
+      "d-end"
+    ],
+    "progress": [
+      "p-title",
+      "p-part1",
+      "p-ragen",
+      "p-start",
+      "p-shane-first",
+      "p-shane-buttons",
+      "p-part2",
+      "p-duc",
+      "p-builders",
+      "p-taiga",
+      "p-part3",
+      "p-sagawa",
+      "p-unknown1",
+      "p-montage",
+      "p-shane-back",
+      "p-end"
+    ],
+    "learned": [
+      "w-title",
+      "w-unknown-brand",
+      "w-sender",
+      "w-money",
+      "w-short-reply",
+      "w-investor",
+      "w-bonus",
+      "w-calm",
+      "w-text-first",
+      "w-loop",
+      "w-came-back",
+      "w-end"
+    ]
+  }
+}
