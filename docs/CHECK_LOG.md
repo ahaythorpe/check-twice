@@ -856,3 +856,9 @@ Which note drove it: Bella (16 Dec): shiny gold for Check a message.
 What changed: investor pitches. gift card prizes and bonus emails are NAUGHTY. Long emails fit. Replies have blank lines. The whole snow globe shows on a laptop.
 How to test: tap the Bonus email sample. Paste "You won a $500 gift card prize". Paste a payslip note with a bonus: it stays NICE.
 Which note drove it: Shane and @dlong (16 Dec) and Bella's own email (17 Dec).
+
+## v3.16.2 Unknown Means Careful · a warning never turns into a NICE
+
+What changed: short replies after a warning are read word by word. Fake courier texts that ask you to reply Y are NAUGHTY.
+How to test: in the chat send "Can you lend me some money". Reply "Unknown. 1". It is NAUGHTY with a report.
+Which note drove it: Bella (16 Dec) and Delia (16 Dec).

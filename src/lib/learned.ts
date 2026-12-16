@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.16.2",
+    name: "Unknown Means Careful",
+    date: "2026-12-17",
+    shipped: ["A short reply after a warning can never come back NICE", "A courier text that asks you to reply Y for a link is NAUGHTY", "One clean seal picture a turn in iMessage"],
+    drivenBy: "Bella replied Unknown. 1 and got a NICE. A tester who came back sent a fake courier text that got a NICE too.",
+    source: "outside user",
+  },
+  {
     tag: "v3.16.1",
     name: "Elf Desk",
     date: "2026-12-17",
