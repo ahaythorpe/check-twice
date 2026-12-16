@@ -11,25 +11,39 @@ import type { CheckResult } from "@/lib/brain";
 import { planAgent } from "@/lib/plan-agent";
 import { GUIDE_PURPOSE, GUIDE_QUESTIONS, guideSteps, regionVillain, type GuideAnswers } from "@/lib/elf-guide";
 import { CATCH } from "@/lib/anim";
+import { isTicked, usePlanProgress } from "@/lib/plan-progress";
+import { stopSteps } from "@/lib/stopit";
 import { CatchScene } from "./CatchScene";
+import { FamilyWarning } from "./FamilyWarning";
 import { Elf3D, type ElfMood } from "./Elf3D";
 
 const STEP_MS = 550;
-type Phase = "start" | "ask" | "check" | "steps" | "caught";
+type Phase = "start" | "ask" | "check" | "steps";
 
-export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "country"> }) {
+// A step that points at the Stop it list opens that row.
+function openRow(href: string) {
+  const row = document.getElementById(href.slice(1));
+  row?.querySelector("details")?.setAttribute("open", "");
+  row?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+}
+
+export function ElfPlan({ result, id }: { result: CheckResult; id: string }) {
   const calm = !!useReducedMotion();
   const [phase, setPhase] = useState<Phase>("start");
   const [q, setQ] = useState(0);
   const [answers, setAnswers] = useState<GuideAnswers>({});
   const [ran, setRan] = useState(0);
-  const [at, setAt] = useState(0);
+  const { done: ticked, set, clear } = usePlanProgress(id); // the same list as Stop it (v3.16.4)
   // v3.7.0: the Elf's part in the catch. it winds up and throws. then stamps as the CAUGHT lands.
   const [catchMood, setCatchMood] = useState<ElfMood>("idle");
   const plan = planAgent(result, { paid: answers.paid });
   const steps = guideSteps(result, answers);
   const villain = regionVillain(result.country ?? "AU");
   const toolCount = plan?.tools.length ?? 0;
+  const items = stopSteps(result);
+  const doneCount = items.filter((s) => isTicked(ticked, s.key)).length;
+  const finished = items.length > 0 && doneCount === items.length;
+  const at = steps.findIndex((s) => !isTicked(ticked, s.key));
 
   useEffect(() => {
     if (phase !== "check") return;
@@ -38,46 +52,42 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
   }, [phase, ran, toolCount, calm]);
 
   useEffect(() => {
-    if (phase !== "caught" || calm) return;
+    if (!finished || calm) return;
     const timers = [
+      setTimeout(() => setCatchMood("idle"), 0),
       setTimeout(() => setCatchMood("throw"), CATCH.windUp),
       // the 3D stamp lands 0.56 s in. so it starts early to hit with the CAUGHT stamp
       setTimeout(() => setCatchMood("stamp"), CATCH.stamp - 560),
       setTimeout(() => navigator.vibrate?.(24), CATCH.stamp),
     ];
     return () => timers.forEach(clearTimeout);
-  }, [phase, calm]);
+  }, [finished, calm]);
 
   if (!plan || !steps.length) return null;
 
   const answer = (yes: boolean) => {
-    const id = GUIDE_QUESTIONS[q].id;
-    setAnswers((a) => ({ ...a, [id]: yes }));
+    const asked = GUIDE_QUESTIONS[q].id;
+    setAnswers((a) => ({ ...a, [asked]: yes }));
+    if (asked === "paid") set("paid", !yes); // not paid: that item needs nothing. paid: the bank comes first
     if (q + 1 < GUIDE_QUESTIONS.length) setQ(q + 1);
     else setPhase("check");
   };
-  const done = () => {
-    if (at + 1 < steps.length) return setAt(at + 1);
-    setCatchMood(calm ? "stamp" : "idle");
-    setPhase("caught");
-  };
+  const done = () => at >= 0 && set(steps[at].key);
   const restart = () => {
     setPhase("start");
     setQ(0);
     setAnswers({});
     setRan(0);
-    setAt(0);
+    clear();
   };
 
-  const finished = phase === "caught";
-  const doneCount = finished ? steps.length : at;
-  const mood: ElfMood = finished ? catchMood : phase === "check" ? "thinking" : "idle";
+  const mood: ElfMood = finished ? (calm ? "stamp" : catchMood) : phase === "check" ? "thinking" : "idle";
   const say =
-    phase === "start" ? GUIDE_PURPOSE
+    finished ? "All done. This scam is stopped."
+    : phase === "start" ? (doneCount ? `${doneCount} of ${items.length} done. The Elf can walk you through the rest.` : GUIDE_PURPOSE)
     : phase === "ask" ? GUIDE_QUESTIONS[q].why
     : phase === "check" ? "The Elf is checking."
-    : phase === "steps" ? `Step ${at + 1} of ${steps.length}. Tap Done when you have done it.`
-    : "All done. This scam is stopped.";
+    : `${doneCount} of ${items.length} done. Tap Done when you have done this one.`;
 
   return (
     <section data-elf-plan aria-labelledby="plan-heading" className="rounded-xl bg-white/60 p-3 ring-1 ring-[#d9c08a]">
@@ -90,7 +100,7 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
           <p data-guide-say className="mt-0.5 text-[13px] font-semibold text-muted" aria-live="polite">
             {say}
           </p>
-          {phase === "start" && (
+          {phase === "start" && !finished && (
             <button type="button" data-ask-plan className="chip mt-1.5 min-h-11 border-ink bg-gold/30 text-[14px] font-bold" onClick={() => setPhase("ask")}>
               Walk me through it
             </button>
@@ -98,7 +108,7 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
         </div>
       </div>
 
-      {phase === "ask" && (
+      {phase === "ask" && !finished && (
         <div data-guide-question className="animate-rise mt-2.5 rounded-lg bg-[#fff8e6] p-3 ring-1 ring-[#e6cf9a]">
           <p className="text-[15px] leading-snug font-bold">{GUIDE_QUESTIONS[q].ask}</p>
           <div className="mt-2 flex gap-2">
@@ -112,7 +122,7 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
         </div>
       )}
 
-      {phase === "check" && (
+      {phase === "check" && !finished && (
         <ol data-plan-tools className="mt-2 flex flex-col gap-1 text-[13px]">
           {plan.tools.map((t, i) => (
             <li key={t.id} className={`flex gap-2 ${i > ran ? "opacity-40" : ""}`}>
@@ -133,17 +143,17 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
             role="progressbar"
             aria-label="Steps done"
             aria-valuemin={0}
-            aria-valuemax={steps.length}
+            aria-valuemax={items.length}
             aria-valuenow={doneCount}
           >
-            <div className="h-full rounded-full bg-[#1f6b3a] transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${(doneCount / steps.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-[#1f6b3a] transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${(doneCount / items.length) * 100}%` }} />
           </div>
           <ol data-plan className="mt-2 flex list-none flex-col gap-1.5">
             {steps.map((s, i) => {
-              const ticked = finished || i < at;
+              const isDone = isTicked(ticked, s.key);
               const current = !finished && i === at;
-              if (!ticked && !current) return null;
-              if (ticked)
+              if (!isDone && !current) return null;
+              if (isDone)
                 return (
                   <li key={s.key} data-step={s.key} className="flex gap-2 text-[13px] text-muted">
                     <span aria-hidden className="w-4 shrink-0 text-center font-bold text-[#1f6b3a]">✓</span>
@@ -156,16 +166,26 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
                     {i + 1}. {s.title}
                   </p>
                   <p className="mt-1 text-[14px] leading-snug">{s.line}</p>
+                  {s.key === "warn" && <FamilyWarning result={result} />}
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {s.action && (
-                      <a
-                        href={s.action.href}
-                        {...(s.action.href.startsWith("tel:") ? {} : { target: "_blank" })}
-                        rel="noopener noreferrer"
-                        className="chip min-h-11 border-ink bg-gold/30 text-[14px] font-bold underline"
-                      >
-                        {s.action.label}
-                      </a>
+                    {[s.action, s.more].map(
+                      (a) =>
+                        a && (
+                          <a
+                            key={a.href}
+                            href={a.href}
+                            {...(/^(tel:|#)/.test(a.href) ? {} : { target: "_blank" })}
+                            rel="noopener noreferrer"
+                            className="chip min-h-11 border-ink bg-gold/30 text-[14px] font-bold underline"
+                            onClick={(e) => {
+                              if (!a.href.startsWith("#")) return;
+                              e.preventDefault();
+                              openRow(a.href);
+                            }}
+                          >
+                            {a.label}
+                          </a>
+                        ),
                     )}
                     <button type="button" data-step-done className="chip min-h-11 border-ink bg-[#1f6b3a] text-[14px] font-bold text-white" onClick={done}>
                       Done

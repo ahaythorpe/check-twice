@@ -11,6 +11,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { samplesFor } from "@/lib/samples";
+import { planId, startFresh } from "@/lib/plan-progress";
 import { VerdictCard } from "./VerdictCard";
 
 type Scan = CheckResult & { scanned_text?: string };
@@ -120,6 +121,7 @@ export function ScanBox({
         );
       if (data.scanned_text) setText(data.scanned_text);
       setScanned(data.scanned_text ?? ("text" in body ? body.text : ""));
+      startFresh(planId(data.reply));
       setResult(data);
       window.dispatchEvent(new CustomEvent("elf:result", { detail: data.verdict })); // the guided tour listens
       // v3.9.0: bring the verdict to the top of the screen (a tester. 16 Dec: "the verdict lands below the fold").

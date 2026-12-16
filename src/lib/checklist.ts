@@ -3,7 +3,8 @@
 // only the official places to report it and our own page.
 import { LABELS, stripLinks, type CheckResult } from "./brain";
 import { plainWords } from "./plain-words";
-import { stopSteps } from "./stopit";
+import { regionVillain } from "./elf-guide";
+import { SCAM_WORDS, stopSteps } from "./stopit";
 
 export const CHECKLIST_HOME = "https://check-twice.vercel.app";
 
@@ -24,4 +25,11 @@ export function familyChecklist(result: Pick<CheckResult, "verdict" | "scam_type
     ...(signs.length ? [`What gave it away:\n${signs.join("\n")}`] : []),
     `A second opinion. Not a guarantee. Check your own message: ${CHECKLIST_HOME}`,
   ].join("\n\n");
+}
+
+// The short warning the Plan Elf writes for the family chat (v3.16.4). Your region's villain is in it. The scam's link never is.
+export function familyNote(result: Pick<CheckResult, "scam_type" | "country" | "villain">): string {
+  const kind = result.scam_type === "none" ? "a dodgy text" : `a fake ${SCAM_WORDS[result.scam_type]} text`;
+  const villain = result.villain?.name ?? regionVillain(result.country ?? "AU").name;
+  return plainWords(`Heads up family. I got ${kind} today. Classic ${villain}. If you get one do not tap the link. Block it and report it. Checked with Check Twice.`);
 }
