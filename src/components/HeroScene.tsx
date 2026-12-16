@@ -5,8 +5,11 @@
 // for Australia. and a night globe with a sleigh for the
 // rest of the world. All four are in the page and CSS shows the one for the
 // theme. so the right scene is there on the first paint. Decoration only.
+// v3.7.0 Elf Alive: the sky (plx-far). the middle (plx-mid) and the front
+// (plx-near) of each scene are tagged so ParallaxDriver can give them depth.
 
 import { Floaters } from "./Floaters";
+import { ParallaxDriver } from "./ParallaxDriver";
 
 function Tree({ x, y, s = 1, snow = true, glow = false }: { x: number; y: number; s?: number; snow?: boolean; glow?: boolean }) {
   const tiers = [
@@ -63,6 +66,8 @@ export function HeroScene() {
     <div aria-hidden className="hero-scene">
       {/* v3.6.3: the theme's characters drift slowly behind the page. */}
       <Floaters />
+      {/* v3.7.0: far. mid and near layers of each scene move at different speeds as you scroll. */}
+      <ParallaxDriver />
       {/* Snow falls in front of the scene and behind the page. CSS hides it for the World theme and for Reduce Motion. */}
       {/* USA: snow and a lit tree at dusk */}
       <svg {...SVG} className="scene scene-us">
@@ -74,6 +79,7 @@ export function HeroScene() {
           </linearGradient>
         </defs>
         <rect width="343" height="420" fill="url(#sky-us)" />
+        <g className="plx plx-far">
         <circle cx="62" cy="70" r="20" fill="#fff6e0" opacity="0.95" />
         <circle cx="62" cy="70" r="36" fill="#fff6c9" opacity="0.18" />
         <g fill="#cfc8ea" opacity="0.4">
@@ -81,6 +87,7 @@ export function HeroScene() {
           <ellipse cx="236" cy="54" rx="26" ry="12" />
           <ellipse cx="110" cy="128" rx="34" ry="10" />
           <ellipse cx="300" cy="120" rx="30" ry="9" />
+        </g>
         </g>
         <path d="M0 300 Q70 252 150 290 T343 270 V420 H0Z" fill="#8f8fc4" />
         <path d="M0 330 Q90 290 190 326 T343 312 V420 H0Z" fill="#c3c6e6" />
@@ -95,7 +102,9 @@ export function HeroScene() {
         </g>
         <path d="M72 262 q-6 -8 2 -14 q8 -6 0 -14" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
         <path d="M0 356 Q120 322 230 352 T343 344 V420 H0Z" fill="#eef0fb" />
+        <g className="plx plx-near">
         <Tree x={262} y={352} s={1.12} glow />
+        </g>
         <Flakes />
       </svg>
 
@@ -109,8 +118,10 @@ export function HeroScene() {
           </linearGradient>
         </defs>
         <rect width="343" height="420" fill="url(#sky-uk)" />
+        <g className="plx plx-far">
         <circle cx="282" cy="60" r="18" fill="#f7f1e6" opacity="0.9" />
         <circle cx="290" cy="54" r="16" fill="#1c3352" />
+        </g>
         <Flakes fill="#f7f1e6" />
         <path d="M0 304 Q80 262 170 296 T343 276 V420 H0Z" fill="#8fa5bf" />
         <path d="M0 334 Q100 296 200 330 T343 316 V420 H0Z" fill="#b9c9dc" />
@@ -142,7 +153,9 @@ export function HeroScene() {
           <rect x="104" y="342" width="42" height="8" rx="2" fill="#8e0a20" />
         </g>
         <path d="M0 358 Q120 326 230 354 T343 346 V420 H0Z" fill="#e3ecf5" />
+        <g className="plx plx-near">
         <Tree x={258} y={354} s={1.12} glow />
+        </g>
       </svg>
 
       {/* Australia: Christmas in summer. A sunny gold sky. gum trees and the beach (Bella. 15 Dec) */}
@@ -155,8 +168,10 @@ export function HeroScene() {
           </linearGradient>
         </defs>
         <rect width="343" height="420" fill="url(#sky-au)" />
+        <g className="plx plx-far">
         <circle cx="250" cy="96" r="64" fill="#fff6c9" opacity="0.35" />
         <circle cx="250" cy="96" r="40" fill="#fffbe3" />
+        </g>
         {/* the sea and its sparkle */}
         <rect x="0" y="268" width="343" height="64" fill="#1aa6b7" />
         <path d="M0 268 h343" stroke="#0f7f93" strokeWidth="2" />
@@ -173,6 +188,7 @@ export function HeroScene() {
         {/* sand */}
         <path d="M0 330 Q90 312 190 326 T343 318 V420 H0Z" fill="#f4d58d" />
         <path d="M0 362 Q120 340 230 356 T343 350 V420 H0Z" fill="#fbe6ae" />
+        <g className="plx plx-near">
         {/* a gum tree leaning in from the left */}
         <g stroke="#3d2a10" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
           <path d="M22 372 Q30 280 54 196 Q60 176 78 160" fill="none" stroke="#e9dcc3" strokeWidth="11" />
@@ -189,6 +205,8 @@ export function HeroScene() {
           <circle cx="88" cy="168" r="4" fill="#b3202a" stroke="#3d2a10" />
           <circle cx="78" cy="174" r="4" fill="#b3202a" stroke="#3d2a10" />
         </g>
+        </g>
+        <g className="plx plx-mid">
         {/* surfboard stuck in the sand */}
         <g transform="rotate(-12 150 322)" stroke="#3d2a10" strokeWidth="2">
           <ellipse cx="150" cy="322" rx="12" ry="54" fill="#ffffff" />
@@ -196,6 +214,7 @@ export function HeroScene() {
           <path d="M150 270 v104" stroke="#138a9e" strokeWidth="2.4" />
         </g>
         <Tree x={262} y={368} s={1.05} snow={false} />
+        </g>
       </svg>
 
       {/* World: a night globe */}
@@ -211,9 +230,12 @@ export function HeroScene() {
           </radialGradient>
         </defs>
         <rect width="343" height="420" fill="#0a1030" />
+        <g className="plx plx-far">
         <ellipse className="aurora" cx="110" cy="110" rx="170" ry="60" fill="url(#aur1)" />
         <ellipse className="aurora aurora2" cx="250" cy="150" rx="150" ry="52" fill="url(#aur2)" />
+        </g>
         <Flakes fill="#eef4ff" />
+        <g className="plx plx-mid">
         {/* sleigh */}
         <g className="sleigh" fill="#eef4ff" opacity="0.95" transform="translate(150 150)">
           <path d="M30 96 q10 -10 20 0 q-10 8 -20 0z M56 92 q10 -10 20 0 q-10 8 -20 0z" />
@@ -221,6 +243,7 @@ export function HeroScene() {
           <path d="M82 104 h48 q6 0 6 -6" fill="none" stroke="#eef4ff" strokeWidth="2.4" strokeLinecap="round" />
           <path d="M40 98 L92 92" stroke="#eef4ff" strokeWidth="1.4" />
           <circle cx="110" cy="80" r="6" fill="#b3202a" />
+        </g>
         </g>
         {/* the curve of the world with little lit towns */}
         <circle cx="171" cy="690" r="390" fill="#131d52" stroke="#7cf5c8" strokeWidth="2" strokeOpacity="0.5" />

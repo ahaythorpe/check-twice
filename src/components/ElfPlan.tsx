@@ -3,11 +3,15 @@
 // yes or no questions. runs its three checks. then walks you through one step
 // at a time. Tap Done and it ticks off. After the last step the Elf throws a
 // net over your region's villain. Reduced motion: no timers and a still catch.
+// v3.7.0 Elf Alive: the catch is its own scene (CatchScene) and the 3D Elf
+// winds up. throws and stamps in time with it.
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import type { CheckResult } from "@/lib/brain";
 import { planAgent } from "@/lib/plan-agent";
 import { GUIDE_PURPOSE, GUIDE_QUESTIONS, guideSteps, regionVillain, type GuideAnswers } from "@/lib/elf-guide";
+import { CATCH } from "@/lib/anim";
+import { CatchScene } from "./CatchScene";
 import { Elf3D, type ElfMood } from "./Elf3D";
 
 const STEP_MS = 550;
@@ -20,6 +24,8 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
   const [answers, setAnswers] = useState<GuideAnswers>({});
   const [ran, setRan] = useState(0);
   const [at, setAt] = useState(0);
+  // v3.7.0: the Elf's part in the catch. it winds up and throws. then stamps as the CAUGHT lands.
+  const [catchMood, setCatchMood] = useState<ElfMood>("idle");
   const plan = planAgent(result, { paid: answers.paid });
   const steps = guideSteps(result, answers);
   const villain = regionVillain(result.country ?? "AU");
@@ -31,6 +37,17 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
     return () => clearTimeout(t);
   }, [phase, ran, toolCount, calm]);
 
+  useEffect(() => {
+    if (phase !== "caught" || calm) return;
+    const timers = [
+      setTimeout(() => setCatchMood("throw"), CATCH.windUp),
+      // the 3D stamp lands 0.56 s in. so it starts early to hit with the CAUGHT stamp
+      setTimeout(() => setCatchMood("stamp"), CATCH.stamp - 560),
+      setTimeout(() => navigator.vibrate?.(24), CATCH.stamp),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [phase, calm]);
+
   if (!plan || !steps.length) return null;
 
   const answer = (yes: boolean) => {
@@ -39,7 +56,11 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
     if (q + 1 < GUIDE_QUESTIONS.length) setQ(q + 1);
     else setPhase("check");
   };
-  const done = () => (at + 1 < steps.length ? setAt(at + 1) : setPhase("caught"));
+  const done = () => {
+    if (at + 1 < steps.length) return setAt(at + 1);
+    setCatchMood(calm ? "stamp" : "idle");
+    setPhase("caught");
+  };
   const restart = () => {
     setPhase("start");
     setQ(0);
@@ -50,7 +71,7 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
 
   const finished = phase === "caught";
   const doneCount = finished ? steps.length : at;
-  const mood: ElfMood = finished ? "stamp" : phase === "check" ? "thinking" : "idle";
+  const mood: ElfMood = finished ? catchMood : phase === "check" ? "thinking" : "idle";
   const say =
     phase === "start" ? GUIDE_PURPOSE
     : phase === "ask" ? GUIDE_QUESTIONS[q].why
@@ -160,21 +181,7 @@ export function ElfPlan({ result }: { result: Pick<CheckResult, "verdict" | "sca
       {finished && (
         <div data-caught={villain.slug} className="mt-3 flex flex-col items-center text-center">
           {villain.src ? (
-            <div className={`catch-stage relative size-40 overflow-hidden rounded-xl bg-[#13233d] ${calm ? "" : "catch-play"}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={villain.src} alt={villain.name} width={160} height={160} className="catch-villain absolute inset-0 size-full object-contain p-3" />
-              <svg aria-hidden viewBox="0 0 100 100" className="catch-net absolute inset-0 size-full">
-                <defs>
-                  <pattern id="elf-net" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                    <path d="M0 0H9M0 0V9" stroke="#f3e2b3" strokeWidth="1.3" fill="none" />
-                  </pattern>
-                </defs>
-                <path d="M6 4 Q50 -6 94 4 L90 92 Q50 104 10 92 Z" fill="url(#elf-net)" stroke="#f3e2b3" strokeWidth="2.5" />
-              </svg>
-              <span className="catch-stamp display absolute right-1.5 bottom-1.5 rotate-[-12deg] rounded border-2 border-[#ffd6d6] bg-[#b3202a] px-2 text-[15px] font-bold text-white">
-                CAUGHT
-              </span>
-            </div>
+            <CatchScene src={villain.src} name={villain.name} calm={calm} />
           ) : (
             <div data-art-coming className="flex size-40 items-center justify-center rounded-xl bg-[#13233d] p-3 text-[13px] font-semibold text-[#f3e2b3]">
               Art coming for the {villain.name}

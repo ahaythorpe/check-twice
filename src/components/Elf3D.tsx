@@ -1,12 +1,21 @@
 "use client";
-// The 3D Elf (v3.6 Elf Agent). A small three.js Elf built from simple shapes:
-// no model file to download. three.js loads only after the page has painted
-// and only when the Elf is on screen. It idles. tilts while thinking. and hops
-// to stamp. Reduced motion. no WebGL or any error: the drawn Elf still shows.
+// The 3D Elf (v3.6 Elf Agent. brought to life in v3.7.0 Elf Alive). A small
+// three.js Elf built from simple shapes: no model file to download. three.js
+// loads only after the page has painted and only when the Elf is on screen.
+// v3.7.0 animates it like a hand drawn character: springs instead of snaps.
+// uneven blinks. breathing. glances and eyes that follow your finger. a hat
+// that lags and bounces. a magnifier that sweeps while thinking. a stamp with
+// a crouch. hop. squash and settle. and a wind up and throw for the catch.
+// Drop-in model: set NEXT_PUBLIC_ELF_GLB=/models/elf.glb and put a sculpted
+// Elf there (see docs/ELF-GLB.md). Its clips named idle. thinking. stamp and
+// throw play on the same moods. If it fails to load the shapes Elf is used.
+// Reduced motion. no WebGL or any error: the drawn Elf still shows.
 import { useEffect, useRef, useState } from "react";
 import { NERD_ELF_SRC } from "@/lib/art";
+import { BLINK_S, blinkShut, nextBlinkGap, spring, stampPose, throwPose, type Spring } from "@/lib/anim";
 
-export type ElfMood = "idle" | "thinking" | "stamp";
+export type ElfMood = "idle" | "thinking" | "stamp" | "throw";
+const ELF_GLB = process.env.NEXT_PUBLIC_ELF_GLB ?? "";
 
 function webglOk(): boolean {
   try {
@@ -20,11 +29,11 @@ function webglOk(): boolean {
 export function Elf3D({ size = 96, mood = "idle", className = "" }: { size?: number; mood?: ElfMood; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const moodRef = useRef<ElfMood>(mood);
-  const stampAt = useRef(0);
+  const moodAt = useRef(0);
   const [live, setLive] = useState(false);
 
   useEffect(() => {
-    if (mood === "stamp" && moodRef.current !== "stamp") stampAt.current = performance.now();
+    if (mood !== moodRef.current) moodAt.current = performance.now();
     moodRef.current = mood;
   }, [mood]);
 
@@ -95,16 +104,23 @@ export function Elf3D({ size = 96, mood = "idle", className = "" }: { size?: num
         }
         // eyes: white. brown iris. pupil. a catch light. and a lid that closes to blink
         const lids: InstanceType<typeof THREE.Mesh>[] = [];
+        const looks: InstanceType<typeof THREE.Group>[] = [];
+        const brows: InstanceType<typeof THREE.Mesh>[] = [];
         for (const sgn of [-1, 1]) {
           const eye = new THREE.Group();
           eye.position.set(sgn * 0.215, 0.0, 0.5);
-          eye.add(flat(mesh(new THREE.SphereGeometry(0.125, 20, 16), white), 1, 1.12, 0.55), flat(mesh(new THREE.SphereGeometry(0.085, 18, 14), mat(0x5a3418, 0.4), 0, -0.005, 0.045), 1, 1.1, 0.5), flat(mesh(new THREE.SphereGeometry(0.05, 14, 12), dark, 0, -0.005, 0.07), 1, 1.1, 0.5), mesh(new THREE.SphereGeometry(0.022, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), 0.03, 0.04, 0.095));
+          // the iris. pupil and catch light sit in a group that slides to look around
+          const look = new THREE.Group();
+          look.add(flat(mesh(new THREE.SphereGeometry(0.085, 18, 14), mat(0x5a3418, 0.4), 0, -0.005, 0.045), 1, 1.1, 0.5), flat(mesh(new THREE.SphereGeometry(0.05, 14, 12), dark, 0, -0.005, 0.07), 1, 1.1, 0.5), mesh(new THREE.SphereGeometry(0.022, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), 0.03, 0.04, 0.095));
+          looks.push(look);
+          eye.add(flat(mesh(new THREE.SphereGeometry(0.125, 20, 16), white), 1, 1.12, 0.55), look);
           const lid = flat(mesh(new THREE.SphereGeometry(0.135, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), skin, 0, 0.0, 0.005), 1, 1.12, 0.62);
           lid.scale.y = 0.05;
           lids.push(lid);
           eye.add(lid);
           const brow = flat(mesh(new THREE.CapsuleGeometry(0.022, 0.15, 4, 8), hair, 0, 0.19, 0.03), 1, 1, 0.6);
           brow.rotation.z = Math.PI / 2 + sgn * 0.22;
+          brows.push(brow);
           eye.add(brow);
           head.add(eye);
         }
@@ -152,7 +168,9 @@ export function Elf3D({ size = 96, mood = "idle", className = "" }: { size?: num
         const shadow = flat(mesh(new THREE.CircleGeometry(0.85, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.16 }), 0, 0.01), 1, 1, 1);
         shadow.rotation.x = -Math.PI / 2;
         elf.add(head, armL, armR);
-        scene.add(elf, shadow);
+        const rig = new THREE.Group();
+        rig.add(elf);
+        scene.add(rig, shadow);
         // A soft light from the front left and a warm rim from behind. like the drawing's shading.
         const fill = new THREE.DirectionalLight(0xffe9c9, 0.7);
         fill.position.set(-3, 2, 3);
@@ -160,41 +178,187 @@ export function Elf3D({ size = 96, mood = "idle", className = "" }: { size?: num
         rimLight.position.set(0, 3, -4);
         scene.add(fill, rimLight);
 
+        // v3.7.0: a sculpted model can stand in for the shapes Elf. Same rig. same moods.
+        let mixer: InstanceType<typeof THREE.AnimationMixer> | null = null;
+        const clips: Partial<Record<ElfMood, InstanceType<typeof THREE.AnimationAction>>> = {};
+        let playing: InstanceType<typeof THREE.AnimationAction> | null = null;
+        if (ELF_GLB) {
+          try {
+            const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+            const gltf = await new GLTFLoader().loadAsync(ELF_GLB);
+            if (cancelled) return;
+            const model = gltf.scene;
+            const bb = new THREE.Box3().setFromObject(model);
+            const h = bb.max.y - bb.min.y || 1;
+            const k = 2.6 / h;
+            model.scale.setScalar(k);
+            const c = bb.getCenter(new THREE.Vector3());
+            model.position.set(-c.x * k, -bb.min.y * k, -c.z * k);
+            elf.visible = false;
+            rig.add(model);
+            mixer = new THREE.AnimationMixer(model);
+            for (const clip of gltf.animations) {
+              const n = clip.name.toLowerCase();
+              const m: ElfMood | null = n.includes("think") ? "thinking" : n.includes("stamp") ? "stamp" : n.includes("throw") ? "throw" : n.includes("idle") ? "idle" : null;
+              if (m && !clips[m]) clips[m] = mixer.clipAction(clip);
+            }
+            for (const m of ["stamp", "throw"] as const) {
+              clips[m]?.setLoop(THREE.LoopOnce, 1);
+              if (clips[m]) clips[m]!.clampWhenFinished = true;
+            }
+          } catch {
+            // No model or a bad file: the shapes Elf stays.
+            elf.visible = true;
+            mixer = null;
+          }
+        }
+
         el.appendChild(renderer.domElement);
         setLive(true);
+
+        // Eyes follow a finger or the mouse when it is near. otherwise they glance around.
+        let pointerAt = -1e9;
+        const pointer = { x: 0, y: 0 };
+        const onPointer = (e: PointerEvent) => {
+          const r = el.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          pointer.x = Math.max(-1, Math.min(1, (e.clientX - cx) / 260));
+          pointer.y = Math.max(-1, Math.min(1, (e.clientY - cy) / 260));
+          pointerAt = performance.now();
+        };
+        window.addEventListener("pointermove", onPointer, { passive: true });
+        window.addEventListener("pointerdown", onPointer, { passive: true });
 
         let raf = 0;
         let visible = true;
         const io = new IntersectionObserver(([e]) => {
           visible = e.isIntersecting;
-          if (visible && !raf) raf = requestAnimationFrame(tick);
+          if (visible && !raf) {
+            last = performance.now();
+            raf = requestAnimationFrame(tick);
+          }
         });
         io.observe(el);
-        const t0 = performance.now();
+
+        // Every moving part is a spring so poses blend like a drawn in-between. never a snap.
+        const sp = () => ({ x: 0, v: 0 }) as Spring;
+        const S = { headZ: sp(), headX: sp(), headY: sp(), armR: sp(), armRx: sp(), armL: sp(), hatZ: sp(), hatY: sp(), lookX: sp(), lookY: sp(), lean: sp(), brow: sp() };
+        let blinkAt = 1.2;
+        let blinkTwice = false;
+        let glanceAt = 2;
+        const glance = { x: 0, y: 0 };
+        let last = performance.now();
+        const t0 = last;
+        let prevHeadY = 0;
         function tick(now: number) {
           raf = 0;
+          const dt = Math.min((now - last) / 1000, 0.1);
+          last = now;
           const t = (now - t0) / 1000;
           const m = moodRef.current;
-          // No turntable spin: the Elf faces you. shifts its weight. breathes and blinks like a living thing.
-          elf.rotation.y = Math.sin(t * 0.6) * 0.14;
-          elf.position.y = 0;
-          elf.scale.y = 1 + Math.sin(t * 1.8) * 0.012;
-          const blink = t % 4.3;
-          const shut = blink > 4.12 ? 1 : 0.05;
-          for (const lid of lids) lid.scale.y += (shut * 1.12 - lid.scale.y) * 0.5;
-          const tiltTo = m === "thinking" ? 0.2 + Math.sin(t * 2.2) * 0.04 : Math.sin(t * 0.9) * 0.035;
-          head.rotation.z += (tiltTo - head.rotation.z) * 0.12;
-          head.rotation.x = m === "thinking" ? 0.06 : Math.sin(t * 0.7) * 0.02;
-          // Thinking: the magnifying glass comes up to the eye.
-          const raise = m === "thinking" ? 0.95 + Math.sin(t * 3.2) * 0.05 : 0.08 + Math.sin(t * 1.1) * 0.03;
-          armR.rotation.z += (raise - armR.rotation.z) * 0.12;
-          let stampArm = 0;
-          if (m === "stamp") {
-            const s = Math.min((now - stampAt.current) / 900, 1);
-            elf.position.y = Math.sin(s * Math.PI) * 0.4;
-            stampArm = s < 0.55 ? -1.5 * (s / 0.55) : -1.5 * (1 - (s - 0.55) / 0.45); // up. then down with the stamp
+          const since = (now - moodAt.current) / 1000;
+
+          // breathing and weight shift: slow. a little out of step with each other
+          const breath = Math.sin(t * 1.6);
+          rig.rotation.y = Math.sin(t * 0.45) * 0.12 + Math.sin(t * 0.17) * 0.05;
+          rig.rotation.z = Math.sin(t * 0.45 + 1.2) * 0.02;
+
+          // where to look: a nearby finger wins. else a glance every few seconds
+          if (t > glanceAt) {
+            glance.x = (Math.random() * 2 - 1) * 0.8;
+            glance.y = (Math.random() * 2 - 1) * 0.4;
+            glanceAt = t + 1.4 + Math.random() * 2.6;
           }
-          armL.rotation.z += (stampArm - armL.rotation.z) * 0.35;
+          const following = now - pointerAt < 2500;
+          let lookX = following ? pointer.x : glance.x;
+          let lookY = following ? pointer.y : glance.y;
+
+          // thinking: the magnifier sweeps across in a slow figure of eight and the head and eyes follow it
+          let headZ = Math.sin(t * 0.9) * 0.035;
+          let headX = Math.sin(t * 0.7) * 0.02;
+          let wantArmR = 0.08 + breath * 0.025;
+          let wantArmRx = 0;
+          let brow = 0;
+          if (m === "thinking") {
+            const sweep = Math.sin(t * 1.5);
+            wantArmR = 1.0 + Math.sin(t * 3.0) * 0.06;
+            wantArmRx = sweep * 0.35;
+            headZ = 0.16;
+            headX = 0.05;
+            lookX = -sweep * 0.9;
+            lookY = 0.1;
+            brow = 0.12;
+          }
+          S.lookX = spring(S.lookX, lookX, dt, 260, 22);
+          S.lookY = spring(S.lookY, lookY, dt, 260, 22);
+          spring(S.headY, S.lookX.x * 0.28, dt, 60, 11);
+          spring(S.headZ, headZ, dt, 90, 12);
+          spring(S.headX, headX - S.lookY.x * 0.08, dt, 90, 12);
+          spring(S.armR, wantArmR, dt, 110, 13);
+          spring(S.armRx, wantArmRx, dt, 80, 10);
+          spring(S.brow, brow, dt, 140, 14);
+
+          // stamp and throw poses come from the timing curves in lib/anim
+          let lift = 0;
+          let squash = 1 + breath * 0.012;
+          let wantArmL = 0;
+          let lean = 0;
+          if (m === "stamp") {
+            const p = stampPose(since);
+            lift = p.lift;
+            squash *= p.squash;
+            wantArmL = p.arm;
+          } else if (m === "throw") {
+            const p = throwPose(since);
+            wantArmL = -p.arm;
+            lean = p.lean;
+          }
+          spring(S.armL, wantArmL, dt, m === "stamp" || m === "throw" ? 600 : 120, m === "stamp" || m === "throw" ? 30 : 13);
+          spring(S.lean, lean, dt, 300, 22);
+
+          rig.position.y = lift;
+          rig.scale.set(1 + (1 - squash) * 0.6, squash, 1 + (1 - squash) * 0.6);
+          rig.rotation.x = S.lean.x;
+          shadow.scale.setScalar(1 - Math.max(0, lift) * 0.6);
+
+          head.rotation.set(S.headX.x, S.headY.x, S.headZ.x);
+          head.position.y = 1.92 + breath * 0.008;
+          for (const look of looks) look.position.set(S.lookX.x * 0.035, -S.lookY.x * 0.025, 0);
+          for (const b of brows) b.position.y = 0.19 + S.brow.x * 0.2;
+          armR.rotation.z = S.armR.x;
+          armR.rotation.x = S.armRx.x;
+          armL.rotation.z = S.armL.x;
+          armL.position.y = armR.position.y = 1.2 + breath * 0.012;
+
+          // the hat lags behind the head and bounces when the Elf lands
+          const headVel = (S.headY.x - prevHeadY) / Math.max(dt, 1e-3);
+          prevHeadY = S.headY.x;
+          spring(S.hatZ, -S.headZ.v * 0.06 - headVel * 0.02, dt, 70, 6);
+          spring(S.hatY, -rig.position.y * 0.12 + (1 - squash) * 0.6, dt, 90, 7);
+          hat.rotation.z = S.hatZ.x;
+          hat.rotation.y = -headVel * 0.03;
+          hat.position.y = 0.2 + S.hatY.x;
+
+          // blinks: uneven gaps. now and then a double blink. eyes shut on the stamp's landing
+          if (t > blinkAt + BLINK_S) {
+            blinkAt = t + (blinkTwice ? 0.12 : nextBlinkGap());
+            blinkTwice = !blinkTwice && Math.random() < 0.25;
+          }
+          let shut = blinkShut(t - blinkAt);
+          if (m === "stamp" && since > 0.5 && since < 0.7) shut = Math.max(shut, 0.85);
+          for (const lid of lids) lid.scale.y = 0.05 + shut * 1.07;
+
+          if (mixer) {
+            const want = clips[m] ?? clips.idle ?? null;
+            if (want && want !== playing) {
+              want.reset().play();
+              if (playing) playing.crossFadeTo(want, 0.25, false);
+              playing = want;
+            }
+            mixer.update(dt);
+          }
+
           renderer.render(scene, camera);
           if (visible) raf = requestAnimationFrame(tick);
         }
@@ -203,6 +367,9 @@ export function Elf3D({ size = 96, mood = "idle", className = "" }: { size?: num
         stop = () => {
           cancelAnimationFrame(raf);
           io.disconnect();
+          window.removeEventListener("pointermove", onPointer);
+          window.removeEventListener("pointerdown", onPointer);
+          mixer?.stopAllAction();
           scene.traverse((o) => {
             const any = o as unknown as { geometry?: { dispose(): void }; material?: { dispose(): void } };
             any.geometry?.dispose();
