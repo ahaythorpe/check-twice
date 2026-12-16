@@ -45,7 +45,10 @@ let version = data.version || "";
 if (!version && existsSync(join(ROOT, "package.json"))) {
   version = "v" + JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).version;
 }
-const fill = (s) => String(s ?? "").replaceAll("{version}", version);
+// {versions} {commits} and {prs} come from the repo so a number is never typed in by hand
+const totals = existsSync(join(ROOT, "src/lib/version-commits.json")) ? JSON.parse(readFileSync(join(ROOT, "src/lib/version-commits.json"), "utf8")) : {};
+const NUMBERS = { version, versions: (readFileSync(join(ROOT, "src/lib/learned.ts"), "utf8").match(/^ {4}tag: "v/gm) ?? []).length, commits: totals.commits, prs: totals.pullRequests };
+const fill = (s) => String(s ?? "").replace(/\{(\w+)\}/g, (m, k) => NUMBERS[k] ?? m);
 
 // ---------- output folder ----------
 const OUT = join(ROOT, "video/out", cutName);
@@ -145,7 +148,8 @@ function sceneHtml(sid, s) {
   <h2 id="${sid}-h">${cap}</h2>${who}${quote}
   ${sub ? `<p id="${sid}-s" class="sub">${sub}</p>` : ""}
 </div>${seal(`${sid}-seal`, s.seal)}`;
-      tl.push(`tl.fromTo("#${sid}-p",{opacity:0,x:-80},{opacity:1,x:0,duration:0.5,ease:"power3.out"},0);`);
+      tl.push(`tl.fromTo("#${sid}-p",{opacity:0,x:-220,rotationY:48,rotationZ:-6,transformPerspective:1400},{opacity:1,x:0,rotationY:14,rotationZ:-2,transformPerspective:1400,duration:0.75,ease:"power3.out"},0);`);
+      tl.push(`tl.to("#${sid}-p",{rotationY:-6,rotationZ:1,duration:${r2(Math.max(1, dur - 1))},ease:"sine.inOut"},0.75);`);
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0,y:30},{opacity:1,y:0,duration:0.4},0.25);`);
       if (sub) tl.push(`tl.fromTo("#${sid}-s",{opacity:0},{opacity:1,duration:0.4},0.7);`);
       break;
@@ -159,14 +163,46 @@ function sceneHtml(sid, s) {
   <div class="half"><p class="tag after">${al}</p>${phone(`${sid}-a`, s.after, dur)}${seal(`${sid}-as`, s.after?.seal)}</div>
 </div>
 <div class="bar"><h2 id="${sid}-h">${cap}</h2>${who}${quote}</div>`;
-      tl.push(`tl.fromTo("#${sid}-b",{opacity:0,y:40},{opacity:1,y:0,duration:0.45},0);`);
-      tl.push(`tl.fromTo("#${sid}-a",{opacity:0,y:40},{opacity:${s.compare ? 1 : 0.25},y:0,duration:0.45},0.1);`);
+      tl.push(`tl.fromTo("#${sid}-b",{opacity:0,y:120,rotationY:38,transformPerspective:1400},{opacity:1,y:0,rotationY:12,transformPerspective:1400,duration:0.6,ease:"power3.out"},0);`);
+      tl.push(`tl.fromTo("#${sid}-a",{opacity:0,y:120,rotationY:-38,transformPerspective:1400},{opacity:${s.compare ? 1 : 0.35},y:0,rotationY:-12,transformPerspective:1400,duration:0.6,ease:"power3.out"},0.12);`);
       // compare: true shows both at full strength (two reviews side by side). else BEFORE dims when AFTER lands
       if (!s.compare) tl.push(`tl.to("#${sid}-b",{opacity:0.35,duration:0.3},${flip});`);
-      if (!s.compare) tl.push(`tl.to("#${sid}-a",{opacity:1,duration:0.3},${flip});`);
+      if (!s.compare) tl.push(`tl.to("#${sid}-a",{opacity:1,scale:1.08,rotationY:0,duration:0.4,ease:"back.out(2)"},${flip});`);
       if (s.before?.seal) tl.push(`tl.fromTo("#${sid}-bs",{opacity:0,scale:2.4,rotation:-20},{opacity:1,scale:1,rotation:-8,duration:0.3,ease:"power4.in"},0.7);`);
       if (s.after?.seal) tl.push(`tl.fromTo("#${sid}-as",{opacity:0,scale:2.4,rotation:-20},{opacity:1,scale:1,rotation:-8,duration:0.3,ease:"power4.in"},${flip + 0.4});`);
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0},{opacity:1,duration:0.4},0.2);`);
+      break;
+    }
+    case "said": {
+      // a real message. big. with a character beside it
+      body = `<div class="saidbox"><img id="${sid}-p" class="saidpic" src="${asset(s.said)}" alt="" /></div><div class="bar up"><h2 id="${sid}-h">${cap}</h2>${who}</div>`;
+      tl.push(`tl.fromTo("#${sid}-p",{opacity:0,scale:0.7,rotation:-4,y:60},{opacity:1,scale:1,rotation:-1.5,y:0,duration:0.55,ease:"back.out(1.7)"},0.15);`);
+      tl.push(`tl.fromTo("#${sid}-h",{opacity:0,y:24},{opacity:1,y:0,duration:0.4},0.5);`);
+      break;
+    }
+    case "count": {
+      body = `<div class="center"><h2 id="${sid}-h">${cap}</h2><div class="counts">${(s.counts ?? []).map((c, i) => `<div id="${sid}-n${i}" class="count"><b id="${sid}-v${i}">0</b><span>${esc(onScreen(c.label, `${sid} count`))}</span></div>`).join("")}</div></div>`;
+      tl.push(`tl.fromTo("#${sid}-h",{opacity:0,y:-20},{opacity:1,y:0,duration:0.4},0.1);`);
+      (s.counts ?? []).forEach((c, i) => {
+        const to = Number(fill(String(c.to)));
+        tl.push(`tl.fromTo("#${sid}-n${i}",{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:"back.out(1.8)"},${r2(0.4 + i * 0.35)});`);
+        tl.push(`{const o={v:0};tl.to(o,{v:${to},duration:1.4,ease:"power2.out",onUpdate:()=>{document.querySelector("#${sid}-v${i}").textContent=String(Math.round(o.v))}},${r2(0.5 + i * 0.35)});}`);
+      });
+      break;
+    }
+    case "team": {
+      body = `<div class="center teambox"><h2 id="${sid}-h">${cap}</h2><div class="team">${(s.team ?? []).map((c, i) => `<div id="${sid}-t${i}" class="member"><img src="${asset(data.cast?.[c.who]?.art)}" alt="" /><b>${esc(onScreen(c.name, `${sid} team`))}</b><span>${esc(onScreen(c.does, `${sid} team`))}</span></div>`).join("")}</div></div>`;
+      tl.push(`tl.fromTo("#${sid}-h",{opacity:0},{opacity:1,duration:0.4},0.1);`);
+      (s.team ?? []).forEach((_, i) => tl.push(`tl.fromTo("#${sid}-t${i}",{opacity:0,y:90,rotation:-6},{opacity:1,y:0,rotation:0,duration:0.5,ease:"back.out(1.8)"},${r2(0.3 + i * (s.stagger ?? 0.35))});`));
+      break;
+    }
+    case "parade": {
+      const who2 = (s.parade ?? []).map((w) => asset(data.cast?.[w]?.art)).filter(Boolean);
+      body = `<div class="center high"><h1 id="${sid}-h">${cap}</h1>${sub ? `<p id="${sid}-s" class="sub pill">${sub}</p>` : ""}</div><div id="${sid}-walk" class="walk">${who2.map((a, i) => `<img id="${sid}-w${i}" src="${a}" alt="" />`).join("")}</div>`;
+      tl.push(`tl.fromTo("#${sid}-h",{scale:0.7,opacity:0},{scale:1,opacity:1,duration:0.5,ease:"back.out(1.8)"},0.1);`);
+      if (sub) tl.push(`tl.fromTo("#${sid}-s",{opacity:0,y:20},{opacity:1,y:0,duration:0.4},0.7);`);
+      tl.push(`tl.fromTo("#${sid}-walk",{x:1900},{x:${s.walkTo ?? -900},duration:${dur},ease:"none"},0);`);
+      who2.forEach((_, i) => tl.push(`tl.fromTo("#${sid}-w${i}",{y:0,rotation:-4},{y:-34,rotation:4,duration:0.28,yoyo:true,repeat:${Math.floor(dur / 0.28)},ease:"sine.inOut"},${r2((i % 3) * 0.09)});`));
       break;
     }
     case "grid4": {
@@ -192,6 +228,19 @@ function sceneHtml(sid, s) {
     default:
       throw new Error(`${sid}: unknown layout "${s.layout}"`);
   }
+  if (s.chapter) {
+    body += `<p id="${sid}-ch" class="chapter">${esc(onScreen(s.chapter, `${sid} chapter`))}</p>`;
+    tl.push(`tl.fromTo("#${sid}-ch",{opacity:0,x:-60},{opacity:1,x:0,duration:0.4,ease:"back.out(1.6)"},0.1);`);
+  }
+  if (s.stamp) {
+    const at = s.stampAt ?? r2((s.flipAt ?? dur / 2) + 0.9);
+    body += `<p id="${sid}-st" class="shipped">${esc(onScreen(s.stamp, `${sid} stamp`))}</p>`;
+    tl.push(`tl.fromTo("#${sid}-st",{opacity:0,scale:3,rotation:20},{opacity:1,scale:1,rotation:8,duration:0.28,ease:"power4.in"},${at});`);
+  }
+  if (s.vo?.text && data.captions !== false) {
+    body += `<p id="${sid}-cc" class="cc">${esc(s.vo.text)}</p>`;
+    tl.push(`tl.fromTo("#${sid}-cc",{opacity:0},{opacity:1,duration:0.2},0.25);`);
+  }
   body += castImgs(sid, s.cast);
   (s.cast ?? []).forEach((c, i) => {
     if (!body.includes(`id="${sid}-c${i}"`)) return; // art not found: skip
@@ -202,6 +251,10 @@ function sceneHtml(sid, s) {
     const m = tl[i].match(/"#([^"]+)"/);
     if (m && !body.includes(`id="${m[1]}"`)) tl.splice(i, 1);
   }
+  // every scene blurs in and out. the painting drifts and it snows
+  tl.push(`tl.fromTo("#${sid}-all",{opacity:0,filter:"blur(14px)"},{opacity:1,filter:"blur(0px)",duration:0.28},0);`, `tl.to("#${sid}-all",{opacity:0,filter:"blur(14px)",duration:0.25},${r2(dur - 0.26)});`);
+  tl.push(`tl.fromTo("#${sid}-art",{scale:1.06,x:${dur % 2 ? -24 : 24}},{scale:1.16,x:${dur % 2 ? 24 : -24},duration:${dur},ease:"none"},0);`);
+  [[0, 1080, 9], [1, 1080, 6.5]].forEach(([i, y, sec]) => tl.push(`tl.fromTo("#${sid}-snow${i}",{y:0,x:0},{y:${r2((y * dur) / sec)},x:${i ? -40 : 40},duration:${dur},ease:"none"},0);`));
   // slow push in on every phone so nothing sits dead still
   for (const m of body.matchAll(/<div id="([^"]+)" class="phone/g)) {
     tl.push(`tl.fromTo("#${m[1]} .screen",{scale:1},{scale:1.04,duration:${Math.max(1, dur - 0.6)},ease:"none"},0.3);`);
@@ -219,7 +272,11 @@ function sceneHtml(sid, s) {
 </style>
 <div id="root" data-composition-id="${sid}" data-width="${W}" data-height="${H}" data-layout-allow-overlap>
 <div class="scene bg-${esc(s.bg ?? "globe")}">
+<div id="${sid}-art" class="art"${data.backgrounds?.[s.bg ?? "globe"] ? ` style="background-image:url(${asset(data.backgrounds[s.bg ?? "globe"])})"` : ""}></div><div class="veil"></div>
+<div id="${sid}-snow0" class="flakes f0"></div><div id="${sid}-snow1" class="flakes f1"></div>
+<div id="${sid}-all" class="all">
 ${body}
+</div>
 </div>
 </div>
 <script>
@@ -238,6 +295,8 @@ const voWindows = [];
 const timings = [];
 for (const sid of cut) {
   const s = data.scenes[sid];
+  // a scene is never shorter than its voice line
+  if (s?.vo?.file && existsSync(join(ROOT, s.vo.file))) s.dur = Math.max(s.dur, r2(Math.ceil((seconds(s.vo.file) + (s.vo.at ?? 0.3) + 0.45) * 10) / 10));
   if (!s) throw new Error(`Cut ${cutName} names scene "${sid}" which is not in scenes`);
   writeFileSync(join(OUT, "compositions", `${sid}.html`), sceneHtml(sid, s));
   hosts.push(

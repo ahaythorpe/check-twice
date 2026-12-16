@@ -8,7 +8,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
 #root { position: relative; width: 100%; height: 100%; font-family: var(--font); color: var(--ink); }
 .scene { position: absolute; inset: 0; padding: 96px; }
 .bg-globe { background: radial-gradient(circle at 50% 38%, #2a5a46 0, var(--ground) 62%); }
-.bg-beach { background: linear-gradient(#5ec3e8, #f6d79a 78%); color: #1b1b1b; }
+.bg-beach { background: #0e6f86; }
 .bg-night { background: radial-gradient(circle at 30% 20%, #23324f 0, #0b1020 70%); }
 .center { position: absolute; inset: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
 h1 { font-size: 104px; line-height: 1.04; font-weight: 900; max-width: 1500px; }
@@ -44,5 +44,27 @@ h2 { font-size: 64px; line-height: 1.1; font-weight: 900; }
 .bubble { order: -1; background: #fff; color: #1b1b1b; font-size: 30px; font-weight: 700; padding: 12px 18px; border-radius: 22px; max-width: 420px; text-align: center; }
 #badge { position: absolute; right: 40px; top: 32px; z-index: 50; }
 #badge-in { display: inline-block; font-size: 28px; font-weight: 900; background: var(--gold); color: #3a2600; padding: 8px 22px; border-radius: 999px; }
-.bg-beach .who { color: #9b1020; }
 .bg-beach .tag { color: #fff; }
+
+/* v3.19.0: painted backgrounds. snow. captions. chapters and stamps (the Ghost Fees moves in Christmas clothes) */
+.scene { padding: 0; overflow: hidden; }
+.art { position: absolute; inset: -60px; background-size: cover; background-position: center 60%; }
+.veil { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgb(8 20 36 / 0.5), rgb(6 14 28 / 0.82)); }
+.all { position: absolute; inset: 0; }
+.flakes { position: absolute; left: -60px; right: -60px; top: -4320px; height: 5400px; }
+.f0 { background-size: 420px 540px; background-image: radial-gradient(circle at 12% 18%, #fff 0 3px, transparent 4px), radial-gradient(circle at 48% 62%, #ffffffcc 0 2.5px, transparent 3.5px), radial-gradient(circle at 82% 34%, #fff 0 4px, transparent 5px), radial-gradient(circle at 30% 88%, #ffffffcc 0 2px, transparent 3px); }
+.f1 { background-size: 620px 540px; background-image: radial-gradient(circle at 22% 30%, #fff 0 6px, transparent 7.5px), radial-gradient(circle at 74% 76%, #ffffffdd 0 7px, transparent 8.5px); }
+h1, h2 { text-shadow: 0 4px 0 #2a0b10, 0 6px 22px rgb(0 0 0 / 0.6); }
+.chapter { position: absolute; left: 60px; top: 44px; font-size: 30px; font-weight: 900; padding: 10px 26px; border-radius: 999px; background: repeating-linear-gradient(135deg, #d4142f 0 22px, #b3102a 22px 44px); color: #fff; border: 4px solid #fff; }
+.cc { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); max-width: 1560px; padding: 12px 30px; border-radius: 16px; background: rgb(0 0 0 / 0.78); color: #fff; font-size: 34px; line-height: 1.25; font-weight: 700; text-align: center; }
+.shipped { position: absolute; right: 90px; top: 110px; padding: 10px 30px; border: 8px solid #3fe08a; border-radius: 18px; color: #3fe08a; background: rgb(4 30 18 / 0.8); font-size: 58px; font-weight: 900; letter-spacing: 0.05em; }
+.bar { bottom: 128px; } .bar.up { bottom: 150px; } .split { top: 62px; } .split .phone { width: 270px; height: 584px; } .split .tag { background: var(--red); } .split .tag.after { background: var(--green); }
+.bar h2 { font-size: 50px; }
+.cast { bottom: 110px; width: 360px; } .cast img { width: 330px; height: 330px; filter: drop-shadow(0 16px 20px rgb(0 0 0 / 0.5)); }
+.saidbox { position: absolute; left: 0; right: 0; top: 130px; height: 600px; display: flex; align-items: center; justify-content: center; }
+.saidpic { max-width: 980px; max-height: 590px; border-radius: 34px; border: 8px solid #fff; box-shadow: 0 30px 80px rgb(0 0 0 / 0.6); }
+.counts { display: flex; gap: 60px; } .count { width: 420px; padding: 34px 20px; border-radius: 34px; background: var(--paper); color: #1b1b1b; border: 8px solid var(--red); display: flex; flex-direction: column; } .count b { font-size: 150px; line-height: 1; font-weight: 900; } .count span { font-size: 38px; font-weight: 800; }
+.team { display: flex; gap: 26px; } .teambox { inset: 60px 40px 120px; } .member { width: 330px; padding: 22px 14px 26px; border-radius: 34px; background: var(--paper); color: #1b1b1b; border: 7px solid var(--gold); display: flex; flex-direction: column; align-items: center; gap: 8px; } .member img { width: 240px; height: 240px; object-fit: contain; } .member b { font-size: 36px; } .member span { font-size: 27px; line-height: 1.2; min-height: 66px; }
+.center.high { inset: 90px 96px 480px; } .walk { position: absolute; left: 0; bottom: 120px; display: flex; gap: 26px; } .walk img { width: 290px; height: 290px; object-fit: contain; filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.5)); }
+.sub.pill { background: var(--gold); color: #2a1600; font-weight: 900; padding: 14px 40px; border-radius: 999px; opacity: 1; }
+.center { inset: 96px 96px 130px; }
