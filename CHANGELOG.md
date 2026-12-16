@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.19.1 "Light Tree" - 2026-12-17
+
+Driven by: Bella on 17 Dec: the Elves should light up clearly and act on the message. show how to tell a scam from the real thing. judges must not miss anything.
+
+- 🎄 A light tree fills as each Elf finishes and the Elf who is working is shown big with its job.
+- 🔎 Scam or real: what this kind of scam does beside what to expect from the real one.
+- 📋 The Naughty List matches the other pages and introduces the whole cast by name.
+- 🧭 Jump buttons under START for the demo and Progress and Feedback and Trust.
+- 🛠️ Elf faces no longer go blank once ticked. The guide hint can be read.
+
 ## v3.19.0 "Check First" - 2026-12-17
 
 Driven by: Four builder notes on 16 Dec: put the paste box first. make the verdict and next step bigger and shut the extras. the page was busy and distracting. a language should not add points (fixed in v3.16.8). Bella on 17 Dec: better videos with music and a clearer Progress page.

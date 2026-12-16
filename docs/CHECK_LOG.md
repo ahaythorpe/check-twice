@@ -916,3 +916,9 @@ Which note drove it: Bella (17 Dec).
 What changed: Paste box first. Shorter result card. Step by step Elf guide. New videos and a reordered Progress page.
 How to test: open the home page on a phone and check the Parcel fee sample. Then tap Ask the Elf agent and Show me how.
 Which note drove it: @wang-5. @syahberry77. @tarwin (16 Dec). Bella (17 Dec).
+
+## v3.19.1 Light Tree · Watch the Elves light the tree
+
+What changed: Clearer Elf stages with a light tree. A scam or real comparison. The whole cast on the Naughty List. Jump buttons on Home.
+How to test: tap Ask the Elf agent then Show me how and watch the tree. Then open Naughty List and tap Meet the Naughty List.
+Which note drove it: Bella (17 Dec).
