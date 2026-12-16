@@ -1,0 +1,48 @@
+/* Check Twice video look. Every size is for a 1920 x 1080 canvas. Change colours here. */
+:root {
+  --ground: #12281f; --ink: #f7f1e3; --gold: #f5b82e; --red: #d4142f; --green: #1f7a43; --paper: #fffaf0;
+  --font: "Nunito", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+#root { position: relative; width: 100%; height: 100%; font-family: var(--font); color: var(--ink); }
+.scene { position: absolute; inset: 0; padding: 96px; }
+.bg-globe { background: radial-gradient(circle at 50% 38%, #2a5a46 0, var(--ground) 62%); }
+.bg-beach { background: linear-gradient(#5ec3e8, #f6d79a 78%); color: #1b1b1b; }
+.bg-night { background: radial-gradient(circle at 30% 20%, #23324f 0, #0b1020 70%); }
+.center { position: absolute; inset: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; }
+h1 { font-size: 104px; line-height: 1.04; font-weight: 900; max-width: 1500px; }
+h2 { font-size: 64px; line-height: 1.1; font-weight: 900; }
+.sub { font-size: 44px; line-height: 1.25; opacity: 0.9; max-width: 1400px; }
+.who { font-size: 34px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.quote { font-size: 42px; line-height: 1.25; font-style: italic; }
+/* phone frame: 390 x 844 screen scaled to 400 x 866 */
+.phone { position: relative; width: 400px; height: 866px; border-radius: 56px; background: #0d0d0d; padding: 14px; box-shadow: 0 30px 70px rgb(0 0 0 / 0.5), 0 0 0 4px #2c2c2c; }
+.phone .screen { position: relative; width: 100%; height: 100%; border-radius: 44px; overflow: hidden; background: var(--paper); }
+.phone .shot { position: absolute; left: 0; width: 100%; object-fit: cover; object-position: top center; }
+.phone .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #8a8a8a; font-size: 28px; text-align: center; padding: 30px; }
+.phone.left { position: absolute; left: 180px; top: 107px; }
+.phone.small { width: 300px; height: 650px; border-radius: 42px; padding: 10px; }
+.side { position: absolute; left: 720px; right: 120px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+.split { position: absolute; left: 0; right: 0; top: 30px; height: 680px; display: flex; justify-content: center; gap: 200px; }
+.split .half { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.split .phone { width: 280px; height: 606px; border-radius: 42px; padding: 10px; }
+.tag { font-size: 34px; font-weight: 900; padding: 6px 26px; border-radius: 999px; background: #ffffff22; }
+.tag.before { background: var(--red); } .tag.after { background: var(--green); }
+.bar { position: absolute; left: 96px; right: 96px; bottom: 50px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.bar h2 { font-size: 54px; }
+.grid4 { position: absolute; left: 0; right: 0; top: 110px; display: flex; justify-content: center; gap: 70px; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.flow { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center; max-width: 1700px; }
+.box { font-size: 36px; font-weight: 800; background: var(--paper); color: #1b1b1b; padding: 22px 30px; border-radius: 22px; border: 4px solid var(--gold); }
+.arrow { font-size: 54px; color: var(--gold); }
+.seal { position: absolute; width: 230px; height: 230px; object-fit: contain; right: 150px; top: 120px; }
+.half .seal { right: -170px; top: 330px; width: 200px; height: 200px; }
+.cast { position: absolute; bottom: 30px; width: 300px; display: flex; flex-direction: column; align-items: center; }
+.cast img { width: 260px; height: 260px; object-fit: contain; }
+.cast.at-right { right: 60px; } .cast.at-left { left: 60px; } .cast.at-center { left: 810px; }
+.bubble { order: -1; background: #fff; color: #1b1b1b; font-size: 30px; font-weight: 700; padding: 12px 18px; border-radius: 22px; max-width: 420px; text-align: center; }
+#badge { position: absolute; right: 40px; top: 32px; z-index: 50; }
+#badge-in { display: inline-block; font-size: 28px; font-weight: 900; background: var(--gold); color: #3a2600; padding: 8px 22px; border-radius: 999px; }
+.bg-beach .who { color: #9b1020; }
+.bg-beach .tag { color: #fff; }

@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.16.7",
+    name: "Video Kit",
+    date: "2026-12-17",
+    shipped: ["Four videos built from one file you can edit", "Clips are filmed from the live site", "Before pictures come from the real old versions"],
+    drivenBy: "Bella on 17 Dec: videos that show the demo. the progress and what we learned.",
+    source: "own testing",
+  },
+  {
     tag: "v3.16.6",
     name: "Room for the Globe",
     date: "2026-12-17",

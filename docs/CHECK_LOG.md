@@ -886,3 +886,9 @@ Which note drove it: Shane and Delia (16 Dec).
 What changed: clear gaps between the parts of the home page. The globe fits on a phone. The phone rim is whole.
 How to test: pick Snow Globe under More and Christmas fun. scroll past the chat phone: the whole globe shows.
 Which note drove it: Bella (16 Dec).
+
+## v3.16.7 Video Kit · four videos from one file
+
+What changed: a build script. a clip recorder and one JSON file make the videos. The README shows the number to text.
+How to test: npm run video:clips then npm run video:demo -- --ready.
+Which note drove it: Bella (17 Dec).

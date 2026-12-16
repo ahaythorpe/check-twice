@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.16.7 "Video Kit" - 2026-12-17
+
+Driven by: Bella on 17 Dec: demo. progress and what we learned videos that can be edited from one file.
+
+- 🎬 One file (video/edit/videos.json) drives four videos: a short demo. a long demo. progress and what we learned.
+- 📹 npm run video:clips films the live site in a real browser. It stops if a verdict is not what the video says.
+- 🕰️ The before pictures are real: the old versions were run again with the same messages.
+- ✅ Wrong version numbers were corrected and nothing claims a retest that has not happened.
+- 📞 The README shows the number to text.
+- 🧪 New tests: tests/v3.16.7-video-kit.test.ts.
+
 ## v3.16.6 "Room for the Globe" - 2026-12-17
 
 Driven by: Bella on 16 Dec wants to see the snow globe and the Christmas trees. The phone's rim looked cut off and the chat header named the wrong Elf.

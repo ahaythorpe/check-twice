@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# videos: clips. voice. music and renders stay on this computer
+video/clips/
+video/vo/
+video/audio/
+video/out/
