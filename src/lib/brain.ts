@@ -43,6 +43,7 @@ export interface CheckResult {
   // The same reasons, numbered, each with the exact words from the message that
   // gave it away (when there are any) so the page can highlight them.
   flags: Flag[];
+  score?: Score; // what counted most (flagged verdicts only)
   villain?: Villain; // which Scam Squad member uses this trick
   next_step: string;
   reply: string;
@@ -58,6 +59,13 @@ export interface CheckResult {
   country?: Country; // whose reporting steps these are (AU unless the message or the person says otherwise)
   ask_country?: boolean; // true when we had nothing to go on and fell back to Australia
   cast?: Country; // whose Santa. Elf and villains tell this one (the brand's country. else the person's)
+}
+
+// Every warning sign the rules found and the points each one added. biggest first.
+// Left out when the AI layer. not the points. decided the verdict.
+export interface Score {
+  total: number;
+  signals: { label: string; points: number }[]; // points 0: a clue that backs up another sign
 }
 
 export interface Flag {
@@ -632,8 +640,8 @@ export function elfLine(verdict: Verdict, country: Country | undefined, seed: st
 
 // How sure the Elf is. and why. A tester (15 Dec) saw NOT SURE on a message with several warning signs and
 // "was unsure how much to trust it". The count is of real warning signs only. never the general advice rows.
-export function riskLine(verdict: Verdict, flags: Pick<Flag, "reason">[]): string {
-  const n = flags.filter((f) => !FILLERS.includes(f.reason)).length;
+export function riskLine(verdict: Verdict, flags: Pick<Flag, "reason">[], found?: number): string {
+  const n = found ?? flags.filter((f) => !FILLERS.includes(f.reason)).length;
   const signs = `${n} warning ${n === 1 ? "sign" : "signs"}`;
   if (verdict === "NAUGHTY") return n ? `High risk: ${signs} found. Treat it as a scam.` : "High risk. Treat it as a scam.";
   if (verdict === "NOT_SURE") return n ? `Medium risk: ${signs} found. Not enough to be sure. Treat it as a scam until you have checked.` : "Medium risk: I could not check enough of this. Treat it as a scam until you have checked.";
@@ -674,6 +682,16 @@ function padReasons(reasons: string[], verdict: Verdict, hosts: string[] = [], t
   const out = [...new Set(reasons)];
   for (const f of fillers) if (out.length < 3) out.push(f);
   return out.slice(0, 3) as [string, string, string];
+}
+
+// The points behind the verdict. The card shows three reasons. this holds every sign.
+function scoreOf(signals: Signal[]): Score {
+  const points = new Map<string, number>();
+  for (const s of signals) {
+    const label = plainWords(shortReason(s.reason));
+    points.set(label, (points.get(label) ?? 0) + s.weight);
+  }
+  return { total: signals.reduce((t, s) => t + s.weight, 0), signals: [...points].map(([label, p]) => ({ label, points: p })).sort((a, b) => b.points - a.points) };
 }
 
 // Number the final reasons and attach the words that triggered each one.
@@ -869,8 +887,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   if (cmd) return withLinkRule(cmd, ctx);
 
   const { signals, brand, hosts } = collectSignals(text, ctx.assumeReadable);
-  const score = signals.reduce((s, x) => s + x.weight, 0);
-  const verdict = verdictFromScore(score);
+  const verdict = verdictFromScore(signals.reduce((s, x) => s + x.weight, 0));
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
   const sorted = [...signals].sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
   const reasons = padReasons(sorted, verdict, hosts, text);
@@ -885,7 +902,8 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const quip = elfLine(verdict, where.known ? where.country : undefined, text);
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other, quip);
-  return withLinkRule({ quip, risk: riskLine(verdict, flags), verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
+  const score = verdict === "NICE" ? undefined : scoreOf(signals);
+  return withLinkRule({ quip, risk: riskLine(verdict, flags, score?.signals.length), verdict, scam_type, reasons, flags, ...(score ? { score } : {}), villain, next_step, reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
@@ -926,7 +944,7 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const quip = elfLine(verdict, where.known ? where.country : undefined, text);
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags, rules.brand ? undefined : brandOf(text)?.name, quip);
-  return withLinkRule({ quip, risk: riskLine(verdict, flags), verdict, scam_type, reasons, flags, villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
+  return withLinkRule({ quip, risk: riskLine(verdict, flags), verdict, scam_type, reasons, flags, ...(rules.score && !llmWins ? { score: rules.score } : {}), villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
 }
 
 // Linq go-live rule: no links or domains in the first message of a conversation.

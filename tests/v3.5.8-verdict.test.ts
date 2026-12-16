@@ -20,7 +20,7 @@ describe("v3.5.8 straight verdict", () => {
   });
   it("every verdict says how sure the Elf is. in Plain Words", () => {
     const naughty = checkMessageRules("AusPost: your parcel is on hold due to an unpaid $1.99 redelivery fee. Pay within 24h: auspost-redeliver.help/pay");
-    expect(naughty.risk).toBe("High risk: 3 warning signs found. Treat it as a scam.");
+    expect(naughty.risk).toBe("High risk: 4 warning signs found. Treat it as a scam.");
     const unsure = checkMessageRules("Hi the boss is arranging a meeting. Are you free?");
     expect(unsure.verdict).toBe("NOT_SURE");
     expect(unsure.risk).toBe("Medium risk: 1 warning sign found. Not enough to be sure. Treat it as a scam until you have checked.");
