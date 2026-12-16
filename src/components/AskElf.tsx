@@ -4,6 +4,7 @@
 // steps aside when it would cover something that matters and while you type.
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { HELLO, HELLO_SHORT, MET_KEY } from "@/lib/elf-hello";
 
 const AskElfPanel = dynamic(() => import("./AskElfPanel").then((m) => m.AskElfPanel), { ssr: false });
 // Never on top of these: START. the action under a verdict. a send button. the follow along shortcut.
@@ -13,6 +14,30 @@ export function AskElf({ sms }: { sms?: string }) {
   const [open, setOpen] = useState(false);
   const [aside, setAside] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const hello = useRef<HTMLDivElement>(null);
+  const [greet, setGreet] = useState(false); // the hello bubble. once per browser
+
+  const meet = () => {
+    setGreet(false);
+    try {
+      localStorage.setItem(MET_KEY, "1");
+    } catch {
+      // private mode: it may say hello again next time
+    }
+  };
+  useEffect(() => {
+    let met = false;
+    try {
+      met = localStorage.getItem(MET_KEY) === "1";
+    } catch {}
+    if (met) return;
+    const show = window.setTimeout(() => setGreet(true), 2200);
+    const hide = window.setTimeout(() => setGreet(false), 14000); // it never hangs around
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+    };
+  }, []);
 
   useEffect(() => {
     let frame = 0;
@@ -20,10 +45,11 @@ export function AskElf({ sms }: { sms?: string }) {
       frame = 0;
       const me = button.current?.getBoundingClientRect();
       if (!me) return;
+      const say = hello.current?.getBoundingClientRect();
       const typing = document.activeElement?.matches("textarea,input:not([type=checkbox])") ?? false;
       const covers = [...document.querySelectorAll(KEEP_CLEAR)].some((el) => {
         const r = el.getBoundingClientRect();
-        return r.width > 0 && r.left < me.right && r.right > me.left && r.top < me.bottom && r.bottom > me.top;
+        return [me, say].some((m) => m && r.width > 0 && r.left < m.right && r.right > m.left && r.top < m.bottom && r.bottom > m.top);
       });
       setAside(typing || covers);
     };
@@ -43,8 +69,18 @@ export function AskElf({ sms }: { sms?: string }) {
 
   return (
     <>
-      <button ref={button} type="button" data-ask-elf aria-label="Ask the Elf agent" aria-haspopup="dialog" aria-hidden={aside || undefined} tabIndex={aside ? -1 : undefined} className={`ask-elf ${aside ? "ask-elf-aside" : ""}`} onClick={() => setOpen(true)}>
-        <span aria-hidden className="ask-elf-face" />
+      {greet && !open && (
+        <div ref={hello} data-elf-hello role="status" className={`elf-hello ${aside ? "ask-elf-aside" : ""}`}>
+          <button type="button" className="elf-hello-words" tabIndex={aside ? -1 : undefined} onClick={() => (meet(), setOpen(true))}>
+            <strong>{HELLO}</strong> {HELLO_SHORT} <span className="underline underline-offset-2">Meet me</span>
+          </button>
+          <button type="button" aria-label="Close hello" className="elf-hello-x" tabIndex={aside ? -1 : undefined} onClick={meet}>
+            ×
+          </button>
+        </div>
+      )}
+      <button ref={button} type="button" data-ask-elf aria-label="Ask the Elf agent" aria-haspopup="dialog" aria-hidden={aside || undefined} tabIndex={aside ? -1 : undefined} className={`ask-elf ${aside ? "ask-elf-aside" : ""}`} onClick={() => (meet(), setOpen(true))}>
+        <span aria-hidden className={`ask-elf-face ${greet ? "ask-elf-wave" : ""}`} />
         <span aria-hidden className="ask-elf-label">
           Ask the Elf agent
         </span>

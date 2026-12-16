@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { ELF_AGENTS } from "@/lib/agent-trace";
 import type { CheckContext, CheckResult } from "@/lib/brain";
 import { browserCountry } from "@/lib/country";
+import { HELLO, HELLO_LINES } from "@/lib/elf-hello";
 import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
 import { MESSAGE_MAX } from "@/lib/limits";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
@@ -74,6 +75,21 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
             ×
           </button>
         </div>
+        {!rows.length && (
+          // The introduction. It makes room as soon as you send something.
+          <div data-elf-intro className="elf-intro">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/art/web/elf-detective.webp" alt="The Elf with a magnifying glass" width={110} height={150} className="elf-intro-pic" />
+            <div className="elf-intro-words">
+              <p className="display text-[1.2rem] leading-tight font-bold">{HELLO}</p>
+              {HELLO_LINES.map((l, i) => (
+                <p key={l} style={{ animationDelay: `${0.5 + i * 0.7}s` }}>
+                  {l}
+                </p>
+              ))}
+            </div>
+          </div>
+        )}
         <ol data-agents className="grid grid-cols-5 gap-1">
           {ELF_AGENTS.map((a, i) => (
             <li key={a.id} title={a.does} className={`agent-chip ${i < lit ? "agent-lit" : ""} ${busy && i === lit - 1 ? "agent-now" : ""}`}>
