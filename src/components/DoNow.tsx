@@ -5,6 +5,7 @@
 import { useState } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { familyChecklist } from "@/lib/checklist";
+import { ReportNow } from "./ReportNow";
 
 export function DoNow({ result }: { result: CheckResult }) {
   const [state, setState] = useState<"idle" | "copied" | "blocked">("idle");
@@ -24,6 +25,7 @@ export function DoNow({ result }: { result: CheckResult }) {
         Do this now
       </h4>
       <p className="mt-0.5 text-[17px] leading-snug font-bold">{result.next_step}</p>
+      {result.verdict !== "NICE" && <ReportNow result={result} />}
       {checklist && (
         <button type="button" data-copy-checklist onClick={copy} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-gold/30 text-[14px] font-bold">
           {state === "copied" ? "Copied. Paste it in your family chat" : "Copy checklist for family"}
