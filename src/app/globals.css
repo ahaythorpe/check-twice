@@ -536,7 +536,7 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
    exactly). A polished frame. a thin black bezel. and a screen that catches
    the light once. */
 .phone-silver {
-  /* Bella's own shiny silver iPhone picture is the frame (public/art/phone-silver-frame.png).
+  /* The frame is drawn in CSS since v3.16.6 (it was Bella's silver iPhone picture).
      Its screen is cut out and the real chat sits behind it. Same proportions as an iPhone. */
   position: relative;
   width: 100%;
