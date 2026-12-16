@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 const AskElfPanel = dynamic(() => import("./AskElfPanel").then((m) => m.AskElfPanel), { ssr: false });
 // Never on top of these: START. the action under a verdict. a send button. the follow along shortcut.
-const KEEP_CLEAR = "[data-start],[data-start-number],[data-do-now],[data-keep-clear],.btn-check";
+const KEEP_CLEAR = "[data-start],[data-start-number],[data-do-now],[data-keep-clear],.btn-check,[data-elf-plan] button,[data-stop-actions] button";
 
 export function AskElf({ sms }: { sms?: string }) {
   const [open, setOpen] = useState(false);

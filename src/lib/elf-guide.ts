@@ -4,7 +4,7 @@
 // step has one real action for your country. When every step is done the Elf
 // catches your region's villain. Pure and instant: no AI key. no fetch. never
 // touches the Linq webhook.
-import { BRANDS, type CheckResult } from "./brain";
+import { BRANDS, contactFor, type CheckResult } from "./brain";
 import type { Country } from "./country";
 import { agentFor, SAY_TO_BANK, telHref } from "./agents";
 import { characterArt } from "./art";
@@ -22,7 +22,7 @@ export const GUIDE_QUESTIONS: GuideQuestion[] = [
 
 export interface GuideAnswers { tapped?: boolean; paid?: boolean }
 export interface GuideAction { label: string; href: string }
-export interface GuideStep { key: string; title: string; line: string; action?: GuideAction; urgent?: boolean }
+export interface GuideStep { key: string; title: string; line: string; action?: GuideAction; more?: GuideAction; urgent?: boolean } // an href that starts with #stop-row- opens that row of the Stop it list
 
 export interface Villain { slug: string; name: string; src?: string; caught: string }
 const VILLAINS: Record<Country, { slug: string; name: string }> = {
@@ -43,6 +43,7 @@ export function guideSteps(about: About, answers: GuideAnswers): GuideStep[] {
   const agent = agentFor(country);
   const brand = about.brand ? BRANDS[about.brand] : undefined;
   const place = agent.report.places[0];
+  const call = country === "AU" ? contactFor(about.brand)?.call : undefined; // the checked numbers are Australian
   const steps: GuideStep[] = [];
 
   if (answers.paid) {
@@ -51,7 +52,8 @@ export function guideSteps(about: About, answers: GuideAnswers): GuideStep[] {
       urgent: true,
       title: "Call your bank now",
       line: `Use the number on the back of your card. Say "${SAY_TO_BANK}"`,
-      ...(agent.help ? { action: { label: `Free help: ${agent.help.name}`, href: telHref(agent.help.phone) } } : {}),
+      action: { label: "Find my bank's number", href: "#stop-row-paid" },
+      ...(agent.help ? { more: { label: `Free help: ${agent.help.name}`, href: telHref(agent.help.phone) } } : {}),
     });
     steps.push({ key: "freeze", urgent: true, title: "Freeze your card", line: "Open your bank app and lock the card. You can unlock it later." });
   }
@@ -60,7 +62,7 @@ export function guideSteps(about: About, answers: GuideAnswers): GuideStep[] {
   } else {
     steps.push({ key: "dont", title: "Leave the link alone", line: "Do not tap it or reply. A reply tells them your number is live." });
   }
-  steps.push({ key: "block", title: "Block the sender", line: "Press and hold the message. Then tap Block or Report junk." });
+  steps.push({ key: "block", title: "Block the sender", line: "Press and hold the message. Then tap Block or Report junk.", action: { label: "How to block", href: "#stop-row-block" } });
   steps.push({
     key: "report",
     title: "Report it",
@@ -71,6 +73,8 @@ export function guideSteps(about: About, answers: GuideAnswers): GuideStep[] {
     key: "real",
     title: brand ? `Check with the real ${brand.name.replace(/^the /, "")}` : "Check with the real company",
     line: brand ? `Use ${brand.official}. Type it in yourself.` : "Find their real app or number yourself. Never use one from the message.",
+    ...(call ? { action: { label: `Call ${call}`, href: telHref(call) } } : {}),
   });
+  steps.push({ key: "warn", title: "Warn your family", line: "The Elf wrote it for you. Copy it or share it." });
   return steps.map((s) => ({ ...s, title: plainWords(s.title), line: plainWords(s.line) }));
 }

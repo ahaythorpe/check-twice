@@ -13,6 +13,7 @@ import { bibliography } from "@/lib/country";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
 import type { CheckResult, Verdict } from "@/lib/brain";
 import { highlight } from "@/lib/highlight";
+import { planId } from "@/lib/plan-progress";
 import { SealStamp } from "./SealStamp";
 import { StopIt } from "./StopIt";
 import { ElfPlan } from "./ElfPlan";
@@ -281,8 +282,8 @@ export function VerdictCard({
         {result.verdict !== "NICE" && (
           <>
             {/* v3.6.3 Elf Guide: the Elf asks two questions then walks you through one step at a time. */}
-            <ElfPlan key={`plan-${result.reply}`} result={result} />
-            <StopIt key={result.reply} result={result} />
+            <ElfPlan key={`plan-${result.reply}`} result={result} id={planId(result.reply)} />
+            <StopIt key={result.reply} result={result} id={planId(result.reply)} />
           </>
         )}
       </motion.div>

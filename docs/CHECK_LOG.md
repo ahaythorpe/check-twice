@@ -868,3 +868,9 @@ Which note drove it: Bella (16 Dec) and Delia (16 Dec).
 What changed: a round button on every page opens a panel with five Elf agents. A trace line shows what each one did.
 How to test: tap Ask the Elf agent. paste a message and tap Check it. The five agents light up and the line shows the signs found.
 Which note drove it: Bella (16 Dec).
+
+## v3.16.4 One List · the Elf and the checklist agree
+
+What changed: the Plan Elf and Stop it share one list. The Elf writes the family warning. How it works is a popup.
+How to test: tap the Parcel fee sample. tap Walk me through it and answer No twice. Tap Done: both counts go up together.
+Which note drove it: Bella (16 Dec).

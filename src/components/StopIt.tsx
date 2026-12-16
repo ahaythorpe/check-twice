@@ -6,6 +6,7 @@ import { PaidPath } from "./PaidPath";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import type { CheckResult } from "@/lib/brain";
+import { isTicked, usePlanProgress } from "@/lib/plan-progress";
 import { stopSteps, type StopStep } from "@/lib/stopit";
 
 function CopyButton({ copy }: { copy: NonNullable<StopStep["copy"]> }) {
@@ -36,11 +37,14 @@ function CopyButton({ copy }: { copy: NonNullable<StopStep["copy"]> }) {
 
 export function StopIt({
   result,
+  id,
 }: {
-  result: Pick<CheckResult, "verdict" | "scam_type" | "brand">;
+  result: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "country">;
+  id: string;
 }) {
   const steps = stopSteps(result);
-  const [done, setDone] = useState<Set<string>>(new Set());
+  const { done: ticked, set } = usePlanProgress(id); // the same list as the Plan Elf (v3.16.4)
+  const done = new Set(steps.filter((s) => isTicked(ticked, s.key)).map((s) => s.key));
   const calm = useReducedMotion();
   if (!steps.length) return null;
   // Santa's action buttons: the four things you can do right now. They pop in
@@ -71,13 +75,14 @@ export function StopIt({
         className="display mb-2 flex items-baseline justify-between text-lg font-semibold"
       >
         Stop it
-        <span className="font-sans text-xs font-semibold text-muted">
-          {done.size} of {steps.length} done
+        <span data-stop-count className="font-sans text-xs font-semibold text-muted">
+          {done.size === steps.length ? "All done" : `${done.size} of ${steps.length} done`}
         </span>
       </h4>
       <div
         className="mb-3 grid grid-cols-2 gap-2"
         role="group"
+        data-stop-actions
         aria-label="Santa's action buttons"
       >
         {ACTIONS.map((a, i) => (
@@ -112,12 +117,7 @@ export function StopIt({
                 id={id}
                 type="checkbox"
                 checked={done.has(s.key)}
-                onChange={(e) => {
-                  const next = new Set(done);
-                  if (e.target.checked) next.add(s.key);
-                  else next.delete(s.key);
-                  setDone(next);
-                }}
+                onChange={(e) => set(s.key, e.target.checked)}
                 className="mt-0.5 size-5 shrink-0 accent-[var(--nice-ink)]"
               />
               <div className="min-w-0 flex-1">

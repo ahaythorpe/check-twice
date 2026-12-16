@@ -24,7 +24,7 @@ describe("v3.6.3 Elf Guide: the Plan Elf walks you through it", () => {
   });
 
   it("keeps it short when you did nothing yet", () => {
-    expect(guideSteps(parcel, { tapped: false, paid: false }).map((x) => x.key)).toEqual(["dont", "block", "report", "real"]);
+    expect(guideSteps(parcel, { tapped: false, paid: false }).map((x) => x.key)).toEqual(["dont", "block", "report", "real", "warn"]);
   });
 
   it("gives each country its own report link", () => {
