@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.15.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.15.0) | Clear Backdrops | Wed 16 Dec | Bella: sharp backdrops. not a photo on a photo. a more detailed world and a cleaner country button. |
 | [v3.14.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.14.1) | Block and Report | Wed 16 Dec | A tester: one line on what to do next. block or report. above the fold on a phone. |
 | [v3.14.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.14.0) | Living Scenes | Wed 16 Dec | Bella: theme buttons on the second row. falling snow. snow in the globe and waves that move. |
 | [v3.13.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.13.0) | One Tap Report | Wed 16 Dec | Two testers: reporting took two hidden steps. quick replies ran off the edge. and the scan box was far down a long page. |
