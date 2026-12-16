@@ -10,6 +10,7 @@
 
 import { Floaters } from "./Floaters";
 import { ParallaxDriver } from "./ParallaxDriver";
+import { SceneLife } from "./SceneLife";
 
 function Tree({ x, y, s = 1, snow = true, glow = false }: { x: number; y: number; s?: number; snow?: boolean; glow?: boolean }) {
   const tiers = [
@@ -69,9 +70,15 @@ export function HeroScene() {
       {/* v3.7.0: far. mid and near layers of each scene move at different speeds as you scroll. */}
       <ParallaxDriver />
       {/* v3.11.0: Bella's painted backdrops. CSS shows one when a Christmas theme is picked and loads only that one. */}
-      <div className="scene-img scene-img-snow" />
-      <div className="scene-img scene-img-globe" />
-      <div className="scene-img scene-img-beach" />
+      <div className="scene-img scene-img-snow">
+        <SceneLife kind="snow" />
+      </div>
+      <div className="scene-img scene-img-globe">
+        <SceneLife kind="globe" />
+      </div>
+      <div className="scene-img scene-img-beach">
+        <SceneLife kind="beach" />
+      </div>
       {/* Snow falls in front of the scene and behind the page. CSS hides it for the World theme and for Reduce Motion. */}
       {/* USA: snow and a lit tree at dusk */}
       <svg {...SVG} className="scene scene-us">
