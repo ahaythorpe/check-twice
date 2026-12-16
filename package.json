@@ -1,6 +1,6 @@
 {
   "name": "check-twice",
-  "version": "3.16.6",
+  "version": "3.16.7",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,6 +9,11 @@
     "lint": "eslint",
     "test": "vitest run",
     "eval": "tsx scripts/eval.ts",
+    "video:clips": "node scripts/record-clips.mjs",
+    "video:demo": "node scripts/video-build.mjs demo60",
+    "video:demo-long": "node scripts/video-build.mjs demo95",
+    "video:progress": "node scripts/video-build.mjs progress",
+    "video:learned": "node scripts/video-build.mjs learned",
     "log:commits": "git log --date=format:\"%d %b %H:%M\" --pretty=\"%ad  %h  %s\" --since",
     "art": "node scripts/art-manifest.mjs",
     "prebuild": "node scripts/art-manifest.mjs",
