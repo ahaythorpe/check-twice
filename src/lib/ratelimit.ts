@@ -40,4 +40,4 @@ export function resetRateLimits() {
 
 export const HOUR = 60 * 60 * 1000;
 export const SENDER_LIMIT = 20; // checks per hashed sender per hour
-export const BRAIN_IP_LIMIT = 30; // /api/brain calls per IP per hour
+export const BRAIN_IP_LIMIT = 300; // /api/brain calls per IP per hour

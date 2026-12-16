@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   const limit = await rateLimit(`ip:${clientIp(request)}`, BRAIN_IP_LIMIT, HOUR);
   if (!limit.ok) {
     return Response.json(
-      { error: "Even the reindeer rest after 30 checks in an hour. Try again soon or text the Elf instead." },
+      { error: "Even the reindeer rest after 300 checks in an hour. Try again soon or text the Elf instead." },
       { status: 429, headers: { "retry-after": String(limit.retryAfterS) } },
     );
   }

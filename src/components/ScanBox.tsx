@@ -9,6 +9,7 @@ import { browserCountry } from "@/lib/country";
 import { gifOnce, gifStill } from "@/lib/art";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { askBrain } from "@/lib/ask-brain";
 import type { CheckResult } from "@/lib/brain";
 import { samplesFor } from "@/lib/samples";
 import { planId, startFresh } from "@/lib/plan-progress";
@@ -83,13 +84,7 @@ export function ScanBox({
   async function answer(reply: "KNOWN" | "UNKNOWN") {
     if (!result) return;
     try {
-      const res = await fetch("/api/brain", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text: reply, last: nextLast(result), country: effectiveCountry() }),
-      });
-      const next = await res.json();
-      if (!res.ok || !next.verdict) return;
+      const next = await askBrain({ text: reply, last: nextLast(result), country: effectiveCountry() });
       setResult({ ...result, verdict: next.verdict, scam_type: next.verdict === "NICE" ? "none" : result.scam_type, villain: undefined, ask: undefined, change: undefined, score: undefined, risk: undefined, ...(next.verdict === "NICE" ? { next_step: "If it asks for money or details check with them another way first." } : {}), followup: next.reply });
       window.dispatchEvent(new CustomEvent("elf:result", { detail: next.verdict }));
     } catch {
@@ -106,19 +101,7 @@ export function ScanBox({
     // Give the Elf time to inspect and slam the stamp (skipped for reduced motion).
     const show = new Promise((done) => setTimeout(done, calm ? 0 : 1400));
     try {
-      const [res] = await Promise.all([
-        fetch("/api/brain", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ ...body, country: effectiveCountry(), hint: browserCountry() }),
-        }),
-        show,
-      ]);
-      const data = await res.json();
-      if (!res.ok)
-        throw new Error(
-          data.error ?? "My magnifying glass fogged up. Send it again?",
-        );
+      const [data] = await Promise.all([askBrain({ ...body, country: effectiveCountry(), hint: browserCountry() }), show]);
       if (data.scanned_text) setText(data.scanned_text);
       setScanned(data.scanned_text ?? ("text" in body ? body.text : ""));
       startFresh(planId(data.reply));
