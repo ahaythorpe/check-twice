@@ -60,9 +60,9 @@ await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, devi
 
 // ---------- things a hand does ----------
 let pre;
-async function open(path = "/", { country = "AU", scene = "globe" } = {}) {
+async function open(path = "/", { country = "AU", scene = "globe", calm = false } = {}) {
   if (pre) await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: pre });
-  pre = (await send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.setItem("nn-theme","${country}");localStorage.setItem("nn-country","${country}");localStorage.setItem("nn-scene","${scene}");sessionStorage.clear()` })).identifier;
+  pre = (await send("Page.addScriptToEvaluateOnNewDocument", { source: `localStorage.setItem("nn-theme","${country}");localStorage.setItem("nn-country","${country}");localStorage.setItem("nn-scene","${scene}");localStorage.setItem("nn-met-elf","1");localStorage.setItem("nn-fun","${calm ? 0 : 1}");sessionStorage.clear()` })).identifier;
   await send("Page.navigate", { url: "about:blank" });
   await send("Page.navigate", { url: SITE + path });
   await sleep(4500);
@@ -183,7 +183,7 @@ const clips = {
     if (!(await js(`return [...document.querySelectorAll("[role=log] p")].at(-1).innerText.includes("NAUGHTY")`))) throw new Error("Unknown. 1 is not NAUGHTY");
     await still(n);
   },
-  "4-buttons-after": async (n) => (await open(), await still(n)),
+  "4-buttons-after": async (n) => (await open("/", { calm: true }), await still(n)),
   "a2-web-step": async (n) => (await open(), await sample("Parcel fee"), await landed(), await guideTo(1), await sleep(600), await still(n)),
   "plan-390": async (n) => (await open(), await sample("Parcel fee"), await landed(), await sleep(1500), await jump("[data-elf-plan]", 0.12), await sleep(900), await still(n)),
   "step-390": async (n) => (await open(), await sample("Parcel fee"), await landed(), await guideTo(2), await sleep(600), await still(n)),
@@ -196,13 +196,12 @@ for (const [k, c] of Object.entries(REGIONS)) {
   clips[`d-region-${k}`] = async (n) =>
     (await open("/", { country: c === "AU" ? "UK" : "AU", scene: "" }),
     await film(n, async () => {
-      await tap("[data-calm-more] > summary");
-      await sleep(400);
-      await tap("[data-calm-more] [data-country-question] > summary");
-      await sleep(500);
-      await tap(`[data-calm-more] [data-theme-chip=${c}]`);
+      await sleep(300);
+      await tap(".fun-top [data-country-question] > summary");
+      await sleep(600);
+      await tap(`.fun-top [data-theme-chip=${c}]`);
       await sleep(900);
-      await tap("[data-calm-more] > summary");
+      await tap(".fun-top [data-country-question] > summary");
       await sleep(1600);
     }));
 }

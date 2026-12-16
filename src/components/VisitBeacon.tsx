@@ -7,7 +7,7 @@ import { useEffect } from "react";
 export function VisitBeacon() {
   useEffect(() => {
     try {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date()); // the same day the count uses. It was the London day so mornings here were missed (v3.16.9)
       if (localStorage.getItem("nn-visit-day") === today) return;
       let id = localStorage.getItem("ms_uid_v1");
       if (!id) {

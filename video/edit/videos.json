@@ -700,21 +700,21 @@
       "dur": 8,
       "bg": "beach",
       "flipAt": 4.4,
-      "caption": "Too many buttons at the top. Now 4 plain ones.",
+      "caption": "Too busy at the top? Now there is a calm view.",
       "who": "Shane",
       "quote": "very useful for all ages",
       "before": {
         "src": "docs/evidence/before/home-top-v3.15.2.jpg",
-        "label": "BEFORE 8 BUTTONS",
+        "label": "BEFORE",
         "fit": "cover"
       },
       "after": {
         "src": "video/clips/4-buttons-after.png",
-        "label": "AFTER v3.16.5 4 BUTTONS",
+        "label": "NOW CALM VIEW WITH 4 BUTTONS",
         "fit": "cover"
       },
       "vo": {
-        "text": "He said eight buttons was too much. Now there are four plain ones.",
+        "text": "He said eight buttons was too much. Now one tap gives you a calm view with four plain ones.",
         "file": "video/vo/p-shane-buttons.m4a"
       }
     },
@@ -1116,17 +1116,17 @@
       "layout": "split",
       "dur": 6,
       "flipAt": 2.8,
-      "caption": "Lesson 7. Fewer buttons. Bigger words.",
+      "caption": "Lesson 7. Some people want fewer buttons.",
       "who": "Shane",
       "quote": "very useful for all ages",
       "before": {
         "src": "docs/evidence/before/home-top-v3.15.2.jpg",
-        "label": "8 buttons",
+        "label": "Christmas view",
         "fit": "cover"
       },
       "after": {
         "src": "video/clips/4-buttons-after.png",
-        "label": "4 buttons",
+        "label": "Calm view",
         "fit": "cover"
       }
     },
