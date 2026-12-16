@@ -740,3 +740,15 @@ Which note drove it: Bella's swap tracker of 16 Dec. An invite or an accept is n
 What changed: the patch from the cloud project went in with three small conflicts (version number. changelog order. one rule line). Any parcel or customs text that asks you to pay is NAUGHTY and a NICE never says "No request for money" when a price is named.
 How to test: paste "Your customs duty of 12 euros must be paid before delivery". then "Your parcel was delivered to your front door at 2pm".
 Which note drove it: Bella's phone test of 15 Dec. Numbered 3.6.6 because v3.6.4 and v3.6.5 were already out.
+
+## v3.6.7 Elf Guide · the v3.6.3 patch. applied on top of v3.6.6
+
+- [x] Patch applied with four conflicts resolved by hand: version number. changelog order. the stylesheet (both kept) and the home page (one scene window above the buttons. the patch's larger one below).
+- [x] Walked in a phone sized browser at 360. 390 and 430: "Walk me through it". two yes or no questions. one step card at a time. Done ticks and fills the bar. Paid puts Call your bank and Freeze your card first.
+- [x] Catch per theme: Bin Chicken (Australia). Porch Pirate (US). Chip-Thief Seagull (UK). Krampus (Other). Reduce Motion shows the still catch. No sideways scroll and no cut off text.
+- [x] Four floaters drift behind the Australia scene. START bottom edge 582 px at 390 wide.
+- [~] The guide is web only. iMessage still gets the verdict and Santa's pick (v3.7 in the plan).
+
+What changed: the Plan Elf became a guide. plus floaters and scene windows.
+How to test: Try it here. Parcel fee. Walk me through it. Answer twice. Tap Done on each step.
+Which note drove it: Bella's iPhone test of 15 Dec. Numbered 3.6.7 because v3.6.4 to v3.6.6 were already out.

@@ -36,7 +36,7 @@ export const VERSIONS: Version[] = [
     date: "2026-12-16",
     shipped: ["The Elf asks two yes or no questions then shows one step card at a time", "Paid already puts Call your bank and Freeze your card first", "The Elf's net drops over your region's villain when the last step is done", "Each theme's characters drift behind the page"],
     drivenBy: "Bella's iPhone test on 15 Dec: the Plan Elf did not actually help. And a tester found too many buttons to push.",
-    source: "outside user",
+    source: "own testing",
   },
   {
     tag: "v3.6.6",
