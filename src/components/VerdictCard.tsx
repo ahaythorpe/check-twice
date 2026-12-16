@@ -130,7 +130,7 @@ export function VerdictCard({
             <p className={`text-sm font-extrabold tracking-wide ${s.ink}`}>
               {s.stamp}
             </p>
-            <h3 className="display text-xl leading-tight font-semibold">
+            <h3 className="display text-2xl leading-tight font-bold">
               {s.headline}
             </h3>
             {/* How sure the Elf is and why. so a NOT SURE is never left hanging. */}
@@ -211,13 +211,17 @@ export function VerdictCard({
               </motion.li>
             ))}
           </ol>
-          {result.score && <ScoreBars score={result.score} />}
-          <div className="mt-2">
-            <AgentTrace result={result} />
-          </div>
+          {/* Extras start shut (a tester. 16 Dec): verdict. what to do and why come first. */}
+          <details data-extra className="mt-2 rounded-xl bg-white/70 px-3 py-2">
+            <summary className="cursor-pointer text-[14px] font-bold">How the Elf decided</summary>
+            {result.score && <ScoreBars score={result.score} />}
+            <div className="mt-2">
+              <AgentTrace result={result} />
+            </div>
+          </details>
           {biblio.cites.length > 0 && (
             // Nerd Elf's sources: every reason above points at the official page that says so.
-            <details data-sources className="info-ring mt-3 rounded-xl bg-white/70 px-3 py-2" open>
+            <details data-sources className="info-ring mt-3 rounded-xl bg-white/70 px-3 py-2">
               <summary className="flex cursor-pointer items-center gap-2 text-[14px] font-bold">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={NERD_ELF_SRC} alt="" width={40} height={40} data-nerd-elf className="size-10 rounded-full bg-nice-ink/10 object-cover object-top" />
@@ -280,11 +284,14 @@ export function VerdictCard({
         {result.villain && <VillainCaught villain={result.villain} calm={Boolean(calm)} country={result.cast ?? "AU"} />}
 
         {result.verdict !== "NICE" && (
-          <>
-            {/* v3.6.3 Elf Guide: the Elf asks two questions then walks you through one step at a time. */}
-            <ElfPlan key={`plan-${result.reply}`} result={result} id={planId(result.reply)} />
-            <StopIt key={result.reply} result={result} id={planId(result.reply)} />
-          </>
+          <details data-more-help className="rounded-xl bg-white/70 px-3 py-2">
+            <summary className="cursor-pointer text-[15px] font-bold">Step by step help to stop it</summary>
+            <div className="mt-2 flex flex-col gap-3">
+              {/* v3.6.3 Elf Guide: the Elf asks two questions then walks you through one step at a time. */}
+              <ElfPlan key={`plan-${result.reply}`} result={result} id={planId(result.reply)} />
+              <StopIt key={result.reply} result={result} id={planId(result.reply)} />
+            </div>
+          </details>
         )}
       </motion.div>
       <span aria-hidden className="scroll-rod" />

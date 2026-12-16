@@ -10,6 +10,7 @@ import { ReportNow } from "./ReportNow";
 // Opens the How to block steps in the Stop it list below.
 function showBlock() {
   const row = document.getElementById("stop-row-block");
+  row?.closest("[data-more-help]")?.setAttribute("open", ""); // the steps start shut
   row?.querySelector("details")?.setAttribute("open", "");
   row?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
 }
@@ -31,7 +32,7 @@ export function DoNow({ result }: { result: CheckResult }) {
       <h4 id="do-now-heading" className="text-xs font-bold tracking-wider text-muted uppercase">
         Do this now
       </h4>
-      <p className="mt-0.5 text-[17px] leading-snug font-bold">{result.next_step}</p>
+      <p className="mt-0.5 text-[21px] leading-snug font-bold">{result.next_step}</p>
       {/* v3.15.1: what to do next is one row. block or report (a tester on 16 Dec. above the fold on a phone). */}
       {result.verdict !== "NICE" && <ReportNow result={result} onBlock={showBlock} />}
       {checklist && (
