@@ -1,8 +1,8 @@
 "use client";
 // Calm Top (v3.16.5). Shane found "8 buttons at the very top" daunting and
-// Delia said "Maybe info overload with the tabs." So the top is four plain
-// buttons. The candy cane tabs and the Christmas themes are still here: turn on
-// Christmas fun under More. The pick is kept in this browser (nn-fun) and set
+// Delia said "Maybe info overload with the tabs." So there is a calm view with
+// four plain buttons. Bella wants the candy cane bar and the theme pictures to be
+// what everyone sees first (17 Dec). so calm is a link at the foot of the page. The pick is kept in this browser (nn-fun) and set
 // before the first paint by the script in layout.tsx.
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
@@ -13,7 +13,10 @@ const hear = new Set<() => void>();
 const isFun = () => document.documentElement.dataset.fun === "1";
 function setFun(on: boolean) {
   if (on) document.documentElement.dataset.fun = "1";
-  else delete document.documentElement.dataset.fun;
+  else {
+    delete document.documentElement.dataset.fun;
+    window.scrollTo({ top: 0 });
+  }
   try {
     localStorage.setItem(KEY, on ? "1" : "0");
   } catch {
@@ -28,14 +31,14 @@ const useFun = () =>
       return () => hear.delete(f);
     },
     isFun,
-    () => false,
+    () => true,
   );
 
 export function FunSwitch({ className }: { className: string }) {
   const fun = useFun();
   return (
-    <button type="button" role="switch" aria-checked={fun} data-fun-switch className={className} onClick={() => setFun(!fun)}>
-      Christmas fun: {fun ? "on" : "off"}
+    <button type="button" data-fun-switch className={className} onClick={() => setFun(!fun)}>
+      {fun ? "Too busy? Calm view" : "Christmas view"}
     </button>
   );
 }

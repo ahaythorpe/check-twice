@@ -9,8 +9,10 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { siteCounts } from "@/lib/visits";
-import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
+import { characterArt } from "@/lib/art";
+import { FEEDBACK, REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
 import { COMMIT_TOTALS } from "@/lib/version-commits";
+import { GitHubMark } from "@/components/GitHubMark";
 import { VersionLinks } from "@/components/VersionLinks";
 
 export const metadata: Metadata = {
@@ -39,6 +41,13 @@ function Count({ n, label }: { n: number; label: string }) {
   );
 }
 
+const COUNT_PROOF = [
+  ["Visitors", "Each browser gets a random id. We keep a scrambled copy and count it once a day. Robots are left out. The week adds up each day so one person on three days counts three times."],
+  ["People who texted the Elf", "One phone is one person. Only a scrambled id is kept and never the number. Only real iMessages from Linq count."],
+  ["Stamped NAUGHTY this week", "Real iMessages only. Checks on this website are not counted because judges and testers try samples here."],
+  ["Versions and commits and pull requests", "Counted from the project's own history on release day. GitHub shows the same list."],
+] as const;
+
 // Live counts from our own store. Real numbers only: if the store does not answer nothing is shown.
 async function UseCountsPanel() {
   await connection(); // always live
@@ -51,18 +60,112 @@ async function UseCountsPanel() {
         <Count n={c.visitorsWeek} label="visits in the last 7 days" />
         <Count n={c.visitorsAll} label={`visitors since ${day(c.since)}`} />
         <Count n={c.texters} label="people who texted the Elf" />
-        <Count n={c.caughtWeek} label="stamped NAUGHTY this week" />
+        <Count n={c.caughtWeek} label="texts stamped NAUGHTY this week" />
       </div>
-      <p className="text-[13px] text-muted">
-        Counted by us from real visits and real texts. A visitor is one browser. A texter is one phone, kept only as a scrambled id. Counting of visitors began on {day(c.since)}. Merry Shipmas keeps its own count of the same visits for the judges.
-      </p>
+      {/* Bella. 17 Dec: prove where these numbers come from. */}
+      <details data-count-proof className="card text-[14px]" open>
+        <summary className="cursor-pointer text-[15px] font-bold">Where these numbers come from</summary>
+        <dl className="mt-2 flex flex-col gap-2 leading-snug">
+          {COUNT_PROOF.map(([what, how]) => (
+            <div key={what}>
+              <dt className="font-bold">{what}</dt>
+              <dd className="text-muted">{how}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-semibold">
+          <a href="/api/counts" className="underline underline-offset-4">
+            The live numbers as data
+          </a>
+          <a href={`${REPO_URL}/blob/main/src/lib/visits.ts`} className="underline underline-offset-4">
+            The code that counts ↗
+          </a>
+          <a href={`${REPO_URL}/releases`} className="underline underline-offset-4">
+            Every release on GitHub ↗
+          </a>
+        </p>
+        <p className="mt-2 text-muted">Counting of visitors began on {day(c.since)}. Merry Shipmas keeps its own count of the same visits for the judges.</p>
+      </details>
     </div>
   );
 }
 
+// One ornament on the candy cane pole: the version. what drove it. its pictures and what shipped.
+// Every fifth one is carried by a character. The first version of each day gets a gold star.
+const CARRIERS = ["bin-chicken", "santa", "porch-pirate", "postie-elf", "card-shark", "father-christmas", "krampus", "sheriff-elf", "snake-oil-snake", "world-santa", "parcel-fox", "nerd-elf"];
+const COLOURS = ["red", "green", "gold"];
+
+function Ornament({ v, i, latest = false }: { v: Version; i: number; latest?: boolean }) {
+  const who = i % 5 === 2 ? characterArt(CARRIERS[Math.floor(i / 5) % CARRIERS.length]) : undefined;
+  const newDay = VERSIONS[i - 1]?.date !== v.date;
+  return (
+    <li data-ornament className={`cane-item ${i % 2 ? "cane-right" : "cane-left"}`}>
+      {newDay && (
+        <p className="cane-day">
+          <span aria-hidden>★</span> {day(v.date)}
+        </p>
+      )}
+      <span aria-hidden className={`cane-bauble cane-${COLOURS[i % 3]}`}>
+        <i />
+        <b>{v.tag.slice(1)}</b>
+      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {who && <img src={who} alt="" width={92} height={92} loading="lazy" className="cane-who" />}
+      <article className="card flex min-w-0 flex-col gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h2 className="display text-2xl font-semibold">
+            {v.tag} <span className="text-muted">“{v.name}”</span>
+            {latest && <span className="ml-2 rounded-full bg-nice/15 px-2 py-0.5 align-middle font-sans text-[11px] font-bold text-nice-ink">Latest</span>}
+          </h2>
+          <time dateTime={v.date} className="text-sm text-muted">
+            {day(v.date)}
+          </time>
+        </div>
+        <p className="rounded-xl bg-white p-3 text-[15px] ring-1 ring-line">
+          <strong>What drove it ({v.source}): </strong>
+          {v.drivenBy}
+          {v.noteAt && <span className="text-muted"> Note received {v.noteAt}.</span>}
+        </p>
+        {v.shots?.map((s) => (
+          <div key={s.what} className="flex flex-col gap-1.5">
+            <h3 className="text-[15px] font-bold">{s.what}</h3>
+            <div className="flex gap-3">
+              {s.before && <Shot src={`/progress/${v.tag}/${s.before}`} label={`Before${s.beforeAt ? ` · ${s.beforeAt}` : ""}`} alt={`${s.what} before ${v.tag}`} />}
+              <Shot src={`/progress/${v.tag}/${s.after}`} label={`${s.before ? "After" : "This version"}${s.afterAt ? ` · ${s.afterAt}` : ""}`} alt={`${s.what} in ${v.tag}`} />
+            </div>
+          </div>
+        ))}
+        {v.confirmed && (
+          // The loop closed: the tester tried the fix and wrote back.
+          <figure data-confirmed className="flex flex-col gap-1.5 rounded-xl bg-nice-ink/10 p-3 ring-1 ring-nice-ink/30">
+            <figcaption className="text-[11px] font-bold tracking-wider text-nice-ink uppercase">
+              ✓ Confirmed by {v.confirmed.who} · {v.confirmed.at}
+            </figcaption>
+            <blockquote className="display text-[17px] leading-snug">&ldquo;{v.confirmed.words}&rdquo;</blockquote>
+            {v.confirmed.shot && (
+              <a href={`/progress/${v.tag}/${v.confirmed.shot}`} className="block overflow-hidden rounded-lg ring-1 ring-line">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/progress/${v.tag}/${v.confirmed.shot}`} alt={`${v.confirmed.who}'s reply on Merry Shipmas: ${v.confirmed.words}`} loading="lazy" className="w-full" />
+              </a>
+            )}
+          </figure>
+        )}
+        <ul className="list-disc space-y-1 pl-5 text-[15px]">
+          {v.shipped.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+        <VersionLinks tag={v.tag} />
+      </article>
+    </li>
+  );
+}
+
+const ON_SHOW = 12;
+
 export default function Progress() {
   return (
-    <main className="on-snow mx-auto flex w-full max-w-2xl flex-1 flex-col gap-7 px-5 py-8 sm:py-14">
+    <main className="on-snow mx-auto flex w-full max-w-5xl flex-1 flex-col gap-7 px-5 py-8 sm:py-14">
       <SnowDayScene />
       <TopTabs current="/progress" />
       <header className="flex flex-col gap-2">
@@ -71,15 +174,27 @@ export default function Progress() {
         </Link>
         <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">Progress</h1>
         <p className="text-base text-muted">How it changed, version by version. Every picture is a real screenshot of that version.</p>
+        <div data-github-card className="card mt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[16px] leading-snug">
+            <strong className="block text-[18px]">Built in the open on GitHub</strong>
+            <span data-version-totals>
+              {VERSIONS.length} versions released · {COMMIT_TOTALS.commits} commits · {COMMIT_TOTALS.pullRequests} merged pull requests
+            </span>
+          </p>
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="chip min-h-12 shrink-0 justify-center border-ink bg-[#1b1b1b] px-5 text-[16px] font-bold text-white no-underline">
+            <GitHubMark /> See the code
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-          <span data-version-totals>
-            {VERSIONS.length} versions released · {COMMIT_TOTALS.commits} commits · {COMMIT_TOTALS.pullRequests} merged pull requests
-          </span>
           <a href={`${REPO_URL}/commits/main`} className="underline underline-offset-4">
             Every commit ↗
           </a>
           <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="underline underline-offset-4">
             Every merged change ↗
+          </a>
+          <a href={`${REPO_URL}/releases`} className="underline underline-offset-4">
+            Every release ↗
           </a>
           <a href={`${REPO_URL}/blob/main/docs/CHECK_LOG.md`} className="underline underline-offset-4">
             The check log ↗
@@ -96,9 +211,9 @@ export default function Progress() {
         </Suspense>
       </section>
 
-      <section aria-labelledby="journey-heading" className="flex flex-col gap-2">
+      <section aria-labelledby="journey-heading" className="mx-auto flex w-full max-w-2xl flex-col gap-2">
         <h2 id="journey-heading" className="display text-2xl font-semibold">
-          The journey in one minute
+          The first day in one minute
         </h2>
         {/* Built from the same screenshots as the list below. No sound, so no captions track is needed. */}
         <video controls preload="none" playsInline poster="/progress/journey-poster.jpg" className="w-full rounded-xl ring-1 ring-line" aria-describedby="journey-about">
@@ -109,7 +224,7 @@ export default function Progress() {
         </p>
       </section>
 
-      <section aria-labelledby="demo-heading" className="flex flex-col gap-2">
+      <section aria-labelledby="demo-heading" className="mx-auto flex w-full max-w-2xl flex-col gap-2">
         <h2 id="demo-heading" className="display text-2xl font-semibold">
           See it on a real phone
         </h2>
@@ -125,56 +240,28 @@ export default function Progress() {
         </p>
       </section>
 
-      <ol className="flex flex-col gap-5">
-        {VERSIONS.map((v, i) => (
-          <li key={v.tag} className="card flex flex-col gap-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <h2 className="display text-2xl font-semibold">
-                {v.tag} <span className="text-muted">“{v.name}”</span>
-                {i === 0 && <span className="ml-2 rounded-full bg-nice/15 px-2 py-0.5 align-middle font-sans text-[11px] font-bold text-nice-ink">Latest</span>}
-              </h2>
-              <time dateTime={v.date} className="text-sm text-muted">
-                {day(v.date)}
-              </time>
-            </div>
-            <p className="rounded-xl bg-white p-3 text-[15px] ring-1 ring-line">
-              <strong>What drove it ({v.source}): </strong>
-              {v.drivenBy}
-              {v.noteAt && <span className="text-muted"> Note received {v.noteAt}.</span>}
-            </p>
-            {v.shots?.map((s) => (
-              <div key={s.what} className="flex flex-col gap-1.5">
-                <h3 className="text-[15px] font-bold">{s.what}</h3>
-                <div className="flex gap-3">
-                  {s.before && <Shot src={`/progress/${v.tag}/${s.before}`} label={`Before${s.beforeAt ? ` · ${s.beforeAt}` : ""}`} alt={`${s.what} before ${v.tag}`} />}
-                  <Shot src={`/progress/${v.tag}/${s.after}`} label={`${s.before ? "After" : "This version"}${s.afterAt ? ` · ${s.afterAt}` : ""}`} alt={`${s.what} in ${v.tag}`} />
-                </div>
-              </div>
+      <section id="versions" aria-labelledby="versions-heading" className="flex scroll-mt-4 flex-col gap-4">
+        <h2 id="versions-heading" className="display text-2xl font-semibold">
+          Every version. One ornament each
+        </h2>
+        {/* Bella. 17 Dec: a candy cane pole all the way down with ornaments hanging off it. */}
+        <div className="cane">
+          <span aria-hidden className="cane-hook" />
+          <ol className="cane-line">
+            {VERSIONS.slice(0, ON_SHOW).map((v, i) => (
+              <Ornament key={v.tag} v={v} i={i} latest={i === 0} />
             ))}
-            {v.confirmed && (
-              // The loop closed: the tester tried the fix and wrote back.
-              <figure data-confirmed className="flex flex-col gap-1.5 rounded-xl bg-nice-ink/10 p-3 ring-1 ring-nice-ink/30">
-                <figcaption className="text-[11px] font-bold tracking-wider text-nice-ink uppercase">
-                  ✓ Confirmed by {v.confirmed.who} · {v.confirmed.at}
-                </figcaption>
-                <blockquote className="display text-[17px] leading-snug">&ldquo;{v.confirmed.words}&rdquo;</blockquote>
-                {v.confirmed.shot && (
-                  <a href={`/progress/${v.tag}/${v.confirmed.shot}`} className="block overflow-hidden rounded-lg ring-1 ring-line">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/progress/${v.tag}/${v.confirmed.shot}`} alt={`${v.confirmed.who}'s reply on Merry Shipmas: ${v.confirmed.words}`} loading="lazy" className="w-full" />
-                  </a>
-                )}
-              </figure>
-            )}
-            <ul className="list-disc space-y-1 pl-5 text-[15px]">
-              {v.shipped.map((s) => (
-                <li key={s}>{s}</li>
+          </ol>
+          <details data-older-versions className="cane-more">
+            <summary className="btn btn-check mx-auto flex w-full max-w-md cursor-pointer items-center justify-center text-center text-[16px]">See {VERSIONS.length - ON_SHOW} earlier versions</summary>
+            <ol className="cane-line">
+              {VERSIONS.slice(ON_SHOW).map((v, i) => (
+                <Ornament key={v.tag} v={v} i={i + ON_SHOW} />
               ))}
-            </ul>
-            <VersionLinks tag={v.tag} />
-          </li>
-        ))}
-      </ol>
+            </ol>
+          </details>
+        </div>
+      </section>
 
       <section aria-labelledby="said-heading" className="flex flex-col gap-3">
         <h2 id="said-heading" className="display text-2xl font-semibold">

@@ -5,6 +5,7 @@ import { CalmTop, FunSwitch } from "@/components/CalmTop";
 import { CheckShortcut } from "@/components/CheckShortcut";
 import { DemoGallery } from "@/components/DemoGallery";
 import { ElfChat } from "@/components/ElfChat";
+import { GitHubMark } from "@/components/GitHubMark";
 import { GuideBar } from "@/components/GuideBar";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
 import { HeroScene } from "@/components/HeroScene";
@@ -68,14 +69,13 @@ export default function Home() {
       <div className="flex w-full flex-col items-center gap-3">
         {/* The very top: the candy cane tabs. the Christmas theme cards (always the second row). the way to the scan box. then one line for your country. */}
         <div data-top className="top-panel flex w-full max-w-xl flex-col gap-1.5">
-          {/* v3.16.5: four plain buttons. Christmas fun under More brings back the rows below. */}
+          {/* The candy cane bar is the main menu (Bella. 17 Dec). Calm view is a small link at the foot of the page. */}
           <CalmTop />
           <div className="fun-top">
             <TopTabs />
             <ChristmasThemes />
             <CheckShortcut />
             <ThemeSwitcher />
-            <FunSwitch className="chip mx-auto border-line bg-white text-[14px] font-bold text-ink" />
           </div>
         </div>
 
@@ -109,7 +109,12 @@ export default function Home() {
         </header>
         {/* Fear removers. right beside the buttons. Each one is true of the code: see README. Privacy. */}
         <p data-promises className="scene-note text-center text-[13px] font-semibold text-fg">{PROMISES}</p>
-        <HowItWorksSheet className="chip border-gold bg-white px-5 text-[15px] font-bold text-ink" />
+        <div className="flex flex-wrap justify-center gap-2">
+          <HowItWorksSheet className="chip border-gold bg-white px-5 text-[15px] font-bold text-ink" />
+          <a href="https://github.com/ahaythorpe/check-twice" target="_blank" rel="noopener noreferrer" data-github-home className="chip border-white bg-[#1b1b1b] px-5 text-[15px] font-bold text-white no-underline">
+            <GitHubMark /> GitHub
+          </a>
+        </div>
         {/* The guided tour sits in the page. It never floats over anything (v3.5.5). */}
         <div className="fun-only w-full">
           <GuideBar />
@@ -121,6 +126,16 @@ export default function Home() {
 
       {/* Everything else sits on a see-through sheet so the words read on any part of the scene. */}
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
+      <section aria-labelledby="demo-heading" data-home-demo className="flex w-full max-w-3xl flex-col items-center gap-3 text-center">
+        <h2 id="demo-heading" className="display sticker text-[1.8rem] leading-[1.05] font-bold sm:text-4xl">
+          See it in under a minute
+        </h2>
+        {/* Made from real clips of this site (video/edit/videos.json). No sound so no captions track is needed. */}
+        <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black shadow-[0_10px_30px_rgb(0_0_0/0.4)]" aria-label="A silent demo. A parcel scam is stamped NAUGHTY with its reasons and what to do next. Real texts stay NICE. Each country has its own villain.">
+          <source src="/progress/demo-home.mp4" type="video/mp4" />
+        </video>
+      </section>
+
       <section aria-labelledby="text-heading" className="flex w-full flex-col items-center gap-3 text-center">
         <h2 id="text-heading" className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           Don&apos;t click it. Text it.
@@ -186,9 +201,11 @@ export default function Home() {
           <Link href="/learned#notes" data-learned-link className="chip w-full max-w-sm justify-center border-gold bg-white text-[15px] font-bold text-ink no-underline">
             See what we learned
           </Link>
-          <a href="https://github.com/ahaythorpe/check-twice" data-github-progress className="scene-note underline underline-offset-4">
-            Progress on GitHub
+          <a href="https://github.com/ahaythorpe/check-twice" target="_blank" rel="noopener noreferrer" data-github-progress className="chip w-full max-w-sm justify-center border-white bg-[#1b1b1b] text-[15px] font-bold text-white no-underline">
+            <GitHubMark /> See the code on GitHub
           </a>
+          {/* For anyone who finds the top too busy (Shane. 16 Dec). */}
+          <FunSwitch className="scene-note underline underline-offset-4" />
         </nav>
       </footer>
       </div>
