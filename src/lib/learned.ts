@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.18.0",
+    name: "Marking Key",
+    date: "2026-12-17",
+    shipped: ["Progress answers the four official questions in order", "Outside people and builders and own tests are kept apart", "The Elf always answers and you check its work at the end"],
+    drivenBy: "Bella on 17 Dec: speak to the marking key and make the Elf work every time.",
+    source: "own testing",
+  },
+  {
     tag: "v3.17.0",
     name: "Candy Cane Timeline",
     date: "2026-12-17",
@@ -461,7 +469,7 @@ export const VERSIONS: Version[] = [
       "Ten more non-English scams in the test set. All 16 are caught",
     ],
     drivenBy: "The same tester's note about the Japanese scam. and Bella's follow up: what about every other language?",
-    source: "outside user",
+    source: "peer builder",
     noteAt: "14 Dec",
     shots: [
       { what: "A Spanish bank scam with no known brand", before: "before-spanish.jpg", after: "after-spanish.jpg", beforeAt: "14 Dec, 6:42 pm", afterAt: "14 Dec, 6:45 pm" },
@@ -480,7 +488,7 @@ export const VERSIONS: Version[] = [
       "Six non-English scams added to the test set. All caught",
     ],
     drivenBy: "An outside tester: a Japanese fake delivery text came back NICE. “A wrong NICE is the costly mistake.”",
-    source: "outside user",
+    source: "peer builder",
     noteAt: "14 Dec",
     shots: [
       { what: "The same Japanese Sagawa text", before: "before-sagawa.jpg", after: "after-sagawa.jpg", beforeAt: "14 Dec, 6:26 pm", afterAt: "14 Dec, 6:29 pm" },
@@ -711,8 +719,8 @@ export const FEEDBACK: FeedbackFix[] = [
   },
   {
     date: "2026-12-14",
-    who: "An outside tester",
-    source: "outside user",
+    who: "@taiga",
+    source: "peer builder",
     words: "A non-English scam slipped through. I pasted a common Japanese fake-delivery text (Sagawa Express \"we missed you, redeliver here\" with a sagawa-redeliver.top link) and got APPROVE: NICE with \"No lookalike links found\". [...] When the language or brand isn't covered, I'd show \"not sure\" instead of NICE, since a wrong NICE is the costly mistake.",
     change: "A message the Elf cannot read is now NOT SURE with one question and never NICE. That Sagawa text comes back NAUGHTY with the fake site named. Cheap link endings and 14 more couriers are checked.",
     pr: 79,
