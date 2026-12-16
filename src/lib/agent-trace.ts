@@ -9,7 +9,7 @@ export const ELF_AGENTS = [
   { id: "detective", face: "detective-elf-au", name: "Detective Elf", does: "Finds the warning signs" },
   { id: "country", face: "globe-elf", name: "Country Elf", does: "Picks your country's report line and bank" },
   { id: "guide", face: "sheriff-elf", name: "Guide Elf", does: "Walks you through what to do" },
-  { id: "reply", face: "nerd-elf", name: "Reply", does: "Writes your answer in plain words" },
+  { id: "reply", face: "nerd-elf", name: "Scribe Elf", does: "Writes your answer in plain words" },
 ] as const;
 
 export interface TraceStep { id: (typeof ELF_AGENTS)[number]["id"]; name: string; did: string; does: string }

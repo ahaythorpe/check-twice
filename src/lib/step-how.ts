@@ -15,7 +15,7 @@ const ELF: Record<string, [face: string, name: string]> = {
   block: ["sheriff-elf", "Guide Elf"],
   report: ["sheriff-elf", "Guide Elf"],
   real: ["globe-elf", "Country Elf"],
-  warn: ["nerd-elf", "Reply Elf"],
+  warn: ["nerd-elf", "Scribe Elf"],
 };
 
 export function howTo(result: CheckResult, step: GuideStep): How {

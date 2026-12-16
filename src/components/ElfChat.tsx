@@ -192,8 +192,8 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         </div>
 
         {/* One tap instead of typing. The same options as iMessage: 1 2 3 BLOCK DEMO after a warning. Sample scams and DEMO before one. */}
-        <p className="border-t border-[#e6d3a8] bg-[#fbf3e1] px-2.5 pt-1.5 text-[11px] font-semibold text-black/50">{flagged ? "Quick replies" : "Try a real scam"}</p>
-        <div role="group" aria-label={flagged ? "Quick replies" : "Try a real scam"} className="flex flex-wrap gap-x-1 gap-y-1.5 bg-[#fbf3e1] px-2.5 pt-1">
+        <p className="border-t border-[#e6d3a8] bg-[#fbf3e1] px-2.5 pt-1.5 text-[11px] font-semibold text-black/50">{flagged ? "Quick replies" : "Try a fake scam text"}</p>
+        <div role="group" aria-label={flagged ? "Quick replies" : "Try a fake scam text"} className="flex flex-wrap gap-x-1 gap-y-1.5 bg-[#fbf3e1] px-2.5 pt-1">
           {(flagged ? QUICK_REPLIES.map((f) => ({ label: f.label, send: f.send })) : [...samplesFor(country).map((s) => ({ label: s.label, send: s.text })), { label: "DEMO", send: "DEMO" }]).map((chip, i) => (
             <button key={chip.label} type="button" disabled={busy} onClick={() => send(chip.send)} className={`gift-tag border-[1.5px] border-[#1c5a43] py-1.5 pr-2 pl-1.5 text-[12.5px] font-semibold disabled:opacity-50 ${i === 0 ? "bg-[#1c5a43] text-white" : "bg-[#fffaf0] text-[#1c5a43]"}`}>
               {chip.label}

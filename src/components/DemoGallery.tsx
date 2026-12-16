@@ -56,7 +56,7 @@ export function DemoGallery() {
       <details data-demo-drop className="page-drop w-full">
         <summary>
           <h2 id="demo-heading" className="display text-[1.35rem] leading-tight font-bold">
-            Try a real scam
+            Try a fake scam text
           </h2>
           <span className="text-[13px] font-semibold opacity-80">Twelve sample messages. Two are genuine. Tap to open</span>
         </summary>

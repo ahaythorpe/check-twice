@@ -5,6 +5,7 @@ import { TopTabs } from "@/components/ThemeSwitcher";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { REPO_URL } from "@/lib/learned";
+import { LanguageProof } from "@/components/LanguageProof";
 import { evalSummary, pct } from "@/lib/evalscore";
 
 export const metadata: Metadata = {
@@ -102,6 +103,8 @@ export default function Trust() {
           each time the site is built, so it cannot be typed in by hand.
         </p>
       </section>
+
+      <LanguageProof />
 
       <section aria-labelledby="data-heading" className="flex flex-col gap-3">
         <h2 id="data-heading" className="display text-2xl font-semibold">
