@@ -61,6 +61,33 @@ export function saveCountry(c: Country | undefined) {
   } catch {}
   paint();
 }
+// v3.11.0 Christmas Themes: the backdrop can be picked by itself. Snow. a snow
+// globe. a beach or the night globe. No pick: the backdrop follows the country.
+export const SCENE_KEY = "nn-scene";
+export const SCENES = ["snow", "globe", "beach", "world"] as const;
+export type Scene = (typeof SCENES)[number];
+const isScene = (v: unknown): v is Scene => (SCENES as readonly unknown[]).includes(v);
+export function savedScene(): Scene | undefined {
+  try {
+    const v = localStorage.getItem(SCENE_KEY);
+    return isScene(v) ? v : undefined;
+  } catch {
+    return undefined;
+  }
+}
+export function saveScene(s: Scene | undefined) {
+  try {
+    if (s) localStorage.setItem(SCENE_KEY, s);
+    else localStorage.removeItem(SCENE_KEY);
+    if (s) document.documentElement.dataset.scene = s;
+    else delete document.documentElement.dataset.scene;
+  } catch {}
+  listeners.forEach((fn) => fn());
+}
+export function useScene(): Scene | undefined {
+  return useSyncExternalStore(subscribe, savedScene, () => undefined);
+}
+
 // What is sent with a check: the country you said. else the theme you picked. else nothing and the brain works it out.
 export const effectiveCountry = (): Country | undefined => savedCountry() ?? savedTheme();
 

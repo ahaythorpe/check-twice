@@ -15,8 +15,7 @@ describe("v3.5.5 theme switcher", () => {
     const at = (s: string) => page.indexOf(s);
     expect(at("<TopTabs />")).toBeGreaterThan(0);
     expect(at("<TopTabs />")).toBeLessThan(at("<ThemeSwitcher />")); // tabs moved to the very top on 16 Dec
-    expect(at("<ThemeSwitcher />")).toBeLessThan(at("<CountryQuestion />"));
-    expect(at("<CountryQuestion />")).toBeLessThan(at("<StartButton />"));
+    expect(at("<ThemeSwitcher />")).toBeLessThan(at("<StartButton />")); // v3.11.0: the country question is inside the switcher
   });
   it("has four themes. each with art from public/art or an Art coming chip. never an emoji", () => {
     for (const label of ["Australia", "US", "UK", "Other"]) expect(switcher).toContain(`label: "${label}"`);
