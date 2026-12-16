@@ -29,7 +29,7 @@ export default function Trust() {
   const s = evalSummary();
   const unsure = s.caught.fn - s.flagged.fn; // scams that got NOT SURE instead of NAUGHTY
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-7 px-5 py-8 sm:py-14">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-7 px-5 py-8 sm:py-14">
       <TopTabs current="/trust" />
       <header className="flex flex-col gap-2">
         <Link href="/" className="back-home">
@@ -110,13 +110,29 @@ export default function Trust() {
         <h2 id="data-heading" className="display text-2xl font-semibold">
           What happens to your message
         </h2>
-        <ul className="flex flex-col gap-3">
+        {/* The journey as a picture (Bella. 17 Dec): text to verdict and back. */}
+        <ol data-journey aria-label="The journey of your message" className="card candy-frame grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+          {[["📱", "You text it"], ["🔐", "Linq signs it"], ["🙈", "Numbers hidden"], ["🧝", "Five Elves check"], ["🏛️", "Official sources"], ["🔴", "NAUGHTY or NICE"], ["💬", "Answer in Messages"], ["✋", "You press send"]].map(([icon, label], n) => (
+            <li key={label} className="journey-step flex flex-col items-center gap-1.5 text-center">
+              <span aria-hidden className="grid size-16 place-items-center rounded-full border-[3px] border-ink bg-white text-3xl">
+                {icon}
+              </span>
+              <b className="text-[14px] leading-snug">
+                {n + 1}. {label}
+              </b>
+            </li>
+          ))}
+        </ol>
+        <ul className="grid gap-4 sm:grid-cols-2">
           {PROMISES.map((p) => (
-            <li key={p.title} className="card flex flex-col gap-1">
-              <h3 className="text-[16px] font-bold">✓ {p.title}</h3>
-              <p className="text-[15px]">{p.detail}</p>
-              <a href={`${REPO_URL}${p.href}`} className="text-[13px] font-semibold underline underline-offset-2">
-                See it in the code: {p.proof} ↗
+            <li key={p.title} className="card flex flex-col gap-3 !p-5">
+              <h3 className="text-[18px] leading-snug font-bold">✅ {p.title}</h3>
+              <details>
+                <summary className="min-h-11 cursor-pointer content-center text-[14px] font-bold underline underline-offset-4">How</summary>
+                <p className="mt-2 text-[16px] leading-loose">{p.detail}</p>
+              </details>
+              <a href={`${REPO_URL}${p.href}`} className="chip mt-auto min-h-11 justify-center border-ink bg-gold/30 text-[14px] font-bold no-underline">
+                Proof: {p.proof} ↗
               </a>
             </li>
           ))}
