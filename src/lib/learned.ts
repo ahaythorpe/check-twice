@@ -34,7 +34,7 @@ export const VERSIONS: Version[] = [
     tag: "v3.6.5",
     name: "Open Window",
     date: "2026-12-16",
-    shipped: ["The scene shows around the buttons at the top of the home page", "No money request is NICE: one with no amount is NOT SURE and a rushed one is NAUGHTY"],
+    shipped: ["The scene shows around the buttons at the top of the home page", "No money request is NICE: one with no amount is NOT SURE and a rushed one is NAUGHTY", "One genuine text is now NOT SURE and the README says so"],
     drivenBy: "Bella's audit list of 16 Dec and her note that the festive background should show behind the buttons.",
     source: "own testing",
   },
