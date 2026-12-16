@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.16.5",
+    name: "Calm Top",
+    date: "2026-12-17",
+    shipped: ["Four plain buttons at the top", "Christmas fun brings back the tabs and the themes", "START sits higher on the first screen"],
+    drivenBy: "Two people outside the hackathon: too many buttons at the top and too much to read.",
+    source: "outside user",
+  },
+  {
     tag: "v3.16.4",
     name: "One List",
     date: "2026-12-17",

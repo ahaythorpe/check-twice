@@ -874,3 +874,9 @@ Which note drove it: Bella (16 Dec).
 What changed: the Plan Elf and Stop it share one list. The Elf writes the family warning. How it works is a popup.
 How to test: tap the Parcel fee sample. tap Walk me through it and answer No twice. Tap Done: both counts go up together.
 Which note drove it: Bella (16 Dec).
+
+## v3.16.5 Calm Top · four plain buttons
+
+What changed: the home page opens calm with four buttons. Christmas fun under More brings the old top back.
+How to test: open the home page: four buttons. Tap More then Christmas fun: the candy tabs and themes come back.
+Which note drove it: Shane and Delia (16 Dec).
