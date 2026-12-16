@@ -728,3 +728,9 @@ Which note drove it: docs/PRD-agents-full.md (16 Dec). sections 6 and 7.
 What changed: money rules. the hero spacing. one eval flag. docs/progress.json.
 How to test: open the home page on a phone: the beach shows between the buttons. Paste "Send money to me asap".
 Which note drove it: Bella's audit list and her spacing note (16 Dec).
+
+## 🤝 Swap tracker saved
+
+What changed: docs/outreach/swap-tracker.md and an outreach block in docs/progress.json: 13 builders invited to swap. 4 accepted. 0 reviews in. Nothing on the site reads it yet.
+How to test: open docs/outreach/swap-tracker.md. The counts match docs/progress.json.
+Which note drove it: Bella's swap tracker of 16 Dec. An invite or an accept is not counted as feedback or as a user.

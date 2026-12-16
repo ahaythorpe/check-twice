@@ -294,5 +294,105 @@
       "line": "Villains drift past and scatter on the verdict.",
       "frame": ""
     }
-  ]
+  ],
+  "outreach": {
+    "_note": "Swap invites on the Merry Shipmas Feedback page. Snapshot 16 Dec 2026. An invite or an accept is outreach only. It is not feedback. a tester or a user until the review text arrives.",
+    "snapshot": "2026-12-16",
+    "invited": 13,
+    "accepted": 4,
+    "reviewed": 0,
+    "swaps": [
+      {
+        "handle": "@munira",
+        "status": "accepted",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@oned",
+        "status": "accepted",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@lianglong",
+        "status": "accepted",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@duc-34",
+        "status": "accepted",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@dreamberrytv",
+        "status": "invited",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@wwwsleep",
+        "status": "invited",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@muhamadsopian",
+        "status": "invited",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@maziar",
+        "status": "invited",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@apipkusmawan5",
+        "status": "invited",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@tanmay",
+        "status": "invited",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@ls19192144444",
+        "status": "invited",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@fulinjie1997",
+        "status": "invited",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      },
+      {
+        "handle": "@elodie",
+        "status": "invited",
+        "version": "",
+        "reviewDate": "",
+        "entryId": ""
+      }
+    ]
+  }
 }
