@@ -27,9 +27,15 @@ export function SceneLife({ kind }: { kind: "snow" | "globe" | "beach" | "world"
         <i key={i} className={`lit lit-${i % 3}`} style={{ left: `${(x / 941) * 100}%`, top: `${(y / 1672) * 100}%`, width: `${(size / 941) * 100}%` }} />
       ))}
       {kind === "globe" && (
-        <div className="globe-glass">
-          <Snow />
-        </div>
+        <>
+          <div className="globe-glass">
+            <Snow />
+          </div>
+          {/* the little Snow globe on the shelf. wide screens only */}
+          <div className="globe-glass globe-mini">
+            <Snow />
+          </div>
+        </>
       )}
       {kind === "beach" && (
         <>

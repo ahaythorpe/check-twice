@@ -49,6 +49,8 @@ export function ThemeSwitcher() {
   return (
     <details data-theme-switcher data-country-question className="top-drop w-full">
       <summary>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/scenes/world-globe-thumb.webp" alt="" width={28} height={28} className="where-globe" />
         <span data-country-info>
           <strong>Where are you? {country ? PLACE[country] : ""}</strong>
         </span>
