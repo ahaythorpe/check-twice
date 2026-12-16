@@ -808,3 +808,9 @@ What changed: four theme cards under the tabs set the backdrop (three paintings 
 How to test: on a phone tap Snow Globe: the backdrop changes. Reload: it is remembered. Tap it again: your country's scene comes back.
 Which note drove it: Bella (16 Dec): "choose your Christmas theme" and her three paintings.
 
+
+## v3.12.0 Action First · the safest action before the flags
+
+What changed: "Do this now" moved above the flags. a button copies a checklist for family. "What counted most" shows the points behind the verdict.
+How to test: tap the Parcel fee sample. "Do this now" is under the verdict. Tap Copy checklist for family and paste it in a note. Scroll to What counted most: 12 points.
+Which note drove it: a tester (16 Dec): "move the safest action above the flag list for stressed users".

@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.12.0",
+    name: "Action First",
+    date: "2026-12-16",
+    shipped: ["Do this now sits straight under the verdict and above the red flags", "One button copies a checklist to send to family", "What counted most shows every warning sign and the points it added"],
+    drivenBy: "A tester on 16 Dec: put the safest action above the flags. add a checklist for family and show which signals counted most.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.11.0",
     name: "Christmas Themes",
     date: "2026-12-16",
@@ -531,6 +539,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-16",
+    who: "A tester",
+    source: "peer builder",
+    words: "I would move the safest action above the flag list for stressed users, and add a copyable checklist they can send to a family member. Showing which signals affected the score most would also make the verdict easier to trust.",
+    change: "Do this now sits above the flags. One button copies a checklist for family. What counted most lists every sign with its points.",
+    pr: 122,
+  },
   {
     date: "2026-12-14",
     who: "An outside tester",

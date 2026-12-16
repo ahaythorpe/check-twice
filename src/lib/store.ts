@@ -105,7 +105,7 @@ export async function saveResult(text: string, result: CheckResult, now = new Da
     id,
     at: now.toISOString(),
     text: clean(text).slice(0, 2000),
-    result: { ...result, reasons: result.reasons.map(clean) as CheckResult["reasons"], flags: result.flags.map((f) => ({ ...f, reason: clean(f.reason), ...(f.quote ? { quote: clean(f.quote) } : {}) })) },
+    result: { ...result, reasons: result.reasons.map(clean) as CheckResult["reasons"], flags: result.flags.map((f) => ({ ...f, reason: clean(f.reason), ...(f.quote ? { quote: clean(f.quote) } : {}) })), ...(result.score ? { score: { ...result.score, signals: result.score.signals.map((s) => ({ ...s, label: clean(s.label) })) } } : {}) },
   };
   const shared = await tryKv((r) => r.set(`r:${id}`, stored, { ex: RESULT_TTL_S }));
   if (shared.ok) return id;

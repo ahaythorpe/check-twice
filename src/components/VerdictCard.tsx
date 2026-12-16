@@ -16,6 +16,8 @@ import { highlight } from "@/lib/highlight";
 import { SealStamp } from "./SealStamp";
 import { StopIt } from "./StopIt";
 import { ElfPlan } from "./ElfPlan";
+import { DoNow } from "./DoNow";
+import { ScoreBars } from "./ScoreBars";
 import { VERDICT_EVENT } from "./FloaterScatter";
 
 export const VERDICT_STYLE: Record<
@@ -144,6 +146,9 @@ export function VerdictCard({
           </div>
         </div>
 
+        {/* v3.12.0: the safest action comes before the flags. */}
+        <DoNow key={`now-${result.reply}`} result={result} />
+
         {flagged && (
           <blockquote className="rounded-xl bg-white/60 p-3 text-[15px] leading-relaxed ring-1 ring-[#d9c08a]">
             <span className="sr-only">
@@ -204,6 +209,7 @@ export function VerdictCard({
               </motion.li>
             ))}
           </ol>
+          {result.score && <ScoreBars score={result.score} />}
           {biblio.cites.length > 0 && (
             // Nerd Elf's sources: every reason above points at the official page that says so.
             <details data-sources className="info-ring mt-3 rounded-xl bg-white/70 px-3 py-2" open>
@@ -268,12 +274,7 @@ export function VerdictCard({
 
         {result.villain && <VillainCaught villain={result.villain} calm={Boolean(calm)} country={result.cast ?? "AU"} />}
 
-        {result.verdict === "NICE" ? (
-          <p className="rounded-xl bg-white/60 p-3 text-[15px] ring-1 ring-[#d9c08a]">
-            <strong>What to do now: </strong>
-            {result.next_step}
-          </p>
-        ) : (
+        {result.verdict !== "NICE" && (
           <>
             {/* v3.6.3 Elf Guide: the Elf asks two questions then walks you through one step at a time. */}
             <ElfPlan key={`plan-${result.reply}`} result={result} />
