@@ -1847,7 +1847,7 @@
     }
   },
   "cuts": {
-    "demo60": ["d-title", "d-themes", "d-paste", "d-agent", "d-verdict", "d-bonus", "d-nice", "d-regions-fast", "d-guide", "d-caught", "d-shane", "d-imessage", "d-end"],
+    "demo60": ["d-title", "d-themes", "d-paste", "d-agent", "d-verdict", "d-bonus", "d-nice", "d-regions-fast", "d-caught", "d-shane", "d-imessage", "d-end"],
     "demo95": ["d-title", "d-themes", "d-paste", "d-inspect", "d-agent", "d-verdict", "d-bonus", "d-samples", "d-nice", "d-mygov", "d-regions", "d-guide", "d-caught", "d-imessage", "l1-texts-first", "l2-linq", "l3-reply", "a1-five-elves", "a2-same-elf", "d-shane", "d-end"],
     "progress": [
       "x-title",
