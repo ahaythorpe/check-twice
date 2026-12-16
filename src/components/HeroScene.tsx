@@ -239,3 +239,34 @@ export function HeroScene() {
     </div>
   );
 }
+
+// A light snowy day with two trees: the background of the Progress page (Bella. 16 Dec: "lighter snowy tree").
+// The same in every theme. Decoration only.
+export function SnowDayScene() {
+  return (
+    <div aria-hidden className="hero-scene snowday">
+      <svg {...SVG} className="scene">
+        <defs>
+          <linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#bfe0f7" />
+            <stop offset="0.7" stopColor="#e3f2fc" />
+            <stop offset="1" stopColor="#f6fbff" />
+          </linearGradient>
+        </defs>
+        <rect width="343" height="420" fill="url(#sky-day)" />
+        <circle cx="60" cy="72" r="26" fill="#fff8d6" opacity="0.9" />
+        <g fill="#ffffff" opacity="0.95">
+          <ellipse cx="214" cy="70" rx="42" ry="12" />
+          <ellipse cx="240" cy="60" rx="24" ry="11" />
+          <ellipse cx="112" cy="132" rx="32" ry="9" />
+        </g>
+        <path d="M0 300 Q70 252 150 290 T343 270 V420 H0Z" fill="#d6e9f7" />
+        <path d="M0 330 Q90 290 190 326 T343 312 V420 H0Z" fill="#e9f4fc" />
+        <Tree x={70} y={338} s={0.72} />
+        <path d="M0 356 Q120 322 230 352 T343 344 V420 H0Z" fill="#ffffff" />
+        <Tree x={266} y={354} s={1.1} />
+        <Flakes fill="#ffffff" />
+      </svg>
+    </div>
+  );
+}

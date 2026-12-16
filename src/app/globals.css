@@ -880,3 +880,17 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
   .floater { animation: none !important; opacity: 0.35; }
   .floater-1 { left: 6%; } .floater-2 { left: 78%; } .floater-3 { left: 12%; } .floater-4 { left: 70%; }
 }
+
+/* ===== v3.6.8: tabs first with more room. white cast cards. a light snowy Progress page (Bella. 16 Dec) ===== */
+.top-panel { gap: 0.95rem; padding-top: 0.5rem; }
+.top-tabs { row-gap: 0.4rem; }
+/* Cast cards are solid white on every scene and are never faded. */
+.cast-tile { background-color: #ffffff; background-image: none; opacity: 1; box-shadow: 0 6px 16px rgb(0 0 0 / 0.22); }
+/* The Progress page stands on a light snowy day: dark ink for words that sit straight on it. */
+.hero-scene.snowday { background: #bfe0f7; }
+.hero-scene.snowday .scene { opacity: 1; visibility: visible; }
+.hero-scene.snowday .scene * { animation-play-state: running; }
+.on-snow { --fg: #14263f; --muted: #3b4f66; --link: #14263f; --line: rgb(20 38 63 / 0.25); color: var(--fg); }
+.on-snow > header a:hover { color: #7a1520; }
+/* Loose words on the snowy page get a soft white back so a tree behind them never hides them. */
+.on-snow > header > p, .on-snow > section > p:not(.card), .on-snow > section > h2, .on-snow > header > h1 { background: rgb(255 255 255 / 0.84); border-radius: 12px; padding: 0.3rem 0.6rem; width: fit-content; max-width: 100%; }
