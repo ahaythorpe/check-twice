@@ -1177,3 +1177,20 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 .top-panel .top-drop { padding-left: 0.55rem; }
 .top-panel .top-drop > summary { justify-content: flex-start; gap: 0; }
 .top-panel .top-drop .top-drop-more { margin-left: auto; }
+
+/* v3.16.3 Ask the Elf: the round button on every page and its panel. */
+.ask-elf { position: fixed; z-index: 55; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 3px; transition: opacity 0.2s ease, transform 0.2s ease; }
+.ask-elf-aside { opacity: 0; transform: translateY(12px) scale(0.9); pointer-events: none; }
+.ask-elf-face { width: 64px; height: 64px; border-radius: 9999px; border: 3px solid #f2c14e; background: #b3202a url("/art/web/elf-detective.webp") 50% 6% / 150% auto no-repeat; box-shadow: 0 0 0 2px #7a1520, 0 6px 16px rgb(0 0 0 / 0.4); animation: ask-bob 6s ease-in-out infinite; }
+.ask-elf-label { border-radius: 9999px; background: #1b1b1b; color: #ffffff; padding: 2px 8px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+@keyframes ask-bob { 0%, 88%, 100% { transform: none; } 92% { transform: translateY(-6px) rotate(-4deg); } 96% { transform: translateY(0) rotate(3deg); } }
+.ask-panel { position: fixed; inset: auto 0 0; width: 100%; max-width: 100%; max-height: 88dvh; margin: 0; border: 0; border-radius: 26px 26px 0 0; background: #fff8ee; color: #1b1b1b; padding: 0; overflow-y: auto; box-shadow: 0 -10px 40px rgb(0 0 0 / 0.4); }
+.ask-panel::backdrop { background: rgb(8 16 30 / 0.55); }
+.ask-panel-body { display: flex; flex-direction: column; gap: 0.9rem; padding: 1rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom)); }
+.ask-panel .display { color: #1b1b1b; text-shadow: none; }
+@media (min-width: 700px) { .ask-panel { inset: auto 20px 20px auto; width: 360px; border-radius: 26px; max-height: min(88dvh, 720px); } }
+.agent-chip { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.15; color: #5b4a2c; }
+.agent-dot { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9999px; border: 2px solid #dcc99c; background: #ffffff; font-size: 14px; transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease; }
+.agent-lit .agent-dot { background: #1f6b3a; border-color: #f2c14e; color: #ffffff; }
+.agent-now .agent-dot { transform: scale(1.14); box-shadow: 0 0 0 4px rgb(242 193 78 / 0.5); }
+@media (prefers-reduced-motion: reduce) { .ask-elf, .agent-dot { transition: none; } .ask-elf-face { animation: none; } .agent-now .agent-dot { transform: none; } }

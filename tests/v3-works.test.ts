@@ -114,7 +114,7 @@ describe("2. one shared Elf brain for both chats", () => {
     const webTexts = web.filter((b) => b.kind === "text").map((b) => (b.kind === "text" ? b.text : ""));
     const webArt = web.filter((b) => b.kind === "image").map((b) => (b.kind === "image" ? b.src : ""));
 
-    expect(texts[0]).toBe(webTexts[0]); // verdict, flags and joke
+    expect(texts[0]).toBe(`${webTexts[0]}\n\nChecked by 5 Elf agents`); // verdict, flags and joke. the web shows the agents in its own line
     expect(texts[1].split("\n📜")[0]).toBe(webTexts[1]); // Santa's pick and the numbered options. iMessage adds only its report link
     expect(art.map((u) => u.replace("https://check-twice.vercel.app", "").replace("/art/chat/", "").replace(".png", ""))).toEqual(webArt.map((u) => u.replace("/art/gif/", "").replace(".gif", ""))); // the same seal. iMessage gets the clean still
   });

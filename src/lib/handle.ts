@@ -1,4 +1,5 @@
 // What happens when a real person texts us: check the message, remember it, reply.
+import { CHECKED_BY } from "./agent-trace";
 import { MESSAGE_MAX } from "./limits";
 import { checkMessage } from "./brain";
 import { hashSender } from "./hash";
@@ -154,6 +155,8 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
 
   // Someone who sends a message without texting START first still gets it checked. plus one line on how to begin. No link in it: this is a first reply.
   if (noLinks && !result.command) result.reply = `${result.reply}\n\n${NEW_HERE}`;
+
+  if (verdict && !result.command) result.reply = `${result.reply}\n\n${CHECKED_BY}`; // the five Elf agents. in one short last line (v3.16.3)
 
   await working; // capped at 2 s; the reply itself clears the typing bubble
   let sent = { ok: false, status: 0 };

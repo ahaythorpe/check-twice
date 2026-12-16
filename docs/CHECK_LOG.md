@@ -862,3 +862,9 @@ Which note drove it: Shane and @dlong (16 Dec) and Bella's own email (17 Dec).
 What changed: short replies after a warning are read word by word. Fake courier texts that ask you to reply Y are NAUGHTY.
 How to test: in the chat send "Can you lend me some money". Reply "Unknown. 1". It is NAUGHTY with a report.
 Which note drove it: Bella (16 Dec) and Delia (16 Dec).
+
+## v3.16.3 Ask the Elf · the five agents in plain sight
+
+What changed: a round button on every page opens a panel with five Elf agents. A trace line shows what each one did.
+How to test: tap Ask the Elf agent. paste a message and tap Check it. The five agents light up and the line shows the signs found.
+Which note drove it: Bella (16 Dec).

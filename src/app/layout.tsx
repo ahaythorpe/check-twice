@@ -2,7 +2,9 @@ import { VisitBeacon } from "@/components/VisitBeacon";
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Fraunces, Fredoka, M_PLUS_Rounded_1c, Nunito } from "next/font/google";
 import Script from "next/script";
+import { AskElf } from "@/components/AskElf";
 import { Snow } from "@/components/Snow";
+import { SMS_LINK } from "@/components/StartButton";
 import { MS_PROJECT_ID } from "@/lib/track";
 import "./globals.css";
 
@@ -41,7 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div aria-hidden className="theme-sky" />
         <div aria-hidden className="status-shade" />
         <Snow />
-        <div className="relative z-10 flex flex-1 flex-col">{children}</div>
+        <div className="relative z-10 flex flex-1 flex-col pb-24">{children}</div>
+        {/* On every page: ask the five Elf agents (v3.16.3). */}
+        <AskElf sms={SMS_LINK} />
         {/* Merry Shipmas visitor count: a random id kept in this browser, the project id and "web". No message text, no phone number. */}
         <VisitBeacon />
         <Script src="https://app.merryshipmas.com/u.js" data-project={MS_PROJECT_ID} strategy="afterInteractive" />
