@@ -729,6 +729,8 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 .scene-top { position: absolute; inset: 0 0 auto 0; height: 60%; background: linear-gradient(180deg, rgb(8 16 32 / 0.42), rgb(8 16 32 / 0.16) 60%, transparent); }
 /* The top of the page stands straight on the scene. */
 .hero-open .sticker { color: #ffffff; }
+/* A big black border round the headlines so they read over any part of the scene (Bella. 17 Dec). */
+.hero-open .sticker, [data-check-first] > .sticker { color: #ffffff; -webkit-text-stroke: 8px #000000; paint-order: stroke fill; text-shadow: 0 6px 0 rgb(0 0 0 / 0.45); }
 /* Everything under it sits on a see-through sheet in the theme's night colour so words read on snow and sky alike. */
 .scene-sheet { background: color-mix(in srgb, var(--night) 86%, transparent); border: 1.5px solid var(--line); border-radius: 32px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .key-bar { display: block; height: 8px; width: 100%; border-radius: 99px; background: rgb(0 0 0 / 0.14); overflow: hidden; }
