@@ -44,6 +44,7 @@ describe("v3.13.0 Check a message shortcut", () => {
     const s = read("src/components/CheckShortcut.tsx");
     expect(s.match(/href="#scan-top"/g)).toHaveLength(2);
     expect(s).toMatch(/getElementById\("scan-top"\)/);
+    expect(s).toContain('querySelector("[data-start]")'); // it waits until START has gone (v3.16.5)
     expect(read("src/app/globals.css")).toMatch(/\.check-shortcut-follow \{ position: fixed/);
   });
 });
