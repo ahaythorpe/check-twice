@@ -9,6 +9,8 @@ import { useTheme } from "./CountryPill";
 
 const TRICK: Record<string, string> = { parcel: "Fake parcel fees", bank: "Bank and PIN scams", family: "“Hi Mum” new number scams", tax: "Fake tax refunds", prize: "Fake jobs and prizes" };
 
+const STEPS = ["Reads it", "Finds warning signs", "Picks your country", "Plans what to do", "Replies"];
+
 type Who = { slug: string; name: string; line: string; side: "good" | "bad"; move: string };
 
 // A new theme is a new cast: the key starts the stage afresh.
@@ -61,7 +63,7 @@ function Cast({ theme }: { theme: ReturnType<typeof useTheme> }) {
     const t = setTimeout(() => {
       setAt((x) => x + 1);
       setRun((r) => r + 1);
-    }, 1700);
+    }, at === 0 ? 6500 : 4200); // slow enough to read (Bella. 17 Dec). The Elf stays longer while the agent works.
     return () => clearTimeout(t);
   }, [playing, at]);
 
@@ -105,6 +107,21 @@ function Cast({ theme }: { theme: ReturnType<typeof useTheme> }) {
               <span key={`l${run}`} aria-live="polite" data-cast-line className="speech speech-left animate-pop !max-w-none text-[14px] leading-snug font-semibold">
                 “{on.line}”
               </span>
+              {on.slug === cast.elf.slug && (
+                // The Elf introduces the agent by showing it at work: one step lights after another.
+                <span key={`w${run}`} data-elf-working className="flex flex-col gap-1.5">
+                  <span className="flex flex-wrap gap-1" aria-label="How the Elf agent works">
+                    {STEPS.map((s, i) => (
+                      <span key={s} className="elf-step" style={{ animationDelay: `${0.6 + i * 0.9}s` }}>
+                        {s}
+                      </span>
+                    ))}
+                  </span>
+                  <button type="button" data-cast-agent onClick={(e) => (e.stopPropagation(), setPlaying(false), document.querySelector<HTMLButtonElement>("[data-ask-elf]")?.click())} className="chip min-h-11 self-start border-ink bg-gold/40 text-[14px] font-bold">
+                    Ask the Elf agent
+                  </button>
+                </span>
+              )}
               {!playing && (
                 <button type="button" data-cast-again onClick={(e) => (e.stopPropagation(), again())} className="self-start text-[13px] font-bold underline underline-offset-4">
                   Meet the cast again

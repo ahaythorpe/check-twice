@@ -9,6 +9,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 import { siteCounts } from "@/lib/visits";
+import { feedbackSummary } from "@/lib/feedback-form";
 import { characterArt } from "@/lib/art";
 import { EVAL_ITEMS, score } from "@/lib/evalscore";
 import { KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
@@ -89,6 +90,23 @@ async function UseCountsPanel() {
         <p className="mt-2 text-muted">Counting of visitors began on {day(c.since)}. Merry Shipmas keeps its own count of the same visits for the judges.</p>
       </details>
     </div>
+  );
+}
+
+// Notes typed into the form on the home page. The store gives a count and an average only:
+// a person reads each note before any words are shown here.
+async function WebFormCount() {
+  await connection();
+  const f = await feedbackSummary();
+  if (!f?.count) return null;
+  return (
+    <p data-web-form className="mt-3 rounded-2xl bg-white p-3 text-[14px] leading-snug">
+      <strong>From the feedback form on the home page: </strong>
+      {f.count} {f.count === 1 ? "note" : "notes"}. Average {f.average} out of 5 for how useful it was.{" "}
+      <Link href="/" className="font-semibold underline underline-offset-2">
+        Add yours
+      </Link>
+    </p>
   );
 }
 
@@ -261,7 +279,7 @@ export default function Progress() {
         <Link href="/" className="text-sm font-semibold tracking-wide text-muted uppercase hover:text-gold">
           ← Naughty or Nice?
         </Link>
-        <h1 className="display text-4xl leading-tight font-bold sm:text-5xl">Progress</h1>
+        <h1 className="display candy-title text-4xl leading-tight font-bold sm:text-5xl">Progress</h1>
         <p className="text-base text-muted">Every fix links to its release on GitHub. Every picture is a real screenshot.</p>
         <div data-github-card className="card mt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[16px] leading-snug">
@@ -398,6 +416,11 @@ export default function Progress() {
               {p.title}
             </h3>
             <p className="text-[14px]">{p.line}</p>
+            {p.id === "outside" && (
+              <Suspense fallback={null}>
+                <WebFormCount />
+              </Suspense>
+            )}
             <ul className="mt-3 grid gap-4 md:grid-cols-2">
               {NOTES.filter((n) => n.part === p.id).map((n) => (
                 <NoteCard key={`${n.who}-${n.fix}`} n={n} />
@@ -409,7 +432,7 @@ export default function Progress() {
 
       <KeySection k={KEY[1]}>
         <div className="card grid gap-4 md:grid-cols-[1.4fr_1fr]">
-          <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-xl bg-black" aria-label="A silent demo made from clips of this site">
+          <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-xl bg-black" aria-label="A demo with music and captions made from clips of this site">
             <source src="/progress/demo-home.mp4" type="video/mp4" />
           </video>
           <ul className="flex flex-col gap-2 text-[15px] leading-snug">
