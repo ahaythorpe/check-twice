@@ -144,7 +144,7 @@ export default function Home() {
         <h2 id="text-heading" className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           Don&apos;t click it. Text it.
         </h2>
-        <p className="max-w-md text-base text-muted sm:text-lg">This phone is live. Paste a weird message and the Elf answers. Same Elf as iMessage.</p>
+        <p className="scene-note max-w-md !rounded-2xl text-base text-fg sm:text-lg">This phone is live. Paste a weird message and the Elf answers. Same Elf as iMessage.</p>
         <ThemeTip />
         <PhoneStage>
           {/* The real chat. not a recording: it talks to the same brain as iMessage and opens with the reply START gets there. */}

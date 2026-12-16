@@ -731,6 +731,8 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 .hero-open .sticker { color: #ffffff; }
 /* Everything under it sits on a see-through sheet in the theme's night colour so words read on snow and sky alike. */
 .scene-sheet { background: color-mix(in srgb, var(--night) 86%, transparent); border: 1.5px solid var(--line); border-radius: 32px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.key-bar { display: block; height: 8px; width: 100%; border-radius: 99px; background: rgb(0 0 0 / 0.14); overflow: hidden; }
+.key-bar > i { display: block; height: 100%; border-radius: 99px; background: currentColor; }
 .scene-note { background: color-mix(in srgb, var(--night) 82%, transparent); border-radius: 9999px; padding: 0.3rem 0.85rem; }
 /* Gentle loops only: lights twinkle. the aurora breathes. the sleigh crosses. */
 .tw { animation: tw 2.8s ease-in-out infinite; }

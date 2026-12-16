@@ -3,10 +3,13 @@
 import data from "./version-commits.json";
 import { REPO_URL } from "./learned";
 
-type Entry = { commits: number; sha?: string; prev?: string };
+type Entry = { commits: number; sha?: string; prev?: string; at?: string };
 const VERSIONS = data.versions as Record<string, Entry>;
 
 export const COMMIT_TOTALS = { commits: data.commits, pullRequests: data.pullRequests, upTo: data.upTo };
+
+/** The time the version was tagged, as 07:33, on the computer that built it. Undefined until git has been asked. */
+export const releaseTime = (tag: string): string | undefined => VERSIONS[tag]?.at?.slice(11, 16);
 
 /** The commit count and a GitHub link that lists exactly those commits. Undefined if the version was never counted. */
 export function versionCommits(tag: string): { commits: number; label: string; href: string; sha?: string } | undefined {

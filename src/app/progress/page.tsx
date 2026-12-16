@@ -13,7 +13,7 @@ import { characterArt } from "@/lib/art";
 import { EVAL_ITEMS, score } from "@/lib/evalscore";
 import { KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
 import { REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
-import { COMMIT_TOTALS } from "@/lib/version-commits";
+import { COMMIT_TOTALS, releaseTime } from "@/lib/version-commits";
 import { GitHubMark } from "@/components/GitHubMark";
 import { VersionLinks } from "@/components/VersionLinks";
 
@@ -97,6 +97,13 @@ const CAME_BACK = new Set(NOTES.filter((n) => n.back).map((n) => n.who)).size;
 const OUTSIDE = ["Shane", "Delia", "Ragen", "Shri"];
 const RIGHT = EVAL_ITEMS.length - score((v) => v === "NAUGHTY").fn - score((v) => v !== "NICE").fp;
 const PARADE = ["santa", "porch-pirate", "bin-chicken", "postie-elf", "card-shark", "father-christmas", "krampus", "catfish", "sheriff-elf", "drop-bear", "snake-oil-snake", "parcel-fox", "tax-weasel", "world-santa", "chip-thief-seagull", "nerd-elf"];
+// One line of real proof under each question. Counted from the repo and never typed in.
+const PROOF: Record<(typeof KEY)[number]["id"], string> = {
+  moved: `${VERSIONS.length} versions. ${NOTES.length} notes fixed. Breaks ties.`,
+  works: `${RIGHT} of ${EVAL_ITEMS.length} test messages right. Live with no login.`,
+  people: `${OUTSIDE.length} people outside the hackathon. Builders not counted.`,
+  remember: "A villain for every country. A Santa list and a 3D Elf.",
+};
 const WHOSE = { "outside user": "Outside person", "peer builder": "Builder", "own testing": "My own test" } as const;
 
 // Two phone-sized pictures side by side. Tap one to see it whole.
@@ -125,6 +132,7 @@ function NoteCard({ n }: { n: Note }) {
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <p className="text-[13px] font-bold">
           {n.who} · <time dateTime={n.date}>{day(n.date)}</time>
+          {n.time && ` · ${n.time}`}
           {n.back && <span className="note-back">Came back</span>}
         </p>
         {n.words && <blockquote className="display text-[17px] leading-snug">“{n.words}”</blockquote>}
@@ -162,6 +170,9 @@ function KeySection({ k, children }: { k: (typeof KEY)[number]; children: ReactN
         <span className="display">{k.ask}</span>
       </h2>
       {children}
+      <a href="#marking-key" className="self-start text-[13px] font-semibold underline underline-offset-2">
+        ↑ Back to the marking key
+      </a>
     </section>
   );
 }
@@ -193,8 +204,9 @@ function Ornament({ v, i, latest = false }: { v: Version; i: number; latest?: bo
             {v.tag} <span className="text-muted">“{v.name}”</span>
             {latest && <span className="ml-2 rounded-full bg-nice/15 px-2 py-0.5 align-middle font-sans text-[11px] font-bold text-nice-ink">Latest</span>}
           </h2>
-          <time dateTime={v.date} className="text-sm text-muted">
+          <time dateTime={v.date} className="text-sm font-semibold text-muted">
             {day(v.date)}
+            {releaseTime(v.tag) && ` · ${releaseTime(v.tag)}`}
           </time>
         </div>
         <p className="rounded-xl bg-white p-3 text-[15px] ring-1 ring-line">
@@ -263,6 +275,21 @@ export default function Progress() {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
+        <ul data-facts className="card grid grid-cols-2 gap-2 text-[14px] sm:grid-cols-4">
+          {[
+            [NOTES.filter((n) => n.part === "outside").length, "notes from outside people", "#part-outside"],
+            [NOTES.filter((n) => n.part === "builder").length, "notes from builders", "#part-builder"],
+            [NOTES.filter((n) => n.part === "own").length, "from my own tests", "#part-own"],
+            [DAYS, `days. ${day(VERSIONS[VERSIONS.length - 1].date)} to ${day(VERSIONS[0].date)}`, "#versions"],
+          ].map(([n, label, href]) => (
+            <li key={label}>
+              <a href={String(href)} className="flex flex-col no-underline">
+                <b className="display text-3xl">{n}</b>
+                <span className="font-semibold">{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
           <a href={`${REPO_URL}/commits/main`} className="underline underline-offset-4">
             Every commit ↗
@@ -283,11 +310,17 @@ export default function Progress() {
 
 
       {/* The marking key. word for word. and where each answer is (Bella. 17 Dec). */}
-      <nav aria-label="The marking key" data-marking-key className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {KEY.map((k) => (
+      <nav id="marking-key" aria-label="The marking key" data-marking-key className="scroll-mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {KEY.map((k, i) => (
           <a key={k.id} href={`#${k.id}`} className={`key-card key-${k.id}`}>
+            <small className="text-[11px] font-bold tracking-wider uppercase">Priority {i + 1}</small>
             <b>{k.points}</b>
             <span>{k.ask}</span>
+            {/* The bar is how much of the 100 the question is worth. It is not a mark we gave ourselves. */}
+            <i aria-hidden className="key-bar">
+              <i style={{ width: `${k.points}%` }} />
+            </i>
+            <span className="text-[12px] leading-snug font-semibold">{PROOF[k.id]}</span>
           </a>
         ))}
       </nav>
@@ -296,8 +329,48 @@ export default function Progress() {
         <a href={KEY_SOURCE} className="font-semibold underline underline-offset-2">
           official scoring
         </a>
-        . Each one is answered below in the same order.
+        . Each card jumps to its answer. The bar shows how many of the 100 points it is worth.
       </p>
+
+      {/* Bella. 17 Dec: the video first. then the timeline. then the feedback boxes. */}
+      <section id="video" aria-labelledby="video-heading" className="flex scroll-mt-4 flex-col gap-2">
+        <h2 id="video-heading" className="display text-2xl font-semibold">
+          Before and after in two minutes
+        </h2>
+        <video controls preload="none" playsInline poster="/progress/progress-video-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black" aria-label="What testers said and what changed. With music. a voice and captions.">
+          <source src="/progress/progress-video.mp4" type="video/mp4" />
+        </video>
+      </section>
+
+      <section id="versions" aria-labelledby="versions-heading" className="flex scroll-mt-4 flex-col gap-4">
+        <h2 id="versions-heading" className="display text-2xl font-semibold">
+          The timeline. Every version with its day and time and commits
+        </h2>
+        <p className="text-[14px] font-semibold">
+          This answers{" "}
+          <a href="#improvement" className="underline underline-offset-2">
+            {KEY[0].ask} ({KEY[0].points})
+          </a>
+          .
+        </p>
+        {/* Bella. 17 Dec: a candy cane pole all the way down with ornaments hanging off it. */}
+        <div className="cane">
+          <span aria-hidden className="cane-hook" />
+          <ol className="cane-line">
+            {VERSIONS.slice(0, ON_SHOW).map((v, i) => (
+              <Ornament key={v.tag} v={v} i={i} latest={i === 0} />
+            ))}
+          </ol>
+          <details data-older-versions className="cane-more" open>
+            <summary className="btn btn-check mx-auto flex w-full max-w-md cursor-pointer items-center justify-center text-center text-[16px]">See {VERSIONS.length - ON_SHOW} earlier versions</summary>
+            <ol className="cane-line">
+              {VERSIONS.slice(ON_SHOW).map((v, i) => (
+                <Ornament key={v.tag} v={v} i={i + ON_SHOW} />
+              ))}
+            </ol>
+          </details>
+        </div>
+      </section>
 
       <KeySection k={KEY[0]}>
         <div className="card grid items-center gap-5 sm:grid-cols-[1fr_auto]">
@@ -316,9 +389,6 @@ export default function Progress() {
                 <strong>{CAME_BACK} people came back</strong> and used it again.
               </li>
             </ul>
-            <a href="#versions" className="chip w-fit border-ink bg-white text-[15px] font-bold text-ink no-underline">
-              See every version on the candy cane
-            </a>
           </div>
           <Pair before="v1-home" after="now-home" beforeLabel="13 Dec · v1.0.0" afterLabel="Today" what="The home page" />
         </div>
@@ -427,29 +497,6 @@ export default function Progress() {
           </div>
         </details>
       </KeySection>
-
-      <section id="versions" aria-labelledby="versions-heading" className="flex scroll-mt-4 flex-col gap-4">
-        <h2 id="versions-heading" className="display text-2xl font-semibold">
-          Every version. One ornament each
-        </h2>
-        {/* Bella. 17 Dec: a candy cane pole all the way down with ornaments hanging off it. */}
-        <div className="cane">
-          <span aria-hidden className="cane-hook" />
-          <ol className="cane-line">
-            {VERSIONS.slice(0, ON_SHOW).map((v, i) => (
-              <Ornament key={v.tag} v={v} i={i} latest={i === 0} />
-            ))}
-          </ol>
-          <details data-older-versions className="cane-more">
-            <summary className="btn btn-check mx-auto flex w-full max-w-md cursor-pointer items-center justify-center text-center text-[16px]">See {VERSIONS.length - ON_SHOW} earlier versions</summary>
-            <ol className="cane-line">
-              {VERSIONS.slice(ON_SHOW).map((v, i) => (
-                <Ornament key={v.tag} v={v} i={i + ON_SHOW} />
-              ))}
-            </ol>
-          </details>
-        </div>
-      </section>
 
     </main>
   );

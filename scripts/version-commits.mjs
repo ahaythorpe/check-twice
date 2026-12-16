@@ -14,7 +14,7 @@ const tags = git("tag", "--sort=creatordate").split("\n").filter((t) => /^v\d+\.
 const versions = {};
 let prev = "";
 for (const tag of tags) {
-  versions[tag] = { commits: Number(git("rev-list", "--count", "--no-merges", prev ? `${prev}..${tag}` : tag)), sha: git("rev-parse", "--short=7", `${tag}^{commit}`), ...(prev ? { prev } : {}) };
+  versions[tag] = { commits: Number(git("rev-list", "--count", "--no-merges", prev ? `${prev}..${tag}` : tag)), sha: git("rev-parse", "--short=7", `${tag}^{commit}`), at: git("log", "-1", "--format=%cI", `${tag}^{commit}`), ...(prev ? { prev } : {}) };
   prev = tag;
 }
 let extra = 0;
