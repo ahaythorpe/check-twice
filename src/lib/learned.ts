@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.11.0",
+    name: "Christmas Themes",
+    date: "2026-12-16",
+    shipped: ["Choose your Christmas theme: Snow. Snow Globe. Beach Santa or World Santa", "Three of the backdrops are Bella's own paintings", "Where are you is now one line that opens so there is still one picker"],
+    drivenBy: "Bella on 16 Dec: choose your Christmas theme. with three paintings she made.",
+    source: "own testing",
+  },
+  {
     tag: "v3.10.0",
     name: "Candy Cane Tabs",
     date: "2026-12-16",

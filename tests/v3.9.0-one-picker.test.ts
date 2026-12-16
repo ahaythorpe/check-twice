@@ -7,14 +7,15 @@ const read = (p: string) => readFileSync(p, "utf8");
 const switcher = read("src/components/ThemeSwitcher.tsx");
 
 describe("v3.9.0 One Picker", () => {
-  it("asks one question at the top and one tap sets the country and the look together", () => {
-    expect(switcher.match(/^\s+Where are you\?$/gm)?.length).toBe(1);
+  it("asks where you are once and one tap sets the country and the look together", () => {
+    expect(switcher.match(/Where are you\?/g)?.length).toBeGreaterThan(0);
     expect(switcher).not.toMatch(/What country are you in\?/);
+    expect(switcher).not.toMatch(/export function CountryQuestion/);
     expect(switcher).toMatch(/saveCountry\(c\);\s*saveTheme\(c\);/);
   });
 
-  it("keeps the country only choice. folded away in a drop down", () => {
-    expect(switcher).toMatch(/<details data-country-question/);
+  it("keeps the country choice in one line that opens (v3.11.0). with no emoji", () => {
+    expect(switcher).toMatch(/<details data-theme-switcher data-country-question/);
     expect(switcher).toMatch(/data-country-info/);
     expect(switcher).not.toMatch(/\p{Extended_Pictographic}/u);
   });

@@ -1026,3 +1026,41 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 @media (min-width: 640px) { .candy-tab { font-size: 17px; min-height: 58px; } }
 @media (prefers-reduced-motion: reduce) { .candy-bar { animation: none; } .candy-tab { transition: none; } .candy-tab:hover, .candy-tab:nth-child(even):hover { transform: none; } }
 
+/* v3.11.0 Christmas Themes: a picked backdrop (data-scene on <html>) replaces
+   the country's drawn scene. Three are Bella's paintings. shown as one picture
+   that drifts a little as you scroll. "world" is the night globe drawn in code.
+   Only the picked picture is downloaded. */
+.scene-img { position: absolute; inset: 0 0 -36px 0; opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; transform: translate3d(0, calc(var(--plx-s, 0) * -22px), 0); }
+.scene-img::after { content: ""; position: absolute; inset: 0; background-image: var(--img); background-size: cover; background-position: center bottom; background-repeat: no-repeat; }
+:root[data-scene="snow"] .scene-img-snow { --img: url("/art/scenes/snow.webp"); }
+:root[data-scene="globe"] .scene-img-globe { --img: url("/art/scenes/snow-globe.webp"); }
+:root[data-scene="beach"] .scene-img-beach { --img: url("/art/scenes/beach-santa.webp"); }
+:root[data-scene="snow"] .scene-img-snow, :root[data-scene="globe"] .scene-img-globe, :root[data-scene="beach"] .scene-img-beach { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
+:root[data-scene] .hero-scene:not(.snowday) .scene { opacity: 0; visibility: hidden; }
+:root[data-scene="world"] .hero-scene:not(.snowday) .scene-world { opacity: 1; visibility: visible; }
+:root[data-scene="world"] .hero-scene:not(.snowday) .scene-world * { animation-play-state: running; }
+:root[data-scene="world"] .hero-scene:not(.snowday) { background: #0a1030; }
+:root[data-scene="snow"] .hero-scene:not(.snowday) { background: #6b4fa3; }
+:root[data-scene="globe"] .hero-scene:not(.snowday) { background: #1c2256; }
+:root[data-scene="beach"] .hero-scene:not(.snowday) { background: #f8c98f; }
+:root[data-scene="beach"] .scene-top { opacity: 0.35; }
+/* A wide screen crops a tall painting. so it is shown whole in the middle. fading into a soft blurred copy that fills the sides. */
+@media (min-aspect-ratio: 1/1) {
+  .scene-img::before { content: ""; position: absolute; inset: -40px; background-image: var(--img); background-size: cover; background-position: center 78%; filter: blur(26px) brightness(0.82); }
+  .scene-img::after { inset: 0 auto 0 50%; height: 100%; aspect-ratio: 941 / 1672; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+}
+
+/* The four picture cards. */
+.xmas-card { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: 58px; min-width: 0; padding: 0 2px 4px; border-radius: 16px; border: 2.5px solid #ffffff; background-size: cover; background-position: center; overflow: hidden; box-shadow: 0 3px 0 rgb(0 0 0 / 0.25); transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.xmas-card > span { position: relative; font-family: var(--font-fredoka), var(--font-baloo), ui-rounded, sans-serif; font-weight: 700; font-size: 12.5px; line-height: 1.05; color: #ffffff; text-shadow: -1.5px -1.5px 0 #13233d, 1.5px -1.5px 0 #13233d, -1.5px 1.5px 0 #13233d, 1.5px 1.5px 0 #13233d, 0 2.5px 0 #13233d; }
+.xmas-card-snow { background-image: url("/art/scenes/snow-thumb.webp"); }
+.xmas-card-globe { background-image: url("/art/scenes/snow-globe-thumb.webp"); }
+.xmas-card-beach { background-image: url("/art/scenes/beach-santa-thumb.webp"); }
+.xmas-card-world { background: radial-gradient(120% 90% at 50% 130%, #1c5a43 0 38%, #131d52 39% 46%, transparent 47%), radial-gradient(60% 40% at 30% 20%, rgb(124 245 200 / 0.55), transparent 70%), radial-gradient(50% 35% at 75% 30%, rgb(160 130 255 / 0.5), transparent 70%), #0a1030; }
+.xmas-card-face { position: absolute; top: 1px; left: 50%; width: 40px; height: 40px; margin-left: -20px; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5)); }
+.xmas-card:active { transform: scale(0.95); }
+.xmas-card[aria-pressed="true"] { border-color: #f5b82e; box-shadow: 0 0 0 3px #f5b82e, 0 4px 0 rgb(0 0 0 / 0.3); }
+.xmas-card:focus-visible { outline: 3px solid #f5b82e; outline-offset: 2px; }
+@media (min-width: 640px) { .xmas-card { min-height: 76px; } .xmas-card > span { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .scene-img { transform: none; transition: none; } .xmas-card { transition: none; } }
+

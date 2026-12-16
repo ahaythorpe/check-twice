@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.11.0 "Christmas Themes" - 2026-12-16
+
+Driven by: Bella on 16 Dec: "choose your Christmas theme" with Christmas snow. a snow globe. beach Santa and one for global Christmas. with three paintings she made.
+
+- 🎄 Four picture cards under the tabs: Snow. Snow Globe. Beach Santa and World Santa. Tap one to wear it as the backdrop. Tap it again to go back to your country's own scene.
+- 🖼️ The first three are Bella's paintings. World Santa is the night globe drawn in code. Only the picked painting is downloaded.
+- 👆 Still one picker to look at: "Where are you?" is now one line that opens. Your country is worked out from your clock.
+- 🖥️ On a wide screen the painting sits whole in the middle and fades into a soft blurred copy at the sides.
+- 📱 START is still on the first screen of a 360 by 640 phone (bottom edge at 633 px). Reduce Motion holds the backdrop still.
+- [~] The sky and front layer sheet is filed at docs/design/scene-layers-sheet.png but not used: it is one small picture of six. Real depth needs the six files saved one by one.
+
 ## v3.10.0 "Candy Cane Tabs" - 2026-12-16
 
 Driven by: Bella on 16 Dec: "can we have What we learned. Progress etc as part of a big tab bar in candy cane striped bubble writing. something different and fun".

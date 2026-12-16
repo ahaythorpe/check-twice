@@ -68,6 +68,10 @@ export function HeroScene() {
       <Floaters />
       {/* v3.7.0: far. mid and near layers of each scene move at different speeds as you scroll. */}
       <ParallaxDriver />
+      {/* v3.11.0: Bella's painted backdrops. CSS shows one when a Christmas theme is picked and loads only that one. */}
+      <div className="scene-img scene-img-snow" />
+      <div className="scene-img scene-img-globe" />
+      <div className="scene-img scene-img-beach" />
       {/* Snow falls in front of the scene and behind the page. CSS hides it for the World theme and for Reduce Motion. */}
       {/* USA: snow and a lit tree at dusk */}
       <svg {...SVG} className="scene scene-us">

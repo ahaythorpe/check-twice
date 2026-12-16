@@ -6,9 +6,9 @@
 // tip and the samples in the phone. all at once and with no reload.
 import Link from "next/link";
 import { characterArt } from "@/lib/art";
-import { COUNTRIES, REPORT_PLACE, SOURCES, type Country } from "@/lib/country";
+import { REPORT_PLACE, SOURCES, type Country } from "@/lib/country";
 import { castFor } from "@/lib/villains";
-import { saveCountry, saveTheme, useCountry, useTheme } from "./CountryPill";
+import { saveCountry, saveScene, saveTheme, useCountry, useScene, useTheme, type Scene } from "./CountryPill";
 
 // One chip per theme with its characters. A character with no picture yet shows "Art coming". never an emoji.
 const THEMES: { c: Country; label: string; who: { slug: string; name: string }[] }[] = [
@@ -17,6 +17,8 @@ const THEMES: { c: Country; label: string; who: { slug: string; name: string }[]
   { c: "UK", label: "UK", who: [{ slug: "chip-thief-seagull", name: "Chip-Thief Seagull" }, { slug: "father-christmas", name: "Father Christmas" }] },
   { c: "OTHER", label: "Other", who: [{ slug: "world-santa", name: "Santa on the sleigh route" }] },
 ];
+
+const PLACE: Record<Country, string> = { AU: "Australia", UK: "UK", US: "US", OTHER: "Other" };
 
 function Face({ slug, name }: { slug: string; name: string }) {
   const src = characterArt(slug);
@@ -32,20 +34,28 @@ function Face({ slug, name }: { slug: string; name: string }) {
   return <img src={src} alt="" width={40} height={40} className="theme-face object-contain" />;
 }
 
-// v3.9.0 One Picker (a tester. 16 Dec: "two similar pickers at the top confused me"):
-// one question with four chips. A tap sets where you are and the look together.
+// v3.11.0: with the Christmas theme cards above. the country is one line that
+// opens. so there is still only one picker to look at (a tester. 16 Dec: "two
+// similar pickers at the top confused me") and START stays on the first screen.
+// Your country is worked out from your clock. Tap Change to pick another: one
+// tap sets the reporting steps. the villains and the colours together.
 export function ThemeSwitcher() {
   const theme = useTheme();
+  const country = useCountry();
   const pick = (c: Country) => {
     saveCountry(c);
     saveTheme(c);
   };
   return (
-    <div role="group" aria-labelledby="where-q" data-theme-switcher className="flex w-full flex-col gap-1.5">
-      <p id="where-q" className="scene-note mx-auto w-fit text-center text-[14px] font-extrabold">
-        Where are you?
-      </p>
-      <div className="grid w-full grid-cols-4 gap-1.5">
+    <details data-theme-switcher data-country-question className="top-drop w-full">
+      <summary>
+        <span data-country-info>
+          <strong>Where are you? {country ? PLACE[country] : ""}</strong>
+          {country ? ` · ${whatYouGet(country)}` : ""}
+        </span>
+        <span className="top-drop-more">Change</span>
+      </summary>
+      <div role="group" aria-label="Where are you?" className="mt-2 grid w-full grid-cols-4 gap-1.5">
         {THEMES.map((t) => (
           <button key={t.c} type="button" data-theme-chip={t.c} className="theme-chip" aria-pressed={theme === t.c} onClick={() => pick(t.c)}>
             <span className="flex items-end justify-center -space-x-2">
@@ -54,6 +64,39 @@ export function ThemeSwitcher() {
               ))}
             </span>
             <span>{t.label}</span>
+          </button>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+// v3.11.0 Christmas Themes (Bella. 16 Dec: "choose your Christmas theme": Christmas
+// snow. a snow globe. beach Santa and one for global Christmas). Four picture
+// cards. Bella drew the first three. the fourth is World Santa over the night
+// globe drawn in code. Tap a card to wear it. Tap it again to go back to your country's own.
+const WORLD_SANTA = characterArt("world-santa");
+const SCENE_CARDS: { s: Scene; label: string }[] = [
+  { s: "snow", label: "Snow" },
+  { s: "globe", label: "Snow Globe" },
+  { s: "beach", label: "Beach Santa" },
+  { s: "world", label: "World Santa" },
+];
+
+export function ChristmasThemes() {
+  const scene = useScene();
+  return (
+    <div role="group" aria-labelledby="xmas-q" data-christmas-themes className="flex w-full flex-col gap-1.5">
+      <p id="xmas-q" className="scene-note mx-auto w-fit text-center text-[14px] font-extrabold">
+        Choose your Christmas theme
+      </p>
+      <div className="grid w-full grid-cols-4 gap-1.5">
+        {SCENE_CARDS.map((c) => (
+          <button key={c.s} type="button" data-scene-card={c.s} className={`xmas-card xmas-card-${c.s}`} aria-pressed={scene === c.s} onClick={() => saveScene(scene === c.s ? undefined : c.s)}>
+            {/* The night globe has no painting. so its card shows the World Santa himself. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {c.s === "world" && WORLD_SANTA && <img src={WORLD_SANTA} alt="" width={40} height={40} className="xmas-card-face" />}
+            <span>{c.label}</span>
           </button>
         ))}
       </div>
@@ -86,39 +129,12 @@ export function TopTabs({ current = "/" }: { current?: string }) {
   );
 }
 
-const PLACE: Record<Country, string> = { AU: "Australia", UK: "UK", US: "US", OTHER: "Other" };
 // What changes with the country. in one line. Counted from the source files. never typed in.
 function whatYouGet(c: Country): string {
   if (c === "OTHER") return "No single country's agency. The Elf points you to your own fraud line and your bank.";
   const n = SOURCES[c].length;
   const place = REPORT_PLACE[c];
   return `${n} official ${n === 1 ? "source" : "sources"} cited. Report to ${place.name.replace(/^the /, "")} at ${place.site}.${place.forward ? ` Forward scam texts to ${place.forward.replace(/ \(.*\)$/, "")}.` : ""}`;
-}
-
-// The reporting steps follow the chip you tapped. This drop down is only for
-// someone who wants one country's look with another country's reporting steps.
-export function CountryQuestion() {
-  const country = useCountry();
-  return (
-    <details data-country-question className="top-drop w-full">
-      <summary>
-        <span data-country-info>{country ? whatYouGet(country) : "Official sources and reporting steps for your country."}</span>
-        <span className="top-drop-more">Change</span>
-      </summary>
-      <div role="group" aria-labelledby="country-q" className="mt-2 flex w-full flex-col gap-1.5">
-        <p id="country-q" className="text-center text-[13px] font-extrabold">
-          Reporting steps for a different country
-        </p>
-        <div className="grid grid-cols-4 gap-1.5">
-          {(["AU", "UK", "US", "OTHER"] as const).filter((c) => COUNTRIES.includes(c)).map((c) => (
-            <button key={c} type="button" data-country={c} className="pick" aria-pressed={country === c} onClick={() => saveCountry(c)}>
-              {PLACE[c]}
-            </button>
-          ))}
-        </div>
-      </div>
-    </details>
-  );
 }
 
 // The Elf's tip. in the theme's own words. The advice is the same everywhere.

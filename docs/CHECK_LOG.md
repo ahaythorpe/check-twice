@@ -802,3 +802,9 @@ What changed: TopTabs is a candy cane framed bar of five bubble tabs. on the hom
 How to test: open the home page on a phone. Tap Progress: the same bar is there with Progress in gold. Tap Home to come back.
 Which note drove it: Bella (16 Dec): "a big tab bar in candy cane striped bubble writing. something different and fun".
 
+## v3.11.0 Christmas Themes · four backdrops to choose from
+
+What changed: four theme cards under the tabs set the backdrop (three paintings and the night globe). The country question is one line that opens.
+How to test: on a phone tap Snow Globe: the backdrop changes. Reload: it is remembered. Tap it again: your country's scene comes back.
+Which note drove it: Bella (16 Dec): "choose your Christmas theme" and her three paintings.
+
