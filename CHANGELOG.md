@@ -2,6 +2,19 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.7.0 "Elf Alive" - 2026-12-16
+
+Driven by: Jay on 16 Dec after seeing much better 3D and video elsewhere: the Elf and the catch should move like a hand animated character. not a toy.
+
+- 🧝 The 3D Elf breathes. shifts its weight and blinks at uneven gaps (sometimes twice). Its eyes glance around and follow your finger. Its hat lags behind the head and bounces when it lands. Every pose blends on a spring so nothing snaps.
+- 🔎 Thinking: the magnifying glass sweeps across in a slow figure of eight and the head and eyes follow it. Brows lift.
+- 🔏 Stamp: a crouch. a hop with a stretch. a slam with a squash. then a wobble to rest. Eyes shut on the hit.
+- 🪤 The catch is a short scene: the villain hops and dodges. flinches as the net comes. the Elf winds up and throws. the net flies in an arc. spins open and lands with a squash. the villain struggles. then CAUGHT slams down with a flash. a screen shake and confetti. A buzz on phones that allow it. About 2.7 s.
+- 🏞️ Depth: the sky. middle and front of each theme scene move at different speeds as you scroll (tree and snow. sun and surfboard. moon and lamp. aurora and sleigh).
+- 👻 The floating characters breathe in and out like ghosts and scatter to the edges when a verdict lands. then drift back.
+- 🧊 Optional sculpted Elf: set NEXT_PUBLIC_ELF_GLB and its idle. thinking. stamp and throw clips play on the same moods (docs/ELF-GLB.md).
+- 🪶 Kept light: no new packages. three.js still loads late and only on screen. the frame loop stops off screen. transform and opacity only. Reduce Motion shows the still end frames. No WebGL shows the drawn Elf.
+- 🧪 New tests: tests/v3.7.0-elf-alive.test.ts (spring is steady at any frame rate. stamp and throw timing. blink. catch order under 3 s. reduced motion in every moving part. fallback and model drop in. no new packages).
 ## v3.6.8 "Clear Cards" - 2026-12-16
 
 Driven by: three notes from Bella on 16 Dec with screenshots: "make these clear white cards". "lighter snowy tree tab please". and "can we have these buttons at the top of the page and more gaps to see the beautiful UI".

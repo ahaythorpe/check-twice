@@ -758,3 +758,15 @@ Which note drove it: Bella's iPhone test of 15 Dec. Numbered 3.6.7 because v3.6.
 What changed: the order and spacing of the top controls. the cast tiles. and the background of /progress.
 How to test: open the home page: the tabs are the first row. Scroll to "Who the Elf is after": every card is white. Open /progress on a phone and a laptop.
 Which note drove it: Bella's three screenshots of 16 Dec. START bottom edge is 582 px on a 360 by 640 phone.
+
+## v3.7.0 Elf Alive · the animation patch. applied on v3.6.8
+
+- [x] The patch applied with no conflicts. 690 tests pass. lint clean. build exits 0. No new packages.
+- [x] Walked the guide to the catch in a phone sized browser at 360. 390 and 430: the catch scene plays and ends on CAUGHT. No page errors. no sideways scroll.
+- [x] Reduce Motion: the drawn Elf and the still caught frame.
+- [~] Not watched by a person yet: the Elf's blink. glance and finger follow. the scroll depth and the floaters scattering. Those need eyes on a real phone.
+- [~] The sculpted Elf is optional and not set up: no model file exists yet (docs/ELF-GLB.md).
+
+What changed: animation only. No detector or Linq files.
+How to test: the six phone steps in the patch notes. starting with the Elf beside "Naughty or Nice?".
+Which note drove it: Bella (16 Dec): the Elf and the catch should move like a hand animated character.

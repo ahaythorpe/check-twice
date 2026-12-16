@@ -16,6 +16,7 @@ import { highlight } from "@/lib/highlight";
 import { SealStamp } from "./SealStamp";
 import { StopIt } from "./StopIt";
 import { ElfPlan } from "./ElfPlan";
+import { VERDICT_EVENT } from "./FloaterScatter";
 
 export const VERDICT_STYLE: Record<
   Verdict,
@@ -82,6 +83,8 @@ export function VerdictCard({
       y: [0, 3, 0], // a 3 px thud, 300 to 480 ms after the stamp starts (motion notes, moment 4)
       transition: { duration: 0.18, ease: "easeOut" },
     });
+    // v3.7.0: the floating characters behind the page scatter as the seal lands.
+    window.dispatchEvent(new CustomEvent(VERDICT_EVENT, { detail: result.verdict }));
     if (result.verdict !== "NICE") return;
     import("canvas-confetti")
       .then(({ default: confetti }) =>
