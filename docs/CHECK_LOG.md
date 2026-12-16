@@ -776,3 +776,10 @@ Which note drove it: Bella (16 Dec): the Elf and the catch should move like a ha
 What changed: public/art/chatgpt/parcel-fox.png added. The home page Elf is 96 px. floaters 76 px. scene depth about doubled.
 How to test: open the home page and tap UK: the fox drifts behind the page and is on the cast card. Watch the Elf beside "Naughty or Nice?" blink. Scroll and watch the tree and moon move.
 Which note drove it: Bella (16 Dec): "animations missing" and the Parcel Fox image.
+
+## v3.8.0 Tell the Elf · a feedback form on the home page
+
+What changed: FeedbackForm at the foot of the home page. /api/feedback keeps notes in Redis (private) and shows only a count and an average.
+How to test: scroll to "Tell the Elf what to fix". pick a score. write a note. tap Preview my feedback then Send it. Read notes with node --env-file=.env.local scripts/read-feedback.mjs
+Which note drove it: Bella (16 Dec): "I like this. let's integrate a feedback form on my web".
+- [~] Saving was not tried on this computer: it has no store keys. so the form showed its "notebook is shut" line here.

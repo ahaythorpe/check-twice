@@ -7,6 +7,7 @@ import { GuideBar } from "@/components/GuideBar";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
 import { HeroScene } from "@/components/HeroScene";
 import { Elf3D } from "@/components/Elf3D";
+import { FeedbackForm } from "@/components/FeedbackForm";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PasteHelp } from "@/components/PasteHelp";
 import { ScanBox } from "@/components/ScanBox";
@@ -144,6 +145,8 @@ export default function Home() {
       <Suspense fallback={null}>
         <LiveCounts />
       </Suspense>
+
+      <FeedbackForm />
 
       <footer aria-labelledby="learn-heading" className="flex w-full max-w-xl flex-col items-center gap-3 border-t border-line pt-6">
         <h2 id="learn-heading" className="display text-xl font-bold">
