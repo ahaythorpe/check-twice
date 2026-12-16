@@ -513,11 +513,12 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
     // Language Elf: name the language and look for the same tricks in its own words.
     const w = worldSigns(text, name);
     if (w.secret && (w.verify || w.account || unknown)) add(5, "code_theft", `It asks for a password or code (in ${name}). No real company will ever ask you for these.`, w.secret);
-    if (w.parcel && (w.pay || unknown)) add(3, "parcel_fee", `It is a parcel message (in ${name}) that wants you to pay or tap a link. Real couriers don't text you a link to pay.`, w.pay ?? w.parcel);
-    if (w.account && (w.verify || unknown)) add(3, "account_phishing", `It says an account is locked and asks you to confirm it (in ${name}) through a link.`, w.account);
-    if (w.prize) add(2, "prize", `It says you've won or been selected for something (in ${name}).`, w.prize);
+    if (w.parcel && (w.pay || unknown)) add(unknown ? (w.pay ? 5 : 4) : 3, "parcel_fee", `It is a parcel message (in ${name}) that wants you to pay or tap a link. Real couriers don't text you a link to pay.`, w.pay ?? w.parcel);
+    if (w.account && (w.verify || unknown)) add(unknown ? (w.verify ? 5 : 4) : 3, "account_phishing", `It says an account is locked and asks you to confirm it (in ${name}) through a link.`, w.account);
+    if (w.prize) add(unknown ? 4 : 2, "prize", `It says you've won or been selected for something (in ${name}).`, w.prize);
     if (w.urgent) add(1, "none", `It pushes you to act fast (in ${name}).`, w.urgent);
-    add(2, "none", name ? `This looks like ${name}. I read English best so I cannot clear it.` : read.why === "script" ? "It is written in a script I cannot read so I cannot clear it." : "It is not in English so I cannot read it well enough to clear it.");
+    // The language is never a warning sign (a tester. 17 Dec). It adds no points. It only means the Elf can not say NICE.
+    add(0, "none", name ? `This looks like ${name}. I read English best so I cannot clear it.` : read.why === "script" ? "It is written in a script I cannot read so I cannot clear it." : "It is not in English so I cannot read it well enough to clear it.");
     if (unknown && !signals.some((x) => x.quote === unknown)) add(1, "suspicious_link", "It has a link I do not know inside words I cannot read.", unknown);
   }
 
@@ -670,7 +671,7 @@ export const FILLERS = ["You can't confirm who sent this from the message itself
 // The warning signs, one per line, each starting with the exact words from the
 // message that gave it away. A quoted link is left out (no links in a first reply).
 function signsBlock(flags: Pick<Flag, "reason" | "quote" | "source">[]): string {
-  const real = flags.filter((f) => !FILLERS.includes(f.reason)).slice(0, 3);
+  const real = flags.filter((f) => !FILLERS.includes(f.reason) && !/I read English best|in a script I cannot read|not in English so I cannot/.test(f.reason)).slice(0, 3); // the language is never listed as a warning sign
   if (!real.length) return "";
   return `Warning signs:\n\n${real.map((f, i) => `${i + 1}) ${f.quote && !hasLink(f.quote) ? `"${f.quote}": ` : ""}${shortReason(f.reason)}${f.source ? ` (${f.source})` : ""}`).join("\n\n")}\n\n`;
 }
@@ -742,7 +743,13 @@ function padReasons(reasons: string[], verdict: Verdict, hosts: string[] = [], t
 }
 
 // The points behind the verdict. The card shows three reasons. this holds every sign.
-function scoreOf(signals: Signal[]): Score {
+// "I can not read this well" is about the Elf and not the message.
+const UNREAD = /I read English best|in a script I cannot read|not in English so I cannot/;
+export const UNREAD_RISK = "No warning signs found. But I read English best so I can not clear it. That is about me and not about the message.";
+export const UNREAD_CHANGES = "Paste it in English and I can check it properly. A phone can translate it for you. I'd say NAUGHTY if it asks for money or a code or a login.";
+
+function scoreOf(all: Signal[]): Score {
+  const signals = all.filter((s) => !UNREAD.test(s.reason));
   const points = new Map<string, number>();
   for (const s of signals) {
     const label = plainWords(shortReason(s.reason));
@@ -989,11 +996,14 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
 
   text = text.replace(/\*\*/g, ""); // stray bold marks from a pasted email hide the words
   const { signals, brand, hosts } = collectSignals(text, ctx.assumeReadable);
-  const verdict = verdictFromScore(signals.reduce((s, x) => s + x.weight, 0));
+  let verdict = verdictFromScore(signals.reduce((s, x) => s + x.weight, 0));
+  // Not a word against the message but the Elf can not read it well: NOT SURE and never NICE.
+  const unread = signals.some((x) => UNREAD.test(x.reason));
+  if (unread && verdict === "NICE") verdict = "NOT_SURE";
   // A few words sent right after a warning never turn into a NICE. The warning stands.
   if (verdict === "NICE" && ctx.last && ctx.last.verdict !== "NICE" && text.trim().length <= SHORT_REPLY) return withLinkRule(oneCommand("UNCLEAR", text, ctx), ctx);
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
-  const sorted = [...signals].sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
+  const sorted = [...signals].filter((x) => verdict !== "NAUGHTY" || !UNREAD.test(x.reason)).sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
   const reasons = padReasons(sorted, verdict, hosts, text);
   // Where the brand is from decides the sources and the villain; where the person is decides the reporting steps.
   const where = whereFor(text, ctx.country, ctx.hint);
@@ -1007,7 +1017,8 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const quip = elfLine(verdict, where.known ? where.country : undefined, text);
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other, quip);
   const score = verdict === "NICE" ? undefined : scoreOf(signals);
-  return withLinkRule({ quip, risk: riskLine(verdict, flags, score?.signals.length), verdict, scam_type, reasons, flags, ...(score ? { score } : {}), villain, next_step, reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country) }, ctx);
+  const onlyUnread = unread && !score?.signals.length && verdict === "NOT_SURE";
+  return withLinkRule({ quip, risk: onlyUnread ? UNREAD_RISK : riskLine(verdict, flags, score?.signals.length), verdict, scam_type, reasons, flags, ...(score && !onlyUnread ? { score } : {}), villain, next_step, reply: onlyUnread ? reply.replace(/Medium risk:[^\n]*/, UNREAD_RISK) : reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country), ...(onlyUnread ? { change: UNREAD_CHANGES } : {}) }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
