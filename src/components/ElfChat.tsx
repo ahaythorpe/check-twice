@@ -3,6 +3,7 @@
 // same brain as iMessage (POST /api/brain) and sends the same things in the same
 // order: the verdict, the seal, then Santa's pick. The conversation lives in
 // this tab only and is gone when it closes.
+import { MESSAGE_MAX } from "@/lib/limits";
 import Link from "next/link";
 import { ChatText } from "./ChatText";
 import { useReducedMotion } from "motion/react";
@@ -63,7 +64,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
   const add = (from: Line["from"], bubble: Bubble) => setLines((all) => [...all, { ...bubble, from, id: nextId.current++ }]);
 
   function send(message: string) {
-    const text = message.trim().slice(0, 2000);
+    const text = message.trim().slice(0, MESSAGE_MAX);
     if (!text || busy) return;
     setDraft("");
     return ask({ text }, { kind: "text", text });
@@ -226,7 +227,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
               }
             }}
             rows={1}
-            maxLength={2000}
+            maxLength={MESSAGE_MAX}
             placeholder={home ? "Message" : "Paste a weird message"}
             className="no-bar max-h-24 min-h-10 min-w-0 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
           />

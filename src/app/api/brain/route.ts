@@ -5,13 +5,14 @@
 // like "1" or BLOCK gets the same answer it would in iMessage.
 import { isCountry } from "@/lib/country";
 import { checkMessage } from "@/lib/brain";
+import { MESSAGE_MAX } from "@/lib/limits";
 import { IMAGE_RE, MAX_IMAGE_CHARS } from "@/lib/llm";
 import { readDataUrl } from "@/lib/ocr";
 import { redact } from "@/lib/redact";
 import { BRAIN_IP_LIMIT, HOUR, rateLimit } from "@/lib/ratelimit";
 import { parseLast } from "@/lib/webchat";
 
-const MAX_LEN = 2000;
+const MAX_LEN = MESSAGE_MAX;
 
 // First address in x-forwarded-for is the visitor on Vercel. Kept in memory only, never logged.
 function clientIp(request: Request): string {

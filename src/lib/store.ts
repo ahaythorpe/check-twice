@@ -4,6 +4,7 @@
 // not configured (local dev, tests) or not answering.
 // Nothing here ever holds a raw phone number: senders are hashed ids and turn
 // text is already redacted.
+import { MESSAGE_MAX } from "./limits";
 import type { CheckContext, CheckResult } from "./brain";
 import { redactForPublic } from "./redact";
 import { tryKv } from "./redis";
@@ -104,7 +105,7 @@ export async function saveResult(text: string, result: CheckResult, now = new Da
   const stored: StoredResult = {
     id,
     at: now.toISOString(),
-    text: clean(text).slice(0, 2000),
+    text: clean(text).slice(0, MESSAGE_MAX),
     result: { ...result, reasons: result.reasons.map(clean) as CheckResult["reasons"], flags: result.flags.map((f) => ({ ...f, reason: clean(f.reason), ...(f.quote ? { quote: clean(f.quote) } : {}) })), ...(result.score ? { score: { ...result.score, signals: result.score.signals.map((s) => ({ ...s, label: clean(s.label) })) } } : {}) },
   };
   const shared = await tryKv((r) => r.set(`r:${id}`, stored, { ex: RESULT_TTL_S }));
