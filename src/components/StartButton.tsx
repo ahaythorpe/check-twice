@@ -15,7 +15,7 @@ export function StartButton() {
         <a href={SMS_LINK} data-start className="seal-btn animate-glow-pulse w-full">
           <WaxSeal className="size-9 shrink-0" />
           <span className="flex flex-col text-left leading-tight">
-            <span className="text-xs font-semibold opacity-90">Prefer iMessage?</span>
+            <span className="text-xs font-semibold opacity-90">Got an iPhone? iMessage by Linq</span>
             <span className="text-[17px] font-bold">Text START to the Elf</span>
           </span>
         </a>

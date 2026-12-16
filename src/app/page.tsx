@@ -82,10 +82,12 @@ export default function Home() {
         {/* Check first (two testers. 16 Dec): the paste box and START are on the first phone screen. under the tabs and themes. */}
         <div data-check-first className="relative z-[2] flex w-full max-w-xl flex-col items-center gap-1">
           <h1 className="display sticker text-center text-[1.55rem] leading-[1.05] font-bold sm:text-5xl">Is that message a scam?</h1>
+          {/* Linq is the main way in: the real message in Messages. The box below is for everyone else (Bella. 17 Dec). */}
+          <StartButton />
+          <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? Paste it here and check it.</p>
           <div id="scan-top" className="w-full scroll-mt-12 pt-4 pb-1 sm:pt-14">
             <ScanBox canReadImages={canReadScreenshots()} />
           </div>
-          <StartButton />
           {/* Nothing important should be missed: one tap to each part (Bella. 17 Dec). */}
           <nav aria-label="Jump to" data-jump className="mt-2 grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
             {[["▶ Watch the demo", "#demo-heading"], ["📈 Progress", "/progress"], ["💬 Feedback", "/learned"], ["🛡️ Trust and tests", "/trust"]].map(([label, href]) => (
