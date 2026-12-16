@@ -47,6 +47,7 @@ export function ScanBox({
 }) {
   const [text, setText] = useState("");
   const [result, setResult] = useState<Scan | null>(null);
+  const verdictAt = useRef<HTMLDivElement>(null);
   const [scanned, setScanned] = useState(""); // the message the result is about
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -120,6 +121,8 @@ export function ScanBox({
       setScanned(data.scanned_text ?? ("text" in body ? body.text : ""));
       setResult(data);
       window.dispatchEvent(new CustomEvent("elf:result", { detail: data.verdict })); // the guided tour listens
+      // v3.9.0: bring the verdict to the top of the screen (a tester. 16 Dec: "the verdict lands below the fold").
+      requestAnimationFrame(() => verdictAt.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
     } catch (e) {
       setResult(null);
       setError(
@@ -350,7 +353,9 @@ export function ScanBox({
           {error}
         </p>
       )}
-      {result && <VerdictCard result={result} message={scanned} onAnswer={answer} />}
+      <div ref={verdictAt} data-verdict-at className="scroll-mt-3">
+        {result && <VerdictCard result={result} message={scanned} onAnswer={answer} />}
+      </div>
     </section>
   );
 }
