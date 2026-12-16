@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.16.3 "Ask the Elf" - 2026-12-17
+
+Driven by: Bella on 16 Dec: the app has agents but nobody can see that.
+
+- 🔔 A round "Ask the Elf agent" button on every page. It steps aside when it would cover START. a send button or what to do next.
+- 🧝 The panel names the five Elf agents and lights them up one by one while your message is checked.
+- 🧾 After every check one line shows what each agent really did: signs found. country picked. steps written. Tap it for more.
+- 💬 iMessage verdicts end with "Checked by 5 Elf agents".
+- ♿ No lights or bob for Reduce Motion. Esc closes the panel and the focus goes back to the button.
+- 🧪 New tests: tests/v3.16.3-ask-elf.test.ts.
+
 ## v3.16.2 "Unknown Means Careful" - 2026-12-17
 
 Driven by: Bella on iMessage on 16 Dec replied "Unknown. 1" to a NOT SURE and got a NICE seal. Delia (came back) sent a fake Aramex text that came back NICE: 'Send "Y" to receive the link'. And Bella's real bonus email.

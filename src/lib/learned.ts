@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.16.3",
+    name: "Ask the Elf",
+    date: "2026-12-17",
+    shipped: ["A round Ask the Elf agent button on every page", "Five Elf agents light up while your message is checked", "One line after every check shows what each agent did"],
+    drivenBy: "Bella on 16 Dec: the app has agents but nobody can see that.",
+    source: "own testing",
+  },
+  {
     tag: "v3.16.2",
     name: "Unknown Means Careful",
     date: "2026-12-17",
