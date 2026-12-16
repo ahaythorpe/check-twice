@@ -7,6 +7,13 @@ import type { CheckResult } from "@/lib/brain";
 import { familyChecklist } from "@/lib/checklist";
 import { ReportNow } from "./ReportNow";
 
+// Opens the How to block steps in the Stop it list below.
+function showBlock() {
+  const row = document.getElementById("stop-row-block");
+  row?.querySelector("details")?.setAttribute("open", "");
+  row?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+}
+
 export function DoNow({ result }: { result: CheckResult }) {
   const [state, setState] = useState<"idle" | "copied" | "blocked">("idle");
   const checklist = familyChecklist(result);
@@ -25,6 +32,16 @@ export function DoNow({ result }: { result: CheckResult }) {
         Do this now
       </h4>
       <p className="mt-0.5 text-[17px] leading-snug font-bold">{result.next_step}</p>
+      {result.verdict !== "NICE" && (
+        // v3.14.1: what to do next in one line (a tester on 16 Dec: block or report. above the fold on a phone).
+        <p data-next-line className="mt-1 text-[15px] leading-snug font-semibold">
+          Then{" "}
+          <button type="button" onClick={showBlock} className="font-bold underline underline-offset-2">
+            block the sender
+          </button>{" "}
+          and report it.
+        </p>
+      )}
       {result.verdict !== "NICE" && <ReportNow result={result} />}
       {checklist && (
         <button type="button" data-copy-checklist onClick={copy} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-gold/30 text-[14px] font-bold">
