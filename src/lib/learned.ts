@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.6.5",
+    name: "Open Window",
+    date: "2026-12-16",
+    shipped: ["The scene shows around the buttons at the top of the home page", "No money request is NICE: one with no amount is NOT SURE and a rushed one is NAUGHTY"],
+    drivenBy: "Bella's audit list of 16 Dec and her note that the festive background should show behind the buttons.",
+    source: "own testing",
+  },
+  {
     tag: "v3.6.4",
     name: "Money Guard",
     date: "2026-12-16",

@@ -15,7 +15,8 @@ describe("the labelled eval set", () => {
   });
   it("warns about every scam in the set, and leaves every genuine message alone", () => {
     expect(s.flagged.fn).toBe(0);
-    expect(s.flagged.fp).toBe(0);
+    expect(s.flagged.misses.filter((m) => m.kind === "false alarm").map((m) => m.id)).toEqual([82]); // the one genuine money request: NOT SURE by rule since v3.6.5
+    expect(s.caught.fp).toBe(0); // and no genuine message is ever NAUGHTY
   });
   it("stamps at least two thirds of the scams NAUGHTY outright", () => {
     expect(s.caught.recall).toBeGreaterThanOrEqual(0.66);

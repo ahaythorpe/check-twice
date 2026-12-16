@@ -146,6 +146,6 @@ describe("@elodie: US and UK messages are in the eval", () => {
     expect(by.UK.total).toBeGreaterThanOrEqual(8);
     expect(by.US.correct).toBe(by.US.total);
     expect(by.UK.correct).toBe(by.UK.total);
-    expect(s.flagged.fp).toBe(0);
+    expect(s.flagged.misses.filter((m) => m.kind === "false alarm").map((m) => m.id)).toEqual([82]); // the one genuine money request: NOT SURE by rule since v3.6.5
   });
 });

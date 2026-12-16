@@ -87,7 +87,9 @@ export default function Home() {
             {/* Black on white so it reads over any part of the scene: the white surfboard hid white words (Bella. 15 Dec). */}
             <p data-hero-sub className="hero-sub max-w-md text-base leading-snug font-bold sm:text-xl">Forward a dodgy text. Get NAUGHTY or NICE in seconds. Free.</p>
           </div>
-          <div className="relative z-[2] flex flex-col items-center gap-2">
+          {/* A clear window onto the scene above the buttons (Bella. 16 Dec). It grows on a tall screen and never pushes START off a short one. */}
+          <div aria-hidden data-scene-window="above" className="scene-window-above" />
+          <div className="relative z-[2] flex flex-col items-center gap-3.5">
             <StartButton />
             <a href="#scan-top" data-try-link className="chip w-full max-w-xl justify-center border-gold bg-white text-[15px] font-bold text-ink">
               Or try it here. No phone needed
@@ -98,6 +100,8 @@ export default function Home() {
         <p data-promises className="scene-note text-center text-[13px] font-semibold text-fg">Free · No sign-up · Never opens links · Never stores your number</p>
         {/* The guided tour sits in the page. It never floats over anything (v3.5.5). */}
         <GuideBar />
+        {/* And a clear window below them: only the scene. no panel. */}
+        <div aria-hidden data-scene-window="below" className="scene-window-below" />
       </div>
 
       {/* Everything else sits on a see-through sheet so the words read on any part of the scene. */}

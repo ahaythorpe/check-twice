@@ -95,8 +95,8 @@ describe("@lyx: the eval has the bank-lock variants and all are NAUGHTY", () => 
     const s = evalSummary();
     expect(s.total).toBeGreaterThanOrEqual(61);
     expect(s.caught.misses.filter((m) => m.id > 50 && m.id < 62)).toEqual([]);
-    expect(s.flagged.fp).toBe(0);
-    expect(s.correct).toBe(s.caught.tp + s.flagged.tn);
+    expect(s.flagged.misses.filter((m) => m.kind === "false alarm").map((m) => m.id)).toEqual([82]); // the one genuine money request: NOT SURE by rule since v3.6.5
+    expect(s.correct).toBe(s.caught.tp + s.caught.tn - 1);
   });
 });
 

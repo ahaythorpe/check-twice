@@ -1,0 +1,298 @@
+{
+  "_readme": "DRAFT for the story video and a later Progress tab. Nothing on the site reads this file yet. This copy is in a public repo so a tester's name is shown only where permission is true: every other name is A tester and the private copy with names stays with Bella. Entries whose after picture does not exist yet are a plan. not proof.",
+  "project": "Check Twice",
+  "tagline": "Don't click it. Text it.",
+  "links": {
+    "try": "https://check-twice.vercel.app",
+    "repo": "https://github.com/ahaythorpe/check-twice",
+    "linq": "+16505319005",
+    "demoVideo": "",
+    "storyVideo": ""
+  },
+  "ships": [
+    {
+      "ship": "v5",
+      "repo": "v3.5.3",
+      "date": "2026-12-15",
+      "note": "https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.3"
+    },
+    {
+      "ship": "TBD",
+      "repo": "v3.6.0",
+      "date": "2026-12-15",
+      "note": "https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.0",
+      "_what": "Elf Agent: planning agent and 3D Elf"
+    },
+    {
+      "ship": "TBD",
+      "repo": "v3.6.2",
+      "date": "2026-12-16",
+      "note": "",
+      "_what": "Pay to Return",
+      "_status": "Patch not applied yet"
+    },
+    {
+      "ship": "TBD",
+      "repo": "v3.6.3",
+      "date": "2026-12-16",
+      "note": "",
+      "_what": "Elf Guide one card at a time",
+      "_status": "Patch not applied yet"
+    },
+    {
+      "ship": "TBD",
+      "repo": "v3.6.4",
+      "date": "2026-12-16",
+      "note": "https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.4",
+      "_what": "Money Guard and 30 case eval"
+    },
+    {
+      "ship": "TBD",
+      "repo": "v3.7",
+      "date": "2026-12-17",
+      "note": "",
+      "_what": "Guide in iMessage"
+    },
+    {
+      "ship": "TBD",
+      "repo": "v3.7.1",
+      "date": "2026-12-17",
+      "note": "",
+      "_what": "Bank Picker"
+    },
+    {
+      "ship": "TBD",
+      "repo": "v3.8",
+      "date": "2026-12-18",
+      "note": "",
+      "_what": "Motion and region art"
+    }
+  ],
+  "entries": [
+    {
+      "id": "taiga-sagawa",
+      "ship": "TBD",
+      "repo": "v2.3.1",
+      "date": "2026-12-14",
+      "tester": "taiga",
+      "outside": false,
+      "reachedBy": "Merry Shipmas note",
+      "quote": "A non-English scam slipped through. A Japanese Sagawa text with a .top link got NICE.",
+      "before": "docs/evidence/v2.3.1-before.png",
+      "changed": "Unknown language or brand now returns NOT SURE. Risky link endings are flagged.",
+      "after": "docs/evidence/v2.3.1-after.png",
+      "release": "https://github.com/ahaythorpe/check-twice/releases/tag/v2.3.1",
+      "cameBack": {
+        "date": "",
+        "quote": "",
+        "proof": ""
+      },
+      "permission": false
+    },
+    {
+      "id": "tester-mygov",
+      "ship": "v5",
+      "repo": "v3.5.2",
+      "date": "2026-12-15",
+      "tester": "A tester",
+      "outside": true,
+      "reachedBy": "iMessage",
+      "quote": "I tried this. Said not dodgy. I thought it would be a scam.",
+      "before": "docs/evidence/v3.5.3-mygov-before.png",
+      "changed": "The sender must match the brand. myGov from a boxing site is now NAUGHTY.",
+      "after": "docs/evidence/v3.5.3-mygov-after.png",
+      "release": "https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.2",
+      "cameBack": {
+        "date": "",
+        "quote": "",
+        "proof": ""
+      },
+      "permission": false
+    },
+    {
+      "id": "tester-boss",
+      "ship": "v5",
+      "repo": "v3.5.3",
+      "date": "2026-12-15",
+      "tester": "A tester",
+      "outside": true,
+      "reachedBy": "iMessage",
+      "quote": "Hey the boss is arranging a meeting with you at this location got NICE.",
+      "before": "docs/evidence/v3.5.3-boss-before.png",
+      "changed": "Fake boss openers and cut off messages never return NICE.",
+      "after": "docs/evidence/v3.5.3-boss-after.png",
+      "release": "",
+      "cameBack": {
+        "date": "",
+        "quote": "",
+        "proof": ""
+      },
+      "permission": false
+    },
+    {
+      "id": "testers-start",
+      "ship": "v5",
+      "repo": "v3.5.3",
+      "date": "2026-12-15",
+      "tester": "A tester",
+      "outside": true,
+      "reachedBy": "WhatsApp",
+      "quote": "Dunno what was supposed to work. The number is not clear.",
+      "before": "docs/evidence/v3.5.3-start-before.png",
+      "changed": "One tap Text START button. The Elf guides anyone who skips START.",
+      "after": "video/frames-2026-12-15/v3.5-home-start-button.png",
+      "release": "",
+      "cameBack": {
+        "date": "2026-12-15",
+        "quote": "I just noticed in order to get it to work you need to START. So it makes sense.",
+        "proof": "uploads/feedback-2026-12-15/img8-delia-notification-crop.png"
+      },
+      "permission": false,
+      "_linq": "Linq support confirmed 15 Dec that the user texting the agent FIRST is the ideal flow and a studied best practice for number health. Use as a caption beat. Do not show the email itself.",
+      "_check": "cameBack quote is the tester's WhatsApp note trimmed of its commas. Keep exact words if Jay prefers the original."
+    },
+    {
+      "id": "elodie-usps",
+      "ship": "TBD",
+      "repo": "v2.9",
+      "date": "2026-12-14",
+      "tester": "elodie",
+      "outside": false,
+      "reachedBy": "Merry Shipmas note",
+      "quote": "I pasted a fake USPS redelivery fee text and got NAUGHTY in a few seconds.",
+      "before": "",
+      "changed": "Kept. Plain reasons and numbered risky words work.",
+      "after": "video/frames-2026-12-15/v3.5-why-and-sources.png",
+      "release": "",
+      "cameBack": {
+        "date": "",
+        "quote": "",
+        "proof": ""
+      },
+      "permission": false
+    },
+    {
+      "id": "jay-sagawa-return",
+      "ship": "TBD",
+      "repo": "v3.6.4",
+      "date": "2026-12-15",
+      "tester": "Bella",
+      "outside": false,
+      "reachedBy": "Own phone test",
+      "quote": "I got a parcel from Sagawa for $1.99 and need to pay $10 for return parcel.",
+      "before": "video/frames-2026-12-15/v3.6.1-sagawa-nice-before.png",
+      "changed": "A parcel or return text that asks you to pay is now NAUGHTY.",
+      "after": "docs/evidence/v3.6.2-sagawa-after.png",
+      "release": "https://github.com/ahaythorpe/check-twice/releases/tag/v3.6.4",
+      "cameBack": {
+        "date": "",
+        "quote": "",
+        "proof": ""
+      },
+      "permission": true,
+      "_shoot": "After frame: paste the same text into the site once v3.6.2 is live and screenshot the NAUGHTY seal.",
+      "_note": "Fixed in v3.6.4 Money Guard (pay to return a parcel). The v3.6.2 patch was never applied here."
+    },
+    {
+      "id": "tester-works",
+      "ship": "v5",
+      "repo": "v3.5.3",
+      "date": "2026-12-15",
+      "tester": "A tester",
+      "outside": true,
+      "reachedBy": "iMessage",
+      "quote": "I tested it. It works well!",
+      "before": "",
+      "changed": "Kept. A real bank login alert got NAUGHTY and a shop marketing text got low risk.",
+      "after": "video/frames-2026-12-15/shane-netbank-naughty-crop.png",
+      "release": "",
+      "cameBack": {
+        "date": "2026-12-15",
+        "quote": "I tested it with another message from a shop (marketing text ) And it said it was low risk Which sounds about right",
+        "proof": "video/frames-2026-12-15/shane-works-well-crop.png"
+      },
+      "permission": false,
+      "_permission": "Ask the tester before showing his first name or quote. Until then the tab shows A tester."
+    },
+    {
+      "id": "tester-buttons",
+      "ship": "TBD",
+      "repo": "v3.6.3",
+      "date": "2026-12-15",
+      "tester": "A tester",
+      "outside": true,
+      "reachedBy": "iMessage",
+      "quote": "I was a bit confused with so many buttons to push. But it might be my inner boomer",
+      "before": "video/frames-2026-12-15/v3.5-caught-seagull-stop-it.png",
+      "changed": "Four buttons and six boxes became one yes or no question then one step card at a time.",
+      "after": "v3.6.3-elf-guide/step-390.png",
+      "release": "",
+      "cameBack": {
+        "date": "",
+        "quote": "",
+        "proof": ""
+      },
+      "permission": false,
+      "_ask": "Send the tester the live link after v3.6.3 ships and ask if it is easier now. That reply is the came back beat."
+    },
+    {
+      "id": "tester-fake-address",
+      "ship": "TBD",
+      "repo": "v3.5.4",
+      "date": "2026-12-15",
+      "tester": "A tester",
+      "outside": true,
+      "reachedBy": "WhatsApp",
+      "quote": "imagine that someone wants to send fake address and your elf be all good XDD",
+      "before": "uploads/feedback-2026-12-15/img8-delia-notification-crop.png",
+      "changed": "A street address with a change of plan from a sender the Elf can not place is NOT SURE and the Elf asks who sent it.",
+      "after": "",
+      "release": "https://github.com/ahaythorpe/check-twice/releases/tag/v3.5.4",
+      "cameBack": {
+        "date": "",
+        "quote": "",
+        "proof": ""
+      },
+      "permission": false,
+      "_status": "Shipped in v3.5.4. No after picture yet."
+    }
+  ],
+  "milestones": [
+    {
+      "repo": "v3.6.0",
+      "title": "The Elf makes a plan",
+      "line": "A planning agent turns a verdict into next steps.",
+      "frame": "v3.6-elf-agent/plan-390.png"
+    },
+    {
+      "repo": "v3.6.3",
+      "title": "One step at a time",
+      "line": "Yes or no questions then one card. Ends with the villain caught.",
+      "frame": "v3.6.3-elf-guide/caught-390.png"
+    },
+    {
+      "repo": "v3.6.4",
+      "title": "Money Guard",
+      "line": "Any ask for money is never NICE. 30 of 30 test texts pass.",
+      "frame": ""
+    },
+    {
+      "repo": "v3.7",
+      "title": "The guide in iMessage",
+      "line": "Same steps by text. Reply GO DONE or SKIP.",
+      "frame": ""
+    },
+    {
+      "repo": "v3.7.1",
+      "title": "Call your real bank",
+      "line": "Paid already? Pick your bank and get its real fraud line.",
+      "frame": ""
+    },
+    {
+      "repo": "v3.8",
+      "title": "The scam sprites",
+      "line": "Villains drift past and scatter on the verdict.",
+      "frame": ""
+    }
+  ]
+}
