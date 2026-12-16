@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.16.8](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.8) | Any Language | Thu 17 Dec | A builder: 2 points for being in Chinese punished the language itself. Now it adds none. |
 | [v3.16.7](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.7) | Video Kit | Thu 17 Dec | Bella: demo. progress and what we learned videos that she can edit in one file. |
 | [v3.16.6](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.6) | Room for the Globe | Thu 17 Dec | Bella: room to see the whole snow globe and the trees. a full phone rim and the right Elf in the chat. |
 | [v3.16.5](https://github.com/ahaythorpe/check-twice/releases/tag/v3.16.5) | Calm Top | Thu 17 Dec | Shane: 8 buttons at the very top was daunting. Delia: maybe info overload with the tabs. Now there are four. |
