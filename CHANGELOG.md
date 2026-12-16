@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.13.0 "One Tap Report" - 2026-12-16
+
+Driven by: two testers on 16 Dec. One wrote in Chinese: make reporting one button under the verdict that copies the summary and opens the Scamwatch form. and the quick replies run past the right edge. Another: "Suggestion: the scan box sits far down a long page, so a sticky 'Check a message' shortcut near the top would help first-time visitors."
+
+- 📣 One red button under the verdict copies the report the Elf wrote and opens the official form: Scamwatch. the FTC or Report Fraud. You paste it in and send it yourself. Anywhere else it copies the report only.
+- 🏷️ The quick replies are gift tags on two rows. Before this 3 of the 5 were past the edge on a 390 px phone (218 px of them). Now all 5 show.
+- 🔎 A gold "Check a message" button under the tabs jumps to the scan box. Once it scrolls away a small copy follows along. It hides at the scan box and the feedback form.
+- 📍 "Where are you?" is one short line. What your country gets is inside it.
+- 🧪 New tests: tests/v3.13.0-one-tap-report.test.ts.
+
 ## v3.12.0 "Action First" - 2026-12-16
 
 Driven by: a tester on 16 Dec: "I would move the safest action above the flag list for stressed users, and add a copyable checklist they can send to a family member. Showing which signals affected the score most would also make the verdict easier to trust."

@@ -51,10 +51,10 @@ export function ThemeSwitcher() {
       <summary>
         <span data-country-info>
           <strong>Where are you? {country ? PLACE[country] : ""}</strong>
-          {country ? ` · ${whatYouGet(country)}` : ""}
         </span>
         <span className="top-drop-more">Change</span>
       </summary>
+      {country && <p data-country-gets className="mt-1">{whatYouGet(country)}</p>}
       <div role="group" aria-label="Where are you?" className="mt-2 grid w-full grid-cols-4 gap-1.5">
         {THEMES.map((t) => (
           <button key={t.c} type="button" data-theme-chip={t.c} className="theme-chip" aria-pressed={theme === t.c} onClick={() => pick(t.c)}>

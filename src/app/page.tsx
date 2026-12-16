@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { CheckShortcut } from "@/components/CheckShortcut";
 import { DemoGallery } from "@/components/DemoGallery";
 import { ElfChat } from "@/components/ElfChat";
 import { GuideBar } from "@/components/GuideBar";
@@ -65,6 +66,7 @@ export default function Home() {
         {/* The very top: the candy cane tabs. the Christmas theme cards. then one line for your country. */}
         <div data-top className="top-panel flex w-full max-w-xl flex-col gap-1.5">
           <TopTabs />
+          <CheckShortcut />
           <ChristmasThemes />
           <ThemeSwitcher />
         </div>
