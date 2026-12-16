@@ -15,6 +15,8 @@ import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
 import { MESSAGE_MAX } from "@/lib/limits";
 import { planId } from "@/lib/plan-progress";
 import { ElfPlan } from "./ElfPlan";
+import { LightTree } from "./LightTree";
+import { ScamOrReal } from "./ScamOrReal";
 import { StopIt } from "./StopIt";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { AgentTrace } from "./AgentTrace";
@@ -52,11 +54,11 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
     setBusy(true);
     setRows((r) => [...r, { id: ++id.current, me: message }]);
     setLit(calm ? ELF_AGENTS.length : 1);
-    const lights = calm ? 0 : window.setInterval(() => setLit((n) => Math.min(n + 1, ELF_AGENTS.length - 1)), 320);
+    const lights = calm ? 0 : window.setInterval(() => setLit((n) => Math.min(n + 1, ELF_AGENTS.length - 1)), 750); // slow enough to watch each Elf
     try {
       const [result] = await Promise.all([
         askBrain({ text: message, ...(last ? { last } : {}), country: effectiveCountry(), hint: browserCountry() }),
-        new Promise((done) => setTimeout(done, calm ? 0 : 1500)),
+        new Promise((done) => setTimeout(done, calm ? 0 : 3600)),
       ]);
       setRows((r) => [...r, { id: ++id.current, bubbles: chatBubbles(result), ...(isVerdict(result) && !result.command ? { result } : {}) }]);
       setLast((before) => nextLast(result, before));
@@ -105,6 +107,18 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
             </li>
           ))}
         </ol>
+        {busy && lit > 0 && (
+          // The Elf who is working right now. big. with its job.
+          <div data-elf-now aria-live="polite" className="flex items-center gap-3 rounded-2xl bg-[#fff1c9] p-3 ring-2 ring-gold">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img key={lit} src={characterArt(ELF_AGENTS[lit - 1].face)} alt="" width={84} height={84} className="animate-pop size-20 shrink-0 object-contain" />
+            <p className="text-[16px] leading-relaxed">
+              <b className="block text-[18px]">{ELF_AGENTS[lit - 1].name}</b>
+              {ELF_AGENTS[lit - 1].does}
+            </p>
+          </div>
+        )}
+        {(busy || rows.length > 0) && <LightTree level={lit} />}
         <div role="log" aria-live="polite" className="flex flex-col gap-2 text-[15px] leading-snug">
           {rows.map((r) =>
             r.me !== undefined ? (
@@ -125,6 +139,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
                   ),
                 )}
                 {r.result && <AgentTrace result={r.result} />}
+                {r.result && r.result.verdict !== "NICE" && <ScamOrReal result={r.result} />}
                 {r.result && r.result.verdict !== "NICE" && (
                   // The team does not stop at the answer: it takes you through it one step at a time (Bella. 17 Dec).
                   <div className="flex w-full flex-col gap-2">
