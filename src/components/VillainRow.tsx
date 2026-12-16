@@ -79,7 +79,7 @@ function Cast({ theme }: { theme: ReturnType<typeof useTheme> }) {
   const on = at >= 0 ? lineup[Math.min(at, last)] : undefined;
   const met = (slug: string) => at >= lineup.findIndex((w) => w.slug === slug);
   const tile = (slug: string, name: string, note: string, good = false) => (
-    <button type="button" data-cast-tile={slug} aria-label={`${name}. ${note}. Tap to hear from them.`} onClick={() => show(slug)} className={`card flex h-full w-full flex-col items-center gap-1.5 !p-3 text-center transition-opacity duration-300 ${good ? "ring-2 ring-gold" : ""} ${on?.slug === slug ? "cast-on" : ""} ${at >= 0 && !met(slug) ? "opacity-55" : ""}`}>
+    <button type="button" data-cast-tile={slug} aria-label={`${name}. ${note}. Tap to hear from them.`} onClick={() => show(slug)} className={`card cast-tile flex h-full w-full flex-col items-center gap-1.5 !p-3 text-center ${good ? "ring-2 ring-gold" : ""} ${on?.slug === slug ? "cast-on" : ""}`}>
       <CharacterArt slug={slug} name={name} size={84} />
       <span className="display text-[16px] leading-tight font-bold">{name}</span>
       <span className="text-[12px] leading-snug text-muted">{note}</span>
