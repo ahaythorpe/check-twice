@@ -814,3 +814,16 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 /* Panels that sit on the see-through sheet keep a solid dark back so their words read on a bright scene. */
 .scene-sheet { --panel: color-mix(in srgb, var(--night) 90%, transparent); }
 .scene-sheet summary, .scene-sheet > section > div > p, .scene-sheet [data-chat-link] { text-shadow: 0 1px 2px rgb(0 0 0 / 0.85); }
+
+/* ===== v3.6.5: more room and a clear view of the scene around the buttons (Bella. 16 Dec) =====
+   The top controls lose their dark panel: each chip and button carries its own back. so the scene shows between them.
+   A window above the buttons grows with the height of the screen. A taller one below shows only the scene. */
+.top-panel { background: transparent; border-color: transparent; padding: 0.25rem 0; gap: 0.6rem; }
+.top-panel .theme-chip, .top-panel .pick { background: color-mix(in srgb, var(--night) 78%, transparent); }
+.top-panel .theme-chip[aria-pressed="true"], .top-panel .pick[aria-pressed="true"] { background: var(--gold); }
+.top-tabs a { background: color-mix(in srgb, var(--night) 78%, transparent); text-decoration: none; margin: 0 2px; }
+.top-panel #country-q, .top-panel [data-country-info] { align-self: center; background: color-mix(in srgb, var(--night) 78%, transparent); border-radius: 9999px; padding: 0.1rem 0.7rem; color: #fff; }
+.top-panel [data-country-info] { border-radius: 12px; min-height: 0; padding: 0.2rem 0.7rem; }
+.top-panel [data-country-info]:empty { display: none; }
+.scene-window-above { height: clamp(0px, calc((100svh - 700px) * 0.6), 9rem); }
+.scene-window-below { height: clamp(7rem, 28svh, 15rem); width: 100%; }
