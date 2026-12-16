@@ -13,6 +13,7 @@ import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { AgentTrace } from "./AgentTrace";
 import { ChatText } from "./ChatText";
 import { effectiveCountry } from "./CountryPill";
+import { HowItWorksSheet } from "./HowItWorksSheet";
 
 type Row = { id: number; me?: string; bubbles?: Bubble[]; result?: CheckResult };
 const FOGGED = "My magnifying glass fogged up. Send it again?";
@@ -144,6 +145,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
               Or text it to the Elf
             </a>
           )}
+          <HowItWorksSheet className="underline underline-offset-4" />
           <Link href="/chat" className="underline underline-offset-4" onClick={() => box.current?.close()}>
             Open full chat
           </Link>

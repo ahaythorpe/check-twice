@@ -10,6 +10,8 @@ import { HeroScene } from "@/components/HeroScene";
 import { Elf3D } from "@/components/Elf3D";
 import { FeedbackForm } from "@/components/FeedbackForm";
 import { HowItWorks } from "@/components/HowItWorks";
+import { HowItWorksSheet } from "@/components/HowItWorksSheet";
+import { PROMISES } from "@/lib/how-it-works";
 import { PasteHelp } from "@/components/PasteHelp";
 import { ScanBox } from "@/components/ScanBox";
 import { StartButton } from "@/components/StartButton";
@@ -100,7 +102,8 @@ export default function Home() {
           </div>
         </header>
         {/* Fear removers. right beside the buttons. Each one is true of the code: see README. Privacy. */}
-        <p data-promises className="scene-note text-center text-[13px] font-semibold text-fg">Free · No sign-up · Never opens links · Never stores your number</p>
+        <p data-promises className="scene-note text-center text-[13px] font-semibold text-fg">{PROMISES}</p>
+        <HowItWorksSheet className="chip border-gold bg-white px-5 text-[15px] font-bold text-ink" />
         {/* The guided tour sits in the page. It never floats over anything (v3.5.5). */}
         <GuideBar />
       </div>
