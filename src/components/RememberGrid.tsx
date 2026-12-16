@@ -24,7 +24,7 @@ export function RememberGrid() {
       {THINGS.map((t) => (
         <li key={t.title} className="flex">
           <Link href={t.href} className="card candy-frame flex w-full flex-col items-center gap-1.5 !p-3 text-center no-underline">
-            <span className="grid h-32 place-items-center">
+            <span className="grid h-32 place-items-center [&>svg]:h-32">
               {t.tree ? (
                 <LightTree level={5} />
               ) : (
