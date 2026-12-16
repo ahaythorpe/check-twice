@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.14.1 "Block and Report" - 2026-12-16
+
+Driven by: a tester on 16 Dec: "I wanted a one-line “what to do next” (block/report) above the fold on mobile."
+
+- 👉 One line under "Do this now": "Then block the sender and report it."
+- 🚫 Tap "block the sender" and the steps for iPhone and Android open.
+- 📱 The line and the report button are both on the first screen of the verdict on a 360 by 640 phone.
+
 ## v3.14.0 "Living Scenes" - 2026-12-16
 
 Driven by: Bella on 16 Dec: "the second row should be the theme buttons" and "some animations of snow falling and waves rippling would be good especially the snow in the snow globes".
