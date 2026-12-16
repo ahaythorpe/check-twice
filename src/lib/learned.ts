@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.15.2",
+    name: "Shiny Gold",
+    date: "2026-12-16",
+    shipped: ["Check a message is polished gold", "A light sweeps across it every few seconds", "The feedback form says a note we act on goes in What we learned and links there"],
+    drivenBy: "Bella on 16 Dec: make the Check a message button shiny gold and make it clear where form feedback goes.",
+    source: "own testing",
+  },
+  {
     tag: "v3.15.1",
     name: "One Row",
     date: "2026-12-16",

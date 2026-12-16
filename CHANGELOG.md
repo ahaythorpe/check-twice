@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.15.2 "Shiny Gold" - 2026-12-16
+
+Driven by: Bella on 16 Dec: make the Check a message button shiny gold. and make it clear that feedback from the form goes to What we learned with a link at the bottom.
+
+- ✨ The button is polished gold with a bright top edge and a soft glow.
+- 💫 A light sweeps across it every few seconds. Still for Reduce Motion.
+- 🔎 The small copy that follows the scroll is the same gold.
+- 📝 The feedback form says where a note goes: the ones we act on appear in What we learned next to the fix. It links there.
+- 🔒 A person reads every note first. Nothing is published by itself. Notes sent before today were promised to stay private and are marked so.
+- 🔗 The foot of the home page has a clear See what we learned button.
+
 ## v3.15.1 "One Row" - 2026-12-16
 
 Driven by: a tester on 16 Dec wanted a one line "what to do next" (block/report) above the fold on mobile. The first fix was a sentence that wrapped onto two lines on a small phone.

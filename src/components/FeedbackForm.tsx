@@ -1,7 +1,9 @@
 "use client";
 // v3.8.0 Tell the Elf: a short feedback form at the foot of the home page.
 // A score from 1 to 5. a note. and a name if you like. You see your note back
-// before you send it. Notes go to the Elf's notebook and are never shown here.
+// before you send it. Notes are read by a person. The ones we act on go in What
+// we learned with the fix. Nothing is put on the site by itself (v3.15.2).
+import Link from "next/link";
 import { useState } from "react";
 import { NAME_MAX, NOTE_MAX } from "@/lib/feedback-form";
 
@@ -38,9 +40,20 @@ export function FeedbackForm() {
       <h2 id="feedback-heading" className="display text-xl font-bold">
         Tell the Elf what to fix
       </h2>
+      <p data-feedback-where className="-mt-2 text-[14px] leading-snug">
+        Your feedback feeds{" "}
+        <Link href="/learned#notes" className="font-bold underline underline-offset-2">
+          What we learned
+        </Link>
+        . When we act on a note it goes there next to the fix.
+      </p>
       {step === "sent" ? (
         <p data-feedback-thanks role="status" className="text-[15px] font-semibold">
-          Thank you. Your note is in the Elf&apos;s notebook. Real notes like yours drive each new version.
+          Thank you. Your note is in the Elf&apos;s notebook. When we act on it you will see it in{" "}
+          <Link href="/learned#notes" className="underline underline-offset-2">
+            What we learned
+          </Link>
+          .
         </p>
       ) : step === "write" ? (
         <>
@@ -92,7 +105,7 @@ export function FeedbackForm() {
           {error}
         </p>
       )}
-      <p className="text-[12px] text-muted">No sign-up. Your note is private and never shown on the site. Phone numbers and emails in it are hidden before it is kept.</p>
+      <p className="text-[12px] text-muted">No sign-up. A person reads every note first. If we use yours it can appear in What we learned with your name. Leave the name empty to stay anonymous. Phone numbers and emails are hidden before it is kept.</p>
     </section>
   );
 }

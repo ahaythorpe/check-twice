@@ -151,12 +151,15 @@ export default function Home() {
       <FeedbackForm />
 
       <footer aria-labelledby="learn-heading" className="flex w-full max-w-xl flex-col items-center gap-3 border-t border-line pt-6">
-        <h2 id="learn-heading" className="display text-xl font-bold">
+        <h2 id="learn-heading" className="display sticker text-[1.6rem] font-bold">
           What we learned
         </h2>
-        <p className="max-w-md text-center text-[14px] text-muted">Every version came from a real note. The tabs at the top of this page show each one with its before and after.</p>
-        <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold">
-          <a href="https://github.com/ahaythorpe/check-twice" data-github-progress className="underline underline-offset-4">
+        <p className="scene-note max-w-md text-center text-[14px]">Real notes drive our versions. See what people said and what we changed.</p>
+        <nav aria-label="Footer" className="flex w-full flex-col items-center gap-3 text-[15px] font-semibold">
+          <Link href="/learned#notes" data-learned-link className="chip w-full max-w-sm justify-center border-gold bg-white text-[15px] font-bold text-ink no-underline">
+            See what we learned
+          </Link>
+          <a href="https://github.com/ahaythorpe/check-twice" data-github-progress className="scene-note underline underline-offset-4">
             Progress on GitHub
           </a>
         </nav>

@@ -55,10 +55,16 @@ export default function Learned() {
         </ol>
       </section>
 
-      <section aria-labelledby="notes-heading" className="flex flex-col gap-4">
+      <section id="notes" aria-labelledby="notes-heading" className="flex scroll-mt-4 flex-col gap-4">
         <h2 id="notes-heading" className="display text-2xl font-semibold">
           You said, we changed
         </h2>
+        <p className="text-[15px] text-muted">
+          Notes come from testers and from the feedback form on the home page.{" "}
+          <Link href="/#feedback" className="font-semibold underline underline-offset-4">
+            Send yours
+          </Link>
+        </p>
         {FEEDBACK.length === 0 ? (
           <p className="card text-[15px] text-muted">
             No tester notes yet. Version 1 is going to its first testers now. When someone tells us what confused them, their words and the
