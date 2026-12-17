@@ -19,6 +19,7 @@ import { StopIt } from "./StopIt";
 import { ElfPlan } from "./ElfPlan";
 import { AgentTrace } from "./AgentTrace";
 import { DoNow } from "./DoNow";
+import { TranslateHelp } from "./TranslateHelp";
 import { ElfWorkshop } from "./ElfWorkshop";
 import { ScoreBars } from "./ScoreBars";
 import { ScamOrReal } from "./ScamOrReal";
@@ -152,6 +153,7 @@ export function VerdictCard({
 
         {/* v3.12.0: the safest action comes before the flags. */}
         <DoNow key={`now-${result.reply}`} result={result} />
+        <TranslateHelp key={`tr-${result.reply}`} message={message} />
         {onAnswer && <ElfWorkshop key={`shop-${result.reply}`} result={result} message={message} />}
 
         {flagged && (
