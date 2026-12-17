@@ -31,6 +31,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.20.0",
+    name: "Mail Room",
+    date: "2026-12-17",
+    shipped: ["Santa's Mail room opens under each result: your message arrives and is sorted", "The verdict still comes first and the room is behind a button", "Left out in Calm view and for people who ask for less motion"],
+    drivenBy: "Bella on 17 Dec: add an animated Mail room and bring the other rooms in slowly.",
+    source: "own testing",
+    shots: [{ what: "The Mail room on a phone", after: "mail-room.png", afterAt: "17 Dec, 7:23 pm" }],
+  },
+  {
     tag: "v3.19.8",
     name: "Codes and Dari",
     date: "2026-12-17",
