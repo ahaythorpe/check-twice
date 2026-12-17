@@ -1000,3 +1000,9 @@ Which note drove it: @duc-34 (17 Dec).
 What changed: the risk score is on the result without opening anything.
 How to test: tap the Parcel fee sample and read the line under the stamp.
 Which note drove it: a tester (18 Dec).
+
+## v3.25.0 Show the Thinking
+
+What changed: a loading bar with the 3D Elf and each finding. The chat and Elf agent show the same.
+How to test: tap the Parcel fee sample and watch. Then try the chat and the Elf agent.
+Which note drove it: a tester (18 Dec).

@@ -2,6 +2,7 @@
 // for one line each. The words come from the real result (src/lib/agent-trace.ts).
 import type { CheckResult } from "@/lib/brain";
 import { agentTrace, traceLine } from "@/lib/agent-trace";
+import { Reasoning } from "./Reasoning";
 
 export function AgentTrace({ result }: { result: Pick<CheckResult, "verdict" | "score" | "country"> }) {
   return (
@@ -23,6 +24,8 @@ export function AgentTrace({ result }: { result: Pick<CheckResult, "verdict" | "
           </li>
         ))}
       </ol>
+      <p className="mt-2 mb-1.5 font-bold">What they found</p>
+      <Reasoning result={result} />
     </details>
   );
 }

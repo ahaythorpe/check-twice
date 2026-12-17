@@ -1457,3 +1457,7 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 @keyframes ws-sway { from { translate: -3px 0; rotate: y -5deg; } to { translate: 3px 0; rotate: y 5deg; } }
 
 .room-elf3d { display: flex; justify-content: center; margin: -6px 0 -4px; min-height: 40px; }
+
+/* The loading bar is a candy cane filling up. */
+.thinking-fill { background: repeating-linear-gradient(135deg, #d4142f 0 8px, #ffffff 8px 16px); transition: width 0.45s ease-out; }
+:root:not([data-fun="1"]) .thinking-elf { display: none; }
