@@ -227,11 +227,6 @@
       "vo": {
         "text": "Ask the Elf. Five helpers check it while you watch.",
         "file": "video/vo/d-agent.m4a"
-      },
-      "punch": {
-        "y": 45,
-        "at": 2.5,
-        "scale": 1.35
       }
     },
     "d-verdict": {
