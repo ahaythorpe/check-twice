@@ -5,7 +5,7 @@ import { publicNotes } from "@/lib/feedback-form";
 // Testers who agreed to be named. Outside people and platform builders stay apart. Anyone marked "name held" is left out.
 const TESTERS = [
   ["Outside testers", ["Shane", "Delia", "Ragen", "Shri"]],
-  ["Builders on the platform", ["@conrs", "@dlong", "@duc-34", "@elodie", "@lyj3178436141", "@lyx", "@s755102", "@syahberry77", "@taiga", "@tarwin", "@wang-5"]],
+  ["Builders on the platform", ["@amanshah0844", "@conrs", "@dlong", "@duc-34", "@elodie", "@lix-7", "@lyj3178436141", "@lyx", "@mrx960626", "@s755102", "@syahberry77", "@taiga", "@tarwin", "@wang-5", "@yeluo"]],
 ] as const;
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "short", timeZone: "Australia/Melbourne" });
