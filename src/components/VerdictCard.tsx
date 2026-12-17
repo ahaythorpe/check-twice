@@ -158,8 +158,9 @@ export function VerdictCard({
 
         {flagged && (
           <blockquote className="rounded-xl bg-white/60 p-3 text-[15px] leading-relaxed ring-1 ring-[#d9c08a]">
-            <span className="sr-only">
-              The message, with the red flags marked:{" "}
+            {/* Say what the marks are (@duc-34. 17 Dec: highlight the exact risky phrases). */}
+            <span data-marked-label className="mb-1 block text-xs font-bold tracking-wider text-muted uppercase">
+              Your message. Risky words marked
             </span>
             {pieces.map((p, i) =>
               p.n ? (

@@ -16,6 +16,7 @@ export function WaitingNotes() {
         </figure>
       ))}
     </section>
+    {WAITING.length > 0 && (
     <section data-waiting aria-labelledby="waiting-heading" className="card flex flex-col gap-3 text-left">
       <h3 id="waiting-heading" className="display text-xl font-semibold">
         Received 17 Dec. Not built yet
@@ -34,6 +35,7 @@ export function WaitingNotes() {
         Every note in full on GitHub ↗
       </a>
     </section>
+    )}
     </>
   );
 }

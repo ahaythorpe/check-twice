@@ -31,6 +31,16 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.23.0",
+    name: "One Tap Copy",
+    date: "2026-12-18",
+    shipped: ["The family message is shown with its own one tap copy button", "The marked message now says the risky words are marked", "Every note from 17 Dec is now built or marked as kind words"],
+    drivenBy: "@duc-34 on 17 Dec: highlight the risky phrases and copy the family reply in one tap.",
+    source: "peer builder",
+    noteAt: "17 Dec, 5:00 pm",
+    shots: [{ what: "Under Do this now", before: "before-family.jpg", after: "after-family.jpg", beforeAt: "18 Dec, 5:38 am", afterAt: "18 Dec, 5:39 am" }],
+  },
+  {
     tag: "v3.22.1",
     name: "Count Every Catch",
     date: "2026-12-18",
@@ -808,6 +818,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-17",
+    who: "@duc-34",
+    source: "peer builder",
+    words: "Suggestion: highlight the exact risky phrases inside the pasted text, and add a one-tap copy for the family reply so older users do not have to select text manually.",
+    change: "The family message has its own copy button. The message with the risky words marked is now labelled so it is easy to find.",
+    pr: 164,
+  },
   {
     date: "2026-12-17",
     who: "@rafatsayed180",

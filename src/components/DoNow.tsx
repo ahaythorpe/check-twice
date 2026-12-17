@@ -4,7 +4,7 @@
 // copies a checklist to send to family.
 import { useState } from "react";
 import type { CheckResult } from "@/lib/brain";
-import { familyChecklist } from "@/lib/checklist";
+import { familyChecklist, familyNote } from "@/lib/checklist";
 import { ReportNow } from "./ReportNow";
 
 // Opens the How to block steps in the Stop it list below.
@@ -18,6 +18,17 @@ function showBlock() {
 export function DoNow({ result }: { result: CheckResult }) {
   const [state, setState] = useState<"idle" | "copied" | "blocked">("idle");
   const checklist = familyChecklist(result);
+  const [sent, setSent] = useState<"idle" | "copied" | "blocked">("idle");
+  // One tap copies the short family message. no selecting by hand (@duc-34. 17 Dec).
+  async function copyShort() {
+    try {
+      await navigator.clipboard.writeText(familyNote(result));
+      setSent("copied");
+      setTimeout(() => setSent("idle"), 2500);
+    } catch {
+      setSent("blocked");
+    }
+  }
   async function copy() {
     try {
       await navigator.clipboard.writeText(checklist);
@@ -35,6 +46,15 @@ export function DoNow({ result }: { result: CheckResult }) {
       <p className="mt-0.5 text-[21px] leading-snug font-bold">{result.next_step}</p>
       {/* v3.15.1: what to do next is one row. block or report (a tester on 16 Dec. above the fold on a phone). */}
       {result.verdict !== "NICE" && <ReportNow result={result} onBlock={showBlock} />}
+      {checklist && (
+        <div data-family-short className="mt-2 rounded-lg bg-gold/15 p-2">
+          <p className="text-[14px] leading-snug">{familyNote(result)}</p>
+          <button type="button" data-copy-family onClick={copyShort} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-white text-[15px] font-bold">
+            {sent === "copied" ? "✓ Copied. Paste it in your family chat" : "Copy family message"}
+          </button>
+          {sent === "blocked" && <p role="status" className="mt-1 text-[13px]">Your browser blocked the copy. Hold the words above to copy them.</p>}
+        </div>
+      )}
       {checklist && (
         <button type="button" data-copy-checklist onClick={copy} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-gold/30 text-[14px] font-bold">
           {state === "copied" ? "Copied. Paste it in your family chat" : "Copy checklist for family"}

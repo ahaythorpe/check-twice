@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.23.0 "One Tap Copy" - 2026-12-18
+
+Driven by: @duc-34 on 17 Dec: highlight the risky phrases and copy the family reply in one tap.
+
+- 👪 The family message shows under Do this now with its own copy button.
+- 🖍️ The marked message says the risky words are marked.
+
 ## v3.22.1 "Count Every Catch" - 2026-12-18
 
 Driven by: Bella on 17 Dec: texted scams did not show in the Naughty count.
