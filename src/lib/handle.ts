@@ -153,6 +153,10 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
     if (line) result.reply = `${result.reply}\n${line}`;
   }
 
+  // A NOT SURE that the answer UNKNOWN turns NAUGHTY is a catch too. It was never counted (Bella. 17 Dec: "that was wrong number").
+  // No message text is kept from the earlier check so no amount is added.
+  if (result.command && last?.verdict === "NOT_SURE" && result.verdict === "NAUGHTY") await recordCheck(who, "", result).catch(() => undefined);
+
   // Someone who sends a message without texting START first still gets it checked. plus one line on how to begin. No link in it: this is a first reply.
   if (noLinks && !result.command) result.reply = `${result.reply}\n\n${NEW_HERE}`;
 

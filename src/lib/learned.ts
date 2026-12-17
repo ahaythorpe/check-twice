@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.22.1",
+    name: "Count Every Catch",
+    date: "2026-12-18",
+    shipped: ["A NOT SURE no longer stops a later NAUGHTY of the same kind being counted", "A NOT SURE that UNKNOWN turns NAUGHTY is counted", "Old checks are not recounted so the number only grows from here"],
+    drivenBy: "Bella on 17 Dec: she texted scams and the Naughty count said 0.",
+    source: "own testing",
+  },
+  {
     tag: "v3.22.0",
     name: "Translator and 3D Elf",
     date: "2026-12-17",

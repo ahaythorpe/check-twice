@@ -97,7 +97,11 @@ export async function recordCheck(who: string, text: string, result: CheckResult
       await r.zincrby(`top:${day}`, 1, fp.key);
       await r.expire(`top:${day}`, 2 * DAY_S);
       await r.set(`fpmeta:${fp.key}`, { what, label: fp.label }, { ex: 2 * DAY_S });
-      if (result.verdict === "NAUGHTY") {
+    }
+    // A catch is counted once per person and scam a day. with its own mark: a NOT SURE of the same
+    // kind earlier in the day used to use up the slot so the NAUGHTY was never counted (17 Dec).
+    if (result.verdict === "NAUGHTY" && (await r.sadd(`hit:${day}:${fp.key}`, who))) {
+        await r.expire(`hit:${day}:${fp.key}`, 2 * DAY_S);
         await r.incr(`caught:${day}`);
         await r.expire(`caught:${day}`, 14 * DAY_S);
         if (amount) {
@@ -106,7 +110,6 @@ export async function recordCheck(who: string, text: string, result: CheckResult
         }
         await r.lpush("wall", entry);
         await r.ltrim("wall", 0, WALL_MAX - 1);
-      }
     }
     return r.scard(`fp:${day}:${fp.key}`);
   });
@@ -121,12 +124,14 @@ export async function recordCheck(who: string, text: string, result: CheckResult
     top.set(fp.key, (top.get(fp.key) ?? 0) + 1);
     mem.top.set(day, top);
     mem.meta.set(fp.key, { what, label: fp.label });
-    if (result.verdict === "NAUGHTY") {
-      mem.caught.set(day, (mem.caught.get(day) ?? 0) + 1);
-      if (amount) mem.asked.set(day, (mem.asked.get(day) ?? 0) + amount);
-      mem.wall.unshift(entry);
-      mem.wall.length = Math.min(mem.wall.length, WALL_MAX);
-    }
+  }
+  const hits = mem.people.get(`hit:${day}:${fp.key}`) ?? new Set<string>();
+  if (result.verdict === "NAUGHTY" && !hits.has(who)) {
+    mem.people.set(`hit:${day}:${fp.key}`, hits.add(who));
+    mem.caught.set(day, (mem.caught.get(day) ?? 0) + 1);
+    if (amount) mem.asked.set(day, (mem.asked.get(day) ?? 0) + amount);
+    mem.wall.unshift(entry);
+    mem.wall.length = Math.min(mem.wall.length, WALL_MAX);
   }
   return { people: set.size, fp };
 }
