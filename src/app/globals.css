@@ -1404,3 +1404,49 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 
 /* In Calm view the switch above the box already says Christmas view: one is enough. */
 :root:not([data-fun="1"]) .fun-inline { display: none; }
+/* The Elf's Workshop: five rooms drawn in code behind our own characters. */
+:root:not([data-fun="1"]) [data-workshop] { display: none; }
+.workshop { display: flex; flex-direction: column; gap: 8px; border-radius: 18px; border: 2px solid #3a1d0c; background: #2b1608; padding: 8px; color: #fff8ec; }
+.workshop-steps { display: flex; justify-content: space-between; position: relative; padding: 0 6px; }
+.workshop-steps::before { content: ""; position: absolute; left: 20px; right: 20px; top: 50%; height: 3px; background: repeating-linear-gradient(90deg, #f2c14e 0 8px, transparent 8px 14px); }
+.workshop-steps button { position: relative; width: 36px; height: 36px; border-radius: 9999px; border: 2px solid #f2c14e; background: #2b1608; color: #f2c14e; font-weight: 800; cursor: pointer; }
+.workshop-steps button.done { background: #f2c14e; color: #2b1608; }
+.workshop-steps button[aria-current] { transform: scale(1.18); box-shadow: 0 0 14px #f2c14e; }
+.workshop-floor { display: block; width: 100%; height: auto; border-radius: 12px; }
+.ws-bulb { animation: ws-twinkle 1.4s ease-in-out infinite; }
+@keyframes ws-twinkle { 50% { opacity: 0.35; } }
+.ws-flake { animation: ws-fall 3s linear infinite; }
+@keyframes ws-fall { from { transform: translateY(-14px); opacity: 0; } 20%, 80% { opacity: 1; } to { transform: translateY(22px); opacity: 0; } }
+.ws-halo { animation: ws-twinkle 2.2s ease-in-out infinite; }
+.ws-ring { animation: ws-twinkle 0.9s ease-in-out infinite; stroke-width: 5; }
+.ws-orbit { animation: ws-spin 1.6s linear infinite; }
+@keyframes ws-spin { to { stroke-dashoffset: -26; } }
+.ws-hover { animation: ws-hover 1.2s ease-in-out infinite alternate; }
+@keyframes ws-hover { to { transform: translateY(-7px) rotate(-6deg); } }
+.ws-flame { animation: ws-twinkle 0.5s ease-in-out infinite; }
+.ws-trail { stroke: #a06a40; stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
+.ws-trail.on { stroke: #f2c14e; animation: ws-spin 1.2s linear infinite; }
+.ws-label { fill: #e8d8c0; font-size: 11px; font-weight: 800; paint-order: stroke; stroke: #2b1608; stroke-width: 3px; }
+.ws-label.on { fill: #ffd54a; font-size: 12.5px; }
+.ws-globe-word { fill: #c8102e; font-size: 11px; font-weight: 800; }
+.ws-globe-source { fill: #fff; font-size: 12px; font-weight: 800; }
+.ws-globe-heart { fill: #fff; font-size: 13px; font-weight: 800; }
+.room-board { min-height: 170px; }
+.room-name { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: #ffd54a; }
+.room-name span { color: #fff8ec; font-weight: 600; font-style: italic; }
+.letter { position: relative; max-height: 170px; overflow: auto; border-radius: 6px; background: #fffaf0; color: #1b1b1b; padding: 14px; font-size: 15px; line-height: 1.55; font-weight: 600; box-shadow: 0 10px 22px rgb(0 0 0 / 0.45); }
+.letter mark { background: linear-gradient(#ffd54a, #ffd54a) left / 0% 100% no-repeat; color: inherit; border-radius: 3px; padding: 0 1px; }
+.magnifier { position: absolute; width: 54px; height: 54px; border-radius: 9999px; border: 6px solid #2b1608; background: rgb(190 230 255 / 0.3); pointer-events: none; }
+.magnifier::after { content: ""; position: absolute; width: 8px; height: 30px; right: -8px; bottom: -22px; background: #2b1608; border-radius: 4px; transform: rotate(-45deg); }
+.book-list { display: flex; max-height: 180px; overflow: auto; flex-direction: column; gap: 6px; }
+.book-list li { border-left: 8px solid #a3312f; border-radius: 6px; background: #fffaf0; color: #1b1b1b; padding: 6px 10px; font-size: 13px; line-height: 1.35; font-weight: 600; }
+.book-list strong { display: block; font-size: 11px; text-transform: uppercase; color: #7a4d06; }
+.stamp-spot { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 180px; border-radius: 8px; background: #fffaf0; color: #1b1b1b; box-shadow: 0 10px 22px rgb(0 0 0 / 0.45); }
+.stamp-spot figure { display: flex; flex-direction: column; align-items: center; font-size: 13px; font-weight: 800; }
+.stamp-spot figure img { width: 90px; height: 90px; object-fit: contain; }
+.workshop-controls { display: flex; gap: 8px; }
+.workshop-controls button { flex: 1; min-height: 44px; border-radius: 12px; border: 2px solid #f2c14e; background: transparent; color: #fff8ec; font-weight: 800; cursor: pointer; }
+
+.mail-tag { align-self: flex-start; margin: 10px 0 0; display: inline-block; transform: rotate(-2deg); border: 3px solid #f2c14e; border-radius: 8px; padding: 4px 12px; font-size: 15px; font-weight: 800; color: #ffd54a; }
+.mail-soon { margin: 10px 0 0; font-size: 12px; font-weight: 600; color: #e8d8c0; }
+.workshop-steps button:disabled { opacity: 0.4; cursor: default; }
