@@ -1,9 +1,21 @@
 // Notes that are on the record but not built yet. Shown on Progress and Feedback so nothing looks fixed that is not.
 import { REPO_URL } from "@/lib/learned";
-import { WAITING } from "@/lib/story";
+import { KIND, WAITING } from "@/lib/story";
 
 export function WaitingNotes() {
   return (
+    <>
+    <section data-kind aria-labelledby="kind-heading" className="card flex flex-col gap-3 text-left">
+      <h3 id="kind-heading" className="display text-xl font-semibold">
+        Kind words. No change asked
+      </h3>
+      {KIND.map((n) => (
+        <figure key={n.who} className="rounded-xl bg-nice-ink/10 p-3 text-[15px] ring-1 ring-nice-ink/30">
+          <blockquote className="display text-[17px] leading-snug">“{n.words}”</blockquote>
+          <figcaption className="mt-1 text-[13px] font-bold">{n.who} · 17 Dec · {n.time}</figcaption>
+        </figure>
+      ))}
+    </section>
     <section data-waiting aria-labelledby="waiting-heading" className="card flex flex-col gap-3 text-left">
       <h3 id="waiting-heading" className="display text-xl font-semibold">
         Received 17 Dec. Not built yet
@@ -22,5 +34,6 @@ export function WaitingNotes() {
         Every note in full on GitHub ↗
       </a>
     </section>
+    </>
   );
 }

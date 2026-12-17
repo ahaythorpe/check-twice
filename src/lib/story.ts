@@ -45,9 +45,13 @@ export const NOTES: Note[] = [
   { part: "own", who: "Bella", date: "2026-12-16", summary: "The Plan Elf said 4 of 4 while the checklist under it said 0 of 6.", fix: "They are one list now.", tag: "v3.16.4", pr: 133 },
 ];
 
+// Kind words with no change asked. Their words exactly.
+export const KIND: { who: string; time: string; words: string }[] = [
+  { who: "@geerken", time: "15:07", words: "I thought the idea was lovely and really clear. This was one of my favorite experiences!" },
+];
+
 // Notes received and recorded but not built yet. Their words exactly. Never counted as fixed.
 export const WAITING: { who: string; time: string; words: string; state: string }[] = [
-  { who: "@geerken", time: "15:07", words: "I thought the idea was lovely and really clear. This was one of my favorite experiences!", state: "Kind words. No change asked" },
   { who: "@adams", time: "15:11", words: "my first tap on Parcel fee + Check it twice said 'paste a message first' with an empty box — confusing.", state: "Waiting" },
   { who: "@rafatsayed180", time: "15:13", words: "a \"Hi Mom\" scam in Dari was called Arabic and Not sure.", state: "Waiting" },
   { who: "@duc-34", time: "17:00", words: "add a one-tap copy for the family reply so older users do not have to select text manually.", state: "Partly there: one tap copies the family checklist. A short reply is waiting" },
