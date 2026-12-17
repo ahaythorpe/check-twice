@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.25.0 "Show the Thinking" - 2026-12-18
+
+Driven by: a tester on 18 Dec: the thinking process is hidden and very sudden.
+
+- 🍭 A candy cane loading bar with the 3D Elf shows each finding as it is made. About three seconds and one tap skips it.
+- 💬 The chat says what each Elf found while it types. The Elf agent writes out how it decided.
+
 ## v3.24.0 "Score in Sight" - 2026-12-18
 
 Driven by: a tester on 18 Dec: liked the score and asked for a one tap copy of the family reply.

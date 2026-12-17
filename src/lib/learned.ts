@@ -31,6 +31,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.25.0",
+    name: "Show the Thinking",
+    date: "2026-12-18",
+    shipped: ["A loading bar with the 3D Elf shows each finding as it is made", "One tap skips to the answer", "The chat and the Elf agent say what each Elf found"],
+    drivenBy: "A tester on 18 Dec: the thinking is hidden and very sudden. Add a loading bar.",
+    source: "peer builder",
+    shots: [{ what: "While the Elves check", before: "before-checking.jpg", after: "after-checking.jpg", beforeAt: "18 Dec, 9:25 am", afterAt: "18 Dec, 9:27 am" }],
+  },
+  {
     tag: "v3.24.0",
     name: "Score in Sight",
     date: "2026-12-18",
@@ -827,6 +836,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-18",
+    who: "A tester",
+    source: "peer builder",
+    words: "I love how it looks it very easy to use and welcoming, however if i were to change one thing it would be that the actual thinking process is quite hidden and very sudden. You could maybe add like a fun little loading bar there.",
+    change: "A loading bar with the 3D Elf now shows what each Elf found before the answer. One tap skips it. The chat and the Elf agent show the same working.",
+    pr: 167,
+  },
   {
     date: "2026-12-18",
     who: "A tester",
