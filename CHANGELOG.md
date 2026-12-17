@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.26.0 "Warning Link" - 2026-12-18
+
+Driven by: a tester on 18 Dec: a shareable verdict link and a blank preview.
+
+- 🔗 Share a warning link sends a page with the kind of scam and what to do. It never holds the message and stores nothing. There is no link for a NICE.
+- Not fixed: the blank preview inside Merry Shipmas. It loaded in every test.
+
 ## v3.25.0 "Show the Thinking" - 2026-12-18
 
 Driven by: a tester on 18 Dec: the thinking process is hidden and very sudden.
