@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.19.8 "Codes and Dari" - 2026-12-17
+
+Driven by: @rafatsayed180 on 17 Dec: warn about codes you did not ask for and catch a Hi Mom scam in Dari.
+
+- 🔑 A real code text stays NICE and warns that a code you did not ask for can mean someone is trying to log in.
+- 🌏 The new number scam in Persian or Dari is NAUGHTY. Persian and Urdu are no longer called Arabic.
+- Not built: a translate button.
+
 ## v3.19.7 "First Tap" - 2026-12-17
 
 Driven by: @adams on 17 Dec: the first tap on a sample was lost and Check it twice said to paste a message.

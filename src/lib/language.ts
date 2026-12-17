@@ -23,6 +23,8 @@ const SCRIPTS: [RegExp, string][] = [
   [/\p{Script=Hangul}/u, "Korean"],
   [/\p{Script=Han}/u, "Chinese"],
   [/\p{Script=Cyrillic}/u, "Russian"],
+  [/[\u0679\u0688\u0691\u06BA\u06D2]/u, "Urdu"], // letters Arabic and Persian do not use
+  [/[\u067E\u0686\u0698\u06AF]/u, "Persian or Dari"], // pe che zhe gaf (@rafatsayed180. 17 Dec: Dari was called Arabic)
   [/\p{Script=Arabic}/u, "Arabic"],
   [/\p{Script=Devanagari}/u, "Hindi"],
   [/\p{Script=Thai}/u, "Thai"],

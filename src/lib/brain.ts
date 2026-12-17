@@ -521,6 +521,9 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
     if (w.account && (w.verify || unknown)) add(unknown ? (w.verify ? 5 : 4) : 3, "account_phishing", `It says an account is locked and asks you to confirm it (in ${name}) through a link.`, w.account);
     if (w.prize) add(unknown ? 4 : 2, "prize", `It says you've won or been selected for something (in ${name}).`, w.prize);
     if (w.urgent) add(1, "none", `It pushes you to act fast (in ${name}).`, w.urgent);
+    // "Mum. this is my new number" in Persian or Dari (@rafatsayed180. 17 Dec: families like theirs get these).
+    const newNumber = name === "Persian or Dari" && /(مامان|مادر|بابا|پدر)/.test(text) ? hit(/شماره\s*(ی\s*)?(جدید|نو)/) : undefined;
+    if (newNumber) add(/(پول|واریز|کارت)/.test(text) ? 5 : 2, "family_impersonation", "\"New number\" messages asking for help paying something are a common impersonation scam.", newNumber);
     // The language is never a warning sign (a tester. 17 Dec). It adds no points. It only means the Elf can not say NICE.
     add(0, "none", name ? `This looks like ${name}. I read English best so I cannot clear it.` : read.why === "script" ? "It is written in a script I cannot read so I cannot clear it." : "It is not in English so I cannot read it well enough to clear it.");
     if (unknown && !signals.some((x) => x.quote === unknown)) add(1, "suspicious_link", "It has a link I do not know inside words I cannot read.", unknown);
@@ -713,7 +716,11 @@ export function riskLine(verdict: Verdict, flags: Pick<Flag, "reason">[], found?
 
 // The first reply: verdict, whose trick it is, the warning signs in the person's
 // own words, and the one thing to do now. No links.
-export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) })), other?: string, quip?: string): { reply: string; next_step: string; actions: string[] } {
+// A real code text stays NICE. but a code you did not ask for can mean someone has your password (@rafatsayed180. 17 Dec).
+export const UNASKED_CODE = "If you did not ask for this code someone may be trying to log in. Do not share it. Check the account in the official app.";
+export const sentACode = (text: string) => /\b(verification|security|one[- ]time|log[- ]?in|sign[- ]in|authentication) (code|passcode|password|pin)\b|\bOTP\b/i.test(text) && /\b\d{4,8}\b/.test(text);
+
+export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) })), other?: string, quip?: string, code = false): { reply: string; next_step: string; actions: string[] } {
   const say = quip ? `${quip}\n\n` : "";
   if (verdict === "NAUGHTY") {
     const next_step = DO_NOW[scamType] ?? `Don't tap the link or pay. ${checkLine(brand, noLinks, other)}`;
@@ -725,7 +732,7 @@ export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string
     const reply = `🟡 NOT SURE: if in doubt, don't.\n\n${riskLine(verdict, flags)}\n\n${say}${signsBlock(flags)}Do this now: ${next_step}\n\n${ASK_SENDER_CHAT}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
-  const next_step = "If it asks for money or details, check with the sender another way first.";
+  const next_step = code ? UNASKED_CODE : "If it asks for money or details, check with the sender another way first.";
   // No emoji: the wax seal picture follows as its own message and the Elf's face sits beside the bubble on the web.
   const reply = `NICE: no red flags found. That is not a guarantee. ${next_step}${quip ? ` ${quip}` : ""} Forward anything else weird anytime.`;
   return { reply, next_step, actions: ["HELP"] };
@@ -1021,7 +1028,7 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const flags = toFlags(reasons, signals, text, where.about, other).map((f) => (foreign ? { n: f.n, reason: f.reason, ...(f.quote ? { quote: f.quote } : {}) } : f));
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const quip = elfLine(verdict, where.known ? where.country : undefined, text);
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other, quip);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other, quip, sentACode(text));
   const score = verdict === "NICE" ? undefined : scoreOf(signals);
   const onlyUnread = unread && !score?.signals.length && verdict === "NOT_SURE";
   return withLinkRule({ quip, risk: onlyUnread ? UNREAD_RISK : riskLine(verdict, flags, score?.signals.length), verdict, scam_type, reasons, flags, ...(score && !onlyUnread ? { score } : {}), villain, next_step, reply: onlyUnread ? reply.replace(/Medium risk:[^\n]*/, UNREAD_RISK) : reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country), ...(onlyUnread ? { change: UNREAD_CHANGES } : {}) }, ctx);
@@ -1064,7 +1071,7 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const where = whereFor(text, ctx.country, ctx.hint);
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const quip = elfLine(verdict, where.known ? where.country : undefined, text);
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags, rules.brand ? undefined : brandOf(text)?.name, quip);
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags, rules.brand ? undefined : brandOf(text)?.name, quip, sentACode(text));
   return withLinkRule({ quip, risk: riskLine(verdict, flags), verdict, scam_type, reasons, flags, ...(rules.score && !llmWins ? { score: rules.score } : {}), villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
 }
 

@@ -958,3 +958,9 @@ Which note drove it: @mauribntz (17 Dec).
 What changed: a sample tapped before the page wakes is checked when it does. Calm view switch under the paste box.
 How to test: on a slow connection tap Parcel fee as soon as it shows. It fills and checks by itself.
 Which note drove it: @adams (17 Dec).
+
+## v3.19.8 Codes and Dari
+
+What changed: code texts carry a warning. The new number scam in Persian or Dari is NAUGHTY.
+How to test: paste a bank security code text. Then paste a Hi Mum new number message in Persian asking for money.
+Which note drove it: @rafatsayed180 (17 Dec).
