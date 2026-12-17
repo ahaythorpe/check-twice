@@ -976,3 +976,9 @@ Which note drove it: Bella (17 Dec).
 What changed: Persian or Dari scam words are read directly. The Detective desk opens. The floor tilts.
 How to test: paste a Persian parcel fee message with a link. Then open the Mail room and wait for the Detective desk.
 Which note drove it: @rafatsayed180 (17 Dec) and Bella.
+
+## v3.22.0 Translator and 3D Elf
+
+What changed: a translator button for messages the Elf cannot read. The 3D Elf in the workshop.
+How to test: paste a message in another language and tap Copy and open translator. Then check the Parcel fee sample and visit the Mail room.
+Which note drove it: @rafatsayed180 (17 Dec) and Bella.

@@ -31,6 +31,19 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.22.0",
+    name: "Translator and 3D Elf",
+    date: "2026-12-17",
+    shipped: ["A message the Elf cannot read gets a Copy and open translator button", "The message is never put in the web address and the button says Google sees what you paste", "The 3D Elf acts in the Mail room and at the Detective desk"],
+    drivenBy: "@rafatsayed180 on 17 Dec asked for a translate and check button. Bella asked for 3D Elf animations.",
+    source: "peer builder",
+    noteAt: "17 Dec, 3:13 pm",
+    shots: [
+      { what: "The translator button", after: "translate.png", afterAt: "17 Dec, 7:53 pm" },
+      { what: "The 3D Elf in the workshop", after: "elf3d.png", afterAt: "17 Dec, 7:53 pm" },
+    ],
+  },
+  {
     tag: "v3.21.0",
     name: "Detective Desk",
     date: "2026-12-17",
@@ -792,7 +805,7 @@ export const FEEDBACK: FeedbackFix[] = [
     who: "@rafatsayed180",
     source: "peer builder",
     words: "Two ideas: a real bank code text got NICE, but it should add \"If you did not ask for this code, someone may be trying to log in.\" And a \"Hi Mom\" scam in Dari was called Arabic and Not sure. Immigrant parents get these, so a Translate and check button would help families like mine.",
-    change: "A code text now warns you. A Dari new number scam is NAUGHTY and the language is named. The translate button is not built: it would mean sending your message to a translation service.",
+    change: "A code text now warns you. A Dari new number scam is NAUGHTY and the language is named. A button now copies a message the Elf cannot read and opens Google Translate. You paste it there yourself.",
     pr: 159,
   },
   {

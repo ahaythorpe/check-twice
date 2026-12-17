@@ -7,6 +7,7 @@ import { useEffect, useState, type PointerEvent } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { characterArt, sealStill, villainSlug } from "@/lib/art";
 import { highlight } from "@/lib/highlight";
+import { Elf3D, type ElfMood } from "./Elf3D";
 
 // x y: where each station stands on the 400 by 340 floor.
 const STOPS = [
@@ -18,6 +19,24 @@ const STOPS = [
 ] as const;
 const OPEN = 2; // rooms built so far: the Mail room and the Detective desk
 const STOP_MS = 5000;
+
+// The 3D Elf acts out the room: a moment of rest then his move. again and again.
+function RoomElf({ move }: { move: ElfMood }) {
+  const [mood, setMood] = useState<ElfMood>("idle");
+  useEffect(() => {
+    let on = false;
+    const beat = setInterval(() => {
+      on = !on;
+      setMood(on ? move : "idle");
+    }, 1600);
+    return () => clearInterval(beat);
+  }, [move]);
+  return (
+    <div data-room-elf className="room-elf3d">
+      <Elf3D size={150} mood={mood} />
+    </div>
+  );
+}
 
 // The floor leans toward your finger. so it reads as a room and not a picture.
 function tilt(e: PointerEvent<HTMLDivElement>) {
@@ -68,6 +87,7 @@ export function ElfWorkshop({ result, message }: { result: CheckResult; message?
       </div>
 
       <motion.div key={`${stop.key}-${run}`} className="room-board" aria-live="polite" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4 / speed }}>
+        <RoomElf key={stop.key} move={stop.key === "mail" ? "throw" : "thinking"} />
         <p className="room-name">
           {at + 1}. {stop.room} <span>“{stop.says}”</span>
         </p>

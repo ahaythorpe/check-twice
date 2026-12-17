@@ -12,7 +12,7 @@ import { reportText, type CheckResult } from "@/lib/brain";
 // Say which country's reporting line the copy is for (a tester. 17 Dec).
 const WHERE = { AU: "Australia", US: "United States", UK: "United Kingdom", OTHER: "your country" } as const;
 
-function copyNow(text: string): Promise<boolean> {
+export function copyNow(text: string): Promise<boolean> {
   const box = document.createElement("textarea");
   box.value = text;
   box.setAttribute("readonly", "");
