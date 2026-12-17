@@ -952,3 +952,9 @@ Which note drove it: @wenfeng (17 Dec).
 What changed: a down arrow on Home. Calm view in soft green. Top tabs one size.
 How to test: open Home and tap the arrow. Tap Calm view. Compare the tabs on Home and Progress on a laptop.
 Which note drove it: @mauribntz (17 Dec).
+
+## v3.19.7 First Tap · an early tap still counts
+
+What changed: a sample tapped before the page wakes is checked when it does. Calm view switch under the paste box.
+How to test: on a slow connection tap Parcel fee as soon as it shows. It fills and checks by itself.
+Which note drove it: @adams (17 Dec).

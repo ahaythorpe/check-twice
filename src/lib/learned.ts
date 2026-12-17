@@ -31,6 +31,16 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.19.7",
+    name: "First Tap",
+    date: "2026-12-17",
+    shipped: ["A sample tapped while the page is still loading is remembered and checked", "Anything typed early is checked as typed", "A Calm view switch sits right under the paste box"],
+    drivenBy: "@adams on 17 Dec: the first tap on a sample did nothing and Check it twice said to paste a message.",
+    source: "peer builder",
+    noteAt: "17 Dec, 3:11 pm",
+    shots: [{ what: "The first tap on a slow phone", before: "before-tap.jpg", after: "after-tap.jpg", beforeAt: "17 Dec, 7:06 pm", afterAt: "17 Dec, 7:07 pm" }],
+  },
+  {
     tag: "v3.19.6",
     name: "Three Tweaks",
     date: "2026-12-17",
@@ -745,6 +755,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-17",
+    who: "@adams",
+    source: "peer builder",
+    words: "But my first tap on Parcel fee + Check it twice said 'paste a message first' with an empty box — confusing. Make every sample fill + auto-check the same way, and put Calm view nearer the paste box for parents.",
+    change: "A tap made while the page is still loading is now remembered and checked. Calm view sits under the paste box.",
+    pr: 158,
+  },
   {
     date: "2026-12-17",
     who: "@mauribntz",
