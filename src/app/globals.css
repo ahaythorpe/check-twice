@@ -1365,7 +1365,7 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 :root:not([data-fun="1"]) .scene-sheet { background: transparent; box-shadow: none; }
 :root:not([data-fun="1"]) main .sticker { color: #1b1b1b !important; -webkit-text-stroke: 0; text-shadow: none; background: none; }
 /* Home keeps to checking, the demo and feedback. The rest has its own tab. */
-:root:not([data-fun="1"]) :is([data-drawer="phone"], [data-drawer="more"], [data-drawer="cast"], [data-drawer="list"]) { display: none; }
+:root:not([data-fun="1"]) :is([aria-labelledby="text-heading"], [data-drawer="more"], [data-drawer="cast"], [data-drawer="list"]) { display: none; }
 :root:not([data-fun="1"]) .scene-sheet:has(> [data-drawer="more"]) { display: none; }
 /* Plain page tabs that stay at the top. */
 :root:not([data-fun="1"]) .candy-bar { position: sticky; top: 0; z-index: 30; border: 0; background: #f4f1ea; box-shadow: none; padding: 6px 0; }
