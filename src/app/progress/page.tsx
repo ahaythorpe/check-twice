@@ -158,13 +158,6 @@ const CAME_BACK = new Set(NOTES.filter((n) => n.back).map((n) => n.who)).size;
 const OUTSIDE = ["Shane", "Delia", "Ragen", "Shri"];
 const RIGHT = EVAL_ITEMS.length - score((v) => v === "NAUGHTY").fn - score((v) => v !== "NICE").fp;
 const PARADE = ["santa", "porch-pirate", "bin-chicken", "postie-elf", "card-shark", "father-christmas", "krampus", "catfish", "sheriff-elf", "drop-bear", "snake-oil-snake", "parcel-fox", "tax-weasel", "world-santa", "chip-thief-seagull", "nerd-elf"];
-// One line of real proof under each question. Counted from the repo and never typed in.
-const PROOF: Record<(typeof KEY)[number]["id"], string> = {
-  moved: `${VERSIONS.length} versions. ${NOTES.length} notes fixed. Breaks ties.`,
-  works: `${RIGHT} of ${EVAL_ITEMS.length} test messages right. Live with no login.`,
-  people: `${OUTSIDE.length} people outside the hackathon. Builders not counted.`,
-  remember: "A villain for every country. A Santa list and a 3D Elf.",
-};
 const WHOSE = { "outside user": "Outside person", "peer builder": "Builder", "own testing": "My own test" } as const;
 
 // Two phone-sized pictures side by side. Tap one to see it whole.
@@ -246,7 +239,7 @@ function KeySection({ k, children }: { k: (typeof KEY)[number]; children: ReactN
           <small className="block font-sans text-[13px] font-bold">{k.points} of the 100 points</small>
         </span>
       </h2>
-      <Drawer name={k.id} title="Show the answer">
+      <Drawer name={k.id} title="See the evidence">
         {children}
       </Drawer>
       <a href="#marking-key" className="self-start text-[13px] font-semibold underline underline-offset-2">
@@ -412,11 +405,6 @@ export default function Progress() {
             <small className="text-[11px] font-bold tracking-wider uppercase">Priority {i + 1}</small>
             <b>{k.points}</b>
             <span>{k.ask}</span>
-            {/* The bar is how much of the 100 the question is worth. It is not a mark we gave ourselves. */}
-            <i aria-hidden className="key-bar">
-              <i style={{ width: `${k.points}%` }} />
-            </i>
-            <span className="text-[12px] leading-snug font-semibold">{PROOF[k.id]}</span>
           </a>
         ))}
       </nav>
@@ -425,7 +413,7 @@ export default function Progress() {
         <a href={KEY_SOURCE} className="font-semibold underline underline-offset-2">
           official scoring
         </a>
-        . Each card jumps to its answer. The bar shows how many of the 100 points it is worth.
+        . Each card jumps to the evidence. The judging is yours.
       </p>
 
 
@@ -433,13 +421,6 @@ export default function Progress() {
         <h2 id="versions-heading" className="display text-2xl font-semibold">
           The timeline. Every version with its day and time and commits
         </h2>
-        <p className="text-[14px] font-semibold">
-          This answers{" "}
-          <a href={`#${KEY[0].id}`} className="underline underline-offset-2">
-            {KEY[0].ask} ({KEY[0].points})
-          </a>
-          .
-        </p>
         <Drawer name="timeline" title="🎄 Open the timeline">
         {/* Bella. 17 Dec: a candy cane pole all the way down with ornaments hanging off it. */}
         <div className="cane">

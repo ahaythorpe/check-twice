@@ -9,6 +9,9 @@ import { reportText, type CheckResult } from "@/lib/brain";
 
 // Copies before the new tab takes over the screen. The old way finishes inside
 // the tap. The new way is asked second and may finish late.
+// Say which country's reporting line the copy is for (a tester. 17 Dec).
+const WHERE = { AU: "Australia", US: "United States", UK: "United Kingdom", OTHER: "your country" } as const;
+
 function copyNow(text: string): Promise<boolean> {
   const box = document.createElement("textarea");
   box.value = text;
@@ -62,7 +65,7 @@ export function ReportNow({ result, onBlock }: { result: Pick<CheckResult, "verd
             <svg aria-hidden viewBox="0 0 24 16" className="letter-fly mr-1 inline-block h-3.5 w-5 align-[-2px]" fill="#fffaf0" stroke="currentColor" strokeWidth="1.8">
               <path d="M1.5 1.5h21v13h-21zM1.5 1.5 12 9l10.5-7.5" />
             </svg>
-            <strong className="text-ink">Report copied.</strong> {place ? "Paste it into the form." : "Give it to your own country's fraud line and your bank."} Change the last line if you clicked or paid.
+            <strong className="text-ink">Report copied.</strong> {place ? `Paste it into the form at ${place.name.replace(/^the /, "")} (${WHERE[result.country ?? "AU"]}).` : "Give it to your own country's fraud line and your bank."} Change the last line if you clicked or paid.
           </>
         ) : state === "blocked" ? (
           "Your browser blocked the copy. Hold the words below to copy them."
