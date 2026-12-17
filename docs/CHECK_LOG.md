@@ -946,3 +946,9 @@ Which note drove it: @li-ning (17 Dec).
 What changed: warnings slide in whole. The page is dark green while it loads.
 How to test: paste the Parcel fee sample and watch the three warnings appear: no line stops mid word.
 Which note drove it: @wenfeng (17 Dec).
+
+## v3.19.6 Three Tweaks · arrow. green Calm view. tabs one size
+
+What changed: a down arrow on Home. Calm view in soft green. Top tabs one size.
+How to test: open Home and tap the arrow. Tap Calm view. Compare the tabs on Home and Progress on a laptop.
+Which note drove it: @mauribntz (17 Dec).

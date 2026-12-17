@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.19.6](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.6) | Three Tweaks | Thu 17 Dec | @mauribntz: down arrow. green Calm view. tabs one size. |
 | [v3.19.5](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.5) | Whole Words | Thu 17 Dec | @wenfeng: a warning line was cut off and the preview was white. |
 | [v3.19.4](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.4) | Count Matches | Thu 17 Dec | @li-ning: the count did not match the list and a NICE message had a red flag marked. |
 | [v3.19.3](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.3) | Less Scroll | Thu 17 Dec | Builders: too busy and too long. |

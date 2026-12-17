@@ -15,6 +15,7 @@ import { FeedbackForm } from "@/components/FeedbackForm";
 import { FeedbackLog } from "@/components/FeedbackLog";
 import { HowItWorks } from "@/components/HowItWorks";
 import { HowItWorksSheet } from "@/components/HowItWorksSheet";
+import { NextSection } from "@/components/NextSection";
 import { PROMISES } from "@/lib/how-it-works";
 import { PasteHelp } from "@/components/PasteHelp";
 import { ScanBox } from "@/components/ScanBox";
@@ -67,6 +68,7 @@ export default function Home() {
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-6 overflow-x-clip px-3 pt-2 pb-8 sm:px-4 sm:pt-5">
       {/* The scene is the background of the whole page. not a picture in a box (Bella. 15 Dec). */}
       <HeroScene />
+      <NextSection />
       {/* The first screen is the scene itself: the words and the two buttons at the top. the tree and the snow below them. */}
       <div className="flex w-full flex-col items-center gap-3">
         {/* The very top: the candy cane tabs. the Christmas theme cards (always the second row). the way to the scan box. then one line for your country. */}
