@@ -3,9 +3,10 @@
 // at a time (Bella. 17 Dec). Behind a button so the verdict always comes first. Left out in Calm
 // view (CSS) and for people who ask for less motion.
 import { motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState, type PointerEvent } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { characterArt, sealStill, villainSlug } from "@/lib/art";
+import { highlight } from "@/lib/highlight";
 
 // x y: where each station stands on the 400 by 340 floor.
 const STOPS = [
@@ -15,19 +16,34 @@ const STOPS = [
   { key: "stamp", room: "Stamp desk", who: "sheriff-elf", says: "Stand back. Stamping.", x: 344, y: 150 },
   { key: "family", room: "Family fire", who: "santa", says: "Tell the others.", x: 346, y: 262 },
 ] as const;
-const OPEN = 1; // rooms built so far: the Mail room
+const OPEN = 2; // rooms built so far: the Mail room and the Detective desk
+const STOP_MS = 5000;
+
+// The floor leans toward your finger. so it reads as a room and not a picture.
+function tilt(e: PointerEvent<HTMLDivElement>) {
+  const box = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--ry", `${(((e.clientX - box.left) / box.width - 0.5) * 18).toFixed(1)}deg`);
+  e.currentTarget.style.setProperty("--rx", `${((0.5 - (e.clientY - box.top) / box.height) * 14).toFixed(1)}deg`);
+}
 
 export function ElfWorkshop({ result, message }: { result: CheckResult; message?: string }) {
   const still = useReducedMotion();
   const [open, setOpen] = useState(false);
-  const at = 0;
+  const [at, setAt] = useState(0);
   const speed = 1;
   const [run, setRun] = useState(0); // Again replays the delivery
+
+  // The Elves hand the message on by themselves.
+  useEffect(() => {
+    if (!open || at >= OPEN - 1) return;
+    const next = setTimeout(() => setAt(at + 1), STOP_MS);
+    return () => clearTimeout(next);
+  }, [open, at, run]);
 
   if (still || !message) return null;
   if (!open)
     return (
-      <button type="button" data-workshop className="btn btn-check w-full text-[16px]" onClick={() => setOpen(true)}>
+      <button type="button" data-workshop className="btn btn-check w-full text-[16px]" onClick={() => (setAt(0), setOpen(true))}>
         ▶ Visit Santa&apos;s Mail room
       </button>
     );
@@ -40,30 +56,53 @@ export function ElfWorkshop({ result, message }: { result: CheckResult; message?
       <ol className="workshop-steps">
         {STOPS.map((s, i) => (
           <li key={s.key}>
-            <button type="button" disabled={i >= OPEN} aria-current={i === at ? "step" : undefined} aria-label={i < OPEN ? s.room : `${s.room}. Opening soon`} className={i <= at ? "done" : ""}>
+            <button type="button" disabled={i >= OPEN} aria-current={i === at ? "step" : undefined} aria-label={i < OPEN ? s.room : `${s.room}. Opening soon`} className={i <= at ? "done" : ""} onClick={() => setAt(i)}>
               {i + 1}
             </button>
           </li>
         ))}
       </ol>
 
+      <div className="workshop-3d" onPointerMove={tilt} onPointerDown={tilt}>
       <Workshop key={run} at={at} speed={speed} verdict={result.verdict} villain={villain} quote={flags.find((f) => f.quote)?.quote} source={flags.find((f) => f.source)?.source} />
+      </div>
 
       <motion.div key={`${stop.key}-${run}`} className="room-board" aria-live="polite" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4 / speed }}>
         <p className="room-name">
           {at + 1}. {stop.room} <span>“{stop.says}”</span>
         </p>
-          <motion.p className="letter" initial={{ y: -60, rotate: -6 }} animate={{ y: 0, rotate: -1 }} transition={{ type: "spring", stiffness: 90, damping: 11, delay: 0.6 }}>
-            {message}
-          </motion.p>
-          <motion.p className="mail-tag" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 1.4 }}>
-            {result.verdict === "NAUGHTY" ? "Marked for the naughty pile" : result.verdict === "NOT_SURE" ? "Held for a second look" : "Delivered to the nice pile"}
-          </motion.p>
-          <p className="mail-soon">More rooms are opening: Detective desk. Library. Stamp desk. Family fire.</p>
+          {stop.key === "mail" ? (
+            <>
+              <motion.p className="letter" initial={{ y: -60, rotate: -6 }} animate={{ y: 0, rotate: -1 }} transition={{ type: "spring", stiffness: 90, damping: 11, delay: 0.6 }}>
+                {message}
+              </motion.p>
+              <motion.p className="mail-tag" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 1.4 }}>
+                {result.verdict === "NAUGHTY" ? "Marked for the naughty pile" : result.verdict === "NOT_SURE" ? "Held for a second look" : "Delivered to the nice pile"}
+              </motion.p>
+            </>
+          ) : (
+            <>
+              <p className="letter">
+                {highlight(message, result.flags ?? []).map((p, i) =>
+                  p.n ? (
+                    <motion.mark key={i} initial={{ backgroundSize: "0% 100%" }} animate={{ backgroundSize: "100% 100%" }} transition={{ duration: 0.5, delay: 0.4 + p.n * 0.7 }}>
+                      {p.text}
+                    </motion.mark>
+                  ) : (
+                    <span key={i}>{p.text}</span>
+                  ),
+                )}
+              </p>
+              <motion.p className="mail-tag" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 2.8 }}>
+                {result.verdict === "NICE" ? "No risky words found" : flags.some((f) => f.quote) ? "Risky words marked" : "Nothing to mark. Still not cleared"}
+              </motion.p>
+            </>
+          )}
+          <p className="mail-soon">More rooms are opening: Library. Stamp desk. Family fire.</p>
       </motion.div>
 
       <div className="workshop-controls">
-        <button type="button" onClick={() => setRun((n) => n + 1)}>
+        <button type="button" onClick={() => (setAt(0), setRun((n) => n + 1))}>
           ↻ Again
         </button>
         <button type="button" onClick={() => setOpen(false)}>
