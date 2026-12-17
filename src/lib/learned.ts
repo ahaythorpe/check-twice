@@ -35,7 +35,7 @@ export const VERSIONS: Version[] = [
     name: "Warning Link",
     date: "2026-12-18",
     shipped: ["Share a warning link sends family a page about that kind of scam", "The page never holds the message or its link and nothing is stored", "The blank preview inside Merry Shipmas could not be reproduced and is not fixed"],
-    drivenBy: "A tester on 18 Dec: a shareable link would help people warn family and the preview stayed blank.",
+    drivenBy: "@liu-5 on 17 Dec: a shareable link would help people warn family and the preview stayed blank.",
     source: "peer builder",
     shots: [{ what: "The page your family opens", before: "before-share.jpg", after: "after-warn.jpg", beforeAt: "18 Dec, 9:35 am", afterAt: "18 Dec, 9:37 am" }],
   },
@@ -44,7 +44,7 @@ export const VERSIONS: Version[] = [
     name: "Show the Thinking",
     date: "2026-12-18",
     shipped: ["A loading bar with the 3D Elf shows each finding as it is made", "One tap skips to the answer", "The chat and the Elf agent say what each Elf found"],
-    drivenBy: "A tester on 18 Dec: the thinking is hidden and very sudden. Add a loading bar.",
+    drivenBy: "@ul7ragamer on 17 Dec: the thinking is hidden and very sudden. Add a loading bar.",
     source: "peer builder",
     shots: [{ what: "While the Elves check", before: "before-checking.jpg", after: "after-checking.jpg", beforeAt: "18 Dec, 9:25 am", afterAt: "18 Dec, 9:27 am" }],
   },
@@ -53,7 +53,7 @@ export const VERSIONS: Version[] = [
     name: "Score in Sight",
     date: "2026-12-18",
     shipped: ["The risk score shows on one line without opening anything", "The meter marks where NOT SURE and NAUGHTY begin", "The score is points added up and not a percentage"],
-    drivenBy: "A tester on 18 Dec liked the score and asked for a one tap copy of the family reply.",
+    drivenBy: "@duc-34 on 17 Dec liked the score and asked for a one tap copy of the family reply.",
     source: "peer builder",
     shots: [{ what: "The top of a result", before: "before-score.jpg", after: "after-score.jpg", beforeAt: "18 Dec, 9:13 am", afterAt: "18 Dec, 9:14 am" }],
   },
@@ -847,7 +847,7 @@ export const VERSIONS: Version[] = [
 export const FEEDBACK: FeedbackFix[] = [
   {
     date: "2026-12-18",
-    who: "A tester",
+    who: "@liu-5",
     source: "peer builder",
     words: "Minor: the embedded preview inside Shipmas stayed blank, so I opened the site in a new tab; also a shareable verdict link would help people warn family members.",
     change: "Share a warning link is live. The blank preview loaded fine in every test so it is not fixed yet.",
@@ -855,7 +855,7 @@ export const FEEDBACK: FeedbackFix[] = [
   },
   {
     date: "2026-12-18",
-    who: "A tester",
+    who: "@ul7ragamer",
     source: "peer builder",
     words: "I love how it looks it very easy to use and welcoming, however if i were to change one thing it would be that the actual thinking process is quite hidden and very sudden. You could maybe add like a fun little loading bar there.",
     change: "A loading bar with the 3D Elf now shows what each Elf found before the answer. One tap skips it. The chat and the Elf agent show the same working.",
@@ -863,7 +863,7 @@ export const FEEDBACK: FeedbackFix[] = [
   },
   {
     date: "2026-12-18",
-    who: "A tester",
+    who: "@duc-34",
     source: "peer builder",
     words: "add a one-tap copy button",
     change: "Copy family message is under what to do next. The risk score now shows on its own line.",
@@ -927,7 +927,7 @@ export const FEEDBACK: FeedbackFix[] = [
   },
   {
     date: "2026-12-16",
-    who: "A tester",
+    who: "@amanshah0844",
     source: "peer builder",
     words: "I wanted a one-line “what to do next” (block/report) above the fold on mobile.",
     change: "What to do next is one row under the verdict with two buttons: Block sender and Report it.",
@@ -951,7 +951,7 @@ export const FEEDBACK: FeedbackFix[] = [
   },
   {
     date: "2026-12-16",
-    who: "A tester",
+    who: "@duc-34",
     source: "peer builder",
     words: "I would move the safest action above the flag list for stressed users, and add a copyable checklist they can send to a family member. Showing which signals affected the score most would also make the verdict easier to trust.",
     change: "Do this now sits above the flags. One button copies a checklist for family. What counted most lists every sign with its points.",
