@@ -988,3 +988,9 @@ Which note drove it: @rafatsayed180 (17 Dec) and Bella.
 What changed: two cases where an iMessage NAUGHTY was not counted.
 How to test: text a scam that comes back NOT SURE. Reply UNKNOWN. The Naughty List count goes up by one.
 Which note drove it: Bella (17 Dec).
+
+## v3.23.0 One Tap Copy
+
+What changed: the family message has its own copy button. The marked message is labelled.
+How to test: tap the Parcel fee sample. Tap Copy family message and paste it anywhere.
+Which note drove it: @duc-34 (17 Dec).

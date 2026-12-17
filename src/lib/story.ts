@@ -20,6 +20,7 @@ export interface Note {
 }
 
 export const NOTES: Note[] = [
+  { part: "builder", who: "@duc-34", date: "2026-12-17", time: "17:00", back: true, words: "add a one-tap copy for the family reply so older users do not have to select text manually.", summary: "They also asked for the risky phrases to be highlighted in the message.", fix: "The family message has its own copy button. The marked message is labelled.", tag: "v3.23.0", pr: 164, shots: ["family-copy-before", "family-copy-after"] },
   { part: "builder", who: "@rafatsayed180", date: "2026-12-17", time: "15:13", words: "a \"Hi Mom\" scam in Dari was called Arabic and Not sure.", summary: "They also asked for a warning on real code texts and a translate button.", fix: "Dari scams are caught directly. Code texts warn you. A translator button helps with the rest.", tag: "v3.19.8", pr: 159, was: "NOT SURE", now: "NAUGHTY", shots: ["dari-before", "dari-after"] },
   { part: "builder", who: "@adams", date: "2026-12-17", time: "15:11", words: "my first tap on Parcel fee + Check it twice said 'paste a message first' with an empty box", fix: "An early tap is remembered and checked. Calm view sits under the paste box.", tag: "v3.19.7", pr: 158, shots: ["first-tap-before", "first-tap-after"] },
   { part: "builder", who: "@mauribntz", date: "2026-12-17", time: "14:34", words: "swap Calm view's bright white for a softer/darker green", summary: "They also asked for a down arrow on Home and tabs of one size.", fix: "All three are done. Calm view is soft green with an arrow and matching tabs.", tag: "v3.19.6", pr: 155, shots: ["tweaks-before", "tweaks-after"] },
@@ -53,9 +54,7 @@ export const KIND: { who: string; time: string; words: string }[] = [
 ];
 
 // Notes received and recorded but not built yet. Their words exactly. Never counted as fixed.
-export const WAITING: { who: string; time: string; words: string; state: string }[] = [
-  { who: "@duc-34", time: "17:00", words: "add a one-tap copy for the family reply so older users do not have to select text manually.", state: "Partly there: one tap copies the family checklist. A short reply is waiting" },
-];
+export const WAITING: { who: string; time: string; words: string; state: string }[] = [];
 
 export const PARTS: { id: Part; title: string; line: string }[] = [
   { id: "outside", title: "External feedback: outside users", line: "Real people (20 points) and Progress (40 points). The only people we count as users." },

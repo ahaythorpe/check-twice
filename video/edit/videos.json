@@ -2087,6 +2087,36 @@
         "file": "video/vo/x-rafat.m4a"
       }
     },
+    "x-duc": {
+      "layout": "split",
+      "dur": 6,
+      "bg": "night",
+      "flipAt": 2.6,
+      "stamp": "FIXED",
+      "chapter": "2. Other builders",
+      "caption": "One tap copies the family message.",
+      "who": "duc-34",
+      "before": {
+        "src": "public/progress/story/family-copy-before.jpg",
+        "label": "BEFORE",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "public/progress/story/family-copy-after.jpg",
+        "label": "AFTER",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 2.8
+        }
+      ],
+      "vo": {
+        "text": "Now one tap copies the message for your family.",
+        "file": "video/vo/x-duc.m4a"
+      }
+    },
     "x-platform": {
       "layout": "card",
       "dur": 6,
@@ -2882,9 +2912,9 @@
       "x-mauribntz",
       "x-adams",
       "x-rafat",
+      "x-duc",
       "x-taiga",
       "x-platform",
-      "x-ask",
       "x-caught",
       "x-end"
     ],
