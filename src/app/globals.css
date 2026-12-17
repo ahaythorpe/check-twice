@@ -1401,3 +1401,6 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 .candy-bar { width: 100%; max-width: 36rem; margin-inline: auto; }
 /* Gold. to match the Check a message button that follows you back up. */
 .next-section { position: fixed; z-index: 45; left: 12px; bottom: max(14px, env(safe-area-inset-bottom)); width: 46px; height: 46px; border-radius: 9999px; border: 2px solid #7a4d06; background: linear-gradient(180deg, #fff6c8, #f7c02f 55%, #ffe88f); color: #2b1a00; font-size: 22px; font-weight: 800; box-shadow: 0 3px 0 #7a4d06, 0 4px 12px rgb(0 0 0 / 0.3); cursor: pointer; }
+
+/* In Calm view the switch above the box already says Christmas view: one is enough. */
+:root:not([data-fun="1"]) .fun-inline { display: none; }

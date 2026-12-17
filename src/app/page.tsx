@@ -89,6 +89,8 @@ export default function Home() {
           <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? Paste it here and check it.</p>
           <div id="scan-top" className="w-full scroll-mt-12 pt-4 pb-1 sm:pt-14">
             <ScanBox canReadImages={canReadScreenshots()} />
+            {/* Calm view right under the paste box. for parents (@adams. 17 Dec). */}
+            <FunSwitch className="view-switch fun-inline" />
           </div>
           {/* Box first and themes below it (@wang-5). The gap above them is the window onto the scene. */}
           <div data-themes-below className="fun-top themes-below relative z-[2] max-w-xl">
