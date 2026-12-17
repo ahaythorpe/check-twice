@@ -12,7 +12,7 @@ describe("v3.11.0 Christmas Themes", () => {
     for (const f of ["snow", "snow-globe", "beach-santa"]) for (const end of [".webp", "-thumb.webp"]) expect(existsSync(`public/art/scenes/${f}${end}`)).toBe(true);
     const page = read("src/app/page.tsx");
     expect(page.indexOf("<TopTabs />")).toBeLessThan(page.indexOf("<ChristmasThemes />"));
-    expect(page.indexOf("<ChristmasThemes />")).toBeLessThan(page.indexOf("<StartButton />"));
+    expect(page.indexOf("<ChristmasThemes />")).toBeGreaterThan(page.indexOf('id="scan-top"')); // box first. themes below (@wang-5)
   });
 
   it("remembers the pick. sets it before the first paint and a second tap goes back", () => {
