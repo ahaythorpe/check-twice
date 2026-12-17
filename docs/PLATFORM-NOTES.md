@@ -23,7 +23,7 @@ Checked against the Merry Shipmas inbox. Testers outside the hackathon are count
 | 17 | @wenfeng | 17 Dec | not noted | v3.19.5, PR #154 |
 | 18 | @mauribntz | 17 Dec | not noted | v3.19.6, PR #155 |
 | 19 | @geerken | 17 Dec | not noted | kind words, no change asked |
-| 20 | @adams | 17 Dec | not noted | not built yet |
+| 20 | @adams | 17 Dec | not noted | v3.19.7, PR #158 |
 | 21 | @rafatsayed180 | 17 Dec | not noted | not built yet |
 | 22 | @duc-34 (second note) | 17 Dec | not noted | not built yet (partly there already) |
 

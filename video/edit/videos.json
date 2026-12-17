@@ -2027,6 +2027,36 @@
         "file": "video/vo/x-mauribntz.m4a"
       }
     },
+    "x-adams": {
+      "layout": "split",
+      "dur": 6,
+      "bg": "night",
+      "flipAt": 2.6,
+      "stamp": "FIXED",
+      "chapter": "2. Other builders",
+      "caption": "Your first tap counts now.",
+      "who": "adams",
+      "before": {
+        "src": "public/progress/story/first-tap-before.jpg",
+        "label": "BEFORE",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "public/progress/story/first-tap-after.jpg",
+        "label": "AFTER",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 2.8
+        }
+      ],
+      "vo": {
+        "text": "A builder tapped early and nothing happened. Now it does.",
+        "file": "video/vo/x-adams.m4a"
+      }
+    },
     "x-platform": {
       "layout": "card",
       "dur": 6,
@@ -2820,9 +2850,9 @@
       "x-lining",
       "x-wenfeng",
       "x-mauribntz",
+      "x-adams",
       "x-taiga",
       "x-platform",
-      "x-own",
       "x-team",
       "x-ask",
       "x-caught",

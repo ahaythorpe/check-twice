@@ -24,6 +24,9 @@ const mplus = M_PLUS_Rounded_1c({ variable: "--font-mplus", subsets: ["latin"], 
 // else the clock's time zone. else the browser's region. else World.
 const THEME_SCRIPT = `try{var m={au:"AU",us:"US",uk:"UK",world:"OTHER"},q=new URLSearchParams(location.search).get("theme");if(q&&m[q])localStorage.setItem("nn-theme",m[q]);var c=localStorage.getItem("nn-theme")||localStorage.getItem("nn-country"),l=(navigator.language||"").toLowerCase(),z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var g=z.indexOf("Australia/")===0?"au":/^Europe\\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(z)?"uk":(z.indexOf("America/")===0||z.indexOf("US/")===0)?((l==="en-us"||l.indexOf("-")<0)?"us":"world"):z?"world":l==="en-us"?"us":l==="en-gb"?"uk":l==="en-au"?"au":"world";var t=c==="AU"?"au":c==="US"?"us":c==="UK"?"uk":c==="OTHER"?"world":g;document.documentElement.dataset.theme=t;var sc=localStorage.getItem("nn-scene");if(/^(snow|globe|beach|world)$/.test(sc||""))document.documentElement.dataset.scene=sc;if(localStorage.getItem("nn-fun")==="0")delete document.documentElement.dataset.fun}catch(e){document.documentElement.dataset.theme="world"}`;
 
+// A sample tapped before the page has woken is remembered. not lost (@adams. 17 Dec). The scan box runs it as soon as it can.
+const EARLY_TAP = `addEventListener("click",function(e){if(window.__awake)return;var b=e.target.closest&&e.target.closest("[data-sample],[data-check]");if(!b)return;e.preventDefault();if(b.dataset.sample)window.__sample=b.dataset.sample;else window.__check=1},true)`;
+
 export const metadata: Metadata = {
   // Link previews in Messages and social apps need full addresses for the picture (src/app/opengraph-image.jpg).
   metadataBase: new URL("https://check-twice.vercel.app"),
@@ -42,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Dark green before the styles arrive: a framed preview showed plain white (@wenfeng. 17 Dec). */}
         <style dangerouslySetInnerHTML={{ __html: "html{background:#0b2a20}" }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: EARLY_TAP }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <div aria-hidden className="theme-sky" />

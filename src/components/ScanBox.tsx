@@ -62,6 +62,22 @@ export function ScanBox({
   const fileInput = useRef<HTMLInputElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
 
+  // Awake: run whatever was tapped or typed while the page was still loading.
+  useEffect(() => {
+    const w = window as Window & { __awake?: boolean; __sample?: string; __check?: number };
+    w.__awake = true;
+    const early = w.__sample ?? (w.__check ? textarea.current?.value : undefined);
+    w.__sample = w.__check = undefined;
+    if (early === undefined) return;
+    const run = setTimeout(() => {
+      setText(early);
+      check(early);
+    });
+    return () => clearTimeout(run);
+    // Once. on waking.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Fetch the stamping GIF ahead of the first check so it plays from frame one.
   useEffect(() => {
     new Image().src = "/art/gif/elf-stamp.gif";
@@ -221,7 +237,7 @@ export function ScanBox({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          check(text);
+          check(textarea.current?.value ?? text); // what is in the box. even if typed before the page woke
         }}
         className="flex flex-col gap-2.5"
       >
@@ -306,6 +322,7 @@ export function ScanBox({
             <button
               key={s.label}
               type="button"
+              data-sample={s.text}
               onClick={() => {
                 setText(s.text);
                 check(s.text);
@@ -328,6 +345,7 @@ export function ScanBox({
         </div>
         <button
           type="submit"
+          data-check
           disabled={busy}
           className="btn btn-check w-full text-[17px] disabled:opacity-70"
         >
