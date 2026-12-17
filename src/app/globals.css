@@ -1389,3 +1389,6 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 .candy-bar { animation: none; }
 main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 :root:not([data-fun="1"]) main .scene-note { background: #ffffff; color: #1b1b1b; }
+/* A window onto the scene between Text START and the paste box (Bella. 17 Dec). Smaller on a phone so the box still starts on the first screen. */
+:root[data-fun="1"] [data-no-iphone] { margin-top: 16svh; }
+@media (min-width: 640px) { :root[data-fun="1"] [data-no-iphone] { margin-top: 48svh; } }
