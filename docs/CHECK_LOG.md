@@ -970,3 +970,9 @@ Which note drove it: @rafatsayed180 (17 Dec).
 What changed: Santa's Mail room opens from a button under the result.
 How to test: tap the Parcel fee sample then Visit Santa's Mail room. Calm view hides it.
 Which note drove it: Bella (17 Dec).
+
+## v3.21.0 Detective Desk
+
+What changed: Persian or Dari scam words are read directly. The Detective desk opens. The floor tilts.
+How to test: paste a Persian parcel fee message with a link. Then open the Mail room and wait for the Detective desk.
+Which note drove it: @rafatsayed180 (17 Dec) and Bella.

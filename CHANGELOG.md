@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.21.0 "Detective Desk" - 2026-12-17
+
+Driven by: @rafatsayed180 on 17 Dec (scams in Dari) and Bella (the next animated room).
+
+- 🌏 Parcel, bank, password and prize scams in Persian or Dari are caught without translating. The word list has not been checked by a native speaker.
+- 🔎 The Detective desk opens after the Mail room and marks the risky words.
+- 🧊 The workshop floor sways and leans toward your finger.
+
 ## v3.20.0 "Mail Room" - 2026-12-17
 
 Driven by: Bella on 17 Dec: an animated Mail room first and the other rooms later.
