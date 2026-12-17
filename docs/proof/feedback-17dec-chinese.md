@@ -10,4 +10,4 @@ I tested the Parcel fee sample: it went straight to REJECT / High risk, red-flag
 | Ask | Status |
 | --- | --- |
 | Calm view at the top | Live in [v3.19.3](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.3) |
-| Name the country's reporting line after copying | Done in commit a6b0a31, not released yet |
+| Name the country's reporting line after copying | Live since 17 Dec, commit a6b0a31 in pull request #148 |
