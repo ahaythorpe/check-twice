@@ -45,7 +45,7 @@ describe("links the Elf does not know", () => {
   });
   it("world couriers are in the lookalike check, and their real sites pass", () => {
     expect(lookalike("laposte-suivi.xyz")?.brand?.name).toBe("La Poste");
-    expect(lookalike("correos-envio.info")?.real).toBe("correos.es");
+    expect(lookalike("correos-envio.info", "Pague 1,99 EUR")?.real).toBe("correos.es");
     expect(lookalike("www.sagawa-exp.co.jp")).toBeUndefined();
     expect(checkMessageRules("Your parcel will arrive tomorrow. Track it at www.sagawa-exp.co.jp").verdict).toBe("NICE");
   });

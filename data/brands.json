@@ -547,6 +547,36 @@
    ]
   },
   {
+   "country": "MX",
+   "name": "Correos de México",
+   "names": [
+    "correos"
+   ],
+   "domains": [
+    "correosdemexico.gob.mx"
+   ]
+  },
+  {
+   "country": "CL",
+   "name": "Correos de Chile",
+   "names": [
+    "correos"
+   ],
+   "domains": [
+    "correos.cl"
+   ]
+  },
+  {
+   "country": "CR",
+   "name": "Correos de Costa Rica",
+   "names": [
+    "correos"
+   ],
+   "domains": [
+    "correos.go.cr"
+   ]
+  },
+  {
    "country": "NL",
    "name": "PostNL",
    "names": [
