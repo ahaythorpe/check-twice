@@ -6,7 +6,7 @@ import au from "../../data/sources/au.json";
 import us from "../../data/sources/us.json";
 import uk from "../../data/sources/uk.json";
 import other from "../../data/agents/other.json";
-import { BRAND_LIST, lookalike, type Brand } from "./lookalike";
+import { whichCorreos, BRAND_LIST, lookalike, type Brand } from "./lookalike";
 
 // OTHER is everywhere else in the world: no one country's agencies. its own cast.
 export const COUNTRIES = ["AU", "US", "UK", "OTHER"] as const;
@@ -46,9 +46,9 @@ const HOST_RE = /\b(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})/gi;
 // The brand a message is about: named in the words, or copied by its link.
 export function brandOf(text: string): Brand | undefined {
   const named = brandInMessage(text);
-  if (named) return named;
+  if (named) return whichCorreos(named, text);
   for (const m of text.matchAll(HOST_RE)) {
-    const l = lookalike(m[1]);
+    const l = lookalike(m[1], text);
     if (l?.brand) return l.brand;
   }
   return undefined;

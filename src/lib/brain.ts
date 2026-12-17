@@ -248,9 +248,9 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
     if (hostBrand && !isOfficial(host, hostBrand)) {
       brand ??= hostBrand;
       add(5, "suspicious_link", `${host} is not ${BRANDS[hostBrand].domains[0]}: the link imitates ${BRANDS[hostBrand].name} but isn't their real website.`, host);
-    } else if (lookalike(host)) {
+    } else if (lookalike(host, text)) {
       // Brands outside the Australian list (USPS, Chase, Royal Mail...) and typos of any brand.
-      const l = lookalike(host)!;
+      const l = lookalike(host, text)!;
       add(5, "suspicious_link", l.brand ? `${notReal(l)}: the link imitates ${l.brand.name} but isn't their real website.` : `The link (${host}) uses look-alike letters to copy a real website's name.`, host);
     } else if (brand && !isOfficial(host, brand)) {
       add(3, "suspicious_link", `It claims to be ${BRANDS[brand].name}, but the link goes to ${host}, not their website.`, host);
@@ -502,7 +502,7 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   const worldBrand = brand ? undefined : brandOf(text);
   const stray = worldBrand ? hosts.find((h) => !lookalike(h) && !worldBrand.domains.some((d) => h === d || h.endsWith("." + d))) : undefined;
   if (worldBrand && stray && !signals.some((x) => x.quote === stray))
-    add(4, "suspicious_link", `It names ${worldBrand.name} but the link goes to ${stray} which is not ${worldBrand.domains[0]}.`, stray);
+    add(4, "suspicious_link", `It names ${worldBrand.name} but the link goes to ${stray} which is not ${worldBrand.domains.length > 1 && !worldBrand.country ? "their website" : worldBrand.domains[0]}.`, stray);
 
   // A cheap web ending (.top .xyz .click) on a site we do not know.
   const cheap = hosts.find((h) => cheapEnding(h) && !signals.some((x) => x.quote === h) && !isRealSite(h));

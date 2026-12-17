@@ -20,6 +20,24 @@ export interface Lookalike {
   kind: "brand" | "punycode";
 }
 
+// Several post offices are called "Correos". Which one is meant comes from the message itself
+// (a tester. 18 Dec: a Mexican scam was compared with Spain's correos.es). With no clue. or two.
+// none is named.
+const CORREOS = BRAND_LIST.filter((b) => b.names.includes("correos"));
+const CLUES: Record<string, RegExp> = {
+  MX: /m[eé]xico|\bmxn\b|\.mx\b|correos-?mx|mexpost|sepomex|\+52\b/i,
+  CL: /\bchile\b|\bclp\b|\.cl\b/i,
+  CR: /costa rica|\.cr\b|₡|\bcolones\b/i,
+  ES: /espa[ñn]a|\beur\b|€|\.es\b/i,
+};
+export const ANY_CORREOS: Brand = { country: "", name: "Correos", names: ["correos"], domains: CORREOS.flatMap((b) => b.domains) };
+
+export function whichCorreos(brand: Brand, context: string): Brand {
+  if (!brand.names.includes("correos")) return brand;
+  const hits = Object.keys(CLUES).filter((c) => CLUES[c].test(context));
+  return (hits.length === 1 && CORREOS.find((b) => b.country === hits[0])) || ANY_CORREOS;
+}
+
 // Undo common character swaps (netf1ix, c0mmbank, arnazon).
 export function deLeet(s: string): string {
   return s.replace(/1/g, "l").replace(/0/g, "o").replace(/3/g, "e").replace(/5/g, "s").replace(/rn/g, "m");
@@ -48,7 +66,7 @@ const HINTS = ["secure", "security", "login", "signin", "verify", "verification"
 
 export const shortNameOk = (name: string, tokens: string[]) => name.length >= 4 || tokens.length === 2 || tokens.slice(0, -1).some((t) => HINTS.includes(t));
 
-export function lookalike(rawHost: string): Lookalike | undefined {
+export function lookalike(rawHost: string, context = ""): Lookalike | undefined {
   const host = clean(rawHost);
   if (!host.includes(".") || isRealSite(host)) return undefined;
   if (host.split(".").some((l) => l.startsWith("xn--"))) return { host, kind: "punycode" };
@@ -58,10 +76,13 @@ export function lookalike(rawHost: string): Lookalike | undefined {
   for (const brand of BRAND_LIST)
     for (const name of brand.names) {
       const hit = name.length <= 4 ? tokens.includes(name) && shortNameOk(name, tokens) : joined.includes(name) || (name.length >= 6 && tokens.some((t) => oneOff(t, name)));
-      if (hit) return { host, brand, real: brand.domains[0], kind: "brand" };
+      if (hit) {
+        const meant = whichCorreos(brand, `${context} ${host}`);
+        return { host, brand: meant, ...(meant === ANY_CORREOS ? {} : { real: meant.domains[0] }), kind: "brand" };
+      }
     }
   return undefined;
 }
 
 // "anz-secure-login.com is not anz.com.au"
-export const notReal = (l: Lookalike) => (l.real ? `${l.host} is not ${l.real}` : `${l.host} uses look-alike letters`);
+export const notReal = (l: Lookalike) => (l.real ? `${l.host} is not ${l.real}` : l.brand ? `${l.host} is not a real ${l.brand.name} website` : `${l.host} uses look-alike letters`);
