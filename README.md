@@ -48,21 +48,19 @@ No iPhone? Tap a sample on the home page, or use [/chat](https://check-twice.ver
 | 5 live turns with no personal details | [/api/turns](https://check-twice.vercel.app/api/turns) · [redact.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/redact.ts) |
 | Sender ids are HMAC-SHA256 hashes (`u_` + 24 hex); raw numbers never stored | [hash.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/hash.ts) · [store tests](https://github.com/ahaythorpe/check-twice/blob/main/tests/store.test.ts) |
 | Replies can be tested online | `POST /api/brain` (example below) · [/chat](https://check-twice.vercel.app/chat) |
-| Merry Shipmas tracking (`hashed_person_id`) and `/u.js` | ⏳ Not built: waiting on the ingest key |
+| Merry Shipmas tracking (`hashed_person_id`) and `/u.js` | [track.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/track.ts) · [layout.tsx](https://github.com/ahaythorpe/check-twice/blob/main/src/app/layout.tsx) |
 
 ### The rubric, mapped to what is here
 
 | Points | What earns them | Where to look |
 | --- | --- | --- |
-| **40 Progress** | Four releases so far (v1.0.0 to v2.1.0), with before and after screenshots | [/progress](https://check-twice.vercel.app/progress) · [Releases](https://github.com/ahaythorpe/check-twice/releases) · [CHANGELOG](CHANGELOG.md) |
-| | More than 60 small merged PRs, one log entry each: what changed, how to test, which note drove it | [Merged PRs](https://github.com/ahaythorpe/check-twice/pulls?q=is%3Apr+is%3Amerged) · [CHECK_LOG](docs/CHECK_LOG.md) |
-| | A version tied to a tester's own words | [/learned](https://check-twice.vercel.app/learned): @lyx's note and [the fix](https://github.com/ahaythorpe/check-twice/pull/59) |
-| **20 Works** | Scan a text, email, link or screenshot; warning signs quoted with official sources | Home page · [red-flags.json](https://github.com/ahaythorpe/check-twice/blob/main/data/red-flags.json) |
-| | Santa's pick and replies 1, 2, 3, BLOCK; full report page from the chat | [/r/ report page](https://github.com/ahaythorpe/check-twice/blob/main/docs/screens/report-onetap-375.png) |
-| | How good is it? 50 labelled messages, score worked out at build | [/trust](https://check-twice.vercel.app/trust) · `npm run eval` |
-| **20 Real users** | Counts from real iMessage checks only, hashed ids, honest zeros | [/wall](https://check-twice.vercel.app/wall) · [crowd.ts](https://github.com/ahaythorpe/check-twice/blob/main/src/lib/crowd.ts) |
-| **20 Memorable** | The wax seal that slams with a sparkle burst; "Don't click it. Text it." | Tap **Parcel fee** on the home page |
-| | Guided first run, the demo gallery, the Elf chat in an iPhone frame | **Lead me ▸** on the home page · [/chat](https://check-twice.vercel.app/chat) |
+| **40 Progress** | Dozens of releases from 13 Dec, each with what drove it | [/progress](https://check-twice.vercel.app/progress) · [Releases](https://github.com/ahaythorpe/check-twice/releases) · [SHIP-LOG](SHIP-LOG.md) |
+| | 25 notes from 23 builders, all answered except one blank preview we could not reproduce | [Every note](docs/PLATFORM-NOTES.md) · [/learned](https://check-twice.vercel.app/learned) |
+| | 4 testers outside the hackathon, their words and before and after pictures | [/progress](https://check-twice.vercel.app/progress) · [FEEDBACK](docs/FEEDBACK.md) |
+| **20 Works** | Text START in iMessage, or paste or screenshot on the web. Warning signs quoted with official sources | Home page · [red-flags.json](https://github.com/ahaythorpe/check-twice/blob/main/data/red-flags.json) |
+| | Replies 1, 2, 3, BLOCK. A score, a family message, a warning link to share | Tap **Parcel fee** on the home page |
+| **20 Real users** | Counts from real visits and real iMessage checks, hashed ids, nothing typed in by hand | [/api/counts](https://check-twice.vercel.app/api/counts) · [/wall](https://check-twice.vercel.app/wall) |
+| **20 Memorable** | The wax seal, a villain for each country, a 3D Elf, Santa's Mail room | Tap a sample, then **Visit Santa's Mail room** |
 
 **How good is the checker?** `npm run eval` scores it on 127 labelled messages (78 scams, 49 genuine). Rule layer today: every scam gets a warning (NAUGHTY or NOT SURE), no genuine message is stamped NAUGHTY, and one genuine message is NOT SURE on purpose: it asks for money, and a money request is never waved through. The live number and its limits are on the `/trust` page.
 

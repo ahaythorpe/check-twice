@@ -154,7 +154,7 @@ const clips = {
     })),
   "d-paste": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sleep(1500), await sample("Parcel fee"), await sleep(1600)))),
   "d-inspect": async (n) => (await open(), await jump("#scan-top", 0.12), await sample("Parcel fee"), await film(n, async () => await sleep(1500))),
-  "d-verdict": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sample("Parcel fee"), await landed(), await sleep(3200), await glide("[data-guide=why]", 0.1, 1200), await sleep(1800), await glide("[data-score]", 0.3, 1000), await sleep(1500)))),
+  "d-verdict": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sample("Parcel fee"), await landed(), await sleep(3200), await glide("[data-guide=why]", 0.1, 1200), await sleep(1800), await glide("[data-score-meter]", 0.3, 1000), await sleep(1500)))),
   "d-bonus-after": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await check(BONUS), await expectVerdict("NAUGHTY"), await sleep(3000)))),
   "bonus-after": async (n) => (await open(), await check(BONUS), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
   "d-samples": async (n) =>
@@ -223,6 +223,7 @@ const clips = {
   "a2-web-step": async (n) => (await open(), await sample("Parcel fee"), await landed(), await guideTo(1), await sleep(600), await still(n)),
   "plan-390": async (n) => (await open(), await sample("Parcel fee"), await landed(), await sleep(1500), await jump("[data-elf-plan]", 0.12), await sleep(900), await still(n)),
   "step-390": async (n) => (await open(), await sample("Parcel fee"), await landed(), await guideTo(2), await sleep(600), await still(n)),
+  "d-mail": async (n) => (await open(), await sample("Parcel fee"), await landed(), await sleep(1500), await jump("[data-workshop]", 0.3), await film(n, async () => (await sleep(600), await tap("button[data-workshop]"), await sleep(900), await glide(".workshop", 0.5, 600), await sleep(5500)))),
   "d-guide": async (n) => (await open(), await sample("Parcel fee"), await landed(), await sleep(1500), await jump("[data-elf-plan]", 0.12), await film(n, async () => (await sleep(600), await guideTo(3), await sleep(900)))),
 };
 for (const [k, c] of Object.entries(REGIONS)) {
