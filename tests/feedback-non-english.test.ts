@@ -120,7 +120,7 @@ describe("Language Elf: names the language and spots the same tricks in it", () 
     expect(checkMessageRules("KNOWN", { last: r }).verdict).toBe("NICE");
   });
   it("reads ten languages and never clears any other on its own", () => {
-    expect(LANGUAGES_READ).toHaveLength(10);
+    expect(LANGUAGES_READ).toHaveLength(11); // ten proven in the test set. plus Persian or Dari (@rafatsayed180)
     const unknown = checkMessageRules("สวัสดีครับ วันนี้กินข้าวเย็นกี่โมงดี"); // Thai: named but not one of the ten
     expect(unknown.verdict).toBe("NOT_SURE");
     expect(unknown.reasons[0]).toContain("Thai");

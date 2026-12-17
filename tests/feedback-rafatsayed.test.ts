@@ -18,3 +18,16 @@ describe("@rafatsayed180: codes and Dari", () => {
     expect(hello.reasons.join(" ")).toContain("Persian or Dari");
   });
 });
+
+describe("@rafatsayed180: Persian and Dari scams with no translating", () => {
+  it.each([
+    "بسته شما متوقف شده است. برای دریافت هزینه را پرداخت کنید: post-pay.top",
+    "حساب بانکی شما مسدود شد. برای تأیید اینجا کلیک کنید: bank-check.xyz",
+    "برنده شدید! جایزه خود را فوری دریافت کنید: prize-now.top",
+  ])("stamps a scam NAUGHTY: %s", (text) => {
+    expect(checkMessageRules(text).verdict).toBe("NAUGHTY");
+  });
+  it.each(["فردا بسته را برایت می‌آورم", "امشب شام خانه ما بیا", "پول نان را من پرداخت کردم"])("does not stamp an everyday message NAUGHTY: %s", (text) => {
+    expect(checkMessageRules(text).verdict).not.toBe("NAUGHTY");
+  });
+});

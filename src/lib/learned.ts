@@ -31,6 +31,16 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.21.0",
+    name: "Detective Desk",
+    date: "2026-12-17",
+    shipped: ["Parcel and bank and password and prize scams in Persian or Dari are caught without translating", "The Detective desk opens in the workshop and marks the risky words", "The workshop floor sways and leans toward your finger"],
+    drivenBy: "@rafatsayed180 on 17 Dec asked for help with scams in Dari. Bella asked for the next animated room.",
+    source: "peer builder",
+    noteAt: "17 Dec, 3:13 pm",
+    shots: [{ what: "The Detective desk on a phone", after: "detective-desk.png", afterAt: "17 Dec, 7:31 pm" }],
+  },
+  {
     tag: "v3.20.0",
     name: "Mail Room",
     date: "2026-12-17",
