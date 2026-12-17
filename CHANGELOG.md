@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.19.5 "Whole Words" - 2026-12-17
+
+Driven by: @wenfeng on 17 Dec: a warning line was cut off and the Merry Shipmas preview was white.
+
+- ✂️ Warnings slide in whole. They were wiped in from the left and could be read half finished.
+- 🟩 The page is dark green before its styles arrive. The white preview was not reproduced so its cause is not confirmed.
+
 ## v3.19.4 "Count Matches" - 2026-12-17
 
 Driven by: @li-ning on 17 Dec: the count did not match the list and a NICE message had a red flag marked.

@@ -940,3 +940,9 @@ Which note drove it: builders on 16 and 17 Dec.
 What changed: the risk line says the top 3 are listed. A NICE message marks no words. All seven 17 Dec notes are on the record and on the tabs.
 How to test: paste the Hi Mum sample and read the risk line. Paste "Hey mum, picking up milk on my way home around 6pm, need anything else?": NICE with nothing marked. Open Progress and Feedback.
 Which note drove it: @li-ning (17 Dec).
+
+## v3.19.5 Whole Words · warnings are never cut off
+
+What changed: warnings slide in whole. The page is dark green while it loads.
+How to test: paste the Parcel fee sample and watch the three warnings appear: no line stops mid word.
+Which note drove it: @wenfeng (17 Dec).
