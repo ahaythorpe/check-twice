@@ -2137,11 +2137,11 @@
       "caption": "Tested by real people. Built in the open.",
       "counts": [
         {
-          "to": "22",
+          "to": "25",
           "label": "builder notes"
         },
         {
-          "to": "21",
+          "to": "23",
           "label": "platform builders"
         },
         {
@@ -2164,7 +2164,7 @@
         }
       ],
       "vo": {
-        "text": "Twenty two notes from builders. Four people outside the hackathon tested it too. Every version is on GitHub.",
+        "text": "Twenty five notes from twenty three builders. Four people outside the hackathon tested it too. Every version is on GitHub.",
         "file": "video/vo/x-testers.m4a"
       }
     },
@@ -2181,16 +2181,77 @@
         "text": "Testers asked for less. One tap gives a calm view.",
         "file": "video/vo/d-calm.m4a"
       }
+    },
+    "x-more": {
+      "layout": "grid4",
+      "dur": 7,
+      "stagger": 0.5,
+      "bg": "night",
+      "chapter": "2. Other builders",
+      "caption": "Score. Loading bar. Share link. One tap copy.",
+      "tiles": [
+        {
+          "src": "public/progress/story/score-after.jpg",
+          "label": "SCORE",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/thinking-after.jpg",
+          "label": "THE THINKING",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/share-after.jpg",
+          "label": "SHARE",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/family-copy-after.jpg",
+          "label": "COPY",
+          "fit": "cover"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 0.6
+        }
+      ],
+      "vo": {
+        "text": "Then came a score and a loading bar and a link to share.",
+        "file": "video/vo/x-more.m4a"
+      }
+    },
+    "d-mail": {
+      "layout": "phone",
+      "dur": 7,
+      "bg": "night",
+      "caption": "Visit Santa's Mail room.",
+      "sub": "Watch your message being sorted.",
+      "media": {
+        "src": "video/clips/d-mail.mp4",
+        "in": 0,
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.4
+        }
+      ],
+      "vo": {
+        "text": "Then visit Santa's mail room and watch the Elves at work.",
+        "file": "video/vo/d-mail.m4a"
+      }
     }
   },
   "cuts": {
     "demo60": [
       "d-title",
-      "d-themes",
       "d-paste",
       "d-agent",
       "d-verdict",
-      "d-bonus",
+      "d-mail",
       "d-nice",
       "d-caught",
       "d-calm",
@@ -2240,9 +2301,8 @@
       "x-mauribntz",
       "x-adams",
       "x-rafat",
-      "x-duc",
       "x-taiga",
-      "x-platform",
+      "x-more",
       "x-caught",
       "x-end"
     ],
