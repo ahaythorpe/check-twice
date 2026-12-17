@@ -1,5 +1,6 @@
 // /learned: the version timeline. Each version shows what shipped and the note
 // that caused it. Static: the data lives in src/lib/learned.ts.
+import { Drawer } from "@/components/Drawer";
 import { TopTabs } from "@/components/ThemeSwitcher";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -30,6 +31,7 @@ export default function Learned() {
         </p>
       </header>
 
+      <Drawer name="versions" title="🎄 Every version">
       <section aria-labelledby="versions-heading" className="flex flex-col gap-4">
         <h2 id="versions-heading" className="display text-2xl font-semibold">
           Versions
@@ -61,6 +63,7 @@ export default function Learned() {
           ))}
         </ol>
       </section>
+      </Drawer>
 
       <section id="notes" aria-labelledby="notes-heading" className="flex scroll-mt-4 flex-col gap-4">
         <h2 id="notes-heading" className="display text-2xl font-semibold">

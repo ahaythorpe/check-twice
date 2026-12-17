@@ -2,6 +2,8 @@ import { VisitBeacon } from "@/components/VisitBeacon";
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Fraunces, Fredoka, M_PLUS_Rounded_1c, Nunito } from "next/font/google";
 import Script from "next/script";
+import { Suspense } from "react";
+import { OpenOnJump } from "@/components/OpenOnJump";
 import { AskElf } from "@/components/AskElf";
 import { Snow } from "@/components/Snow";
 import { SMS_LINK } from "@/components/StartButton";
@@ -43,6 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div aria-hidden className="theme-sky" />
         <div aria-hidden className="status-shade" />
         <Snow />
+        <Suspense fallback={null}>
+          <OpenOnJump />
+        </Suspense>
         <div className="relative z-10 flex flex-1 flex-col pb-24">{children}</div>
         {/* On every page: ask the five Elf agents (v3.16.3). */}
         <AskElf sms={SMS_LINK} />

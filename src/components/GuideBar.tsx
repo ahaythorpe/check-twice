@@ -35,6 +35,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 function show(selector: string) {
   const el = document.querySelector<HTMLElement>(selector);
   if (!el) return false;
+  for (let d = el.closest("details"); d; d = d.parentElement?.closest("details") ?? null) d.open = true;
   el.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
   el.classList.add("guide-glow");
   setTimeout(() => el.classList.remove("guide-glow"), 1400);

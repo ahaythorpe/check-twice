@@ -59,6 +59,7 @@ export function CalmTop() {
     };
   }, []);
   return (
+    <>
     <nav aria-label="Main" data-calm-top className="calm-top">
       <a href="#scan-top" className="calm-btn">
         Check a message
@@ -79,5 +80,7 @@ export function CalmTop() {
         </div>
       </details>
     </nav>
+    <FunSwitch className="view-switch calm-only" />
+    </>
   );
 }

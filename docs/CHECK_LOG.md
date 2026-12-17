@@ -928,3 +928,9 @@ Which note drove it: Bella (17 Dec).
 What changed: iMessage leads the home page. Charts and photos as proof. Live commit totals. Ten language proof. A picture grid. a scroll Naughty List and a journey picture on Trust.
 How to test: open the home page on a phone. Then Progress and Trust.
 Which note drove it: Bella (17 Dec).
+
+## v3.19.3 Less Scroll · Calm view and drop-downs
+
+What changed: Drop-downs for long parts. Calm view on every page. More room for the scene. Scam or real starts folded.
+How to test: open the home page on a phone. Scroll to the scene. Tap a drop-down. Tap Too busy? Calm view.
+Which note drove it: builders on 16 and 17 Dec.

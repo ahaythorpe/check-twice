@@ -8,6 +8,7 @@ import Link from "next/link";
 import { characterArt } from "@/lib/art";
 import { REPORT_PLACE, SOURCES, type Country } from "@/lib/country";
 import { castFor } from "@/lib/villains";
+import { FunSwitch } from "./CalmTop";
 import { saveCountry, saveScene, saveTheme, useCountry, useScene, useTheme, type Scene } from "./CountryPill";
 
 // One chip per theme with its characters. A character with no picture yet shows "Art coming". never an emoji.
@@ -119,6 +120,7 @@ const TABS = [
 
 export function TopTabs({ current = "/" }: { current?: string }) {
   return (
+    <>
     <nav aria-label="Pages" data-top-tabs className="candy-bar w-full">
       <div className="candy-tabs">
         {TABS.map((t) => (
@@ -128,6 +130,9 @@ export function TopTabs({ current = "/" }: { current?: string }) {
         ))}
       </div>
     </nav>
+    {/* One tap to quiet on every page (a builder: "distracting way too quickly"). */}
+    <FunSwitch className="view-switch" />
+    </>
   );
 }
 

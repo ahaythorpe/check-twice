@@ -18,7 +18,7 @@ const SCAMS = [
   "Your package is stuck at customs. Pay the $4.50 customs fee to release it.",
 ];
 const GENUINE = ["Your Australia Post parcel was delivered to your front door today.", "Thanks for the $20. I will drop the parcel at your place tomorrow."];
-const PAY_REASON = /pay money to get or return a parcel|small. unexpected fee/i;
+const PAY_REASON = /pay money to get or return a parcel|small unexpected fee/i;
 
 describe("v3.6.2 a parcel that asks you to pay is never NICE", () => {
   it.each(SCAMS)("NAUGHTY with a money reason: %s", (text) => {

@@ -18,6 +18,7 @@ import { COMMIT_TOTALS, releaseTime } from "@/lib/version-commits";
 import { githubTotals } from "@/lib/github-totals";
 import { GitHubMark } from "@/components/GitHubMark";
 import { VersionLinks } from "@/components/VersionLinks";
+import { Drawer } from "@/components/Drawer";
 import { RememberGrid } from "@/components/RememberGrid";
 
 export const metadata: Metadata = {
@@ -245,7 +246,9 @@ function KeySection({ k, children }: { k: (typeof KEY)[number]; children: ReactN
           <small className="block font-sans text-[13px] font-bold">{k.points} of the 100 points</small>
         </span>
       </h2>
-      {children}
+      <Drawer name={k.id} title="Show the answer">
+        {children}
+      </Drawer>
       <a href="#marking-key" className="self-start text-[13px] font-semibold underline underline-offset-2">
         ↑ Back to the marking key
       </a>
@@ -432,11 +435,12 @@ export default function Progress() {
         </h2>
         <p className="text-[14px] font-semibold">
           This answers{" "}
-          <a href="#improvement" className="underline underline-offset-2">
+          <a href={`#${KEY[0].id}`} className="underline underline-offset-2">
             {KEY[0].ask} ({KEY[0].points})
           </a>
           .
         </p>
+        <Drawer name="timeline" title="🎄 Open the timeline">
         {/* Bella. 17 Dec: a candy cane pole all the way down with ornaments hanging off it. */}
         <div className="cane">
           <span aria-hidden className="cane-hook" />
@@ -445,7 +449,7 @@ export default function Progress() {
               <Ornament key={v.tag} v={v} i={i} latest={i === 0} />
             ))}
           </ol>
-          <details data-older-versions className="cane-more" open>
+          <details data-older-versions className="cane-more">
             <summary className="btn btn-check mx-auto flex w-full max-w-md cursor-pointer items-center justify-center text-center text-[16px]">See {VERSIONS.length - ON_SHOW} earlier versions</summary>
             <ol className="cane-line">
               {VERSIONS.slice(ON_SHOW).map((v, i) => (
@@ -454,6 +458,7 @@ export default function Progress() {
             </ol>
           </details>
         </div>
+        </Drawer>
       </section>
 
       <KeySection k={KEY[0]}>
