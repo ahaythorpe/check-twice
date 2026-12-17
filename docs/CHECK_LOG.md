@@ -994,3 +994,9 @@ Which note drove it: Bella (17 Dec).
 What changed: the family message has its own copy button. The marked message is labelled.
 How to test: tap the Parcel fee sample. Tap Copy family message and paste it anywhere.
 Which note drove it: @duc-34 (17 Dec).
+
+## v3.24.0 Score in Sight
+
+What changed: the risk score is on the result without opening anything.
+How to test: tap the Parcel fee sample and read the line under the stamp.
+Which note drove it: a tester (18 Dec).
