@@ -1953,6 +1953,45 @@
         "text": "Builders on the platform asked for less. So now there is a calm view and drop-downs. And the verdict comes first.",
         "file": "video/vo/x-platform.m4a"
       }
+    },
+    "x-testers": {
+      "layout": "count",
+      "dur": 6,
+      "bg": "night",
+      "chapter": "Since 12 December",
+      "caption": "Tested by real people. Built in the open.",
+      "counts": [
+        {
+          "to": "4",
+          "label": "outside testers"
+        },
+        {
+          "to": "11",
+          "label": "platform builders"
+        },
+        {
+          "to": "{commits}",
+          "label": "commits"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 1.8
+        },
+        {
+          "kind": "seal",
+          "at": 2.2
+        },
+        {
+          "kind": "seal",
+          "at": 2.5
+        }
+      ],
+      "vo": {
+        "text": "So far four people outside and eleven builders on the platform have tested it. Every commit is on GitHub.",
+        "file": "video/vo/x-testers.m4a"
+      }
     }
   },
   "cuts": {
@@ -1996,6 +2035,7 @@
     "progress": [
       "x-title",
       "x-count",
+      "x-testers",
       "x-then",
       "x-ragen",
       "x-ragen2",
