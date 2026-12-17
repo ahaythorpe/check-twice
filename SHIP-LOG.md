@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.24.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.24.0) | Score in Sight | Fri 18 Dec | A tester: the score and a one tap copy. |
 | [v3.23.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.23.0) | One Tap Copy | Fri 18 Dec | @duc-34: copy the family reply in one tap. |
 | [v3.22.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.22.1) | Count Every Catch | Fri 18 Dec | Bella: the Naughty count said 0. |
 | [v3.22.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.22.0) | Translator and 3D Elf | Thu 17 Dec | @rafatsayed180: translate. Bella: 3D Elf. |

@@ -31,6 +31,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.24.0",
+    name: "Score in Sight",
+    date: "2026-12-18",
+    shipped: ["The risk score shows on one line without opening anything", "The meter marks where NOT SURE and NAUGHTY begin", "The score is points added up and not a percentage"],
+    drivenBy: "A tester on 18 Dec liked the score and asked for a one tap copy of the family reply.",
+    source: "peer builder",
+    shots: [{ what: "The top of a result", before: "before-score.jpg", after: "after-score.jpg", beforeAt: "18 Dec, 9:13 am", afterAt: "18 Dec, 9:14 am" }],
+  },
+  {
     tag: "v3.23.0",
     name: "One Tap Copy",
     date: "2026-12-18",
@@ -818,6 +827,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-18",
+    who: "A tester",
+    source: "peer builder",
+    words: "add a one-tap copy button",
+    change: "Copy family message is under what to do next. The risk score now shows on its own line.",
+    pr: 166,
+  },
   {
     date: "2026-12-17",
     who: "@duc-34",
