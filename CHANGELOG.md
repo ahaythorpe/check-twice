@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.20.0 "Mail Room" - 2026-12-17
+
+Driven by: Bella on 17 Dec: an animated Mail room first and the other rooms later.
+
+- 📮 Visit Santa's Mail room under a result: a workshop floor with a snow globe where your message arrives and is sorted.
+- 🚪 Four more rooms are marked as opening. They are not built into the page yet.
+
 ## v3.19.8 "Codes and Dari" - 2026-12-17
 
 Driven by: @rafatsayed180 on 17 Dec: warn about codes you did not ask for and catch a Hi Mom scam in Dari.

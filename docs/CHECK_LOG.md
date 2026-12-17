@@ -964,3 +964,9 @@ Which note drove it: @adams (17 Dec).
 What changed: code texts carry a warning. The new number scam in Persian or Dari is NAUGHTY.
 How to test: paste a bank security code text. Then paste a Hi Mum new number message in Persian asking for money.
 Which note drove it: @rafatsayed180 (17 Dec).
+
+## v3.20.0 Mail Room
+
+What changed: Santa's Mail room opens from a button under the result.
+How to test: tap the Parcel fee sample then Visit Santa's Mail room. Calm view hides it.
+Which note drove it: Bella (17 Dec).
