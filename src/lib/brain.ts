@@ -705,8 +705,9 @@ export function elfLine(verdict: Verdict, country: Country | undefined, seed: st
 export function riskLine(verdict: Verdict, flags: Pick<Flag, "reason">[], found?: number): string {
   const n = found ?? flags.filter((f) => !FILLERS.includes(f.reason)).length;
   const signs = `${n} warning ${n === 1 ? "sign" : "signs"}`;
-  if (verdict === "NAUGHTY") return n ? `High risk: ${signs} found. Treat it as a scam.` : "High risk. Treat it as a scam.";
-  if (verdict === "NOT_SURE") return n ? `Medium risk: ${signs} found. Not enough to be sure. Treat it as a scam until you have checked.` : "Medium risk: I could not check enough of this. Treat it as a scam until you have checked.";
+  const top = n > 3 ? " The top 3 are listed." : ""; // the card lists three (@li-ning. 17 Dec)
+  if (verdict === "NAUGHTY") return n ? `High risk: ${signs} found.${top} Treat it as a scam.` : "High risk. Treat it as a scam.";
+  if (verdict === "NOT_SURE") return n ? `Medium risk: ${signs} found.${top} Not enough to be sure. Treat it as a scam until you have checked.` : "Medium risk: I could not check enough of this. Treat it as a scam until you have checked.";
   return "Low risk: no warning signs found. That is not a guarantee.";
 }
 
@@ -1007,7 +1008,8 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   // A few words sent right after a warning never turn into a NICE. The warning stands.
   if (verdict === "NICE" && ctx.last && ctx.last.verdict !== "NICE" && text.trim().length <= SHORT_REPLY) return withLinkRule(oneCommand("UNCLEAR", text, ctx), ctx);
   const scam_type = verdict === "NICE" ? "none" : pickType(signals);
-  const sorted = [...signals].filter((x) => verdict !== "NAUGHTY" || !UNREAD.test(x.reason)).sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
+  // A NICE marks no words: "no red flags" and a marked red flag can not both be true (@li-ning. 17 Dec).
+  const sorted = (verdict === "NICE" ? [] : [...signals]).filter((x) => verdict !== "NAUGHTY" || !UNREAD.test(x.reason)).sort((a, b) => rank(a) - rank(b) || b.weight - a.weight).map((s) => s.reason);
   const reasons = padReasons(sorted, verdict, hosts, text);
   // Where the brand is from decides the sources and the villain; where the person is decides the reporting steps.
   const where = whereFor(text, ctx.country, ctx.hint);
