@@ -5,7 +5,7 @@
     "height": 1080,
     "fps": 30
   },
-  "version": "v3.19.0",
+  "version": "",
   "badge": "New in {version}",
   "badgeOn": [
     "demo60",
@@ -28,7 +28,6 @@
   },
   "sfx": {
     "seal": "video/audio/seal-thud.mp3",
-    
     "whoosh": "video/audio/net-whoosh.mp3"
   },
   "seals": {
@@ -1645,7 +1644,7 @@
       "flipAt": 1.8,
       "stamp": "FIXED",
       "chapter": "3. What I caught myself",
-      "caption": "A short reply can never clear a warning.",
+      "caption": "The Elf texted back NICE. Not any more.",
       "before": {
         "src": "public/progress/story/real-unknown-nice.jpg",
         "label": "MY IPHONE",
@@ -1664,7 +1663,7 @@
         }
       ],
       "vo": {
-        "text": "I texted it my own scams as well. This one said nice. Not now.",
+        "text": "I texted it my own scams as well. The Elf texted back nice. Not anymore.",
         "file": "video/vo/x-own.m4a"
       }
     },
@@ -1854,11 +1853,146 @@
         "text": "Don't click it. Text it to the Elf. Merry Christmas.",
         "file": "video/vo/x-end.m4a"
       }
+    },
+    "x-grid1": {
+      "layout": "grid4",
+      "dur": 6,
+      "stagger": 0.5,
+      "bg": "night",
+      "chapter": "Before and after the feedback",
+      "caption": "Two testers. Before and after.",
+      "tiles": [
+        {
+          "src": "public/progress/story/mygov-before.jpg",
+          "label": "RAGEN BEFORE",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/mygov-after.jpg",
+          "label": "RAGEN AFTER",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/investor-before.jpg",
+          "label": "SHANE BEFORE",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/investor-after.jpg",
+          "label": "SHANE AFTER",
+          "fit": "cover"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 0.6
+        },
+        {
+          "kind": "seal",
+          "at": 1.6
+        }
+      ],
+      "vo": {
+        "text": "Here is what two testers changed. Before and after.",
+        "file": "video/vo/x-grid1.m4a"
+      }
+    },
+    "x-grid2": {
+      "layout": "grid4",
+      "dur": 6,
+      "stagger": 0.5,
+      "bg": "night",
+      "chapter": "Before and after the feedback",
+      "caption": "A builder and me. Before and after.",
+      "tiles": [
+        {
+          "src": "public/progress/story/sagawa-before.jpg",
+          "label": "TAIGA BEFORE",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/sagawa-after.jpg",
+          "label": "TAIGA AFTER",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/real-bonus-notsure.jpg",
+          "label": "MY IPHONE",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/bonus-after.jpg",
+          "label": "NOW",
+          "fit": "cover"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 0.6
+        },
+        {
+          "kind": "seal",
+          "at": 1.6
+        }
+      ],
+      "vo": {
+        "text": "And what a builder and my own phone changed.",
+        "file": "video/vo/x-grid2.m4a"
+      }
+    },
+    "x-platform": {
+      "layout": "card",
+      "dur": 6,
+      "bg": "globe",
+      "chapter": "2. Other builders",
+      "caption": "Builders on the platform asked for less.",
+      "sub": "A calm view. Drop-downs. The verdict first.",
+      "vo": {
+        "text": "Builders on the platform asked for less. So now there is a calm view and drop-downs. And the verdict comes first.",
+        "file": "video/vo/x-platform.m4a"
+      }
     }
   },
   "cuts": {
-    "demo60": ["d-title", "d-themes", "d-paste", "d-agent", "d-verdict", "d-bonus", "d-nice", "d-regions-fast", "d-caught", "d-shane", "d-imessage", "d-end"],
-    "demo95": ["d-title", "d-themes", "d-paste", "d-inspect", "d-agent", "d-verdict", "d-bonus", "d-samples", "d-nice", "d-mygov", "d-regions", "d-guide", "d-caught", "d-imessage", "l1-texts-first", "l2-linq", "l3-reply", "a1-five-elves", "a2-same-elf", "d-shane", "d-end"],
+    "demo60": [
+      "d-title",
+      "d-themes",
+      "d-paste",
+      "d-agent",
+      "d-verdict",
+      "d-bonus",
+      "d-nice",
+      "d-regions-fast",
+      "d-caught",
+      "d-shane",
+      "d-imessage",
+      "d-end"
+    ],
+    "demo95": [
+      "d-title",
+      "d-themes",
+      "d-paste",
+      "d-inspect",
+      "d-agent",
+      "d-verdict",
+      "d-bonus",
+      "d-samples",
+      "d-nice",
+      "d-mygov",
+      "d-regions",
+      "d-guide",
+      "d-caught",
+      "d-imessage",
+      "l1-texts-first",
+      "l2-linq",
+      "l3-reply",
+      "a1-five-elves",
+      "a2-same-elf",
+      "d-shane",
+      "d-end"
+    ],
     "progress": [
       "x-title",
       "x-count",
@@ -1872,8 +2006,11 @@
       "x-delia2",
       "x-builders",
       "x-taiga",
+      "x-platform",
       "x-own",
       "x-own2",
+      "x-grid1",
+      "x-grid2",
       "x-team",
       "x-ask",
       "x-caught",

@@ -156,6 +156,11 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
   // Someone who sends a message without texting START first still gets it checked. plus one line on how to begin. No link in it: this is a first reply.
   if (noLinks && !result.command) result.reply = `${result.reply}\n\n${NEW_HERE}`;
 
+  // The official pages behind the warning signs (Bella. 17 Dec). Never in a first reply: Linq allows no link there.
+  if (verdict && !result.command && !noLinks && result.verdict !== "NICE") {
+    const pages = [...new Map(result.flags.filter((f) => f.url?.startsWith("https://")).map((f) => [f.url, `${f.source} ${f.url}`])).values()].slice(0, 3);
+    if (pages.length) result.reply = `${result.reply}\n\nSee for yourself:\n${pages.join("\n")}`;
+  }
   if (verdict && !result.command) result.reply = `${result.reply}\n\n${CHECKED_BY}`; // the five Elf agents. in one short last line (v3.16.3)
 
   await working; // capped at 2 s; the reply itself clears the typing bubble

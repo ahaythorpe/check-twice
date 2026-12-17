@@ -239,7 +239,7 @@ function KeySection({ k, children }: { k: (typeof KEY)[number]; children: ReactN
           <small className="block font-sans text-[13px] font-bold">{k.points} of the 100 points</small>
         </span>
       </h2>
-      <Drawer name={k.id} title="See the evidence">
+      <Drawer name={k.id} title="The evidence" open>
         {children}
       </Drawer>
       <a href="#marking-key" className="self-start text-[13px] font-semibold underline underline-offset-2">

@@ -142,7 +142,7 @@ export default function Home() {
 
       {/* Everything else sits on a see-through sheet so the words read on any part of the scene. */}
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
-      <Drawer name="demo" title="▶ Watch the demo">
+      <Drawer name="demo" title="▶ Watch the demo" open>
       <section aria-labelledby="demo-heading" data-home-demo className="flex w-full max-w-3xl flex-col items-center gap-3 text-center">
         <h2 id="demo-heading" className="display sticker text-[1.8rem] leading-[1.05] font-bold sm:text-4xl">
           See it in action
@@ -154,7 +154,7 @@ export default function Home() {
       </section>
       </Drawer>
 
-      <Drawer name="phone" title="💬 Try the live phone">
+      <Drawer name="phone" title="💬 Try the live phone" open>
       <section aria-labelledby="text-heading" className="flex w-full flex-col items-center gap-3 text-center">
         <h2 id="text-heading" className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           Don&apos;t click it. Text it.
