@@ -31,6 +31,19 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.19.6",
+    name: "Three Tweaks",
+    date: "2026-12-17",
+    shipped: ["A down arrow on Home jumps to the next section", "Calm view is a soft green instead of near white", "The five top tabs are the same size on every page"],
+    drivenBy: "@mauribntz on 17 Dec: add a down arrow and soften Calm view and keep the tabs one size.",
+    source: "peer builder",
+    noteAt: "17 Dec, 2:34 pm",
+    shots: [
+      { what: "Calm view on Home", before: "before-calm.jpg", after: "after-calm.jpg", beforeAt: "17 Dec, 6:31 pm", afterAt: "17 Dec, 6:32 pm" },
+      { what: "The tabs on Progress", before: "before-tabs-progress.jpg", after: "after-tabs-progress.jpg", beforeAt: "17 Dec, 6:31 pm", afterAt: "17 Dec, 6:32 pm" },
+    ],
+  },
+  {
     tag: "v3.19.5",
     name: "Whole Words",
     date: "2026-12-17",
@@ -732,6 +745,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-17",
+    who: "@mauribntz",
+    source: "peer builder",
+    words: "3 quick tweaks: add a down-arrow on Home to jump to the next section (matching the back-to-top button), swap Calm view's bright white for a softer/darker green, and keep the 5 top nav buttons the same size across sections.",
+    change: "All three are done. A down arrow on Home. Calm view in soft green. The five tabs are one size on every page.",
+    pr: 155,
+  },
   {
     date: "2026-12-17",
     who: "@wenfeng",

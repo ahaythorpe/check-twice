@@ -20,6 +20,7 @@ export interface Note {
 }
 
 export const NOTES: Note[] = [
+  { part: "builder", who: "@mauribntz", date: "2026-12-17", time: "14:34", words: "swap Calm view's bright white for a softer/darker green", summary: "They also asked for a down arrow on Home and tabs of one size.", fix: "All three are done. Calm view is soft green with an arrow and matching tabs.", tag: "v3.19.6", pr: 155, shots: ["tweaks-before", "tweaks-after"] },
   { part: "builder", who: "@wenfeng", date: "2026-12-17", time: "14:13", words: "one warning line is cut off ('Real couriers don't text yo')", summary: "They also saw a white preview box on Merry Shipmas.", fix: "Warnings are whole from the first moment. The page is dark green while it loads.", tag: "v3.19.5", pr: 154, shots: ["whole-words-before", "whole-words-after"] },
   { part: "outside", who: "Shane", date: "2026-12-16", back: true, words: "do you want me to use the app with another possible scam message?", summary: "Shane came back and wrote an investor scam. The Elf let it through.", fix: "Pitches that promise fast money are a scam type of their own now.", tag: "v3.16.1", pr: 129, was: "NICE", now: "NAUGHTY", shots: ["investor-before", "investor-after"], proof: ["story/said-shane.jpg"] },
   { part: "outside", who: "Delia", date: "2026-12-16", back: true, summary: "Delia came back with a fake courier text that asks you to reply Y to get the link.", fix: "Reply to unlock the link is a warning sign. So is a link with a fake ending.", tag: "v3.16.2", pr: 131, was: "NICE", now: "NAUGHTY", proof: ["story/said-delia.jpg"] },
@@ -46,7 +47,6 @@ export const NOTES: Note[] = [
 
 // Notes received and recorded but not built yet. Their words exactly. Never counted as fixed.
 export const WAITING: { who: string; time: string; words: string; state: string }[] = [
-  { who: "@mauribntz", time: "14:34", words: "add a down-arrow on Home to jump to the next section (matching the back-to-top button), swap Calm view's bright white for a softer/darker green, and keep the 5 top nav buttons the same size across sections.", state: "Waiting" },
   { who: "@geerken", time: "15:07", words: "I thought the idea was lovely and really clear. This was one of my favorite experiences!", state: "Kind words. No change asked" },
   { who: "@adams", time: "15:11", words: "my first tap on Parcel fee + Check it twice said 'paste a message first' with an empty box — confusing.", state: "Waiting" },
   { who: "@rafatsayed180", time: "15:13", words: "a \"Hi Mom\" scam in Dari was called Arabic and Not sure.", state: "Waiting" },
