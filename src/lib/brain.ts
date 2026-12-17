@@ -133,7 +133,7 @@ const RULE_OF: [RegExp, string][] = [
   [/subject line/, "R2"],
   [/open an attachment/, "R4"],
   [/act fast|rushes you/, "R2"],
-  [/small, unexpected fee|couriers don't text|pay to get a parcel returned|pay money to get or return a parcel/, "R10"],
+  [/small unexpected fee|couriers don't text|pay to get a parcel returned|pay money to get or return a parcel/, "R10"],
   [/Toll companies/, "R3"],
   [/update payment or account|code or password|verify your identity|password or code \(in|account is locked and asks/, "R7"],
   [/parcel message \(in/, "R4"],
@@ -297,7 +297,7 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   else if (ATTACH.test(text)) add(1, "none", "It pushes you to open an attachment you didn't expect.", hit(ATTACH));
 
   if (/[$£€]\s?\d{1,2}(\.\d{2})?\b|\b\d{1,2}\.\d{2}\b(?!\s?(am|pm)\b)/i.test(text) && /\b(fee|redeliver\w*|delivery|unpaid|customs|toll|postage|shipping)\b/i.test(text))
-    add(3, /toll/i.test(text) ? "toll_fine" : "parcel_fee", "It asks for a small, unexpected fee, which is how card details get stolen.", hit(/[$£]\s?\d{1,2}(\.\d{2})?\b/));
+    add(3, /toll/i.test(text) ? "toll_fine" : "parcel_fee", "It asks for a small unexpected fee. That is how card details get stolen.", hit(/[$£]\s?\d{1,2}(\.\d{2})?\b/));
 
   if (/\b(parcel|package|delivery|redeliver\w*)\b/i.test(text) && /\b(on hold|held|failed|unpaid|missed)\b/i.test(text))
     add(2, "parcel_fee", "Real couriers don't text you a link to pay to release a parcel.", hit(/\b(on hold|held|failed|unpaid|missed)\b/i));
@@ -310,7 +310,7 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   if (PARCEL.test(text) && PAY_ASK.test(text) && !/toll/i.test(text)) {
     const sure = AMOUNT.test(text) || /\b(fee|charge|duty)\b/i.test(text);
     // Already named as a small fee (with its quote and source): only make it count as NAUGHTY.
-    const fee = signals.find((x) => x.type === "parcel_fee" && /small, unexpected fee/.test(x.reason));
+    const fee = signals.find((x) => x.type === "parcel_fee" && /small unexpected fee/.test(x.reason));
     if (fee) fee.weight = Math.max(fee.weight, sure ? 5 : 3);
     else add(sure ? 5 : 3, "parcel_fee", "It asks you to pay money to get or return a parcel. Real couriers and customs do not ask for a fee by text.", hit(PAY_ASK));
   }
@@ -601,7 +601,7 @@ export const FAMILY_PROMPT = "Reply FAMILY and I'll write a warning for your gro
 const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/imitates (.+?) but isn't/, (m) => `the link imitates ${m[1]}`],
   [/claims to be (.+?), but the link/, (m) => `the link isn't ${m[1].replace(/^the /, "")}'s`],
-  [/small, unexpected fee/, "asks for a small fee"],
+  [/small unexpected fee/, "asks for a small fee"],
   [/act fast/, "pushes you to act fast"],
   [/couriers don't text/, "couriers don't text payment links"],
   [/Toll companies/, "toll companies don't text fines"],
