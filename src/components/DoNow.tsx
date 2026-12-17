@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { familyChecklist, familyNote } from "@/lib/checklist";
 import { ReportNow } from "./ReportNow";
+import { SITE, warnPath } from "@/lib/share";
 
 // Opens the How to block steps in the Stop it list below.
 function showBlock() {
@@ -19,6 +20,19 @@ export function DoNow({ result }: { result: CheckResult }) {
   const [state, setState] = useState<"idle" | "copied" | "blocked">("idle");
   const checklist = familyChecklist(result);
   const [sent, setSent] = useState<"idle" | "copied" | "blocked">("idle");
+  const path = warnPath(result);
+  const [shared, setShared] = useState("");
+  // The phone's share sheet where there is one. else the link is copied.
+  async function share() {
+    const url = `${SITE}${path}`;
+    try {
+      if (navigator.share) return await navigator.share({ title: "Family scam warning", text: familyNote(result), url });
+      await navigator.clipboard.writeText(url);
+      setShared("Link copied. Paste it in your family chat.");
+    } catch (e) {
+      if ((e as Error)?.name !== "AbortError") setShared(`Copy this link: ${url}`);
+    }
+  }
   // One tap copies the short family message. no selecting by hand (@duc-34. 17 Dec).
   async function copyShort() {
     try {
@@ -52,6 +66,12 @@ export function DoNow({ result }: { result: CheckResult }) {
           <button type="button" data-copy-family onClick={copyShort} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-white text-[15px] font-bold">
             {sent === "copied" ? "✓ Copied. Paste it in your family chat" : "Copy family message"}
           </button>
+          {path && (
+            <button type="button" data-share-warning onClick={share} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-white text-[15px] font-bold">
+              🔗 Share a warning link
+            </button>
+          )}
+          {shared && <p role="status" className="mt-1 text-[13px] break-words">{shared}</p>}
           {sent === "blocked" && <p role="status" className="mt-1 text-[13px]">Your browser blocked the copy. Hold the words above to copy them.</p>}
         </div>
       )}
