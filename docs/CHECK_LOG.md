@@ -982,3 +982,9 @@ Which note drove it: @rafatsayed180 (17 Dec) and Bella.
 What changed: a translator button for messages the Elf cannot read. The 3D Elf in the workshop.
 How to test: paste a message in another language and tap Copy and open translator. Then check the Parcel fee sample and visit the Mail room.
 Which note drove it: @rafatsayed180 (17 Dec) and Bella.
+
+## v3.22.1 Count Every Catch
+
+What changed: two cases where an iMessage NAUGHTY was not counted.
+How to test: text a scam that comes back NOT SURE. Reply UNKNOWN. The Naughty List count goes up by one.
+Which note drove it: Bella (17 Dec).

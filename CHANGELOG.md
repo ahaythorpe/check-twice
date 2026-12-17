@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.22.1 "Count Every Catch" - 2026-12-18
+
+Driven by: Bella on 17 Dec: texted scams did not show in the Naughty count.
+
+- 🔢 A NOT SURE used up the day's slot so a later NAUGHTY of the same kind was never counted. Each now has its own mark.
+- ❓ A NOT SURE that the answer UNKNOWN turns NAUGHTY is counted.
+- Old checks are not recounted.
+
 ## v3.22.0 "Translator and 3D Elf" - 2026-12-17
 
 Driven by: @rafatsayed180 on 17 Dec (translate and check) and Bella (3D Elf animations).
