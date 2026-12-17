@@ -184,6 +184,8 @@ const clips = {
   "shane-investor-after": async (n) => (await open(), await check(SHANE), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
   "sagawa-after": async (n) => (await open(), await check(SAGAWA), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
   "delia-courier-after": async (n) => (await open(), await check(COURIER), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
+  "d-calm": async (n) =>
+    (await open(), await film(n, async () => (await sleep(1200), await tap("[data-fun-switch]"), await sleep(2600)))),
   "ask-elf": async (n) =>
     (await open(),
     await js(`document.querySelector("style:last-of-type")?.remove()`),
@@ -225,7 +227,7 @@ const clips = {
 };
 for (const [k, c] of Object.entries(REGIONS)) {
   // The catch: every step is done and the net comes down on that region's villain.
-  clips[`d-caught-${k}`] = async (n) => (await open("/", { country: c }), await sample("Parcel fee"), await landed(), await guideTo(4), await sleep(500), await glide("[data-current]", 0.5, 250), await film(n, async () => (await tap("[data-step-done]"), await until(`document.querySelector("[data-caught]")`), await glide("[data-caught]", 0.5, 300), await sleep(3600))));
+  clips[`d-caught-${k}`] = async (n) => (await open("/", { country: c }), await sample("Parcel fee"), await landed(), await js(`document.querySelectorAll("#scan-top details").forEach((d)=>(d.open=true))`), await guideTo(4), await sleep(500), await glide("[data-current]", 0.5, 250), await film(n, async () => (await tap("[data-step-done]"), await until(`document.querySelector("[data-caught]")`), await glide("[data-caught]", 0.5, 300), await sleep(3600))));
   // Where are you? one tap and the villains change.
   clips[`d-region-${k}`] = async (n) =>
     (await open("/", { country: c === "AU" ? "UK" : "AU", scene: "" }),

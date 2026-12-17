@@ -1992,6 +1992,20 @@
         "text": "So far four people outside and eleven builders on the platform have tested it. Every commit is on GitHub.",
         "file": "video/vo/x-testers.m4a"
       }
+    },
+    "d-calm": {
+      "layout": "phone",
+      "dur": 5,
+      "bg": "globe",
+      "caption": "You asked for less. Tap Calm view.",
+      "media": {
+        "src": "video/clips/d-calm.mp4",
+        "fit": "cover"
+      },
+      "vo": {
+        "text": "Testers asked for less. One tap gives a calm view.",
+        "file": "video/vo/d-calm.m4a"
+      }
     }
   },
   "cuts": {
@@ -2003,8 +2017,8 @@
       "d-verdict",
       "d-bonus",
       "d-nice",
-      "d-regions-fast",
       "d-caught",
+      "d-calm",
       "d-shane",
       "d-imessage",
       "d-end"
@@ -2023,6 +2037,7 @@
       "d-regions",
       "d-guide",
       "d-caught",
+      "d-calm",
       "d-imessage",
       "l1-texts-first",
       "l2-linq",
