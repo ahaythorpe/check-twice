@@ -41,10 +41,15 @@ Six more notes arrived on 17 Dec after the one above. @wenfeng's and @mauribntz'
 
 | Time | Who | Their words | Where it stands |
 | --- | --- | --- | --- |
-| 15:07 | @geerken | "I thought the idea was lovely and really clear. This was one of my favorite experiences!" | Kind words. No change asked |
 | 15:11 | @adams | "Hi Mum sample worked: NAUGHTY, high risk, 4 signs, red flags marked, and 'call their old number' is exactly right. But my first tap on Parcel fee + Check it twice said 'paste a message first' with an empty box — confusing. Make every sample fill + auto-check the same way, and put Calm view nearer the paste box for parents." | Waiting |
 | 15:13 | @rafatsayed180 | "Tested with my AI assistant (Claude), 4 messages, each answered in 2 seconds. It caught a USPS fee scam and a fake job text with no link, with clear reasons. Two ideas: a real bank code text got NICE, but it should add \"If you did not ask for this code, someone may be trying to log in.\" And a \"Hi Mom\" scam in Dari was called Arabic and Not sure. Immigrant parents get these, so a Translate and check button would help families like mine." | Waiting |
 | 17:00 | @duc-34 (came back) | "Pasted a fake parcel-fee message and it instantly flagged NAUGHTY / high risk, naming the payment lure and urgency with clear do-this steps and a calm reply I could send family. Suggestion: highlight the exact risky phrases inside the pasted text, and add a one-tap copy for the family reply so older users do not have to select text manually." | Partly there already: risky words are marked in the message and one tap copies the family checklist. A short family reply is waiting |
+
+## Kind words. no change asked
+
+| Time | Who | Their words |
+| --- | --- | --- |
+| 17 Dec 15:07 | @geerken | "I thought the idea was lovely and really clear. This was one of my favorite experiences!" |
 
 ## Tester confirmed
 
