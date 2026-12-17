@@ -20,6 +20,7 @@ export interface Note {
 }
 
 export const NOTES: Note[] = [
+  { part: "builder", who: "@rafatsayed180", date: "2026-12-17", time: "15:13", words: "a \"Hi Mom\" scam in Dari was called Arabic and Not sure.", summary: "They also asked for a warning on real code texts and a translate button.", fix: "Dari is named and the scam is NAUGHTY. Code texts warn you. No translate button yet.", tag: "v3.19.8", pr: 159, was: "NOT SURE", now: "NAUGHTY", shots: ["dari-before", "dari-after"] },
   { part: "builder", who: "@adams", date: "2026-12-17", time: "15:11", words: "my first tap on Parcel fee + Check it twice said 'paste a message first' with an empty box", fix: "An early tap is remembered and checked. Calm view sits under the paste box.", tag: "v3.19.7", pr: 158, shots: ["first-tap-before", "first-tap-after"] },
   { part: "builder", who: "@mauribntz", date: "2026-12-17", time: "14:34", words: "swap Calm view's bright white for a softer/darker green", summary: "They also asked for a down arrow on Home and tabs of one size.", fix: "All three are done. Calm view is soft green with an arrow and matching tabs.", tag: "v3.19.6", pr: 155, shots: ["tweaks-before", "tweaks-after"] },
   { part: "builder", who: "@wenfeng", date: "2026-12-17", time: "14:13", words: "one warning line is cut off ('Real couriers don't text yo')", summary: "They also saw a white preview box on Merry Shipmas.", fix: "Warnings are whole from the first moment. The page is dark green while it loads.", tag: "v3.19.5", pr: 154, shots: ["whole-words-before", "whole-words-after"] },
@@ -53,7 +54,6 @@ export const KIND: { who: string; time: string; words: string }[] = [
 
 // Notes received and recorded but not built yet. Their words exactly. Never counted as fixed.
 export const WAITING: { who: string; time: string; words: string; state: string }[] = [
-  { who: "@rafatsayed180", time: "15:13", words: "a \"Hi Mom\" scam in Dari was called Arabic and Not sure.", state: "Waiting" },
   { who: "@duc-34", time: "17:00", words: "add a one-tap copy for the family reply so older users do not have to select text manually.", state: "Partly there: one tap copies the family checklist. A short reply is waiting" },
 ];
 

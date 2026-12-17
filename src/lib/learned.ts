@@ -31,6 +31,19 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.19.8",
+    name: "Codes and Dari",
+    date: "2026-12-17",
+    shipped: ["A real code text warns that a code you did not ask for can mean someone is trying to log in", "The Hi Mum new number scam in Persian or Dari is NAUGHTY", "Persian or Dari and Urdu are no longer called Arabic"],
+    drivenBy: "@rafatsayed180 on 17 Dec: warn about codes and a Dari Hi Mom scam was called Arabic and Not sure.",
+    source: "peer builder",
+    noteAt: "17 Dec, 3:13 pm",
+    shots: [
+      { what: "A Hi Mum scam in Dari", before: "before-dari.jpg", after: "after-dari.jpg", beforeAt: "17 Dec, 7:17 pm", afterAt: "17 Dec, 7:18 pm" },
+      { what: "A real bank code text", before: "before-code.jpg", after: "after-code.jpg", beforeAt: "17 Dec, 7:17 pm", afterAt: "17 Dec, 7:18 pm" },
+    ],
+  },
+  {
     tag: "v3.19.7",
     name: "First Tap",
     date: "2026-12-17",
@@ -755,6 +768,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-17",
+    who: "@rafatsayed180",
+    source: "peer builder",
+    words: "Two ideas: a real bank code text got NICE, but it should add \"If you did not ask for this code, someone may be trying to log in.\" And a \"Hi Mom\" scam in Dari was called Arabic and Not sure. Immigrant parents get these, so a Translate and check button would help families like mine.",
+    change: "A code text now warns you. A Dari new number scam is NAUGHTY and the language is named. The translate button is not built: it would mean sending your message to a translation service.",
+    pr: 159,
+  },
   {
     date: "2026-12-17",
     who: "@adams",

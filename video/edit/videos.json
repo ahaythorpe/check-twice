@@ -2057,6 +2057,36 @@
         "file": "video/vo/x-adams.m4a"
       }
     },
+    "x-rafat": {
+      "layout": "split",
+      "dur": 6,
+      "bg": "night",
+      "flipAt": 2.6,
+      "stamp": "FIXED",
+      "chapter": "2. Other builders",
+      "caption": "A scam in Dari is caught now.",
+      "who": "rafatsayed180",
+      "before": {
+        "src": "public/progress/story/dari-before.jpg",
+        "label": "BEFORE",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "public/progress/story/dari-after.jpg",
+        "label": "AFTER",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 2.8
+        }
+      ],
+      "vo": {
+        "text": "A scam in Dari was not caught. Now it is.",
+        "file": "video/vo/x-rafat.m4a"
+      }
+    },
     "x-platform": {
       "layout": "card",
       "dur": 6,
@@ -2851,9 +2881,9 @@
       "x-wenfeng",
       "x-mauribntz",
       "x-adams",
+      "x-rafat",
       "x-taiga",
       "x-platform",
-      "x-team",
       "x-ask",
       "x-caught",
       "x-end"

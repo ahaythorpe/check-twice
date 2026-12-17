@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.19.8](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.8) | Codes and Dari | Thu 17 Dec | @rafatsayed180: code warning and a Dari scam. |
 | [v3.19.7](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.7) | First Tap | Thu 17 Dec | @adams: the first tap on a sample was lost. |
 | [v3.19.6](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.6) | Three Tweaks | Thu 17 Dec | @mauribntz: down arrow. green Calm view. tabs one size. |
 | [v3.19.5](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.5) | Whole Words | Thu 17 Dec | @wenfeng: a warning line was cut off and the preview was white. |
