@@ -18,6 +18,7 @@ import { samplesFor } from "@/lib/samples";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
 import { AgentTrace } from "./AgentTrace";
+import { reasoning } from "@/lib/reasoning";
 
 type Line = Bubble & { id: number; from: "me" | "elf"; checked?: CheckResult }; // checked: the last bubble of a verdict shows what each Elf agent did
 const FOGGED = "My magnifying glass fogged up. Send it again?";
@@ -40,6 +41,7 @@ const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 export function ElfChat({ welcome, home = false }: { welcome: string; home?: boolean }) {
   const [lines, setLines] = useState<Line[]>([{ id: 0, from: "elf", kind: "text", text: welcome }]);
   const [typing, setTyping] = useState(false);
+  const [thought, setThought] = useState("");
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
   const country = useTheme(); // the theme picks the Elf and the samples
@@ -61,7 +63,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
   useEffect(() => {
     const box = end.current?.parentElement;
     box?.scrollTo({ top: box.scrollHeight, behavior: calm.current ? "auto" : "smooth" });
-  }, [lines, typing]);
+  }, [lines, typing, thought]);
 
   const add = (from: Line["from"], bubble: Bubble, checked?: CheckResult) => setLines((all) => [...all, { ...bubble, from, id: nextId.current++, ...(checked ? { checked } : {}) }]);
 
@@ -100,6 +102,13 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
       if (result.command === "COUNTRY" && result.country) saveCountry(result.country); // "US" typed in the chat is remembered
       bubbles = chatBubbles(result);
       if (isVerdict(result) && !result.command) checked = result;
+      if (checked && !calm.current) {
+        for (const t of reasoning(checked)) {
+          setThought(`${t.who}: ${t.line}`);
+          await wait(450);
+        }
+        setThought("");
+      }
       setLast((before) => nextLast(result, before));
     } catch (e) {
       bubbles = [{ kind: "text", text: e instanceof Error && e.message ? e.message : FOGGED }];
@@ -186,6 +195,11 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
               <i className="typing-dot" />
               <i className="typing-dot [animation-delay:0.15s]" />
               <i className="typing-dot [animation-delay:0.3s]" />
+            </p>
+          )}
+          {thought && (
+            <p data-thought role="status" className="ml-[2.15rem] self-start text-[12px] font-semibold text-black/60">
+              {thought}
             </p>
           )}
           <div ref={end} />

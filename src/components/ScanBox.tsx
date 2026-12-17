@@ -14,6 +14,8 @@ import type { CheckResult } from "@/lib/brain";
 import { samplesFor } from "@/lib/samples";
 import { planId, startFresh } from "@/lib/plan-progress";
 import { VerdictCard } from "./VerdictCard";
+import { ThinkingBar } from "./ThinkingBar";
+import { reasoning } from "@/lib/reasoning";
 
 type Scan = CheckResult & { scanned_text?: string };
 const NO_SCREENSHOTS =
@@ -54,6 +56,8 @@ export function ScanBox({
   const [scanned, setScanned] = useState(""); // the message the result is about
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [thinking, setThinking] = useState<{ result: Scan; step: number } | null>(null);
+  const skip = useRef<() => void>(() => {});
   const [dragging, setDragging] = useState(false);
   const calm = useReducedMotion();
   const [peek, setPeek] = useState(true);
@@ -117,7 +121,17 @@ export function ScanBox({
     // Give the Elf time to inspect and slam the stamp (skipped for reduced motion).
     const show = new Promise((done) => setTimeout(done, calm ? 0 : 1400));
     try {
-      const [data] = await Promise.all([askBrain({ ...body, country: effectiveCountry(), hint: browserCountry() }), show]);
+      const data = await askBrain({ ...body, country: effectiveCountry(), hint: browserCountry() });
+      // The working. one finding at a time (a tester. 18 Dec). No waiting for people who ask for less motion.
+      if (!calm) {
+        let skipped = false;
+        const stop = new Promise<void>((done) => (skip.current = () => ((skipped = true), done())));
+        for (let step = 1; step <= reasoning(data).length && !skipped; step++) {
+          setThinking({ result: data, step });
+          await Promise.race([new Promise((done) => setTimeout(done, 420)), stop]);
+        }
+      }
+      await show;
       if (data.scanned_text) setText(data.scanned_text);
       setScanned(data.scanned_text ?? ("text" in body ? body.text : ""));
       startFresh(planId(data.reply));
@@ -134,6 +148,7 @@ export function ScanBox({
       );
     } finally {
       setBusy(false);
+      setThinking(null);
     }
   }
 
@@ -357,6 +372,7 @@ export function ScanBox({
           {error}
         </p>
       )}
+      {busy && !calm && <ThinkingBar result={thinking?.result ?? null} step={thinking?.step ?? 0} onSkip={() => skip.current()} />}
       <div ref={verdictAt} data-verdict-at className="scroll-mt-3">
         {result && <VerdictCard result={result} message={scanned} onAnswer={answer} />}
       </div>

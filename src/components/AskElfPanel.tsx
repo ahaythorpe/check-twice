@@ -21,6 +21,7 @@ import { Proof } from "./Proof";
 import { StopIt } from "./StopIt";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { AgentTrace } from "./AgentTrace";
+import { Reasoning } from "./Reasoning";
 import { ChatText } from "./ChatText";
 import { CheckTheElf } from "./CheckTheElf";
 import { effectiveCountry } from "./CountryPill";
@@ -138,6 +139,12 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
                     // eslint-disable-next-line @next/next/no-img-element
                     <img key={i} src={b.src.replace("/art/gif/", "/art/chat/").replace(".gif", ".png")} alt={b.alt} width={88} height={88} className="size-[5.5rem] object-contain" />
                   ),
+                )}
+                {r.result && (
+                  <div className="w-full rounded-2xl bg-[#fff1c9] p-3 ring-1 ring-gold">
+                    <p className="mb-1.5 text-[14px] font-bold">How we decided</p>
+                    <Reasoning result={r.result} />
+                  </div>
                 )}
                 {r.result && <AgentTrace result={r.result} />}
                 {r.result && r.result.verdict !== "NICE" && <ScamOrReal result={r.result} />}
