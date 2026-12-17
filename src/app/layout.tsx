@@ -39,6 +39,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-AU" data-theme="world" data-fun="1" suppressHydrationWarning className={`${fraunces.variable} ${nunito.variable} ${fredoka.variable} ${baloo.variable} ${mplus.variable} h-full antialiased`}>
       <head>
+        {/* Dark green before the styles arrive: a framed preview showed plain white (@wenfeng. 17 Dec). */}
+        <style dangerouslySetInnerHTML={{ __html: "html{background:#0b2a20}" }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">

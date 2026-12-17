@@ -182,14 +182,15 @@ export function VerdictCard({
           </h4>
           <ol className="flex flex-col gap-1.5 text-[15px]">
             {flags.map((f, i) => (
-              // Each reason writes in from left to right, one after the other.
+              // Each reason slides in, one after the other. It used to be wiped in from the left, so a warning
+              // caught half way read "Real couriers don't text yo" (@wenfeng. 17 Dec). Words are now always whole.
               <motion.li
                 key={f.reason}
                 className="flex items-start gap-2"
                 initial={
-                  calm ? false : { clipPath: "inset(0 100% 0 0)", opacity: 0.4 }
+                  calm ? false : { x: -10, opacity: 0.4 }
                 }
-                animate={{ clipPath: "inset(0 0% 0 0)", opacity: 1 }}
+                animate={{ x: 0, opacity: 1 }}
                 transition={{
                   duration: 0.5,
                   ease: "easeOut",
