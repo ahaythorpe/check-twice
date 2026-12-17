@@ -31,6 +31,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.26.0",
+    name: "Warning Link",
+    date: "2026-12-18",
+    shipped: ["Share a warning link sends family a page about that kind of scam", "The page never holds the message or its link and nothing is stored", "The blank preview inside Merry Shipmas could not be reproduced and is not fixed"],
+    drivenBy: "A tester on 18 Dec: a shareable link would help people warn family and the preview stayed blank.",
+    source: "peer builder",
+    shots: [{ what: "The page your family opens", before: "before-share.jpg", after: "after-warn.jpg", beforeAt: "18 Dec, 9:35 am", afterAt: "18 Dec, 9:37 am" }],
+  },
+  {
     tag: "v3.25.0",
     name: "Show the Thinking",
     date: "2026-12-18",
@@ -836,6 +845,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-18",
+    who: "A tester",
+    source: "peer builder",
+    words: "Minor: the embedded preview inside Shipmas stayed blank, so I opened the site in a new tab; also a shareable verdict link would help people warn family members.",
+    change: "Share a warning link is live. The blank preview loaded fine in every test so it is not fixed yet.",
+    pr: 168,
+  },
   {
     date: "2026-12-18",
     who: "A tester",

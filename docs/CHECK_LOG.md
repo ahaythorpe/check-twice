@@ -1006,3 +1006,9 @@ Which note drove it: a tester (18 Dec).
 What changed: a loading bar with the 3D Elf and each finding. The chat and Elf agent show the same.
 How to test: tap the Parcel fee sample and watch. Then try the chat and the Elf agent.
 Which note drove it: a tester (18 Dec).
+
+## v3.26.0 Warning Link
+
+What changed: a warning page that can be shared. It holds no message.
+How to test: tap the Parcel fee sample. Tap Share a warning link and open it.
+Which note drove it: a tester (18 Dec). The blank preview in the same note is not fixed.
