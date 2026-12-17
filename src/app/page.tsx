@@ -88,14 +88,6 @@ export default function Home() {
           <div id="scan-top" className="w-full scroll-mt-12 pt-4 pb-1 sm:pt-14">
             <ScanBox canReadImages={canReadScreenshots()} />
           </div>
-          {/* Nothing important should be missed: one tap to each part (Bella. 17 Dec). */}
-          <nav aria-label="Jump to" data-jump className="mt-2 grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
-            {[["▶ Watch the demo", "#demo-heading"], ["📈 Progress", "/progress"], ["💬 Feedback", "/learned"], ["🛡️ Trust and tests", "/trust"]].map(([label, href]) => (
-              <Link key={href} href={href} className="chip min-h-12 justify-center border-ink bg-white text-center text-[15px] font-bold text-ink no-underline">
-                {label}
-              </Link>
-            ))}
-          </nav>
           {/* Box first and themes below it (@wang-5). The gap above them is the window onto the scene. */}
           <div data-themes-below className="fun-top themes-below relative z-[2] max-w-xl">
             <ChristmasThemes />
@@ -128,16 +120,6 @@ export default function Home() {
         </header>
         {/* Fear removers. right beside the buttons. Each one is true of the code: see README. Privacy. */}
         <p data-promises className="scene-note text-center text-[13px] font-semibold text-fg">{PROMISES}</p>
-        <div className="flex flex-wrap justify-center gap-2">
-          <HowItWorksSheet className="chip border-gold bg-white px-5 text-[15px] font-bold text-ink" />
-          <a href="https://github.com/ahaythorpe/check-twice" target="_blank" rel="noopener noreferrer" data-github-home className="chip border-white bg-[#1b1b1b] px-5 text-[15px] font-bold text-white no-underline">
-            <GitHubMark /> GitHub
-          </a>
-        </div>
-        {/* The guided tour sits in the page. It never floats over anything (v3.5.5). */}
-        <div className="fun-only w-full">
-          <GuideBar />
-        </div>
       </div>
 
       {/* v3.6.3: a clear window so the whole scene shows (the tree and snow. or the sun and surfboard) before the sheet starts. */}
@@ -189,6 +171,15 @@ export default function Home() {
           <HowItWorks />
         </div>
         <DemoGallery />
+        <div className="flex flex-wrap justify-center gap-2">
+          <HowItWorksSheet className="chip border-gold bg-white px-5 text-[15px] font-bold text-ink" />
+          <a href="https://github.com/ahaythorpe/check-twice" target="_blank" rel="noopener noreferrer" data-github-home className="chip border-white bg-[#1b1b1b] px-5 text-[15px] font-bold text-white no-underline">
+            <GitHubMark /> GitHub
+          </a>
+        </div>
+        <div className="fun-only w-full">
+          <GuideBar />
+        </div>
       </section>
       </Drawer>
       </div>

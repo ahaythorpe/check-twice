@@ -415,6 +415,24 @@ export default function Progress() {
       </p>
 
 
+      {/* What changed and what stayed (Bella. 17 Dec). */}
+      <section data-changed-kept aria-labelledby="kept-heading" className="card flex flex-col gap-2 text-[16px] leading-snug">
+        <h2 id="kept-heading" className="display text-2xl font-semibold">
+          Too busy? What I changed and what I kept
+        </h2>
+        <ul className="flex flex-col gap-2">
+          <li>
+            <strong>Delia: too much in the tabs.</strong> The buttons that repeated the tabs are gone from Home.
+          </li>
+          <li>
+            <strong>Shane: too many buttons at the top.</strong> Calm view at the top gives four plain buttons.
+          </li>
+          <li>
+            <strong>Kept: the Christmas themes.</strong> Being remembered is part of the scoring and other testers liked them. So they stay as the default.
+          </li>
+        </ul>
+      </section>
+
       <section id="versions" aria-labelledby="versions-heading" className="flex scroll-mt-4 flex-col gap-4">
         <h2 id="versions-heading" className="display text-2xl font-semibold">
           The timeline. Every version with its day and time and commits
