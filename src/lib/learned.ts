@@ -31,6 +31,19 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.19.4",
+    name: "Count Matches",
+    date: "2026-12-17",
+    shipped: ["The warning count says the top 3 are listed", "A NICE message has nothing marked and no warning sign named", "Every 17 Dec note is on Progress and Feedback whether built or waiting"],
+    drivenBy: "@li-ning on 17 Dec: it said 4 warning signs and listed 3. A NICE message still had Hey mum marked.",
+    source: "peer builder",
+    noteAt: "17 Dec, 1:13 pm",
+    shots: [
+      { what: "A NICE message", before: "before-milk.jpg", after: "after-milk.jpg", beforeAt: "17 Dec, 5:36 pm", afterAt: "17 Dec, 5:44 pm" },
+      { what: "The Hi Mum count", before: "before-himum.jpg", after: "after-himum.jpg", beforeAt: "17 Dec, 5:36 pm", afterAt: "17 Dec, 5:44 pm" },
+    ],
+  },
+  {
     tag: "v3.19.3",
     name: "Less Scroll",
     date: "2026-12-17",
@@ -709,6 +722,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-17",
+    who: "@li-ning",
+    source: "peer builder",
+    words: "Caught two tiny bugs: 1) Hi Mum said \"4 warning signs found\" but listed 3 red flags; 2) the benign text returned APPROVE: NICE (\"No red flags found\"), yet still marked \"Hey mum\" as red flag 1 with the New number reason.",
+    change: "The count now says the top 3 are listed. A NICE message has nothing marked. Verdicts did not change.",
+    pr: 153,
+  },
   {
     date: "2026-12-17",
     who: "A builder",

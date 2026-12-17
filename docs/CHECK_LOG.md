@@ -934,3 +934,9 @@ Which note drove it: Bella (17 Dec).
 What changed: Drop-downs for long parts. Calm view on every page. More room for the scene. Scam or real starts folded.
 How to test: open the home page on a phone. Scroll to the scene. Tap a drop-down. Tap Too busy? Calm view.
 Which note drove it: builders on 16 and 17 Dec.
+
+## v3.19.4 Count Matches · the count matches the list and a NICE marks nothing
+
+What changed: the risk line says the top 3 are listed. A NICE message marks no words. All seven 17 Dec notes are on the record and on the tabs.
+How to test: paste the Hi Mum sample and read the risk line. Paste "Hey mum, picking up milk on my way home around 6pm, need anything else?": NICE with nothing marked. Open Progress and Feedback.
+Which note drove it: @li-ning (17 Dec).
