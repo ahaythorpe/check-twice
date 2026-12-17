@@ -5,6 +5,8 @@ import { TopTabs } from "@/components/ThemeSwitcher";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
+import { NOTES } from "@/lib/story";
+import { WaitingNotes } from "@/components/WaitingNotes";
 import { VersionLinks } from "@/components/VersionLinks";
 import { SnowDayScene } from "@/components/HeroScene";
 import { characterArt } from "@/lib/art";
@@ -100,6 +102,23 @@ export default function Learned() {
           </ul>
         )}
       </section>
+
+      {/* Every note that changed something. outside people builders and my own tests. */}
+      <section data-all-notes aria-labelledby="all-heading" className="card flex flex-col gap-3">
+        <h2 id="all-heading" className="display text-xl font-semibold">
+          Every note that changed something
+        </h2>
+        <ul className="flex flex-col gap-2 text-[15px]">
+          {[...NOTES].sort((a, b) => b.date.localeCompare(a.date)).map((n) => (
+            <li key={`${n.who}-${n.fix}`} className="rounded-xl bg-white p-3 leading-snug ring-1 ring-line">
+              <strong>{n.who}</strong> · {day(n.date)} · <a href={`${REPO_URL}/releases/tag/${n.tag}`} className="underline underline-offset-2">{n.tag} ↗</a>
+              <span className="block">{n.fix}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <WaitingNotes />
 
       <footer className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-semibold">
         <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="underline underline-offset-4">

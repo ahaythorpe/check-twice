@@ -1,6 +1,6 @@
-# Platform feedback: 15 notes (as of 17 Dec)
+# Platform feedback: 22 notes (as of 17 Dec, 5 pm)
 
-Checked against the Merry Shipmas inbox. Testers outside the hackathon are counted separately. Unresolved notes are not listed yet.
+Checked against the Merry Shipmas inbox. Testers outside the hackathon are counted separately. Rows 16 to 22 arrived after the first list; a row says when it is not built yet. Their full words are in FEEDBACK.md.
 
 | # | Builder | Received | Inbox link | Proof in this repo |
 | --- | --- | --- | --- | --- |
@@ -19,5 +19,12 @@ Checked against the Merry Shipmas inbox. Testers outside the hackathon are count
 | 13 | @syahberry77 | 16 Dec | v16 | v3.19.0 |
 | 14 | @wang-5 | 16 Dec | v17 | v3.19.0, then PR #150 |
 | 15 | @lyj3178436141 | 17 Dec | v18 | v3.19.3, PR #148 |
+| 16 | @li-ning | 17 Dec | not noted | v3.19.4, PR #153 |
+| 17 | @wenfeng | 17 Dec | not noted | not built yet |
+| 18 | @mauribntz | 17 Dec | not noted | not built yet |
+| 19 | @geerken | 17 Dec | not noted | kind words, no change asked |
+| 20 | @adams | 17 Dec | not noted | not built yet |
+| 21 | @rafatsayed180 | 17 Dec | not noted | not built yet |
+| 22 | @duc-34 (second note) | 17 Dec | not noted | not built yet (partly there already) |
 
 "Inbox link" is the Merry Shipmas ship the note is linked to. It is a different numbering from the repo releases.

@@ -13,6 +13,7 @@ import { feedbackSummary } from "@/lib/feedback-form";
 import { characterArt } from "@/lib/art";
 import { EVAL_ITEMS, score } from "@/lib/evalscore";
 import { KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
+import { WaitingNotes } from "@/components/WaitingNotes";
 import { REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
 import { COMMIT_TOTALS, releaseTime } from "@/lib/version-commits";
 import { githubTotals } from "@/lib/github-totals";
@@ -496,6 +497,7 @@ export default function Progress() {
             </ul>
           </section>
         ))}
+        <WaitingNotes />
       </KeySection>
 
       <KeySection k={KEY[1]}>
