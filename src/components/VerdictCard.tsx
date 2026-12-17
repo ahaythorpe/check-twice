@@ -22,6 +22,7 @@ import { DoNow } from "./DoNow";
 import { TranslateHelp } from "./TranslateHelp";
 import { ElfWorkshop } from "./ElfWorkshop";
 import { ScoreBars } from "./ScoreBars";
+import { ScoreMeter } from "./ScoreMeter";
 import { ScamOrReal } from "./ScamOrReal";
 import { VERDICT_EVENT } from "./FloaterScatter";
 
@@ -150,6 +151,8 @@ export function VerdictCard({
             )}
           </div>
         </div>
+
+        {result.score && <ScoreMeter score={result.score} />}
 
         {/* v3.12.0: the safest action comes before the flags. */}
         <DoNow key={`now-${result.reply}`} result={result} />
