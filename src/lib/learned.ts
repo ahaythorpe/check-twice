@@ -31,6 +31,16 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.19.5",
+    name: "Whole Words",
+    date: "2026-12-17",
+    shipped: ["Warning lines slide in whole and are never cut off mid word", "The page is dark green while it loads so a framed preview is not plain white", "The white preview cause is not confirmed and the page says so"],
+    drivenBy: "@wenfeng on 17 Dec: a warning line was cut off and the Merry Shipmas preview was white.",
+    source: "peer builder",
+    noteAt: "17 Dec, 2:13 pm",
+    shots: [{ what: "The warnings a second and a half after the verdict", before: "before-why.jpg", after: "after-why.jpg", beforeAt: "17 Dec, 6:22 pm", afterAt: "17 Dec, 6:22 pm" }],
+  },
+  {
     tag: "v3.19.4",
     name: "Count Matches",
     date: "2026-12-17",
@@ -722,6 +732,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-17",
+    who: "@wenfeng",
+    source: "peer builder",
+    words: "Issues: the embedded Shipmas preview was white, so I had to open a new tab; and one warning line is cut off ('Real couriers don't text yo').",
+    change: "Warnings now appear whole. The page is dark green while it loads. The white preview did not happen again in testing so its cause is not confirmed.",
+    pr: 154,
+  },
   {
     date: "2026-12-17",
     who: "@li-ning",
