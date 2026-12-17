@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.22.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.22.0) | Translator and 3D Elf | Thu 17 Dec | @rafatsayed180: translate. Bella: 3D Elf. |
 | [v3.21.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.21.0) | Detective Desk | Thu 17 Dec | @rafatsayed180: Dari scams. Bella: the next room. |
 | [v3.20.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.20.0) | Mail Room | Thu 17 Dec | Bella: an animated Mail room first. |
 | [v3.19.8](https://github.com/ahaythorpe/check-twice/releases/tag/v3.19.8) | Codes and Dari | Thu 17 Dec | @rafatsayed180: code warning and a Dari scam. |

@@ -24,7 +24,7 @@ Checked against the Merry Shipmas inbox. Testers outside the hackathon are count
 | 18 | @mauribntz | 17 Dec | not noted | v3.19.6, PR #155 |
 | 19 | @geerken | 17 Dec | not noted | kind words, no change asked |
 | 20 | @adams | 17 Dec | not noted | v3.19.7, PR #158 |
-| 21 | @rafatsayed180 | 17 Dec | not noted | v3.19.8, PR #159 (translate button not built) |
+| 21 | @rafatsayed180 | 17 Dec | not noted | v3.19.8, PR #159 and v3.22.0 (translator button) |
 | 22 | @duc-34 (second note) | 17 Dec | not noted | not built yet (partly there already) |
 
 "Inbox link" is the Merry Shipmas ship the note is linked to. It is a different numbering from the repo releases.
