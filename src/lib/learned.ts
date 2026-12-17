@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.19.3",
+    name: "Less Scroll",
+    date: "2026-12-17",
+    shipped: ["One tap to a calm view on every page", "Long pages fold into drop-downs with nothing removed", "More room to see the Christmas scene"],
+    drivenBy: "Builders on 16 and 17 Dec: too busy and too long for parents.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.19.2",
     name: "Linq First",
     date: "2026-12-17",

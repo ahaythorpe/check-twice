@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.19.3 "Less Scroll" - 2026-12-17
+
+Driven by: builders on 16 and 17 Dec: too busy and too long for parents. use page to page moves instead of one long scroll.
+
+- 🌙 One tap to Calm view on every page. Christmas stays the default.
+- 🎁 Long parts fold into drop-downs. Nothing was removed.
+- 🔮 More room on Home to see the Christmas scene.
+- 📋 The scam or real table starts folded and the fee reason reads properly.
+- 📝 Feedback form notes and testers show on Home.
+
 ## v3.19.2 "Linq First" - 2026-12-17
 
 Driven by: Bella on 17 Dec: champion Linq. show proof with pictures not paragraphs. use the words of the marking key. keep the numbers current.
