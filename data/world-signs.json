@@ -1,6 +1,7 @@
 {
   "note": "Language Elf. The commonest scam words in ten languages so the Elf can spot the same tricks it knows in English: a parcel to pay for, a locked account to verify, a password or code to hand over, a prize, a rush. Lower case. Matched as parts of words. These find warning signs. They never clear a message.",
   "languages": {
+    "Persian or Dari": {"parcel": ["بسته", "مرسوله"], "pay": ["پرداخت", "هزینه"], "account": ["حساب", "کارت بانکی"], "verify": ["تأیید", "تایید"], "secret": ["رمز عبور", "رمز کارت", "پسورد", "گذرواژه"], "prize": ["برنده شده", "برنده شدید", "جایزه"], "urgent": ["فوری", "همین حالا"]},
     "Japanese": { "parcel": ["荷物", "配達", "再配達", "不在", "配送", "宅配"], "pay": ["料金", "支払", "お支払い", "手数料", "入金"], "account": ["アカウント", "口座", "停止", "凍結", "ロック", "制限"], "verify": ["確認", "認証", "更新"], "secret": ["パスワード", "暗証番号", "認証コード", "確認コード"], "prize": ["当選", "賞金"], "urgent": ["至急", "緊急", "本日中", "24時間以内"] },
     "Chinese": { "parcel": ["包裹", "快递", "快遞", "派送", "配送"], "pay": ["支付", "付款", "费用", "費用", "缴纳", "繳納"], "account": ["账户", "账号", "帳戶", "帳號", "冻结", "凍結", "停用", "异常", "異常"], "verify": ["验证", "驗證", "确认", "確認", "更新"], "secret": ["密码", "密碼", "验证码", "驗證碼"], "prize": ["中奖", "中獎", "奖金", "獎金"], "urgent": ["立即", "紧急", "緊急", "尽快", "儘快"] },
     "Korean": { "parcel": ["택배", "배송", "소포", "배달"], "pay": ["결제", "요금", "수수료", "입금"], "account": ["계정", "계좌", "정지", "잠금", "제한"], "verify": ["인증", "확인"], "secret": ["비밀번호", "인증번호", "인증 코드"], "prize": ["당첨", "상금"], "urgent": ["긴급", "즉시", "오늘 중"] },
