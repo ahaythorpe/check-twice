@@ -1355,3 +1355,37 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 
 /* The visit chart: candy cane bars. */
 .visit-bar { display: block; border-radius: 10px 10px 0 0; border: 2px solid #2a120a; border-bottom: 0; background: repeating-linear-gradient(135deg, #d4142f 0 10px, #ffffff 10px 20px); }
+
+/* Calm view, made quiet (17 Dec). Christmas stays the default and nothing is
+   removed: this only rests the moving scene and keeps to one job a page. */
+.view-switch { display: flex; margin: 6px auto 0; min-height: 44px; align-items: center; border-radius: 9999px; border: 2px solid #1b1b1b; background: #ffffff; color: #1b1b1b; padding: 0 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
+:root:not([data-fun="1"]) :is(.snow, .floaters, .hero-scene, .theme-sky, .status-shade, .scene-gap, [data-scene-window], header.hero-open, .krampus-sack) { display: none !important; }
+:root:not([data-fun="1"]) body { background: #f4f1ea; }
+:root:not([data-fun="1"]) main { --fg: #1b1b1b; --muted: #4a4a4a; --link: #1b1b1b; --line: rgb(0 0 0 / 0.18); color: var(--fg); }
+:root:not([data-fun="1"]) .scene-sheet { background: transparent; box-shadow: none; }
+:root:not([data-fun="1"]) main .sticker { color: #1b1b1b !important; -webkit-text-stroke: 0; text-shadow: none; background: none; }
+/* Home keeps to checking, the demo and feedback. The rest has its own tab. */
+:root:not([data-fun="1"]) :is([data-drawer="phone"], [data-drawer="more"], [data-drawer="cast"], [data-drawer="list"]) { display: none; }
+:root:not([data-fun="1"]) .scene-sheet:has(> [data-drawer="more"]) { display: none; }
+/* Plain page tabs that stay at the top. */
+:root:not([data-fun="1"]) .candy-bar { position: sticky; top: 0; z-index: 30; border: 0; background: #f4f1ea; box-shadow: none; padding: 6px 0; }
+:root:not([data-fun="1"]) .candy-tab { background: #ffffff; border: 2px solid #1b1b1b; box-shadow: none; }
+:root:not([data-fun="1"]) .candy-tab span { color: #1b1b1b; text-shadow: none; -webkit-text-stroke: 0; }
+:root:not([data-fun="1"]) .candy-tab[aria-current="page"] { background: #1b1b1b; }
+:root:not([data-fun="1"]) .candy-tab[aria-current="page"] span { color: #ffffff; }
+:root[data-fun="1"] .calm-only { display: none; }
+:root:not([data-fun="1"]) .candy-bar { animation: none; }
+:root:not([data-fun="1"]) .candy-tab { animation: none; text-shadow: none; }
+
+/* Drop-downs and room for the scene (Bella. 17 Dec). */
+.drawer > summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; width: 100%; max-width: 36rem; margin: 0 auto; border-radius: 18px; border: 2px solid #1b1b1b; background: #ffffff; color: #1b1b1b; padding: 0 18px; font-size: 18px; font-weight: 800; cursor: pointer; list-style: none; box-shadow: 0 3px 0 rgb(0 0 0 / 0.25); }
+.drawer > summary::-webkit-details-marker { display: none; }
+.drawer > summary::after { content: "▾"; font-size: 20px; }
+.drawer[open] > summary::after { content: "▴"; }
+.drawer-body { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding-top: 1rem; }
+.drawer-body > :is(section, ol, div.cane) { width: 100%; }
+:root[data-fun="1"] [data-scene-window]:not([data-scene-window="above"]) { height: 92svh; }
+/* The candy tabs hold still and stay with you as you scroll. */
+.candy-bar { animation: none; }
+main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
+:root:not([data-fun="1"]) main .scene-note { background: #ffffff; color: #1b1b1b; }

@@ -10,6 +10,7 @@ import { GuideBar } from "@/components/GuideBar";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
 import { HeroScene } from "@/components/HeroScene";
 import { Elf3D } from "@/components/Elf3D";
+import { Drawer } from "@/components/Drawer";
 import { FeedbackForm } from "@/components/FeedbackForm";
 import { FeedbackLog } from "@/components/FeedbackLog";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -141,6 +142,7 @@ export default function Home() {
 
       {/* Everything else sits on a see-through sheet so the words read on any part of the scene. */}
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
+      <Drawer name="demo" title="▶ Watch the demo">
       <section aria-labelledby="demo-heading" data-home-demo className="flex w-full max-w-3xl flex-col items-center gap-3 text-center">
         <h2 id="demo-heading" className="display sticker text-[1.8rem] leading-[1.05] font-bold sm:text-4xl">
           See it in action
@@ -150,7 +152,9 @@ export default function Home() {
           <source src="/progress/demo-home.mp4" type="video/mp4" />
         </video>
       </section>
+      </Drawer>
 
+      <Drawer name="phone" title="💬 Try the live phone">
       <section aria-labelledby="text-heading" className="flex w-full flex-col items-center gap-3 text-center">
         <h2 id="text-heading" className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           Don&apos;t click it. Text it.
@@ -165,6 +169,7 @@ export default function Home() {
           <span aria-hidden>💬</span> Open the chat on its own page
         </Link>
       </section>
+      </Drawer>
       </div>
 
       {/* v3.16.6 Room for the Globe: clear gaps between the sheets so the globe and the trees show whole. Never any words in a gap. */}
@@ -172,6 +177,7 @@ export default function Home() {
 
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
 
+      <Drawer name="more" title="🎁 More ways to check">
       <section aria-labelledby="try-heading" className="flex w-full flex-col items-center gap-3.5">
         <h2 id="try-heading" className="display sticker text-center text-[2rem] leading-[1.05] font-bold sm:text-5xl">
           More ways to check
@@ -185,22 +191,29 @@ export default function Home() {
         </div>
         <DemoGallery />
       </section>
+      </Drawer>
       </div>
 
       <div data-scene-gap aria-hidden className="scene-gap" />
 
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
 
+      <Drawer name="cast" title="🎅 Meet the cast">
       <VillainRow />
+      </Drawer>
 
+      <Drawer name="list" title="📜 The Naughty List">
       <Suspense fallback={null}>
         <LiveCounts />
       </Suspense>
+      </Drawer>
 
+      <Drawer name="feedback" title="📝 Feedback form and logs">
       <FeedbackForm />
       <Suspense fallback={null}>
         <FeedbackLog />
       </Suspense>
+      </Drawer>
       </div>
 
       <div data-scene-gap aria-hidden className="scene-gap scene-gap-sm" />
