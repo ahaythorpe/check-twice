@@ -56,6 +56,7 @@ Six more notes arrived on 17 Dec after the one above. @wenfeng's and @mauribntz'
 | Time | Who | Their words |
 | --- | --- | --- |
 | 17 Dec 15:07 | @geerken | "I thought the idea was lovely and really clear. This was one of my favorite experiences!" |
+| 19 Dec | A tester (handle to add) | "What a beautiful project! It's well designed, clear instructions and fun to play!" |
 
 ## Tester confirmed
 
@@ -64,3 +65,16 @@ Six more notes arrived on 17 Dec after the one above. @wenfeng's and @mauribntz'
 | 13 Dec 18:48 | @elodie | v2.2.0 (we replied 18:35) | "Love it: a US scam text should name US agencies, and the neutral Porch Pirate is perfect." | `public/progress/v2.2.0/elodie-reply.jpg` |
 
 Before screenshots for @lyx's message are in `docs/screens/v2.1.0` and on `/progress`. A before clip from the live site is no longer possible: the first fix went live on 13 Dec before PRD v4 asked for clips.
+
+## Notes from 18 and 19 Dec (internal testers)
+
+| Time | Who | Their words | Where it stands |
+| --- | --- | --- | --- |
+| 19 Dec 02:11 | @talos-ii | "the site felt a little over-decorated, and seemed to steer me toward the web more than iMessage. I wonder if, given Linq, the iMessage screen might deserve the focus." | v3.51.0 |
+| 18 Dec 20:47 | @elias | "after the verdict, the full result card sits far below the sample messages, so I had to scroll a long way to find the Do-this-now steps. Putting that card right under the phone chat would help." | v3.50.0 |
+| 18 Dec 17:50 | @xulq002 | "the path is long: I had to forward the text I received to the site to get it checked... Suggestion: shorten the flow, one paste, one verdict, or a share-sheet entry so forwarding is a single tap." | v3.47.0 |
+| 18 Dec 16:36 | @shenrui20071026 | "make the verdict and safe reply visible without scrolling inside the embedded frame, since they were easy to miss at first." | v3.45.0. They quoted a 98% the app never shows. |
+| 18 Dec 16:08 | @tsai-qd | "The embedded preview here was blank, so opening in a new tab mattered." | v3.43.0. Blank preview not reproduced. They quoted a 98% the app never shows. |
+| 18 Dec 14:39 | @chaol2562 | "a big \"Do not pay / do not tap\" line at the top would help panicked users." | v3.41.0 |
+| 18 Dec 12:26 | @plucky-koala | "'Hello, Santa' popup covered the desk on load, and in the embedded view the verdict card is clipped right... Fix overflow." | v3.35.0 and v3.36.0 |
+| 18 Dec 12:23 | @unisong | "\"Too busy? Calm view\" repeats 5 times down the page... and the verdict card below repeats the chat bubble." | v3.31.0 |

@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.55.0 "Notes Up To Date" - 2026-12-19
+
+Driven by: Bella on 19 Dec: update the feedback where possible and count the repeat users.
+
+- ▸ Eight new notes from the Merry Shipmas inbox with their handles and exact words. One kind comment added to the nice comments.
+- ▸ 37 notes from 35 internal testers. Four repeat users: @duc-34 and @elodie inside, Shane and Delia outside.
+- ▸ The all-notes picture, the theme groups and the platform notes follow.
+
 ## v3.54.0 "Santa's Mail Room on Home" - 2026-12-19
 
 Driven by: Bella on 19 Dec: Santa's mail room too.

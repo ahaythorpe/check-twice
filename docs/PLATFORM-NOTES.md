@@ -1,6 +1,6 @@
-# Platform feedback: 28 notes from 26 internal testers (as of 18 Dec)
+# Platform feedback: 36 notes from 34 internal testers (as of 19 Dec)
 
-Read from the Merry Shipmas inbox on 18 Dec. Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
+Read from the Merry Shipmas inbox on 19 Dec (36 notes). One more kind comment came in by another route (see the end). Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
 
 | # | Internal tester | Received | Inbox link | Proof in this repo |
 | --- | --- | --- | --- | --- |
@@ -32,11 +32,23 @@ Read from the Merry Shipmas inbox on 18 Dec. Testers outside the hackathon are c
 | 26 | @josedelbanks | 18 Dec | v3.27.0 | v3.27.0, PR #170 |
 | 27 | @jammyverse | 18 Dec | none yet | v3.28.0, PR #174 |
 | 28 | @rexchen1126 | 18 Dec | none yet | v3.30.1, PR #180 (an AI-assisted test on their behalf) |
+| 29 | @unisong | 18 Dec | v31 | v3.31.0, PR #183 |
+| 30 | @plucky-koala | 18 Dec | v32 | v3.35.0 and v3.36.0. the blank preview is still not reproduced |
+| 31 | @chaol2562 | 18 Dec | v31 (resolved) | v3.41.0 |
+| 32 | @tsai-qd | 18 Dec | v33 | v3.43.0. they quoted a 98% the app never shows. blank preview not reproduced |
+| 33 | @shenrui20071026 | 18 Dec | v34 | v3.44.0 and v3.45.0. they also quoted a 98% the app never shows |
+| 34 | @xulq002 | 18 Dec | v35 | v3.46.0 and v3.47.0 |
+| 35 | @elias | 18 Dec | v36 | v3.50.0 |
+| 36 | @talos-ii | 19 Dec | v37 | v3.51.0 |
 
 ## Repeat users
 
-Four testers came back. Internal testers: @duc-34 (three rounds) and @elodie. Outside testers: Shane and Delia.
+Four testers came back. Counted from the notes: anyone with more than one note, or who tried a fix and came back. Internal testers: @duc-34 (three rounds) and @elodie. Outside testers: Shane and Delia.
 
 "Inbox link" is the Merry Shipmas ship the note is linked to. It is a different numbering from the repo releases.
 
 One ask is still open: two builders (@wenfeng and @liu-5) saw a blank preview inside Merry Shipmas. It could not be reproduced.
+
+## Kind comment, no change asked
+
+"What a beautiful project! It's well designed, clear instructions and fun to play!" Received 19 Dec. The handle is not known yet. It is counted on the site as one note from one tester and will be corrected if it turns out to be someone already counted.

@@ -2,7 +2,7 @@
 import { COMMIT_TOTALS } from "@/lib/version-commits";
 import { REPO_URL, VERSIONS } from "@/lib/learned";
 
-export const SHIPMAS_SHIPS = 28; // each press of Ship on Merry Shipmas. as of 18 Dec
+export const SHIPMAS_SHIPS = 37; // each press of Ship on Merry Shipmas. as of 19 Dec
 
 export function WhyNumbersDiffer() {
   return (

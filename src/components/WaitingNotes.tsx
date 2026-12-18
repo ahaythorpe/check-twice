@@ -22,7 +22,7 @@ export function WaitingNotes() {
       {KIND.map((n) => (
         <figure key={n.who} className="rounded-xl bg-nice-ink/10 p-3 text-[15px] ring-1 ring-nice-ink/30">
           <blockquote className="display text-[17px] leading-snug">“{n.words}”</blockquote>
-          <figcaption className="mt-1 text-[13px] font-bold">{n.who} · 17 Dec · {n.time}</figcaption>
+          <figcaption className="mt-1 text-[13px] font-bold">{n.who} · {n.date ?? "17 Dec"}{n.time ? ` · ${n.time}` : ""}</figcaption>
         </figure>
       ))}
     </section>
