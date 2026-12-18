@@ -61,3 +61,11 @@ describe("a tighter page and solid buttons (Bella. 19 Dec)", () => {
     expect(css).toContain(".theme-chip { background: #0e3a2b; }");
   });
 });
+
+describe("no screen-high gap in the Christmas view (Bella. 19 Dec)", () => {
+  it("keeps the window onto the scene short", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain(':root[data-fun="1"] [data-scene-window]:not([data-scene-window="above"]) { height: 56px; }');
+    expect(css.lastIndexOf("{ height: 92svh; }")).toBeLessThan(css.lastIndexOf('{ height: 56px; }'));
+  });
+});

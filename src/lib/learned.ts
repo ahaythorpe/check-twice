@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.58.0",
+    name: "Big Gap Gone",
+    date: "2026-12-19",
+    shipped: ["The nearly screen high blank gap before the demo in the Christmas view is now a short gap", "About three quarters of a screen less scrolling on a phone", "The buttons and info below it are easy to find"],
+    drivenBy: "Bella on 19 Dec: there is a big gap before the UI and it is hard to tell there are more buttons and info after it.",
+    source: "own testing",
+  },
+  {
     tag: "v3.57.0",
     name: "Tighter Page",
     date: "2026-12-19",

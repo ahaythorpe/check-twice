@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.58.0 "Big Gap Gone" - 2026-12-19
+
+Driven by: Bella on 19 Dec: a big gap before the UI.
+
+- ▸ In the Christmas view a rule made the window onto the scene 92% of the screen tall. It is now a short gap.
+
 ## v3.57.0 "Tighter Page" - 2026-12-19
 
 Driven by: Bella on 19 Dec: solid buttons, and less scrolling.
