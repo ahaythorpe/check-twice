@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.52.0",
+    name: "Demo Matches the Words",
+    date: "2026-12-19",
+    shipped: ["The verdict scene in the demo now shows the stop line and the NAUGHTY seal while the voice says Stamped NAUGHTY", "It then moves to what to do and the key risks at the pace of the words", "The whole phone shows with no cropped sides"],
+    drivenBy: "Bella on 19 Dec: the part of the phone in the demo was too close up and did not match the words.",
+    source: "own testing",
+  },
+  {
     tag: "v3.51.0",
     name: "iMessage First",
     date: "2026-12-19",
