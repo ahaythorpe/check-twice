@@ -8,6 +8,7 @@ import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
 import { NOTES } from "@/lib/story";
 import { CameBack } from "@/components/CameBack";
 import { FeedbackSummary } from "@/components/FeedbackSummary";
+import { FullScreenButton } from "@/components/FullScreenButton";
 import { WaitingNotes } from "@/components/WaitingNotes";
 import { VersionLinks } from "@/components/VersionLinks";
 import { SnowDayScene } from "@/components/HeroScene";
@@ -38,6 +39,23 @@ export default function Learned() {
       <CameBack />
 
       <FeedbackSummary />
+
+      <section aria-labelledby="learned-demo-heading" className="flex flex-col gap-2">
+        <h2 id="learned-demo-heading" className="display text-2xl font-semibold">
+          Watch it work on a real phone
+        </h2>
+        {/* Bella's own iPhone screen recording, the same file /progress shows. Silent, so no captions track is needed. */}
+        <video controls preload="none" playsInline poster="/progress/demo-poster.jpg" className="mx-auto w-full max-w-xs rounded-xl ring-1 ring-line" aria-describedby="learned-demo-about">
+          <source src="/progress/demo.mp4" type="video/mp4" />
+        </video>
+        <FullScreenButton />
+        <p id="learned-demo-about" className="text-[14px] text-muted">
+          A silent 45-second screen recording from Bella&apos;s iPhone on 14 December: a screenshot of a fake myGov email goes in, the Elf stamps it NAUGHTY with three reasons and its sources, then the Stop it list is ticked off. Trimmed from a longer recording, with her email address blurred.{" "}
+          <a href="/progress/demo.mp4" className="font-semibold underline underline-offset-4">
+            Open the video on its own
+          </a>
+        </p>
+      </section>
 
       <Drawer name="versions" title="🎄 Every version">
       <section aria-labelledby="versions-heading" className="flex flex-col gap-4">
