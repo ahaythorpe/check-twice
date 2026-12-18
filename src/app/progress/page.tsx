@@ -17,6 +17,8 @@ import { KIND, KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
 import { WaitingNotes } from "@/components/WaitingNotes";
 import { FeedbackSummary } from "@/components/FeedbackSummary";
 import { CameBack } from "@/components/CameBack";
+import { WhyNumbersDiffer } from "@/components/WhyNumbersDiffer";
+import { OUTSIDE_TESTERS, TesterBrag } from "@/components/TesterBrag";
 import { REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
 import { COMMIT_TOTALS, releaseTime } from "@/lib/version-commits";
 import { githubTotals } from "@/lib/github-totals";
@@ -159,7 +161,7 @@ async function LiveTotals() {
 
 const DAYS = new Set(VERSIONS.map((v) => v.date)).size;
 const CAME_BACK = new Set(NOTES.filter((n) => n.back).map((n) => n.who)).size;
-const OUTSIDE = ["Shane", "Delia", "Ragen", "Shri"];
+const OUTSIDE = OUTSIDE_TESTERS;
 const RIGHT = EVAL_ITEMS.length - score((v) => v === "NAUGHTY").fn - score((v) => v !== "NICE").fp;
 const PARADE = ["santa", "porch-pirate", "bin-chicken", "postie-elf", "card-shark", "father-christmas", "krampus", "catfish", "sheriff-elf", "drop-bear", "snake-oil-snake", "parcel-fox", "tax-weasel", "world-santa", "chip-thief-seagull", "nerd-elf"];
 const WHOSE = { "outside user": "Outside person", "peer builder": "Internal tester", "own testing": "My own test" } as const;
@@ -349,6 +351,7 @@ export default function Progress() {
           <h2 id="video-heading" className="display text-2xl font-semibold">
             Before and after in two minutes
           </h2>
+          <TesterBrag />
           <video controls preload="none" playsInline poster="/progress/progress-video-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black" aria-label="What testers said and what changed. With music. a voice and captions.">
             <source src="/progress/progress-video.mp4" type="video/mp4" />
           </video>
@@ -400,6 +403,8 @@ export default function Progress() {
 
 
 
+
+      <WhyNumbersDiffer />
 
       <CameBack />
 

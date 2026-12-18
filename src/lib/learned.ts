@@ -765,6 +765,14 @@ export const VERSIONS: Version[] = [
     shots: [{ what: "A photo uploaded in the web chat, read and stamped", after: "after-chat.jpg", afterAt: "14 Dec" }],
   },
   {
+    tag: "v2.3.1",
+    name: "Loop Closed",
+    date: "2026-12-13",
+    shipped: ["No product change", "@elodie tried the v2.2.0 fix and replied 13 minutes after we did", "Her reply is kept as proof that the loop closed"],
+    drivenBy: "@elodie tried the fix for her note and wrote back: a US scam text should name US agencies.",
+    source: "peer builder",
+  },
+  {
     tag: "v2.3.0",
     name: "Fewer Shrugs",
     date: "2026-12-13",

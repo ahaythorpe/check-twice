@@ -5,7 +5,7 @@ The longer story of each version is in `CHANGELOG.md`. The tester notes behind t
 
 ## Two sets of numbers
 
-Merry Shipmas counts each press of Ship as v1. v2. v3 and so on. The repo uses its own numbers (v1.0.0 to v3.5.x) and has many more of them: 22 releases in three days. One Merry Shipmas ship covers several repo releases.
+Merry Shipmas counts each press of Ship as v1. v2. v3 and so on. The repo uses its own numbers (v1.0.0 to v3.30.x) and has many more of them: 80 releases by 18 Dec. One Merry Shipmas ship covers about three repo releases. Merry Shipmas was at v28 on 18 Dec.
 
 | Merry Shipmas ship | When | Repo releases it covers |
 | --- | --- | --- |
