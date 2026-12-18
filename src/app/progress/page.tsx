@@ -2,6 +2,7 @@
 // after screenshots and the note that drove each one. Static: the data lives in
 // src/lib/learned.ts and the pictures in public/progress. Nothing here is typed
 // in by hand that the repo does not back up.
+import { FullScreenButton } from "@/components/FullScreenButton";
 import { TopTabs } from "@/components/ThemeSwitcher";
 import { SnowDayScene } from "@/components/HeroScene";
 import type { Metadata } from "next";
@@ -350,6 +351,7 @@ export default function Progress() {
           <video controls preload="none" playsInline poster="/progress/progress-video-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black" aria-label="What testers said and what changed. With music. a voice and captions.">
             <source src="/progress/progress-video.mp4" type="video/mp4" />
           </video>
+          <FullScreenButton />
         </section>
         <div data-github-card className="card candy-frame mt-1 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-[17px] leading-snug">
@@ -508,6 +510,7 @@ export default function Progress() {
           <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-xl bg-black" aria-label="A demo with music and captions made from clips of this site">
             <source src="/progress/demo-home.mp4" type="video/mp4" />
           </video>
+          <FullScreenButton />
           <ul className="flex flex-col gap-2 text-[15px] leading-snug">
             <li>
               <strong>{RIGHT} of {EVAL_ITEMS.length} test messages right.</strong> No real message is stamped NAUGHTY.{" "}
@@ -580,6 +583,7 @@ export default function Progress() {
         <video controls preload="none" playsInline poster="/progress/journey-poster.jpg" className="w-full rounded-xl ring-1 ring-line" aria-describedby="journey-about">
           <source src="/progress/journey.mp4" type="video/mp4" />
         </video>
+        <FullScreenButton />
         <p id="journey-about" className="text-[14px] text-muted">
           A silent one-minute slideshow: where it started, each tester&apos;s note with the time it arrived, a tester&apos;s reply after trying the fix, the before and after picture for each fix, and the test score. Everything in it is also written out below.
         </p>
@@ -592,6 +596,7 @@ export default function Progress() {
         <video controls preload="none" playsInline poster="/progress/demo-poster.jpg" className="mx-auto w-full max-w-xs rounded-xl ring-1 ring-line" aria-describedby="demo-about">
           <source src="/progress/demo.mp4" type="video/mp4" />
         </video>
+        <FullScreenButton />
         <p id="demo-about" className="text-[14px] text-muted">
           A silent 45-second screen recording from Bella&apos;s iPhone on 14 December: a screenshot of a fake myGov email goes in, the Elf stamps it NAUGHTY with three reasons and its sources, then the Stop it list is ticked off, including the real FTC report page and the family warning. Trimmed from a longer recording, with her email address blurred.{" "}
           <a href="/progress/demo.mp4" className="font-semibold underline underline-offset-4">
