@@ -154,7 +154,9 @@ const clips = {
     })),
   "d-paste": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sleep(1500), await sample("Parcel fee"), await sleep(1600)))),
   "d-inspect": async (n) => (await open(), await jump("#scan-top", 0.12), await sample("Parcel fee"), await film(n, async () => await sleep(1500))),
-  "d-verdict": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sample("Parcel fee"), await landed(), await sleep(3200), await glide("[data-do-now]", 0.1, 1200), await sleep(1800), await glide("[data-in-short]", 0.2, 1000), await sleep(1500)))),
+  // The verdict card from its top: the stop line and NAUGHTY first, then what to do, then the reasons and the score.
+  // The check runs before filming so the clip starts on the card and matches the words (Bella. 19 Dec).
+  "d-verdict": async (n) => (await open(), await jump("#scan-top", 0.12), await sample("Parcel fee"), await landed(), await sleep(2500), await jump("[data-verdict-at]", 0.03), await film(n, async () => (await sleep(3200), await glide("[data-do-now]", 0.1, 1400), await sleep(2600), await glide("[data-score-meter]", 0.3, 1300), await sleep(2000)))),
   "d-bonus-after": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await check(BONUS), await expectVerdict("NAUGHTY"), await sleep(3000)))),
   "bonus-after": async (n) => (await open(), await check(BONUS), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
   "d-samples": async (n) =>

@@ -231,14 +231,13 @@
     },
     "d-verdict": {
       "layout": "phone",
-      "dur": 7,
+      "dur": 8,
       "caption": "Stamped NAUGHTY. Here is why.",
       "sub": "Numbered reasons. Real sources. What to do first.",
       "media": {
         "src": "video/clips/d-verdict.mp4",
         "in": 0,
-        "fit": "cover",
-        "rate": 1.6
+        "fit": "contain"
       },
       "seal": "naughty",
       "sealAt": 1.2,

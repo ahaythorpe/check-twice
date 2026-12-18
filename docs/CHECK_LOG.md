@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.51.0 iMessage First
+
+What changed: Home top is iMessage first. h1 is the slogan. a line says forward any weird text to the Elf in iMessage. the START button (sms link) is unchanged and above the fold. Three step chips. Real iMessage powered by Linq with a link to /wall. The web phone is labelled for people without an iPhone. Themes and country are folded into one Look and place line. The Elf's hello waits 7 s. The brain. the webhook and the health route are untouched.
+How to test: open Home on a phone. The first screen shows the slogan. START. the steps. No popup over START.
+Which note drove it: a builder (19 Dec). Their words: "the site felt a little over-decorated, and seemed to steer me toward the web more than iMessage. I wonder if, given Linq, the iMessage screen might deserve the focus." Handle to add. Bella (19 Dec): this is the most important feedback because Linq is the challenge.
+
 ## v3.50.0 Card Under the Phone
 
 What changed: in HomeCheck the result card comes first, right under the phone. The sample pills. Paste and check. the guide and the sample cards follow it.

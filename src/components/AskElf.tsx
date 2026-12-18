@@ -33,7 +33,7 @@ export function AskElf({ sms }: { sms?: string }) {
     if (met) return;
     // Not inside another page (the Merry Shipmas preview). A tester said it covered the desk (18 Dec).
     if (window.self !== window.top) return;
-    const show = window.setTimeout(() => setGreet(true), 1200);
+    const show = window.setTimeout(() => setGreet(true), 7000) // not on the first screen: START stays clear (a builder. 19 Dec);
     const hide = window.setTimeout(() => setGreet(false), 12000); // it never hangs around
     // Any use of the page puts it away. It covers the desk until you do something.
     const away = (e: Event) => {

@@ -1555,3 +1555,9 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 }
 
 @media (max-height: 720px) and (max-width: 340px) { [data-do-now] .msg-bubble { font-size: 13.5px; padding: 6px 10px; line-height: 1.25; } [data-do-now] > p { font-size: 16px; } }
+
+/* iMessage first (a builder. 19 Dec): the look controls fold into one small line. the steps are plain chips. */
+.look-details > summary { list-style: none; margin: 2px auto 4px; width: fit-content; cursor: pointer; border-radius: 9999px; border: 2px solid #1b1b1b; background: rgb(255 255 255 / 0.9); padding: 6px 14px; font-size: 13px; font-weight: 800; color: #1b1b1b; }
+.look-details > summary::-webkit-details-marker { display: none; }
+.imsg-step { display: flex; align-items: center; gap: 6px; border-radius: 9999px; border: 2px solid #1b1b1b; background: #fffdf6; padding: 4px 11px 4px 5px; font-size: 13px; font-weight: 800; color: #1b1b1b; }
+.imsg-step b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 9999px; background: #c8102e; color: #fff; font-size: 13px; }
