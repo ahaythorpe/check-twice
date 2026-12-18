@@ -1048,3 +1048,8 @@ Which note drove it: a builder (18 Dec). Their words: "Too busy? Calm view repea
 What changed: sample pills say they check now.
 How to test: open Home. Each pill says checks now. Tap one and watch the phone.
 Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
+
+## 🎬 Phone recording on Feedback
+- What changed: the 45-second iPhone screen recording (`public/progress/demo.mp4`) now plays on /learned under the feedback summary, with the same poster, full screen button and description as /progress. Nothing moved; /progress keeps its copy.
+- How to test: open /learned. "Watch it work on a real phone" sits under the summary and above Every version. Press play, then Watch full screen.
+- Which note drove it: Bella, 18 Dec: the screen recording was only on /progress and she wanted it on /learned too.
