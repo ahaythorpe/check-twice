@@ -2342,6 +2342,93 @@
         "text": "Got a text like this? Forward it to the Elf.",
         "file": "video/vo/d-forward.m4a"
       }
+    },
+    "x-new": {
+      "layout": "grid4",
+      "dur": 8,
+      "stagger": 0.5,
+      "bg": "night",
+      "chapter": "2. Internal testers",
+      "caption": "More fixes from testers today.",
+      "tiles": [
+        {
+          "src": "public/progress/story/new-stop.jpg",
+          "label": "STOP LINE",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/new-points.jpg",
+          "label": "POINTS EXPLAINED",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/new-family.jpg",
+          "label": "REPLY FOR FAMILY",
+          "fit": "cover"
+        },
+        {
+          "src": "public/progress/story/new-frame.jpg",
+          "label": "FITS A SMALL FRAME",
+          "fit": "cover"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 0.6
+        }
+      ],
+      "vo": {
+        "text": "Then testers asked for a big stop line. The points explained. A reply for family. And a result that fits a small frame. All four are live.",
+        "file": "video/vo/x-new.m4a"
+      }
+    },
+    "x-paste": {
+      "layout": "phone",
+      "dur": 6,
+      "bg": "night",
+      "chapter": "2. Internal testers",
+      "caption": "One paste. One verdict.",
+      "sub": "Or tap Paste and check.",
+      "media": {
+        "src": "public/progress/story/new-paste.jpg",
+        "fit": "cover"
+      },
+      "vo": {
+        "text": "A builder said the path was long. Now you paste once for a verdict. Or tap Paste and check. On iPhone you can forward the text straight to the Elf.",
+        "file": "video/vo/x-paste.m4a"
+      }
+    },
+    "x-sleigh": {
+      "layout": "phone",
+      "dur": 6,
+      "bg": "night",
+      "chapter": "3. Memorable",
+      "caption": "Santa's Sleigh Run.",
+      "sub": "Catch the gifts. Dodge the scam traps.",
+      "media": {
+        "src": "public/progress/story/new-sleigh-flag.jpg",
+        "fit": "cover"
+      },
+      "vo": {
+        "text": "Bella's own idea. Santa and his sleigh riding left and right. Every scam trap teaches a red flag from the checker.",
+        "file": "video/vo/x-sleigh.m4a"
+      }
+    },
+    "d-sleigh": {
+      "layout": "phone",
+      "dur": 5,
+      "bg": "night",
+      "caption": "Play the Sleigh Run.",
+      "sub": "Every scam trap teaches a red flag.",
+      "media": {
+        "src": "public/progress/story/new-sleigh-flag.jpg",
+        "fit": "cover"
+      },
+      "vo": {
+        "text": "Or play Santa's Sleigh Run and learn the red flags.",
+        "file": "video/vo/d-sleigh.m4a"
+      }
     }
   },
   "cuts": {
@@ -2354,6 +2441,7 @@
       "d-nice",
       "d-calm",
       "d-shane",
+      "d-sleigh",
       "d-end"
     ],
     "demo95": [
@@ -2401,6 +2489,9 @@
       "x-rafat",
       "x-more",
       "x-all",
+      "x-new",
+      "x-paste",
+      "x-sleigh",
       "x-end"
     ],
     "learned": [

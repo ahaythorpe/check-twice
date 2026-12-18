@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.49.0 "Nothing Pinned" - 2026-12-19
+
+Driven by: Bella on 19 Dec: the Check a message button was stuck at the top. And all the new feedback should be in the videos.
+
+- ▸ The pinned Check a message button is gone. The down arrow and the Step by step help Elf stay fixed.
+- ▸ New demo video (1:11): the stop line. the family reply bubble. one paste. the Sleigh Run. the new slogan and the number to text.
+- ▸ The progress video script has three new scenes with real screens. The progress video itself still needs a re-render: the renderer kept timing out on its first part.
+
 ## v3.48.0 "Scam Text? Text the Elf" - 2026-12-18
 
 Driven by: Bella on 18 Dec: the demo video plan.
