@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.40.0",
+    name: "Videos Up To Date",
+    date: "2026-12-18",
+    shipped: ["The progress video is 2:55 and shows the real post office and Dari fixes with the tester's exact words", "Every count in it comes from the notes: 28 notes, 26 internal testers, 4 outside, 4 came back", "The demo video says Step by step help and keeps iMessage as the main way in"],
+    drivenBy: "Bella on 18 Dec: make sure the videos show real proof and follow the feedback.",
+    source: "own testing",
+  },
+  {
     tag: "v3.39.0",
     name: "Steady Tests",
     date: "2026-12-18",

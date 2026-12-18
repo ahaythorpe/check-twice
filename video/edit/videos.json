@@ -210,8 +210,8 @@
       "dur": 7,
       "bg": "beach",
       "veil": "light",
-      "caption": "Ask the Elf agent.",
-      "sub": "The tree lights up as five Elves check it.",
+      "caption": "Step by step help. After the check.",
+      "sub": "Tell it what happened and it guides you with real links.",
       "media": {
         "src": "video/clips/ask-elf.mp4",
         "in": 2,
@@ -225,7 +225,7 @@
         }
       ],
       "vo": {
-        "text": "Ask the Elf. Five helpers check it while you watch.",
+        "text": "Tapped or paid already? Step by step help guides you with real links. The main way in is iMessage.",
         "file": "video/vo/d-agent.m4a"
       }
     },

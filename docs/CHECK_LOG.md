@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.40.0 Videos Up To Date
+
+What changed: new progress video (2:55) and demo video (1:17). Real post office and Dari proof. Counts from the notes. The demo says Step by step help.
+How to test: open Progress and Home. Play both videos.
+Which note drove it: Bella (18 Dec).
+
 ## v3.39.0 Steady Tests
 
 What changed: the screenshot tests wait up to 90 s. A new test shows the recipient's own email address is not read as links (the old 14 Dec note is fixed). The unused PARADE list is removed.

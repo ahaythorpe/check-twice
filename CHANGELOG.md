@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.40.0 "Videos Up To Date" - 2026-12-18
+
+Driven by: Bella on 18 Dec: make sure the videos show real proof and follow the feedback.
+
+- ▸ The progress video (2:55) has real before and after screens with the tester's exact words. Every count comes from the notes.
+- ▸ The demo video says Step by step help and keeps iMessage as the main way in.
+
 ## v3.39.0 "Steady Tests" - 2026-12-18
 
 Driven by: Bella on 18 Dec: finish the to-dos before submission.
