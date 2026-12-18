@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.41.0 Stop Line
+
+What changed: a big red line at the very top of a NAUGHTY result says what not to do (DO NOT TAP. DO NOT PAY. or DO NOT SEND MONEY. or DO NOT SHARE ANY CODE.). A calmer amber STOP. CHECK ANOTHER WAY FIRST. for a NOT SURE. Nothing for a real message. Wraps on a narrow screen.
+How to test: open Home and tap Parcel fee. The red line is first in the card. Tap Hi Mum. It says DO NOT SEND MONEY.
+Which note drove it: a builder (18 Dec). Their words: "a big 'Do not pay / do not tap' line at the top would help panicked users." Handle to add.
+
 ## v3.40.0 Videos Up To Date
 
 What changed: new progress video (2:55) and demo video (1:17). Real post office and Dari proof. Counts from the notes. The demo says Step by step help.
