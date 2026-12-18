@@ -1539,3 +1539,15 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 /* The family message as a text message (Bella. 18 Dec): a blue sent bubble. Tap it to copy. */
 .msg-bubble { display: block; width: fit-content; max-width: 92%; margin: 6px 0 0 auto; padding: 10px 14px; border: 0; border-radius: 20px 20px 4px 20px; background: #1f7aec; color: #ffffff; font-size: 16px; line-height: 1.3; text-align: left; cursor: pointer; overflow-wrap: anywhere; box-shadow: 0 2px 0 rgb(0 0 0 / 0.18); }
 .msg-bubble:active { transform: translateY(1px); }
+
+/* A short frame (the Merry Shipmas preview): keep the verdict and the safe reply in the first screen (a tester. 18 Dec) */
+@media (max-height: 720px) {
+  [data-card-title], [data-quip], [data-risk] { display: none; }
+  .stop-line { font-size: clamp(1.3rem, 6.6vw, 1.8rem); padding: 6px 10px; }
+  /* the safe reply comes right after what to do. Block and Report follow it */
+  [data-do-now] { display: flex; flex-direction: column; }
+  [data-do-now] [data-family-short] { order: 1; margin-top: 8px; }
+  [data-do-now] [data-report-now] { order: 2; }
+  [data-do-now] [data-family-more] { order: 3; }
+  [data-do-now] .msg-bubble { font-size: 15px; padding: 8px 12px; }
+}

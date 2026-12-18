@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.44.0",
+    name: "No Hunting",
+    date: "2026-12-18",
+    shipped: ["A result scrolls itself into view when it lands and is not already on screen", "The safe reply to forward to family is a visible bubble under What to do, not folded away", "In a short frame the card is more compact and the safe reply comes first", "In a 420 by 560 frame the stop line, the verdict, what to do and the safe reply are all on screen with no scrolling"],
+    drivenBy: "A builder on 18 Dec: make the verdict and the safe reply visible without scrolling inside the embedded frame, since they were easy to miss at first.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.43.0",
     name: "Points Explained",
     date: "2026-12-18",

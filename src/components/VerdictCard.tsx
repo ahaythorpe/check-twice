@@ -129,7 +129,7 @@ export function VerdictCard({
             {stop.line}
           </p>
         )}
-        <p className="text-center text-[11px] font-bold tracking-[0.25em] text-[#7a5a2b] uppercase">
+        <p data-card-title className="text-center text-[11px] font-bold tracking-[0.25em] text-[#7a5a2b] uppercase">
           The Naughty or Nice List
         </p>
         <div data-guide="stamp" className="flex scroll-mt-24 flex-wrap items-center justify-center gap-x-4 gap-y-2">

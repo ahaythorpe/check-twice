@@ -25,6 +25,16 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
       startFresh(planId(next.result.reply));
       setShown(next);
       window.dispatchEvent(new CustomEvent("elf:result", { detail: next.result.verdict })); // the guided tour listens
+      // Bring the verdict into view when it lands. In a short frame it was below the fold and easy to miss
+      // (a tester. 18 Dec). Only when it is not already comfortably on screen.
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const el = card.current;
+          if (!el) return;
+          const top = el.getBoundingClientRect().top;
+          if (top > innerHeight * 0.55 || top < 0) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        }),
+      );
     };
     // the sample cards and the tour ask for a check by name
     const onScan = (e: Event) => say(String((e as CustomEvent<string>).detail ?? ""));
