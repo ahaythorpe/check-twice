@@ -24,3 +24,17 @@ describe("the sleigh on Home", () => {
     expect(game).toMatch(/mode === "still" && \(\s*\/\/ eslint-disable-next-line @next\/next\/no-img-element\s*<img src="\/art\/chatgpt\/father-christmas\.png"/);
   });
 });
+
+describe("Santa's Mail room on Home", () => {
+  const home = readFileSync("src/app/page.tsx", "utf8");
+  it("is a live 3D scene below the sleigh that loads only when scrolled to", () => {
+    expect(home).toContain("data-mail-teaser");
+    expect(home).toMatch(/<InView>\s*<ElfScene3D scene="mail"/);
+    expect(home.indexOf("data-mail-teaser")).toBeGreaterThan(home.indexOf("data-sleigh-teaser"));
+    expect(home.indexOf("data-mail-teaser")).toBeGreaterThan(home.indexOf("<StartButton />"));
+    expect(readFileSync("src/components/InView.tsx", "utf8")).toContain("IntersectionObserver");
+  });
+  it("has a way to send it your own message", () => {
+    expect(home).toContain('href="#scan-top" data-mail-link');
+  });
+});

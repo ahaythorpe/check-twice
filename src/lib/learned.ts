@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.54.0",
+    name: "Santa's Mail Room on Home",
+    date: "2026-12-19",
+    shipped: ["Santa's 3D Mail Room now shows live on Home under the sleigh", "It loads only when scrolled to so the first screen stays fast and calm", "A button takes you to the phone to send it your own message"],
+    drivenBy: "Bella on 19 Dec: Santa's mail room too, the 3D should be seen on Home.",
+    source: "own testing",
+  },
+  {
     tag: "v3.53.0",
     name: "The Sleigh Flies on Home",
     date: "2026-12-19",
