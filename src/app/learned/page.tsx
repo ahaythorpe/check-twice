@@ -8,6 +8,7 @@ import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
 import { NOTES } from "@/lib/story";
 import { CameBack } from "@/components/CameBack";
 import { FeedbackSummary } from "@/components/FeedbackSummary";
+import { FullScreenButton } from "@/components/FullScreenButton";
 import { WaitingNotes } from "@/components/WaitingNotes";
 import { VersionLinks } from "@/components/VersionLinks";
 import { SnowDayScene } from "@/components/HeroScene";
@@ -38,6 +39,36 @@ export default function Learned() {
       <CameBack />
 
       <FeedbackSummary />
+
+      <section aria-labelledby="learned-demo-heading" className="flex flex-col gap-3">
+        <h2 id="learned-demo-heading" className="display text-2xl font-semibold">
+          Watch it work on a real phone
+        </h2>
+        <p className="text-[15px]">
+          Every note below changed something. This is the thing they changed, running on Bella&apos;s own iPhone. Not a mock-up and not a slideshow.
+        </p>
+        {/* Bella's own iPhone screen recording, the same file /progress shows. Silent, so no captions track is needed. */}
+        <video controls preload="none" playsInline poster="/progress/demo-poster.jpg" className="mx-auto w-full max-w-xs rounded-xl ring-1 ring-line" aria-describedby="learned-demo-about">
+          <source src="/progress/demo.mp4" type="video/mp4" />
+        </video>
+        <FullScreenButton />
+        <ol className="list-decimal space-y-1 pl-5 text-[15px]">
+          <li>A screenshot of a fake myGov email goes in. No typing, no login, no app.</li>
+          <li>The Elf stamps it NAUGHTY and gives three reasons, each quoted from the message with the official source behind it.</li>
+          <li>The Stop it list is ticked off one step at a time, including the real FTC report page and the warning to forward to family.</li>
+        </ol>
+        <p id="learned-demo-about" className="text-[14px] text-muted">
+          Silent, 45 seconds, recorded on 14 December and trimmed from a 2 minute 26 second take: her photo library, a notification, other apps, the share sheet and Messages were all cut, and her email address is blurred. Nothing in it is staged.{" "}
+          <a href="/progress/demo.mp4" className="font-semibold underline underline-offset-4">
+            Open the video on its own
+          </a>{" "}
+          or read{" "}
+          <Link href="/progress" className="font-semibold underline underline-offset-4">
+            the whole progress story
+          </Link>
+          .
+        </p>
+      </section>
 
       <Drawer name="versions" title="🎄 Every version">
       <section aria-labelledby="versions-heading" className="flex flex-col gap-4">
