@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.53.0",
+    name: "The Sleigh Flies on Home",
+    date: "2026-12-19",
+    shipped: ["Santa's 3D sleigh now flies by itself on Home so the 3D can be seen without a click", "It catches the gifts and slides round the scam traps. Play it yourself with one button", "It loads only when scrolled into view, never takes the page's keys or touch, and is a still picture with Reduce Motion", "The first screen stays calm and iMessage first"],
+    drivenBy: "Bella on 19 Dec: where are the beautiful 3D animations we planned, like Santa's sleigh?",
+    source: "own testing",
+  },
+  {
     tag: "v3.52.0",
     name: "Demo Matches the Words",
     date: "2026-12-19",

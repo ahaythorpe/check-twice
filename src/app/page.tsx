@@ -20,6 +20,7 @@ import { NextSection } from "@/components/NextSection";
 import { PROMISES } from "@/lib/how-it-works";
 import { PasteHelp } from "@/components/PasteHelp";
 import { HomeCheck } from "@/components/HomeCheck";
+import { SleighRun3D } from "@/components/SleighRun3D";
 import { StartButton } from "@/components/StartButton";
 import { ChristmasThemes, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
 import { VillainRow } from "@/components/VillainRow";
@@ -121,10 +122,15 @@ export default function Home() {
               <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
             </PhoneStage>
             <HomeCheck gallery={<DemoGallery />} />
-            {/* A small way to the game. Below the result and never above START (Bella. 18 Dec). */}
-            <Link href="/sleigh" data-sleigh-link className="scene-note text-[15px] font-bold underline underline-offset-4">
-              🛷 Play the Sleigh Run
-            </Link>
+            {/* The 3D sleigh flies by itself here so it can be seen (Bella. 19 Dec). Below the result and never above START. */}
+            <section data-sleigh-teaser aria-label="Santa's Sleigh Run" className="flex w-full max-w-md flex-col items-center gap-2 pt-4">
+              <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Sleigh Run</h2>
+              <SleighRun3D attract />
+              <p className="scene-note text-center text-[14px] font-bold text-fg">Catch the gifts. Dodge the scam traps. Each trap teaches a red flag.</p>
+              <Link href="/sleigh" data-sleigh-link className="green-btn no-underline">
+                🛷 Play the Sleigh Run
+              </Link>
+            </section>
           </div>
         </div>
 
