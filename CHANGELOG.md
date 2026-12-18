@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.27.0 "Right Post Office" - 2026-12-18
+
+Driven by: @josedelbanks on 18 Dec: a Mexican parcel scam was compared with Spain's correos.es.
+
+- 📮 The post office is picked from clues in the message: Mexico. Chile. Costa Rica or Spain.
+- 🤷 With no clue no country's site is named.
+
 ## v3.26.0 "Warning Link" - 2026-12-18
 
 Driven by: a tester on 18 Dec: a shareable verdict link and a blank preview.

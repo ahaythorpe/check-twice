@@ -1012,3 +1012,9 @@ Which note drove it: a tester (18 Dec).
 What changed: a warning page that can be shared. It holds no message.
 How to test: tap the Parcel fee sample. Tap Share a warning link and open it.
 Which note drove it: a tester (18 Dec). The blank preview in the same note is not fixed.
+
+## v3.27.0 Right Post Office
+
+What changed: "Correos" is matched to the country the message points to.
+How to test: paste a Correos de México parcel message with an MXN fee. The reason names correosdemexico.gob.mx.
+Which note drove it: @josedelbanks (18 Dec).
