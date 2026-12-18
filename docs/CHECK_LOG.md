@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.52.0 Demo Matches the Words
+
+What changed: the d-verdict clip is re-recorded to start on the verdict card (stop line and seal) and move to what to do and the key risks at normal speed. The scene shows the whole phone (fit contain). New demo-home.mp4 (72 s).
+How to test: play the demo on Home. At 0:08 the voice says Stamped NAUGHTY and the screen shows the stop line and seal.
+Which note drove it: Bella (19 Dec).
+
 ## v3.51.0 iMessage First
 
 What changed: Home top is iMessage first. h1 is the slogan. a line says forward any weird text to the Elf in iMessage. the START button (sms link) is unchanged and above the fold. Three step chips. Real iMessage powered by Linq with a link to /wall. The web phone is labelled for people without an iPhone. Themes and country are folded into one Look and place line. The Elf's hello waits 7 s. The brain. the webhook and the health route are untouched.
