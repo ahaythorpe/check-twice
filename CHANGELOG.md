@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.45.0 "Fits the Frame" - 2026-12-18
+
+Driven by: a builder on 18 Dec: make the verdict and the reply for family visible without scrolling inside the embedded frame.
+
+- ▸ In a short frame the big seal and the small labels step aside. The reply for family fits in a 420 by 560, 360 by 520 and 320 by 500 frame.
+
 ## v3.44.0 "No Hunting" - 2026-12-18
 
 Driven by: a builder on 18 Dec: make the verdict and the safe reply visible without scrolling inside the embedded frame.
