@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.43.0",
+    name: "Points Explained",
+    date: "2026-12-18",
+    shipped: ["The risk score is folded: the points total shows on one line", "A tap opens how the points add up: each warning sign with its points and the total", "It also shows what the total means: NICE 0 to 1, NOT SURE 2 to 4, NAUGHTY 5 or more"],
+    drivenBy: "Bella on 18 Dec: fold the risk score and show the points system explained inside.",
+    source: "own testing",
+  },
+  {
     tag: "v3.42.0",
     name: "Message Bubble",
     date: "2026-12-18",

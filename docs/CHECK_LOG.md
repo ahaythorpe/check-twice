@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.43.0 Points Explained
+
+What changed: the Risk score box is folded and shows the points total. Opened it lists each warning sign with its points, the total, and what the total means (NICE 0 to 1. NOT SURE 2 to 4. NAUGHTY 5 or more) with the current band marked.
+How to test: open Home. Tap Parcel fee. Tap Risk score.
+Which note drove it: Bella (18 Dec).
+
 ## v3.42.0 Message Bubble
 
 What changed: under See the message and checklist the family message is a blue text message bubble. Tapping it copies it.
