@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.50.0",
+    name: "Card Under the Phone",
+    date: "2026-12-19",
+    shipped: ["The full result card now lands right under the phone chat", "The sample buttons, Paste and check, the guide and the sample cards sit below it", "No long scroll to find the Do this now steps after a check"],
+    drivenBy: "A builder on 19 Dec: after the verdict the full result card sat far below the sample messages. Put it right under the phone chat.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.49.0",
     name: "Nothing Pinned",
     date: "2026-12-19",

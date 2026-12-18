@@ -81,7 +81,11 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
 
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-3">
-      <p className="scene-note text-[14px] font-extrabold">Tap a sample. The Elf checks it at once. Watch the phone:</p>
+      {/* The result sits right under the phone chat (a builder. 19 Dec: it was far below the samples). */}
+      <div ref={card} data-verdict-at className="w-full scroll-mt-3 text-left">
+        {shown && <VerdictCard result={shown.result} message={shown.message} onAnswer={answer} />}
+      </div>
+      <p className="scene-note text-[14px] font-extrabold">Tap a sample. The Elf checks it at once. The answer lands right under the phone:</p>
       <div role="group" aria-label="Sample scams" className="flex flex-wrap justify-center gap-2">
         {samplesFor(country ?? undefined).map((s) => (
           <button key={s.label} type="button" data-sample={s.text} aria-label={`${s.label}. Checks it now`} onClick={() => say(s.text)} className="chip min-h-11 bg-white font-bold text-ink" style={{ borderColor: s.colour, boxShadow: `0 0 12px ${s.colour}55` }}>
@@ -112,9 +116,6 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
       </details>
       {/* The twelve sample cards fold up right under the pills (Bella. 18 Dec). */}
       {gallery}
-      <div ref={card} data-verdict-at className="w-full scroll-mt-3 text-left">
-        {shown && <VerdictCard result={shown.result} message={shown.message} onAnswer={answer} />}
-      </div>
     </div>
   );
 }
