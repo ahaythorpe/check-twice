@@ -10,11 +10,11 @@ const read = (p: string) => readFileSync(p, "utf8");
 describe("v3.16.3 Ask the Elf", () => {
   it("is on every page with its label and posts to the same brain", () => {
     expect(read("src/app/layout.tsx")).toMatch(/<AskElf sms=\{SMS_LINK\} \/>/);
-    expect(read("src/components/AskElf.tsx")).toContain('aria-label="Ask the Elf agent"');
+    expect(read("src/components/AskElf.tsx")).toContain('aria-label="Step by step help from the Elf"');
     const panel = read("src/components/AskElfPanel.tsx");
     expect(panel).toContain('askBrain(');
     expect(panel).toContain("showModal()");
-    expect(panel).toContain("Five Elves check every message");
+    expect(panel).toContain("Step by step help");
   });
 
   it("names five agents in plain words", () => {

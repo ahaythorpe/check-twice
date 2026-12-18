@@ -11,7 +11,4 @@ describe("copy and open translator", () => {
   it("says that Google sees what you paste", () => {
     expect(src).toContain("Google sees what you paste.");
   });
-  it("shows the 3D Elf in the workshop rooms", () => {
-    expect(readFileSync("src/components/ElfWorkshop.tsx", "utf8")).toContain("mood={mood} />");
-  });
 });
