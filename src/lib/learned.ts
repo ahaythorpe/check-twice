@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.55.0",
+    name: "Notes Up To Date",
+    date: "2026-12-19",
+    shipped: ["Eight new notes from the inbox are in with their handles and exact words: @unisong, @plucky-koala, @chaol2562, @tsai-qd, @shenrui20071026, @xulq002, @elias and @talos-ii", "A kind comment with no change asked is added to the nice comments", "The counts, the theme groups and the all-notes picture follow: 37 notes from 35 internal testers", "The Merry Shipmas version count is 37"],
+    drivenBy: "Bella on 19 Dec: update the feedback where possible and count the repeat users.",
+    source: "own testing",
+  },
+  {
     tag: "v3.54.0",
     name: "Santa's Mail Room on Home",
     date: "2026-12-19",
@@ -59,7 +67,7 @@ export const VERSIONS: Version[] = [
     name: "iMessage First",
     date: "2026-12-19",
     shipped: ["The first screen is about iMessage: Scam text? Text the Elf. then the Linq START button and three plain steps", "Real iMessage, powered by Linq, with a link to watch real iMessage checks", "The web phone is the same Elf for people without an iPhone", "Themes and the country fold into one small line so the first screen is calmer", "The Elf's hello waits until the page has settled so it never covers START", "A fix to the verdict clip in the demo so the picture matches the words"],
-    drivenBy: "A builder on 19 Dec: the site felt a little over-decorated and steered me toward the web more than iMessage. Given Linq, the iMessage screen might deserve the focus.",
+    drivenBy: "@talos-ii on 19 Dec: the site felt a little over-decorated and steered me toward the web more than iMessage. Given Linq, the iMessage screen might deserve the focus.",
     source: "peer builder",
   },
   {
@@ -67,7 +75,7 @@ export const VERSIONS: Version[] = [
     name: "Card Under the Phone",
     date: "2026-12-19",
     shipped: ["The full result card now lands right under the phone chat", "The sample buttons, Paste and check, the guide and the sample cards sit below it", "No long scroll to find the Do this now steps after a check"],
-    drivenBy: "A builder on 19 Dec: after the verdict the full result card sat far below the sample messages. Put it right under the phone chat.",
+    drivenBy: "@elias on 19 Dec: after the verdict the full result card sat far below the sample messages. Put it right under the phone chat.",
     source: "peer builder",
   },
   {
@@ -99,7 +107,7 @@ export const VERSIONS: Version[] = [
     name: "One Tap Check",
     date: "2026-12-18",
     shipped: ["One paste, one verdict: a whole message pasted into the phone is checked at once", "A Paste and check button reads what you copied and checks it with one tap", "Check Twice can be installed and then shows up in the share sheet on Android and Chrome, so Share then Check Twice gives a verdict with the message never in an address", "A folded guide: where each kind of phone can check a message without leaving it"],
-    drivenBy: "A builder on 18 Dec: the path was long because the text had to be forwarded to the site. Shorten it: one paste, one verdict, or a share-sheet entry.",
+    drivenBy: "@xulq002 on 18 Dec: the path was long because the text had to be forwarded to the site. Shorten it: one paste, one verdict, or a share-sheet entry.",
     source: "peer builder",
   },
   {
@@ -115,7 +123,7 @@ export const VERSIONS: Version[] = [
     name: "No Hunting",
     date: "2026-12-18",
     shipped: ["A result scrolls itself into view when it lands and is not already on screen", "The reply to forward to family is a visible bubble under What to do, not folded away", "In a short frame the card is more compact and the reply for family comes first", "In a 420 by 560 frame the stop line, the verdict, what to do and the reply for family are all on screen with no scrolling"],
-    drivenBy: "A builder on 18 Dec: make the verdict and the reply for family visible without scrolling inside the embedded frame, since they were easy to miss at first.",
+    drivenBy: "@shenrui20071026 on 18 Dec: make the verdict and the reply for family visible without scrolling inside the embedded frame, since they were easy to miss at first.",
     source: "peer builder",
   },
   {
@@ -139,7 +147,7 @@ export const VERSIONS: Version[] = [
     name: "Stop Line",
     date: "2026-12-18",
     shipped: ["A big red line at the very top of a warning says the one thing not to do: DO NOT TAP. DO NOT PAY.", "The words fit the scam: do not send money, do not share any code, do not log in", "A calmer amber line for a NOT SURE. Nothing on a real message", "It wraps on a narrow screen so it is never cut off"],
-    drivenBy: "A builder on 18 Dec: the one-tap samples were perfect, and a big Do not pay or do not tap line at the top would help panicked users.",
+    drivenBy: "@chaol2562 on 18 Dec: the one-tap samples were perfect, and a big Do not pay or do not tap line at the top would help panicked users.",
     source: "peer builder",
   },
   {
@@ -180,7 +188,7 @@ export const VERSIONS: Version[] = [
     name: "Clear of the Words",
     date: "2026-12-18",
     shipped: ["The jump arrow is hidden in embedded pages and on very narrow screens so it never sits on the advice", "Block sender and Report it wrap instead of touching the edge", "Checked in a 260, 320 and 420 pixel embedded frame: nothing cut off"],
-    drivenBy: "A builder on 18 Dec: in the embedded view the verdict was cut off on the right with the Elf overlapping. Fix overflow.",
+    drivenBy: "@plucky-koala on 18 Dec: in the embedded view the verdict was cut off on the right with the Elf overlapping. Fix overflow.",
     source: "peer builder",
   },
   {
@@ -188,7 +196,7 @@ export const VERSIONS: Version[] = [
     name: "No Clipping",
     date: "2026-12-18",
     shipped: ["The verdict header wraps on a narrow screen so Don't click. Don't pay. is never cut off", "The Hello popup stays out of embedded pages and goes away as soon as you use the page", "Long buttons wrap instead of running off the edge"],
-    drivenBy: "A builder on 18 Dec: the Hello popup covered the desk on load and in the embedded view the verdict card was cut off on the right.",
+    drivenBy: "@plucky-koala on 18 Dec: the Hello popup covered the desk on load and in the embedded view the verdict card was cut off on the right.",
     source: "peer builder",
   },
   {
@@ -220,7 +228,7 @@ export const VERSIONS: Version[] = [
     name: "One Calm Switch",
     date: "2026-12-18",
     shipped: ["Calm view has one switch in the top bar instead of five", "On Home the phone says the verdict once and points to the card", "The verdict card keeps the full answer"],
-    drivenBy: "A builder on 18 Dec: Calm view repeated five times and the card repeated the chat bubble.",
+    drivenBy: "@unisong on 18 Dec: Calm view repeated five times and the card repeated the chat bubble.",
     source: "peer builder",
   },
   {

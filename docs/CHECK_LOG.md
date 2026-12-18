@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.55.0 Notes Up To Date
+
+What changed: read the Merry Shipmas inbox (36 notes). Added the eight new ones to src/lib/story.ts with handles and exact words, grouped them in themes.ts and listed them in docs/PLATFORM-NOTES.md and docs/FEEDBACK.md. Added one kind comment (handle not known) to KIND. Handles put into the version history. Regenerated the all-notes picture (37). The Merry Shipmas version count is 37.
+How to test: open Feedback and Progress. 37 notes from 35 internal testers. The repeat users card shows four.
+Which note drove it: Bella (19 Dec).
+
 ## v3.54.0 Santa's Mail Room on Home
 
 What changed: the 3D Mail room scene (ElfScene3D scene mail) shows live on Home under the sleigh. A new InView component mounts it only when scrolled to. A button goes to the phone.
@@ -1059,13 +1065,13 @@ Which note drove it: Bella (19 Dec).
 
 What changed: Home top is iMessage first. h1 is the slogan. a line says forward any weird text to the Elf in iMessage. the START button (sms link) is unchanged and above the fold. Three step chips. Real iMessage powered by Linq with a link to /wall. The web phone is labelled for people without an iPhone. Themes and country are folded into one Look and place line. The Elf's hello waits 7 s. The brain. the webhook and the health route are untouched.
 How to test: open Home on a phone. The first screen shows the slogan. START. the steps. No popup over START.
-Which note drove it: a builder (19 Dec). Their words: "the site felt a little over-decorated, and seemed to steer me toward the web more than iMessage. I wonder if, given Linq, the iMessage screen might deserve the focus." Handle to add. Bella (19 Dec): this is the most important feedback because Linq is the challenge.
+Which note drove it: @talos-ii (19 Dec). Their words: "the site felt a little over-decorated, and seemed to steer me toward the web more than iMessage. I wonder if, given Linq, the iMessage screen might deserve the focus."  Bella (19 Dec): this is the most important feedback because Linq is the challenge.
 
 ## v3.50.0 Card Under the Phone
 
 What changed: in HomeCheck the result card comes first, right under the phone. The sample pills. Paste and check. the guide and the sample cards follow it.
 How to test: open Home. Tap Parcel fee. The card is right under the phone with the Do this now steps. No long scroll.
-Which note drove it: a builder (19 Dec). Their words: "after the verdict, the full result card sits far below the sample messages... Putting that card right under the phone chat would help." Handle to add.
+Which note drove it: @elias (19 Dec). Their words: "after the verdict, the full result card sits far below the sample messages... Putting that card right under the phone chat would help." 
 
 ## v3.49.0 Nothing Pinned
 
@@ -1089,19 +1095,19 @@ Which note drove it: Bella (18 Dec), after checking the event book.
 
 What changed: pasting a whole message into the phone checks it at once. A Paste and check button reads the clipboard. A web app manifest with a share_target (POST /share-target) plus a tiny service worker let Chrome on Android and on a computer install Check Twice and share text straight to it. The text goes in a POST body, is kept only in this tab's session storage and is cleared when it is sent. A folded guide on Home: iPhone forward to the Elf. Android or Chrome share. Anywhere paste. iPhone Safari has no share target.
 How to test: copy a scam text, tap Paste and check. Or paste into the phone. On Android Chrome install Check Twice, then Share a text to it.
-Which note drove it: a builder (18 Dec). Their words: "the path is long: I had to forward the text I received to the site... shorten the flow, one paste, one verdict, or a share-sheet entry so forwarding is a single tap." Handle to add.
+Which note drove it: @xulq002 (18 Dec). Their words: "the path is long: I had to forward the text I received to the site... shorten the flow, one paste, one verdict, or a share-sheet entry so forwarding is a single tap." 
 
 ## v3.45.0 Fits the Frame
 
 What changed: second pass on the embedded frame note. In a frame under 720 px high the big seal and the small labels are hidden and the text is a little smaller. The reply for family now fits on screen at 420 by 560. 360 by 520 and 320 by 500.
 How to test: embed the site in a 360 by 520 frame. Tap Parcel fee. The stop line. verdict. what to do and the whole reply bubble are on screen.
-Which note drove it: a builder (18 Dec). Handle to add.
+Which note drove it: @shenrui20071026 (18 Dec). 
 
 ## v3.44.0 No Hunting
 
 What changed: the result scrolls itself into view. The safe reply for family is a visible bubble under What to do (it was folded). In a frame under 720 px high the card hides the small title. the Elf's line and the risk line. and the safe reply comes before Block and Report.
 How to test: embed the site in a 420 by 560 frame. Tap Parcel fee. The stop line. verdict. what to do and the safe reply are all on screen.
-Which note drove it: a builder (18 Dec). Their words: "make the verdict and safe reply visible without scrolling inside the embedded frame, since they were easy to miss at first." They also wrote a 98% verdict: Check Twice shows points and never a percentage. Handle to add.
+Which note drove it: @shenrui20071026 (18 Dec). Their words: "make the verdict and safe reply visible without scrolling inside the embedded frame, since they were easy to miss at first." They also wrote a 98% verdict: Check Twice shows points and never a percentage.
 
 ## v3.43.0 Points Explained
 
@@ -1119,7 +1125,7 @@ Which note drove it: Bella (18 Dec).
 
 What changed: a big red line at the very top of a NAUGHTY result says what not to do (DO NOT TAP. DO NOT PAY. or DO NOT SEND MONEY. or DO NOT SHARE ANY CODE.). A calmer amber STOP. CHECK ANOTHER WAY FIRST. for a NOT SURE. Nothing for a real message. Wraps on a narrow screen.
 How to test: open Home and tap Parcel fee. The red line is first in the card. Tap Hi Mum. It says DO NOT SEND MONEY.
-Which note drove it: a builder (18 Dec). Their words: "a big 'Do not pay / do not tap' line at the top would help panicked users." Handle to add.
+Which note drove it: @chaol2562 (18 Dec). Their words: "a big 'Do not pay / do not tap' line at the top would help panicked users." 
 
 ## v3.40.0 Videos Up To Date
 
@@ -1149,13 +1155,13 @@ Which note drove it: Bella (18 Dec).
 
 What changed: the jump arrow is hidden in embedded pages and under 340 px. Block sender and Report it wrap. Second pass on the same builder note as v3.35.0 after testing a 260. 320 and 420 px embedded frame.
 How to test: embed the live site in a 260 px frame and check the Parcel fee sample. No arrow over the text. Both buttons readable.
-Which note drove it: a builder (18 Dec). Handle to add.
+Which note drove it: @plucky-koala (18 Dec). 
 
 ## v3.35.0 No Clipping
 
 What changed: the verdict header wraps on a narrow screen. The Hello popup stays out of embedded pages and goes away when you use the page. Long buttons wrap.
 How to test: open the live site at 300 px wide and check the Parcel fee sample. Nothing is cut off and no popup covers the desk.
-Which note drove it: a builder (18 Dec). Their words: "the Hello, Santa popup covered the desk on load, and in the embedded view the verdict card is clipped right ('Don't click. Don't...' cut off) with the elf overlapping. Fix overflow." Handle to add.
+Which note drove it: @plucky-koala (18 Dec). Their words: "the Hello, Santa popup covered the desk on load, and in the embedded view the verdict card is clipped right ('Don't click. Don't...' cut off) with the elf overlapping. Fix overflow." 
 
 ## v3.34.0 Clear Feedback Form
 
@@ -1179,7 +1185,7 @@ Which note drove it: Bella (18 Dec).
 
 What changed: Calm view had five copies on Home. It now has one, in the top bar. On Home the phone says the verdict once and points to the card ("The full card is just below"), so the card no longer repeats the chat bubble.
 How to test: open Home. One Calm view button, in the top bar. Tap a sample. The phone ends with "The full card is just below".
-Which note drove it: a builder (18 Dec). Their words: "Too busy? Calm view repeats 5 times down the page, one toggle in the top bar cuts clutter, and the verdict card below repeats the chat bubble." Handle to add.
+Which note drove it: @unisong (18 Dec). Their words: "Too busy? Calm view repeats 5 times down the page, one toggle in the top bar cuts clutter, and the verdict card below repeats the chat bubble." 
 
 ## v3.30.1 Clear Samples
 
