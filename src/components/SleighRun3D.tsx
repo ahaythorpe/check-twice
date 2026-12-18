@@ -358,6 +358,11 @@ export function SleighRun3D({ attract = false }: { attract?: boolean }) {
         {mode === "loading" && <p className="absolute inset-0 grid place-items-center text-[15px] font-bold text-white">Hitching up the reindeer...</p>}
         {mode === "3d" && (
           <>
+            {hud.phase === "run" && (
+              <Link href="/" data-sleigh-exit className="absolute bottom-3 left-3 z-10 rounded-full bg-black/70 px-3 py-1.5 text-[14px] font-extrabold text-white no-underline">
+                ✕ Exit
+              </Link>
+            )}
             <div aria-hidden className="pointer-events-none absolute inset-x-3 top-3 flex justify-between gap-2 text-[15px] font-extrabold">
               <span className="rounded-full bg-black/60 px-3 py-1 text-white">🎁 {hud.gifts}</span>
               <span className="rounded-full bg-black/60 px-3 py-1 text-white">🛡 {hud.dodged}</span>
@@ -392,6 +397,9 @@ export function SleighRun3D({ attract = false }: { attract?: boolean }) {
                   <button type="button" onClick={() => game.current?.start()} className="chip w-full justify-center border-ink bg-white text-[16px] font-bold">
                     Play again
                   </button>
+                  <Link href="/" data-sleigh-home className="chip w-full justify-center border-ink bg-white text-[16px] font-bold no-underline">
+                    ← Back to Home
+                  </Link>
                 </div>
               </div>
             )}

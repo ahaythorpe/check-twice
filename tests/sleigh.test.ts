@@ -101,3 +101,12 @@ describe("the page is safe", () => {
     expect(game + readFileSync("src/lib/sleigh.ts", "utf8")).not.toMatch(/from "@\/lib\/brain"|\/api\/health/);
   });
 });
+
+describe("backing out of the Sleigh Run (Bella. 19 Dec)", () => {
+  it("has a way back before, during and after the run", () => {
+    expect(readFileSync("src/app/sleigh/page.tsx", "utf8")).toContain('href="/" data-sleigh-back');
+    const game = readFileSync("src/components/SleighRun3D.tsx", "utf8");
+    expect(game).toContain('href="/" data-sleigh-exit');
+    expect(game).toContain('href="/" data-sleigh-home');
+  });
+});

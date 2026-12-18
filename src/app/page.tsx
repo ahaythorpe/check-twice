@@ -167,7 +167,12 @@ export default function Home() {
           </div>
           {/* A clear window onto the scene above the buttons (Bella. 16 Dec). It grows on a tall screen and never pushes START off a short one. */}
           <div aria-hidden data-scene-window="above" className="scene-window-above" />
-          <div className="relative z-[2] flex flex-col items-center gap-3.5">
+          <div data-check-with-elf className="relative z-[2] flex flex-col items-center gap-3.5">
+            {/* A big way to check with the Elf right here too (Bella. 19 Dec). iMessage first. the web phone second. */}
+            <StartButton />
+            <a href="#scan-top" data-check-here className="green-btn no-underline">
+              Or check a message here on the web
+            </a>
           </div>
         </header>
         {/* Fear removers. right beside the buttons. Each one is true of the code: see README. Privacy. */}

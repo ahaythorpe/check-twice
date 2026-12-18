@@ -17,6 +17,10 @@ export default function SleighPage() {
     <main className="on-snow mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-5 px-4 py-6 sm:py-12">
       <SnowDayScene />
       <TopTabs current="/sleigh" />
+      {/* A clear way back out (Bella. 19 Dec): before, during and after the run. */}
+      <Link href="/" data-sleigh-back className="green-btn self-start no-underline">
+        ← Back to the Elf
+      </Link>
       <header className="flex flex-col gap-1 text-center">
         <h1 className="display sticker text-4xl leading-tight font-bold">Sleigh Run</h1>
         <p className="scene-note text-[15px] font-bold">45 seconds. Catch the gifts. Dodge the scam traps.</p>
