@@ -76,7 +76,7 @@ export default function Home() {
           {/* The candy cane bar is the main menu (Bella. 17 Dec). Calm view is a small link at the foot of the page. */}
           <CalmTop />
           <div className="fun-top">
-            <TopTabs />
+            <TopTabs above={<><ChristmasThemes /><ThemeSwitcher /></>} />
             <CheckShortcut />
           </div>
         </div>
@@ -93,11 +93,6 @@ export default function Home() {
               <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
             </PhoneStage>
             <HomeCheck />
-          </div>
-          {/* Box first and themes below it (@wang-5). The gap above them is the window onto the scene. */}
-          <div data-themes-below className="fun-top themes-below relative z-[2] max-w-xl">
-            <ChristmasThemes />
-            <ThemeSwitcher />
           </div>
         </div>
 

@@ -14,7 +14,7 @@ describe("v3.10.0 Candy Cane Tabs", () => {
   });
 
   it("is on the home page and on every other page. each marking itself", () => {
-    expect(read("src/app/page.tsx")).toMatch(/<TopTabs \/>/);
+    expect(read("src/app/page.tsx")).toContain("<TopTabs");
     for (const p of ["learned", "progress", "wall", "trust"]) expect(read(`src/app/${p}/page.tsx`)).toContain(`<TopTabs current="/${p}" />`);
   });
 

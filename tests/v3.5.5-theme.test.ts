@@ -13,9 +13,9 @@ const css = readFileSync("src/app/globals.css", "utf8");
 describe("v3.5.5 theme switcher", () => {
   it("sits at the very top: theme. then tabs. then the country question. all before the hero", () => {
     const at = (s: string) => page.indexOf(s);
-    expect(at("<TopTabs />")).toBeGreaterThan(0);
-    expect(at("<TopTabs />")).toBeLessThan(at("<ThemeSwitcher />")); // tabs moved to the very top on 16 Dec
-    expect(at("<ThemeSwitcher />")).toBeGreaterThan(at('id="scan-top"')); // box first. themes below (@wang-5. 17 Dec)
+    expect(at("<TopTabs")).toBeGreaterThan(0);
+    expect(at("<TopTabs")).toBeLessThan(at("<ThemeSwitcher />")); // tabs moved to the very top on 16 Dec
+    expect(at("<ThemeSwitcher />")).toBeLessThan(at('id="scan-top"')); // Bella. 18 Dec: theme and country sit above the Calm view and the phone
   });
   it("has four themes. each with art from public/art or an Art coming chip. never an emoji", () => {
     for (const label of ["Australia", "US", "UK", "Other"]) expect(switcher).toContain(`label: "${label}"`);

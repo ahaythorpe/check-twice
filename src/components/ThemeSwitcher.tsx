@@ -118,7 +118,7 @@ const TABS = [
   { href: "/trust", label: "Trust" },
 ] as const;
 
-export function TopTabs({ current = "/" }: { current?: string }) {
+export function TopTabs({ current = "/", above }: { current?: string; above?: React.ReactNode }) {
   return (
     <>
     <nav aria-label="Pages" data-top-tabs className="candy-bar w-full">
@@ -130,6 +130,8 @@ export function TopTabs({ current = "/" }: { current?: string }) {
         ))}
       </div>
     </nav>
+    {/* Themes and the country sit above Calm view (Bella. 18 Dec). */}
+    {above}
     {/* The one Calm view switch on the page (a tester: it repeated five times). */}
     <FunSwitch className="view-switch" />
     </>

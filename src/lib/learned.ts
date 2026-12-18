@@ -31,6 +31,30 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.33.0",
+    name: "Themes Up Top",
+    date: "2026-12-18",
+    shipped: ["The Christmas themes and the country bar sit under the tabs and above Calm view", "One place for the look of the page, at the top", "The phone and sample buttons follow right after"],
+    drivenBy: "Bella on 18 Dec: move the theme and country bar above Calm view.",
+    source: "own testing",
+  },
+  {
+    tag: "v3.32.0",
+    name: "Proof You Can See",
+    date: "2026-12-18",
+    shipped: ["Each repeat tester opens to show their notes as 1, 2, 3", "You said, we changed is two columns with their exact words in candy cane lettering", "Kind words sit on top with an Elf who opens a present and says thank you", "The timeline is open with an Elf chasing a Gremlin down the candy cane", "The videos take their counts from the notes so new feedback changes them"],
+    drivenBy: "Bella on 18 Dec: crystal clear proof for the repeat testers, and videos that follow new feedback.",
+    source: "own testing",
+  },
+  {
+    tag: "v3.31.0",
+    name: "One Calm Switch",
+    date: "2026-12-18",
+    shipped: ["Calm view has one switch in the top bar instead of five", "On Home the phone says the verdict once and points to the card", "The verdict card keeps the full answer"],
+    drivenBy: "A builder on 18 Dec: Calm view repeated five times and the card repeated the chat bubble.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.30.1",
     name: "Clear Samples",
     date: "2026-12-18",

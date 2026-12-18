@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.33.0 Themes Up Top
+
+What changed: the Christmas theme cards and the country bar moved up under the tabs and above the Calm view button.
+How to test: open Home. Tabs. then themes and country. then Calm view. then the phone.
+Which note drove it: Bella (18 Dec).
+
 ## v3.32.0 Proof You Can See · Repeat testers open up. real before and after. the videos follow the feedback
 
 What changed: each repeat tester opens to show their notes numbered 1, 2, 3 in a candy cane frame. You said, we changed is two columns with candy cane lettering and their exact words. Kind words sit on top with an Elf who opens a present and says thank you. The timeline is open by default with an Elf chasing a Parcel Gremlin down the candy cane. Every note that changed something is folded. Footer links are green buttons. The videos get their note counts from the notes (video-numbers.mjs) so a new note changes the numbers. voice and wall by itself. New reveal video scene: the tester's own words above one real screenshot. the AFTER wipes over the BEFORE.
