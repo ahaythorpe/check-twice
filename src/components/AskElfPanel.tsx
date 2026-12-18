@@ -13,12 +13,12 @@ import { samplesFor } from "@/lib/samples";
 import { HELLO, HELLO_LINES } from "@/lib/elf-hello";
 import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
 import { MESSAGE_MAX } from "@/lib/limits";
-import { planId } from "@/lib/plan-progress";
-import { ElfPlan } from "./ElfPlan";
-import { LightTree } from "./LightTree";
+import { ElfScene3D } from "./ElfScene3D";
+import { ElfHelper } from "./ElfHelper";
+import { ScoreBars } from "./ScoreBars";
+import { heist } from "@/lib/heist";
 import { ScamOrReal } from "./ScamOrReal";
 import { Proof } from "./Proof";
-import { StopIt } from "./StopIt";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { AgentTrace } from "./AgentTrace";
 import { Reasoning } from "./Reasoning";
@@ -29,6 +29,15 @@ import { HowItWorksSheet } from "./HowItWorksSheet";
 
 type Row = { id: number; me?: string; bubbles?: Bubble[]; result?: CheckResult };
 const FOGGED = "My magnifying glass fogged up. Send it again?";
+
+// After the answer: the villain snatches and is netted. or a friendly delivery for a NICE.
+function Heist({ result }: { result?: CheckResult }) {
+  if (!result) return null;
+  if (result.verdict === "NICE") return <ElfScene3D scene="deliver" caption="Looks like an honest delivery." />;
+  if (result.verdict === "NOT_SURE") return <ElfScene3D scene="desk" caption="Not sure yet. Check with them another way." />;
+  const h = heist(result);
+  return <ElfScene3D scene="snatch" loot={h.loot} sneak={h.sneak} colour={h.colour} caption={`${h.who} tried to snatch your ${h.what}. Caught in the net!`} />;
+}
 
 export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
@@ -77,11 +86,23 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
       <div className="ask-panel-body">
         <div className="flex items-start justify-between gap-3">
           <h2 id="ask-elf-title" className="display text-[1.35rem] leading-tight font-bold">
-            Five Elves check every message
+            Step by step help
           </h2>
           <button type="button" aria-label="Close" className="grid size-11 shrink-0 place-items-center rounded-full text-2xl leading-none" onClick={() => box.current?.close()}>
             ×
           </button>
+        </div>
+        {/* Linq is the product (Bella. 18 Dec). This window is extra help. */}
+        <div data-linq-hero className="rounded-2xl bg-[#1f7aec] p-3 text-white">
+          <p className="text-[12px] font-bold tracking-wider uppercase">The Elf lives in iMessage. Powered by Linq</p>
+          {sms ? (
+            <a href={sms} data-panel-imessage className="mt-1.5 flex min-h-14 w-full items-center justify-center rounded-full bg-white text-[18px] font-bold text-[#0b4ea2] no-underline">
+              💬 Text the Elf on iMessage
+            </a>
+          ) : (
+            <p className="mt-1 text-[16px] font-bold">Text START to the Elf from your iPhone.</p>
+          )}
+          <p className="mt-1.5 text-[13px] leading-snug">Forward the weird message and finish it there: reply 1 to report. 2 for the real number. 3 to warn family. BLOCK to block. The window below is extra help for peace of mind.</p>
         </div>
         {!rows.length && (
           // The introduction. It makes room as soon as you send something.
@@ -98,7 +119,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
             </div>
           </div>
         )}
-        <ol data-agents className="grid grid-cols-5 gap-1">
+        {busy && <ol data-agents className="grid grid-cols-5 gap-1">
           {ELF_AGENTS.map((a, i) => (
             <li key={a.id} title={a.does} className={`agent-chip ${i < lit ? "agent-lit" : ""} ${busy && i === lit - 1 ? "agent-now" : ""}`}>
               <span aria-hidden className="agent-dot" style={{ backgroundImage: `url(${characterArt(a.face)})` }}>
@@ -108,7 +129,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
               <span className="sr-only">: {a.does}</span>
             </li>
           ))}
-        </ol>
+        </ol>}
         {busy && lit > 0 && (
           // The Elf who is working right now. big. with its job.
           <div data-elf-now aria-live="polite" className="flex items-center gap-3 rounded-2xl bg-[#fff1c9] p-3 ring-2 ring-gold">
@@ -120,7 +141,8 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
             </p>
           </div>
         )}
-        {(busy || rows.length > 0) && <LightTree level={lit} />}
+        {busy && <ElfScene3D scene="desk" caption="The Elves are looking closely." />}
+        {!busy && <Heist result={rows.findLast((r) => r.result)?.result} />}
         <div role="log" aria-live="polite" className="flex flex-col gap-2 text-[15px] leading-snug">
           {rows.map((r) =>
             r.me !== undefined ? (
@@ -140,26 +162,20 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
                     <img key={i} src={b.src.replace("/art/gif/", "/art/chat/").replace(".gif", ".png")} alt={b.alt} width={88} height={88} className="size-[5.5rem] object-contain" />
                   ),
                 )}
+                {r.result && <ElfHelper key={r.id} result={r.result} />}
                 {r.result && (
-                  <div className="w-full rounded-2xl bg-[#fff1c9] p-3 ring-1 ring-gold">
-                    <p className="mb-1.5 text-[14px] font-bold">How we decided</p>
-                    <Reasoning result={r.result} />
-                  </div>
+                  <details data-working className="w-full rounded-2xl bg-white p-3 ring-1 ring-[#ead9b4]">
+                    <summary className="min-h-9 cursor-pointer text-[15px] font-bold">How the Elves decided</summary>
+                    <div className="mt-2 flex flex-col gap-3">
+                      {r.result.score && <ScoreBars score={r.result.score} />}
+                      <Reasoning result={r.result} />
+                      <AgentTrace result={r.result} />
+                      {r.result.verdict !== "NICE" && <ScamOrReal result={r.result} />}
+                      <Proof result={r.result} />
+                      <CheckTheElf result={r.result} onFeedback={() => box.current?.close()} />
+                    </div>
+                  </details>
                 )}
-                {r.result && <AgentTrace result={r.result} />}
-                {r.result && r.result.verdict !== "NICE" && <ScamOrReal result={r.result} />}
-                {r.result && <Proof result={r.result} />}
-                {r.result && r.result.verdict !== "NICE" && (
-                  // The team does not stop at the answer: it takes you through it one step at a time (Bella. 17 Dec).
-                  <div className="flex w-full flex-col gap-2">
-                    <ElfPlan result={r.result} id={planId(r.result.reply)} autoStart />
-                    <details className="rounded-xl bg-white px-3 py-2 ring-1 ring-[#ead9b4]">
-                      <summary className="cursor-pointer text-[14px] font-bold">The whole Stop it list</summary>
-                      <StopIt result={r.result} id={planId(r.result.reply)} />
-                    </details>
-                  </div>
-                )}
-                {r.result && <CheckTheElf result={r.result} onFeedback={() => box.current?.close()} />}
               </div>
             ),
           )}
@@ -179,6 +195,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
             ))}
           </div>
         )}
+        {!rows.length && <ElfHelper />}
         <form
           className="flex flex-col gap-2"
           onSubmit={(e) => {
@@ -189,7 +206,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
           <label htmlFor="ask-elf-text" className="sr-only">
             Paste the message or ask the Elf
           </label>
-          <textarea id="ask-elf-text" value={text} onChange={(e) => setText(e.target.value)} rows={2} maxLength={MESSAGE_MAX} placeholder="Paste the message or ask the Elf" className="w-full resize-none rounded-2xl border border-[#dcc99c] bg-white p-3 text-[16px]" />
+          <textarea id="ask-elf-text" value={text} onChange={(e) => setText(e.target.value)} rows={2} maxLength={MESSAGE_MAX} placeholder="No iPhone? Paste the message here" className="w-full resize-none rounded-2xl border border-[#dcc99c] bg-white p-3 text-[16px]" />
           {!rows.length && (
             // Common scams to try. The first is the parcel text.
             <div role="group" aria-label="Common examples" className="flex flex-col gap-2">
@@ -205,15 +222,8 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
           )}
           {/* The two ways to check sit together: here or in Messages. */}
           <div className="flex flex-col gap-2">
-            {sms && (
-              // Linq is the hero: the real message in Messages comes first.
-              <a href={sms} data-panel-imessage className="flex min-h-14 w-full flex-col items-center justify-center rounded-full bg-[#b3202a] px-4 text-center leading-tight text-white no-underline shadow-[0_4px_0_#6d0f16]">
-                <span className="text-[18px] font-bold">Text it to the Elf</span>
-                <span className="text-[12px] font-semibold">Got an iPhone? iMessage by Linq</span>
-              </a>
-            )}
             <button type="submit" disabled={busy} className="min-h-12 w-full rounded-full bg-[#1b1b1b] px-4 text-[16px] font-bold text-white disabled:opacity-60">
-              {sms ? "No iPhone? Check it here" : "Check it"}
+              No iPhone? Check it here
             </button>
           </div>
         </form>

@@ -1471,3 +1471,8 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 .mail-box i { width: 36px; height: 6px; border-radius: 3px; background: #2b0508; }
 .mail-letter { position: absolute; z-index: 4; left: -40px; top: 58%; width: 38px; height: 26px; border: 2px solid #7a4d06; border-radius: 3px; background: radial-gradient(circle, #c8102e 0 4px, transparent 5px) center, #fffaf0; opacity: 0; animation: mail-fly 3.3s ease-in-out infinite; }
 @keyframes mail-fly { 0% { transform: translate(0, 0) rotate(-20deg); opacity: 0; } 12% { opacity: 1; } 55% { transform: translate(170px, -130px) rotate(12deg); } 88% { opacity: 1; } 100% { transform: translate(min(330px, 82vw), -40px) rotate(80deg) scale(0.4); opacity: 0; } }
+
+/* The 3D scenes: a night sky behind a round wooden stage. */
+.scene3d { width: 100%; margin: 0; overflow: hidden; border-radius: 16px; border: 3px solid #f2c14e; background: linear-gradient(#0d1b3d, #3a1f4e 70%, #5a2c22); flex-shrink: 0; }
+.scene3d-stage { height: 270px; }
+.scene3d figcaption { background: #fff8ec; color: #1b1b1b; padding: 7px 12px; text-align: center; font-size: 14px; font-weight: 800; }

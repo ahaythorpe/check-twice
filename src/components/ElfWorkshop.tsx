@@ -7,7 +7,11 @@ import { useEffect, useState, type PointerEvent } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { characterArt, sealStill, villainSlug } from "@/lib/art";
 import { highlight } from "@/lib/highlight";
-import { Elf3D, type ElfMood } from "./Elf3D";
+import { ElfScene3D } from "./ElfScene3D";
+import { familyNote } from "@/lib/checklist";
+import { heist } from "@/lib/heist";
+
+const SCENE_SAYS = { mail: "Your message is in the post.", desk: "Looking closely at every word.", library: "Checking who says so.", stamp: "Stamped!", family: "Now tell the others." } as const;
 
 // x y: where each station stands on the 400 by 340 floor.
 const STOPS = [
@@ -17,26 +21,7 @@ const STOPS = [
   { key: "stamp", room: "Stamp desk", who: "sheriff-elf", says: "Stand back. Stamping.", x: 344, y: 150 },
   { key: "family", room: "Family fire", who: "santa", says: "Tell the others.", x: 346, y: 262 },
 ] as const;
-const OPEN = 2; // rooms built so far: the Mail room and the Detective desk
-const STOP_MS = 5000;
-
-// The 3D Elf acts out the room: a moment of rest then his move. again and again.
-function RoomElf({ move }: { move: ElfMood }) {
-  const [mood, setMood] = useState<ElfMood>("idle");
-  useEffect(() => {
-    let on = false;
-    const beat = setInterval(() => {
-      on = !on;
-      setMood(on ? move : "idle");
-    }, 1600);
-    return () => clearInterval(beat);
-  }, [move]);
-  return (
-    <div data-room-elf className="room-elf3d">
-      <Elf3D size={move === "throw" ? 250 : 210} mood={mood} />
-    </div>
-  );
-}
+const STOP_MS = 7000;
 
 // The floor leans toward your finger. so it reads as a room and not a picture.
 function tilt(e: PointerEvent<HTMLDivElement>) {
@@ -54,7 +39,7 @@ export function ElfWorkshop({ result, message }: { result: CheckResult; message?
 
   // The Elves hand the message on by themselves.
   useEffect(() => {
-    if (!open || at >= OPEN - 1) return;
+    if (!open || at >= STOPS.length - 1) return;
     const next = setTimeout(() => setAt(at + 1), STOP_MS);
     return () => clearTimeout(next);
   }, [open, at, run]);
@@ -63,7 +48,7 @@ export function ElfWorkshop({ result, message }: { result: CheckResult; message?
   if (!open)
     return (
       <button type="button" data-workshop className="btn btn-check w-full text-[16px]" onClick={() => (setAt(0), setOpen(true))}>
-        ▶ Visit Santa&apos;s Mail room
+        ▶ Visit Santa&apos;s Workshop
       </button>
     );
 
@@ -75,7 +60,7 @@ export function ElfWorkshop({ result, message }: { result: CheckResult; message?
       <ol className="workshop-steps">
         {STOPS.map((s, i) => (
           <li key={s.key}>
-            <button type="button" disabled={i >= OPEN} aria-current={i === at ? "step" : undefined} aria-label={i < OPEN ? s.room : `${s.room}. Opening soon`} className={i <= at ? "done" : ""} onClick={() => setAt(i)}>
+            <button type="button" aria-current={i === at ? "step" : undefined} aria-label={s.room} className={i <= at ? "done" : ""} onClick={() => setAt(i)}>
               {i + 1}
             </button>
           </li>
@@ -87,26 +72,11 @@ export function ElfWorkshop({ result, message }: { result: CheckResult; message?
       </div>
 
       <motion.div key={`${stop.key}-${run}`} className="room-board" aria-live="polite" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4 / speed }}>
-        {stop.key === "mail" ? (
-          <div data-mail-scene className="mail-scene">
-            <span aria-hidden className="mail-window" />
-            {[0, 1, 2].map((i) => (
-              <span key={i} aria-hidden className="mail-letter" style={{ animationDelay: `${i * 1.1}s` }} />
-            ))}
-            <RoomElf key={stop.key} move="throw" />
-            <span aria-hidden className="mail-counter" />
-            <span aria-hidden className="mail-box">
-              <i />
-              POST
-            </span>
-          </div>
-        ) : (
-          <RoomElf key={stop.key} move="thinking" />
-        )}
+        <ElfScene3D key={stop.key} scene={stop.key} good={result.verdict === "NICE"} caption={SCENE_SAYS[stop.key]} />
         <p className="room-name">
           {at + 1}. {stop.room} <span>“{stop.says}”</span>
         </p>
-          {stop.key === "mail" ? (
+          {stop.key === "mail" && (
             <>
               <motion.p className="letter" initial={{ y: -60, rotate: -6 }} animate={{ y: 0, rotate: -1 }} transition={{ type: "spring", stiffness: 90, damping: 11, delay: 0.6 }}>
                 {message}
@@ -115,7 +85,8 @@ export function ElfWorkshop({ result, message }: { result: CheckResult; message?
                 {result.verdict === "NAUGHTY" ? "Marked for the naughty pile" : result.verdict === "NOT_SURE" ? "Held for a second look" : "Delivered to the nice pile"}
               </motion.p>
             </>
-          ) : (
+          )}
+          {stop.key === "desk" && (
             <>
               <p className="letter">
                 {highlight(message, result.flags ?? []).map((p, i) =>
@@ -128,12 +99,28 @@ export function ElfWorkshop({ result, message }: { result: CheckResult; message?
                   ),
                 )}
               </p>
-              <motion.p className="mail-tag" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", delay: 2.8 }}>
-                {result.verdict === "NICE" ? "No risky words found" : flags.some((f) => f.quote) ? "Risky words marked" : "Nothing to mark. Still not cleared"}
-              </motion.p>
+              <p className="mail-tag">{result.verdict === "NICE" ? "No risky words found" : flags.some((f) => f.quote) ? "Risky words marked" : "Nothing to mark. Still not cleared"}</p>
             </>
           )}
-          <p className="mail-soon">More rooms are opening: Library. Stamp desk. Family fire.</p>
+          {stop.key === "library" && (
+            <ul className="book-list">
+              {(flags.some((f) => f.source) ? flags.filter((f) => f.source).map((f) => ({ text: f.reason, source: f.source })) : [{ text: "No official warning sign matched this message.", source: undefined }]).map((f) => (
+                <li key={f.text}>
+                  {f.source && <strong>{f.source}</strong>}
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+          )}
+          {stop.key === "stamp" && (
+            <p className="letter">
+              <strong>{result.verdict.replace("_", " ")}.</strong> {result.next_step}
+            </p>
+          )}
+          {stop.key === "family" && <p className="letter">{result.verdict === "NICE" ? "Nothing to warn anyone about. Still check in the official app." : familyNote(result)}</p>}
+          {stop.key === "family" && result.verdict === "NAUGHTY" && (
+            <ElfScene3D scene="snatch" loot={heist(result).loot} sneak={heist(result).sneak} colour={heist(result).colour} caption={`${heist(result).who} tried for your ${heist(result).what}. Caught!`} />
+          )}
       </motion.div>
 
       <div className="workshop-controls">

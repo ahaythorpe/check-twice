@@ -79,10 +79,10 @@ export function AskElf({ sms }: { sms?: string }) {
           </button>
         </div>
       )}
-      <button ref={button} type="button" data-ask-elf aria-label="Ask the Elf agent" aria-haspopup="dialog" aria-hidden={aside || undefined} tabIndex={aside ? -1 : undefined} className={`ask-elf ${aside ? "ask-elf-aside" : ""}`} onClick={() => (meet(), setOpen(true))}>
+      <button ref={button} type="button" data-ask-elf aria-label="Step by step help from the Elf" aria-haspopup="dialog" aria-hidden={aside || undefined} tabIndex={aside ? -1 : undefined} className={`ask-elf ${aside ? "ask-elf-aside" : ""}`} onClick={() => (meet(), setOpen(true))}>
         <span aria-hidden className={`ask-elf-face ${greet ? "ask-elf-wave" : ""}`} />
         <span aria-hidden className="ask-elf-label">
-          Ask the Elf agent
+          Step by step help
         </span>
       </button>
       {open && <AskElfPanel sms={sms} onClose={() => setOpen(false)} />}
