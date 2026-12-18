@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.35.0 No Clipping
+
+What changed: the verdict header wraps on a narrow screen. The Hello popup stays out of embedded pages and goes away when you use the page. Long buttons wrap.
+How to test: open the live site at 300 px wide and check the Parcel fee sample. Nothing is cut off and no popup covers the desk.
+Which note drove it: a builder (18 Dec). Their words: "the Hello, Santa popup covered the desk on load, and in the embedded view the verdict card is clipped right ('Don't click. Don't...' cut off) with the elf overlapping. Fix overflow." Handle to add.
+
 ## v3.34.0 Clear Feedback Form
 
 What changed: the form is open on Home with steps 1, 2 and 3. Under it three folded logs: what people sent through the form. internal testers. external testers.

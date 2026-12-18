@@ -139,7 +139,7 @@ export function ElfHelper({ result }: { result?: CheckResult }) {
                     </div>
                   )}
                   {s.copy && (
-                    <button type="button" className="chip mt-1.5 min-h-11 border-ink bg-gold/30 text-[14px] font-bold" onClick={() => void navigator.clipboard.writeText(note).then(() => setCopied(true), () => setCopied(false))}>
+                    <button type="button" className="chip mt-1.5 min-h-11 max-w-full border-ink bg-gold/30 text-[14px] font-bold whitespace-normal" onClick={() => void navigator.clipboard.writeText(note).then(() => setCopied(true), () => setCopied(false))}>
                       {copied ? "✓ Copied" : "Copy the warning"}
                     </button>
                   )}
