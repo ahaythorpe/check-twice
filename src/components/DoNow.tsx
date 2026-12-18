@@ -62,7 +62,7 @@ export function DoNow({ result }: { result: CheckResult }) {
       {/* v3.15.1: what to do next is one row. block or report (a tester on 16 Dec. above the fold on a phone). */}
       {result.verdict !== "NICE" && <ReportNow result={result} onBlock={showBlock} />}
       {checklist && (
-        <div data-family-short className="mt-2 rounded-lg bg-gold/15 p-2">
+        <div data-family-short className="mt-2 rounded-lg bg-[#fbefc9] p-2">
           {/* The family message looks like the text you will send, and tapping it copies it (Bella. 18 Dec). */}
           <p className="text-[12px] font-bold tracking-wider text-muted uppercase">Message to your family</p>
           <button type="button" data-family-bubble onClick={copyShort} aria-label="Copy this message to your family" className="msg-bubble">
@@ -85,7 +85,7 @@ export function DoNow({ result }: { result: CheckResult }) {
       {checklist && (
         <details data-family-more className="mt-2">
           <summary className="cursor-pointer text-[14px] font-bold">A longer checklist for your family</summary>
-        <button type="button" data-copy-checklist onClick={copy} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-gold/30 text-[14px] font-bold">
+        <button type="button" data-copy-checklist onClick={copy} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-[#f6e3a6] text-[14px] font-bold">
           {state === "copied" ? "Copied. Paste it in your family chat" : "Copy checklist for family"}
         </button>
         </details>

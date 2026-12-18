@@ -131,7 +131,7 @@ export default function Trust() {
                 <summary className="min-h-11 cursor-pointer content-center text-[14px] font-bold underline underline-offset-4">How</summary>
                 <p className="mt-2 text-[16px] leading-loose">{p.detail}</p>
               </details>
-              <a href={`${REPO_URL}${p.href}`} className="chip mt-auto min-h-11 justify-center border-ink bg-gold/30 text-[14px] font-bold no-underline">
+              <a href={`${REPO_URL}${p.href}`} className="chip mt-auto min-h-11 justify-center border-ink bg-[#f6e3a6] text-[14px] font-bold no-underline">
                 Proof: {p.proof} ↗
               </a>
             </li>

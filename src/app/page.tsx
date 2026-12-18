@@ -107,6 +107,13 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <nav data-jump aria-label="More on this page" className="flex w-full max-w-md gap-1.5 overflow-x-auto pb-1">
+            {[["#demo", "🎬 Demo"], ["#sleigh", "🛷 Sleigh Run"], ["#mail", "✉️ Mail room"], ["#feedback", "📝 Feedback"]].map(([h, t]) => (
+              <a key={h} href={h} className="jump-chip">
+                {t}
+              </a>
+            ))}
+          </nav>
           <p data-linq-line className="scene-note text-center text-[13px] font-bold text-fg">
             Real iMessage, powered by{" "}
             <a href="https://linqapp.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
@@ -125,7 +132,8 @@ export default function Home() {
             </PhoneStage>
             <HomeCheck gallery={<DemoGallery />} />
             {/* The 3D sleigh flies by itself here so it can be seen (Bella. 19 Dec). Below the result and never above START. */}
-            <section data-sleigh-teaser aria-label="Santa's Sleigh Run" className="flex w-full max-w-md flex-col items-center gap-2 pt-4">
+            <div data-explore className="grid w-full max-w-2xl gap-5 pt-4 sm:grid-cols-2">
+            <section id="sleigh" data-sleigh-teaser aria-label="Santa's Sleigh Run" className="flex w-full scroll-mt-4 flex-col items-center gap-2">
               <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Sleigh Run</h2>
               <SleighRun3D attract />
               <p className="scene-note text-center text-[14px] font-bold text-fg">Catch the gifts. Dodge the scam traps. Each trap teaches a red flag.</p>
@@ -134,7 +142,7 @@ export default function Home() {
               </Link>
             </section>
             {/* Santa's Mail room, live on Home too. It loads only when scrolled to (Bella. 19 Dec). */}
-            <section data-mail-teaser aria-label="Santa's Mail room" className="flex w-full max-w-md flex-col items-center gap-2 pt-4">
+            <section id="mail" data-mail-teaser aria-label="Santa's Mail room" className="flex w-full scroll-mt-4 flex-col items-center gap-2">
               <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Mail Room</h2>
               <InView>
                 <ElfScene3D scene="mail" caption="Your message is in the post." />
@@ -144,6 +152,7 @@ export default function Home() {
                 ✉️ Send it your own message
               </a>
             </section>
+            </div>
           </div>
         </div>
 
@@ -180,11 +189,11 @@ export default function Home() {
       </div>
 
       {/* v3.6.3: a clear window so the whole scene shows (the tree and snow. or the sun and surfboard) before the sheet starts. */}
-      <div data-scene-window aria-hidden className="h-[clamp(160px,42svh,420px)] w-full" />
+      <div data-scene-window aria-hidden className="h-[clamp(24px,5svh,48px)] w-full" />
 
       {/* Everything else sits on a see-through sheet so the words read on any part of the scene. */}
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
-      <section aria-labelledby="demo-heading" data-home-demo className="flex w-full max-w-3xl flex-col items-center gap-3 text-center">
+      <section id="demo" aria-labelledby="demo-heading" data-home-demo className="flex w-full max-w-3xl scroll-mt-4 flex-col items-center gap-3 text-center">
         <h2 id="demo-heading" className="display sticker text-[1.8rem] leading-[1.05] font-bold sm:text-4xl">
           See it in action
         </h2>
@@ -198,7 +207,7 @@ export default function Home() {
       <div className="flex w-full flex-col items-center gap-3 text-center">
         <h2 className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">Santa&apos;s Scam Desk</h2>
         <ThemeTip />
-        <Link href="/chat" data-chat-link className="chip border-gold bg-gold/15 text-[15px]">
+        <Link href="/chat" data-chat-link className="chip border-gold bg-[#fbefc9] text-[15px]">
           <span aria-hidden>💬</span> Open the chat on its own page
         </Link>
       </div>

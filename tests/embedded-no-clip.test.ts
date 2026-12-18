@@ -18,7 +18,7 @@ describe("embedded view and the hello popup", () => {
     expect(card).toContain("min-w-[13rem] flex-1");
   });
   it("lets the long buttons wrap", () => {
-    for (const f of ["ElfPlan", "ElfHelper"]) expect(readFileSync(`src/components/${f}.tsx`, "utf8")).toContain("max-w-full border-ink bg-gold/30");
+    for (const f of ["ElfPlan", "ElfHelper"]) expect(readFileSync(`src/components/${f}.tsx`, "utf8")).toContain("max-w-full border-ink bg-[#f6e3a6]");
   });
 });
 

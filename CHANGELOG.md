@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.57.0 "Tighter Page" - 2026-12-19
+
+Driven by: Bella on 19 Dec: solid buttons, and less scrolling.
+
+- ▸ The big blank windows onto the scene are short. A More below row jumps to the demo, the Sleigh Run, the Mail room and Feedback. The sleigh and the mail room sit side by side on a wide screen.
+- ▸ Every button and chip is solid.
+
 ## v3.56.0 "Back Out and Readable" - 2026-12-19
 
 Driven by: Bella on 19 Dec.

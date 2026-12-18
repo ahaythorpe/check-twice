@@ -43,3 +43,21 @@ describe("the fake scam text drawer is readable (Bella. 19 Dec)", () => {
     expect(readFileSync("src/app/globals.css", "utf8")).toMatch(/\.page-drop \{ background: #12281f; color: #fff7e6;/);
   });
 });
+
+describe("a tighter page and solid buttons (Bella. 19 Dec)", () => {
+  const css = readFileSync("src/app/globals.css", "utf8");
+  it("has short gaps where there were two screens of blank scene", () => {
+    expect(css).toMatch(/\.scene-gap, \.scene-gap-sm, \.scene-gap-tall \{ height: 40px; \}/);
+    expect(readFileSync("src/app/page.tsx", "utf8")).toContain("h-[clamp(24px,5svh,48px)]");
+  });
+  it("shows what is further down in one row and puts the sleigh and the mail room side by side", () => {
+    const page = readFileSync("src/app/page.tsx", "utf8");
+    expect(page).toContain("data-jump");
+    for (const id of ['id="demo"', 'id="sleigh"', 'id="mail"']) expect(page).toContain(id);
+    expect(page).toMatch(/data-explore className="grid [^"]*sm:grid-cols-2"/);
+  });
+  it("has no see-through buttons or chips", () => {
+    for (const f of ["src/app/page.tsx", "src/app/progress/page.tsx", "src/app/trust/page.tsx", "src/components/DoNow.tsx", "src/components/ElfPlan.tsx", "src/components/DemoGallery.tsx"]) expect(readFileSync(f, "utf8"), f).not.toMatch(/bg-gold\/\d+|bg-\[var\(--panel\)\]/);
+    expect(css).toContain(".theme-chip { background: #0e3a2b; }");
+  });
+});

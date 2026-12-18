@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.57.0",
+    name: "Tighter Page",
+    date: "2026-12-19",
+    shipped: ["The big blank windows onto the scene are short now so there is much less scrolling before the next part", "A one line More below row of buttons jumps to the demo, the Sleigh Run, the Mail room and Feedback", "The Sleigh Run and the Mail room sit side by side on a wide screen", "Every button and chip is solid. The see-through ones are gone"],
+    drivenBy: "Bella on 19 Dec: make sure all the buttons are solid, and sort the page for less scrolling because it is hard to tell there is more after the big gap.",
+    source: "own testing",
+  },
+  {
     tag: "v3.56.0",
     name: "Back Out and Readable",
     date: "2026-12-19",

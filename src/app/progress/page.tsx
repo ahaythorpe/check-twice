@@ -559,7 +559,7 @@ export default function Progress() {
           <ul className="flex flex-wrap gap-2">
             {OUTSIDE.map((n) => (
               <li key={n}>
-                <a href="#part-outside" className="chip border-ink bg-gold/30 text-[15px] font-bold no-underline">
+                <a href="#part-outside" className="chip border-ink bg-[#f6e3a6] text-[15px] font-bold no-underline">
                   🙋 {n}
                 </a>
               </li>

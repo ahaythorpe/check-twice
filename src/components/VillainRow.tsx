@@ -118,7 +118,7 @@ function Cast({ theme }: { theme: ReturnType<typeof useTheme> }) {
                       </span>
                     ))}
                   </span>
-                  <button type="button" data-cast-agent onClick={(e) => (e.stopPropagation(), setPlaying(false), document.querySelector<HTMLButtonElement>("[data-ask-elf]")?.click())} className="chip min-h-11 self-start border-ink bg-gold/40 text-[14px] font-bold">
+                  <button type="button" data-cast-agent onClick={(e) => (e.stopPropagation(), setPlaying(false), document.querySelector<HTMLButtonElement>("[data-ask-elf]")?.click())} className="chip min-h-11 self-start border-ink bg-[#f6e3a6] text-[14px] font-bold">
                     Ask the Elf agent
                   </button>
                 </span>

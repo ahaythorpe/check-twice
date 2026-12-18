@@ -26,7 +26,7 @@ export function ShowMeHow({ how, title }: { how: How; title: string }) {
         {how.links.length > 0 && (
           <p className="mt-4 flex flex-col gap-2">
             {how.links.map((a) => (
-              <a key={a.href} href={a.href} {...(a.href.startsWith("tel:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="chip min-h-11 justify-center border-ink bg-gold/40 text-[15px] font-bold underline">
+              <a key={a.href} href={a.href} {...(a.href.startsWith("tel:") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="chip min-h-11 justify-center border-ink bg-[#f6e3a6] text-[15px] font-bold underline">
                 {a.label}
               </a>
             ))}
