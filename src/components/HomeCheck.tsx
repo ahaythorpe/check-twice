@@ -47,33 +47,10 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
     const early = w.__sample;
     w.__sample = undefined;
     const run = early ? setTimeout(() => say(early), 100) : undefined;
-    // A message shared from the phone's share sheet (src/app/share-target) is checked at once. It is cleared
-    // only when it is sent, so a second run of this effect (React in development) still finds it.
-    let shared: ReturnType<typeof setTimeout> | undefined;
-    try {
-      const raw = sessionStorage.getItem("nn-shared");
-      if (raw) {
-        const text = raw; // stored as plain words by src/app/share-target
-        if (text.trim()) {
-          // wait for the phone to be on the page, then check it (up to 10 seconds)
-          let tries = 0;
-          const go = () => {
-            if (document.getElementById("chat-msg") || ++tries > 50) {
-              sessionStorage.removeItem("nn-shared");
-              say(text);
-            } else shared = setTimeout(go, 200);
-          };
-          shared = setTimeout(go, 300);
-        } else sessionStorage.removeItem("nn-shared");
-      }
-    } catch {
-      // private mode: nothing to pick up
-    }
     return () => {
       window.removeEventListener("elf:card", onCard);
       window.removeEventListener("elf:scan", onScan);
       clearTimeout(run);
-      clearTimeout(shared);
     };
   }, []);
 
@@ -127,9 +104,6 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
         <ul className="flex flex-col gap-2 pb-3 text-[14px] leading-snug">
           <li>
             <b>iPhone:</b> forward the text to the Elf in iMessage. Text START once first. Then touch and hold any odd message and forward it. No site, no copy and paste.
-          </li>
-          <li>
-            <b>Android or Chrome:</b> install Check Twice from the browser menu. After that, Share any message and pick Check Twice. It checks at once.
           </li>
           <li>
             <b>Anywhere:</b> copy the message, then tap Paste and check. Or paste it into the phone above. One paste, one verdict.
