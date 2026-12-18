@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.49.0 Nothing Pinned
+
+What changed: removed the pinned Check a message copy that followed the scroll (it was the only one shown on Home). New demo video published (71 s). The progress video script has new scenes (x-new. x-paste. x-sleigh) and the stills in public/progress/story/new-*.jpg. The published progress video is still the older cut. Its re-render failed with Page.captureScreenshot timeouts on part 1 (the first four scenes) three times in a row. Parts 2 to 5 are done. Part 1 and the last part still need rendering.
+How to test: open Home and scroll. Nothing sits pinned at the top. Play the demo on Home.
+Which note drove it: Bella (19 Dec).
+
 ## v3.48.0 Scam Text? Text the Elf
 
 What changed: new slogan everywhere. The demo60 cut now opens on d-forward (a real iPhone forward and the NAUGHTY seal). Title card and villain parade are out of the cut. The end card says Text START to +1 650 531 9005. docs/DEMO-RECORDING.md is the kit: the clips to record and the voice lines with their file names. video/thumbnail/youtube-thumbnail.jpg is a draft made from a real screenshot.

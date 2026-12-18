@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.49.0",
+    name: "Nothing Pinned",
+    date: "2026-12-19",
+    shipped: ["The Check a message button no longer stays pinned at the top while you scroll. The down arrow and the Step by step help Elf stay where they are", "A new demo video with the stop line, the reply for family bubble, one paste, the Sleigh Run and the new slogan Scam text? Text the Elf.", "New scenes and real screens for the progress video: more fixes from testers, one paste one verdict and the Sleigh Run"],
+    drivenBy: "Bella on 19 Dec: the Check a message button was stuck at the top. And all the new feedback should be in the videos.",
+    source: "own testing",
+  },
+  {
     tag: "v3.48.0",
     name: "Scam Text? Text the Elf",
     date: "2026-12-18",
