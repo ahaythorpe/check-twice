@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.39.0 Steady Tests
+
+What changed: the screenshot tests wait up to 90 s. A new test shows the recipient's own email address is not read as links (the old 14 Dec note is fixed). The unused PARADE list is removed.
+How to test: npm test.
+Which note drove it: Bella (18 Dec).
+
 ## v3.38.0 Sleigh Run
 
 What changed: a playable Sleigh Run at /sleigh. Rules in src/lib/sleigh.ts. scene in src/components/SleighRun3D.tsx. Red flag lines come from data/red-flags.json. A small link on Home below the result.
