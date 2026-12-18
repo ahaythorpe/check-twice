@@ -1575,3 +1575,6 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 /* solid buttons: nothing see-through (Bella. 19 Dec) */
 .theme-chip { background: #0e3a2b; }
 .jump-chip { flex: none; border-radius: 9999px; border: 2px solid #1b1b1b; background: #fffdf6; padding: 6px 12px; font-size: 13px; font-weight: 800; color: #1b1b1b; text-decoration: none; white-space: nowrap; }
+
+/* In the Christmas view this window was 92svh: nearly a whole screen of blank (Bella. 19 Dec). Now a short gap. */
+:root[data-fun="1"] [data-scene-window]:not([data-scene-window="above"]) { height: 56px; }
