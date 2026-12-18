@@ -104,7 +104,7 @@ export function ElfPlan({ result, id, autoStart = false }: { result: CheckResult
             {say}
           </p>
           {phase === "start" && !finished && (
-            <button type="button" data-ask-plan className="chip mt-1.5 min-h-11 border-ink bg-gold/30 text-[14px] font-bold" onClick={() => setPhase("ask")}>
+            <button type="button" data-ask-plan className="chip mt-1.5 min-h-11 max-w-full border-ink bg-gold/30 text-[14px] font-bold whitespace-normal" onClick={() => setPhase("ask")}>
               Walk me through it
             </button>
           )}

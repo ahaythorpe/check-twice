@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.35.0",
+    name: "No Clipping",
+    date: "2026-12-18",
+    shipped: ["The verdict header wraps on a narrow screen so Don't click. Don't pay. is never cut off", "The Hello popup stays out of embedded pages and goes away as soon as you use the page", "Long buttons wrap instead of running off the edge"],
+    drivenBy: "A builder on 18 Dec: the Hello popup covered the desk on load and in the embedded view the verdict card was cut off on the right.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.34.0",
     name: "Clear Feedback Form",
     date: "2026-12-18",

@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.35.0 "No Clipping" - 2026-12-18
+
+Driven by: a builder on 18 Dec: the Hello popup covered the desk on load and in the embedded view the verdict card was cut off on the right.
+
+- ▸ The verdict header wraps on a narrow screen. Nothing is cut off.
+- ▸ The Hello popup does not appear in embedded pages and goes away when you use the page.
+- ▸ Long buttons wrap.
+
 ## v3.34.0 "Clear Feedback Form" - 2026-12-18
 
 Driven by: Bella on 18 Dec: expand the feedback form, fold the logs, keep internal and external logs apart.

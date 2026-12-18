@@ -124,7 +124,7 @@ export function VerdictCard({
         <p className="text-center text-[11px] font-bold tracking-[0.25em] text-[#7a5a2b] uppercase">
           The Naughty or Nice List
         </p>
-        <div data-guide="stamp" className="flex scroll-mt-24 items-center gap-4">
+        <div data-guide="stamp" className="flex scroll-mt-24 flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <SealStamp
             key={result.reply}
             verdict={result.verdict}
@@ -132,7 +132,7 @@ export function VerdictCard({
             delay={0.45}
             onImpact={thud}
           />
-          <div>
+          <div className="min-w-[13rem] flex-1">
             <p className={`text-sm font-extrabold tracking-wide ${s.ink}`}>
               {s.stamp}
             </p>
