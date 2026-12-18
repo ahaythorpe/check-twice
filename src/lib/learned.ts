@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.39.0",
+    name: "Steady Tests",
+    date: "2026-12-18",
+    shipped: ["The two screenshot tests wait longer so a slow network cannot fail them", "A test keeps the recipient's own email address from being read as links", "An unused list is gone so lint has no warning there"],
+    drivenBy: "Bella on 18 Dec: finish the to-dos before submission.",
+    source: "own testing",
+  },
+  {
     tag: "v3.38.0",
     name: "Sleigh Run",
     date: "2026-12-18",

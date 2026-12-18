@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.39.0 "Steady Tests" - 2026-12-18
+
+Driven by: Bella on 18 Dec: finish the to-dos before submission.
+
+- ▸ The screenshot tests wait up to 90 s so a slow network cannot fail them.
+- ▸ A test keeps the recipient's own email address from being read as links.
+- ▸ An unused list is gone.
+
 ## v3.38.0 "Sleigh Run" - 2026-12-18
 
 Driven by: Bella on 18 Dec: Santa and his sleigh riding left and right.

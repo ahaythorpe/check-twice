@@ -14,6 +14,9 @@ afterEach(() => {
   delete process.env.OPENAI_API_KEY;
 });
 
+// The free reader may download its language data. On a slow network that can take a while (18 Dec).
+vi.setConfig({ testTimeout: 90000, hookTimeout: 90000 });
+
 describe("screenshot scan", () => {
   it("with no AI key the free reader is used, and a picture with no words asks for the words instead", async () => {
     const res = await post({ image: PNG });

@@ -163,7 +163,6 @@ const DAYS = new Set(VERSIONS.map((v) => v.date)).size;
 const CAME_BACK = new Set(NOTES.filter((n) => n.back).map((n) => n.who)).size;
 const OUTSIDE = OUTSIDE_TESTERS;
 const RIGHT = EVAL_ITEMS.length - score((v) => v === "NAUGHTY").fn - score((v) => v !== "NICE").fp;
-const PARADE = ["santa", "porch-pirate", "bin-chicken", "postie-elf", "card-shark", "father-christmas", "krampus", "catfish", "sheriff-elf", "drop-bear", "snake-oil-snake", "parcel-fox", "tax-weasel", "world-santa", "chip-thief-seagull", "nerd-elf"];
 const WHOSE = { "outside user": "Outside person", "peer builder": "Internal tester", "own testing": "My own test" } as const;
 
 // Two phone-sized pictures side by side. Tap one to see it whole.
