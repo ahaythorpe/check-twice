@@ -31,6 +31,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.38.0",
+    name: "Sleigh Run",
+    date: "2026-12-18",
+    shipped: ["A playable Sleigh Run on its own page: steer Santa's sleigh down a three lane road for 45 seconds", "Catch the gifts with a green bow. Dodge the scam traps", "A trap stops the run for two seconds with one red flag line from the checker's own list", "A score card: Gifts saved and Scams dodged, with a button to check a real message", "Still picture and words for reduced motion or no 3D. A small link on Home below the result"],
+    drivenBy: "Bella on 18 Dec: Santa and his sleigh riding left and right, with the red flags teaching along the way.",
+    source: "own testing",
+    shots: [{ what: "The Sleigh Run with a red flag", after: "after-sleigh.jpg", afterAt: "18 Dec, 2:11 pm" }],
+  },
+  {
     tag: "v3.37.0",
     name: "Samples Under the Pills",
     date: "2026-12-18",

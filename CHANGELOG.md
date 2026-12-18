@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.38.0 "Sleigh Run" - 2026-12-18
+
+Driven by: Bella on 18 Dec: Santa and his sleigh riding left and right.
+
+- ▸ A playable Sleigh Run at /sleigh. Three lanes. 45 seconds. Gifts with a green bow to catch and scam traps to dodge.
+- ▸ A trap stops the run for two seconds with one red flag line from the checker's own list.
+- ▸ A score card and a button to check a real message. A still picture and words for reduced motion.
+- ▸ A small link on Home below the result. The brain, the webhook and the health route are untouched.
+
 ## v3.37.0 "Samples Under the Pills" - 2026-12-18
 
 Driven by: Bella on 18 Dec: the sample scams shown as photos should be a collapsible tab under the sample buttons.

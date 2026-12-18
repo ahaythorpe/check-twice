@@ -10,7 +10,7 @@ export function NextSection() {
   useEffect(() => {
     // Not inside another page: the arrow sat on top of the verdict in the embedded view (a builder. 18 Dec).
     if (window.self !== window.top) {
-      setMore(false);
+      queueMicrotask(() => setMore(false));
       return;
     }
     const look = () => setMore(Boolean(next()) && innerHeight + scrollY < document.documentElement.scrollHeight - 40);

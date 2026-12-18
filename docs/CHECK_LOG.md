@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.38.0 Sleigh Run
+
+What changed: a playable Sleigh Run at /sleigh. Rules in src/lib/sleigh.ts. scene in src/components/SleighRun3D.tsx. Red flag lines come from data/red-flags.json. A small link on Home below the result.
+How to test: open /sleigh. Start the run. Steer with the arrow keys or tap the left or right half. Hit a trap and read the red flag. Finish and tap Check a real message. With Reduce Motion on you see a picture and the three red flag lines.
+Which note drove it: Bella (18 Dec). Santa and his sleigh riding left and right.
+
 ## v3.37.0 Samples Under the Pills
 
 What changed: the twelve sample scam cards moved from More ways to check to a drop-down right under the coloured sample pills on Home.

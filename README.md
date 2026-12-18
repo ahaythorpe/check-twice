@@ -60,7 +60,7 @@ No iPhone? Tap a sample on the home page, or use [/chat](https://check-twice.ver
 | **20 Works** | Text START in iMessage, or paste or screenshot on the web. Warning signs quoted with official sources | Home page · [red-flags.json](https://github.com/ahaythorpe/check-twice/blob/main/data/red-flags.json) |
 | | Replies 1, 2, 3, BLOCK. A score, a family message, a warning link to share | Tap **Parcel fee** on the home page |
 | **20 Real users** | Counts from real visits and real iMessage checks, hashed ids, nothing typed in by hand | [/api/counts](https://check-twice.vercel.app/api/counts) · [/wall](https://check-twice.vercel.app/wall) |
-| **20 Memorable** | The wax seal, a villain for each country, a 3D Elf, Santa's Mail room | Tap a sample, then **Visit Santa's Mail room** |
+| **20 Memorable** | The wax seal, a villain for each country, a 3D Elf, Santa's Mail room, a playable **Sleigh Run** that teaches the red flags | Tap a sample, then **Visit Santa's Mail room**. Or open **/sleigh** and dodge the scam traps |
 
 **How good is the checker?** `npm run eval` scores it on 127 labelled messages (78 scams, 49 genuine). Rule layer today: every scam gets a warning (NAUGHTY or NOT SURE), no genuine message is stamped NAUGHTY, and one genuine message is NOT SURE on purpose: it asks for money, and a money request is never waved through. The live number and its limits are on the `/trust` page.
 
