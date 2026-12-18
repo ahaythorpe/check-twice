@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.47.0 "Nothing to Install" - 2026-12-18
+
+Driven by: Bella on 18 Dec, after reading the hackathon rules: the Linq challenge says no app download.
+
+- ▸ Removed the install line, the service worker, the manifest and the share-sheet entry.
+- ▸ One paste for a verdict and Paste and check stay. The guide names iMessage forward and paste.
+
 ## v3.46.0 "One Tap Check" - 2026-12-18
 
 Driven by: a builder on 18 Dec: shorten the flow, one paste and one verdict, or a share-sheet entry.

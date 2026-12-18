@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.47.0 Nothing to Install
+
+What changed: removed the web app manifest with its share target, the tiny service worker, the install line in the guide, the icons and the share-target route. The Merry Shipmas rules for the Linq challenge say No app download. Install is optional but it cut against that and was confusing. One paste for a verdict and Paste and check stay. The guide now names forward to the Elf in iMessage (iPhone) and paste (anywhere).
+How to test: open Home. Open Check a message where it is. Two items. No word install anywhere on the page.
+Which note drove it: Bella (18 Dec), after checking the event book.
+
 ## v3.46.0 One Tap Check
 
 What changed: pasting a whole message into the phone checks it at once. A Paste and check button reads the clipboard. A web app manifest with a share_target (POST /share-target) plus a tiny service worker let Chrome on Android and on a computer install Check Twice and share text straight to it. The text goes in a POST body, is kept only in this tab's session storage and is cleared when it is sent. A folded guide on Home: iPhone forward to the Elf. Android or Chrome share. Anywhere paste. iPhone Safari has no share target.

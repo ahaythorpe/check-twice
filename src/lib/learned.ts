@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.47.0",
+    name: "Nothing to Install",
+    date: "2026-12-18",
+    shipped: ["Removed the install line, the service worker and the share-sheet entry because the Linq challenge says no app download", "One paste for a verdict and the Paste and check button stay", "The guide now names only the two ways that need no download: forward to the Elf in iMessage on iPhone, and paste anywhere"],
+    drivenBy: "Bella on 18 Dec, after checking the hackathon rules: installing is confusing and cuts against No app download.",
+    source: "own testing",
+  },
+  {
     tag: "v3.46.0",
     name: "One Tap Check",
     date: "2026-12-18",
