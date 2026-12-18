@@ -1,3 +1,4 @@
+import { RegisterSw } from "@/components/RegisterSw";
 import { VisitBeacon } from "@/components/VisitBeacon";
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Fraunces, Fredoka, M_PLUS_Rounded_1c, Nunito } from "next/font/google";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: EARLY_TAP }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
+        <RegisterSw />
         <div aria-hidden className="theme-sky" />
         <div aria-hidden className="status-shade" />
         <Snow />

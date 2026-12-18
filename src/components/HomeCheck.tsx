@@ -18,6 +18,7 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
   const country = useTheme(); // the samples match where you are
   const [shown, setShown] = useState<{ result: CheckResult; message: string } | null>(null);
   const card = useRef<HTMLDivElement>(null);
+  const [hint, setHint] = useState("");
 
   useEffect(() => {
     const onCard = (e: Event) => {
@@ -46,12 +47,48 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
     const early = w.__sample;
     w.__sample = undefined;
     const run = early ? setTimeout(() => say(early), 100) : undefined;
+    // A message shared from the phone's share sheet (src/app/share-target) is checked at once. It is cleared
+    // only when it is sent, so a second run of this effect (React in development) still finds it.
+    let shared: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const raw = sessionStorage.getItem("nn-shared");
+      if (raw) {
+        const text = raw; // stored as plain words by src/app/share-target
+        if (text.trim()) {
+          // wait for the phone to be on the page, then check it (up to 10 seconds)
+          let tries = 0;
+          const go = () => {
+            if (document.getElementById("chat-msg") || ++tries > 50) {
+              sessionStorage.removeItem("nn-shared");
+              say(text);
+            } else shared = setTimeout(go, 200);
+          };
+          shared = setTimeout(go, 300);
+        } else sessionStorage.removeItem("nn-shared");
+      }
+    } catch {
+      // private mode: nothing to pick up
+    }
     return () => {
       window.removeEventListener("elf:card", onCard);
       window.removeEventListener("elf:scan", onScan);
       clearTimeout(run);
+      clearTimeout(shared);
     };
   }, []);
+
+  // One tap: read the copied message and check it (a builder. 18 Dec).
+  async function pasteCheck() {
+    setHint("");
+    try {
+      const text = (await navigator.clipboard.readText()).trim();
+      if (!text) return setHint("Nothing copied yet. Copy the message first, then tap again.");
+      say(text);
+    } catch {
+      setHint("Your browser would not let me read what you copied. Paste it into the phone above and it checks at once.");
+      document.getElementById("chat-msg")?.focus();
+    }
+  }
 
   // "Do you know who sent this?" The card is stamped again with the answer.
   async function answer(reply: "KNOWN" | "UNKNOWN") {
@@ -77,6 +114,28 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
           </button>
         ))}
       </div>
+      <button type="button" data-paste-check onClick={pasteCheck} className="chip min-h-11 border-ink bg-white px-5 text-[15px] font-bold text-ink">
+        📋 Paste and check
+      </button>
+      {hint && (
+        <p role="status" className="max-w-sm text-center text-[13px] font-semibold text-fg">
+          {hint}
+        </p>
+      )}
+      <details data-check-where className="w-full max-w-md rounded-2xl bg-white/90 px-4 py-2 text-left text-ink ring-1 ring-line">
+        <summary className="min-h-10 cursor-pointer py-2 text-[15px] font-bold">Check a message where it is</summary>
+        <ul className="flex flex-col gap-2 pb-3 text-[14px] leading-snug">
+          <li>
+            <b>iPhone:</b> forward the text to the Elf in iMessage. Text START once first. Then touch and hold any odd message and forward it. No site, no copy and paste.
+          </li>
+          <li>
+            <b>Android or Chrome:</b> install Check Twice from the browser menu. After that, Share any message and pick Check Twice. It checks at once.
+          </li>
+          <li>
+            <b>Anywhere:</b> copy the message, then tap Paste and check. Or paste it into the phone above. One paste, one verdict.
+          </li>
+        </ul>
+      </details>
       {/* The twelve sample cards fold up right under the pills (Bella. 18 Dec). */}
       {gallery}
       <div ref={card} data-verdict-at className="w-full scroll-mt-3 text-left">
