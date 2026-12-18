@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.34.0 Clear Feedback Form
+
+What changed: the form is open on Home with steps 1, 2 and 3. Under it three folded logs: what people sent through the form. internal testers. external testers.
+How to test: open Home. The form is open. Tap each log under it.
+Which note drove it: Bella (18 Dec).
+
 ## v3.33.0 Themes Up Top
 
 What changed: the Christmas theme cards and the country bar moved up under the tabs and above the Calm view button.

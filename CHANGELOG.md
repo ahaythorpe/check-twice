@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.34.0 "Clear Feedback Form" - 2026-12-18
+
+Driven by: Bella on 18 Dec: expand the feedback form, fold the logs, keep internal and external logs apart.
+
+- ▸ The form is open with steps 1, 2 and 3 in a candy cane frame.
+- ▸ Three folded logs under it: the form's own notes. internal testers. external testers.
+
 ## v3.33.0 "Themes Up Top" - 2026-12-18
 
 Driven by: Bella on 18 Dec: move the theme and country bar above Calm view.

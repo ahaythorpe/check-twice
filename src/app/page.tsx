@@ -193,7 +193,7 @@ export default function Home() {
       </Suspense>
       </Drawer>
 
-      <Drawer name="feedback" title="📝 Feedback form and logs">
+      <Drawer name="feedback" title="📝 Tell the Elf what to fix" open>
       <FeedbackForm />
       <Suspense fallback={null}>
         <FeedbackLog />

@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.34.0",
+    name: "Clear Feedback Form",
+    date: "2026-12-18",
+    shipped: ["The feedback form is open on Home with three numbered steps and a candy cane frame", "Under it, three folded logs: the form's own notes, internal testers and external testers", "Internal and external logs never mix"],
+    drivenBy: "Bella on 18 Dec: expand the feedback form, fold the logs, and keep internal and external logs in separate sections.",
+    source: "own testing",
+  },
+  {
     tag: "v3.33.0",
     name: "Themes Up Top",
     date: "2026-12-18",

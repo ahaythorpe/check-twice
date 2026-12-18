@@ -36,7 +36,7 @@ export function FeedbackForm() {
   };
 
   return (
-    <section data-no-shortcut id="feedback" data-feedback-form aria-labelledby="feedback-heading" className="card flex w-full max-w-xl flex-col gap-4 p-5 text-left">
+    <section data-no-shortcut id="feedback" data-feedback-form aria-labelledby="feedback-heading" className="card candy-frame flex w-full max-w-xl flex-col gap-5 p-6 text-left">
       <h2 id="feedback-heading" className="display text-xl font-bold">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/art/web/elf-detective.webp" alt="" width={56} height={76} loading="lazy" className="mr-2 inline-block h-16 w-auto align-middle" />
@@ -59,28 +59,37 @@ export function FeedbackForm() {
         </p>
       ) : step === "write" ? (
         <>
-          <label className="flex flex-col gap-1 text-[14px] font-semibold">
-            Your name (optional)
-            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={NAME_MAX} autoComplete="off" className="rounded-xl border border-line bg-white px-3 py-2.5 text-[16px] font-normal text-[#1a1a1a]" />
-          </label>
           <fieldset className="flex flex-col gap-2">
-            <legend className="text-[14px] font-semibold">How useful was this? 1 is not at all. 5 is very</legend>
+            <legend className="flex items-center gap-2 text-[17px] font-bold">
+              <span aria-hidden className="step-dot">1</span>
+              How useful was this? <span className="text-[14px] font-semibold text-muted">1 is not at all. 5 is very</span>
+            </legend>
             <div className="mt-2 flex gap-2">
               {SCORES.map((n) => (
-                <button key={n} type="button" aria-pressed={score === n} onClick={() => setScore(n)} className={`size-12 flex-1 rounded-xl border-2 text-[17px] font-bold ${score === n ? "border-[#7a1520] bg-[#b3202a] text-white" : "border-line bg-white text-[#1a1a1a]"}`}>
+                <button key={n} type="button" aria-pressed={score === n} onClick={() => setScore(n)} className={`h-14 flex-1 rounded-xl border-2 text-[20px] font-bold ${score === n ? "border-[#7a1520] bg-[#b3202a] text-white" : "border-line bg-white text-[#1a1a1a]"}`}>
                   {n}
                 </button>
               ))}
             </div>
           </fieldset>
-          <label className="flex flex-col gap-1 text-[14px] font-semibold">
-            What should we improve or add?
-            <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={NOTE_MAX} rows={4} className="rounded-xl border border-line bg-white px-3 py-2.5 text-[16px] font-normal text-[#1a1a1a]" />
+          <label className="flex flex-col gap-2 text-[17px] font-bold">
+            <span className="flex items-center gap-2">
+              <span aria-hidden className="step-dot">2</span>
+              What should we improve or add?
+            </span>
+            <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={NOTE_MAX} rows={6} className="rounded-xl border-2 border-line bg-white px-3 py-3 text-[17px] font-normal text-[#1a1a1a]" />
             <span className="self-end text-[12px] font-normal text-muted">
               {note.length}/{NOTE_MAX}
             </span>
           </label>
-          <button type="button" onClick={preview} className="btn btn-check w-full text-[16px]">
+          <label className="flex flex-col gap-2 text-[17px] font-bold">
+            <span className="flex items-center gap-2">
+              <span aria-hidden className="step-dot">3</span>
+              Your name <span className="text-[14px] font-semibold text-muted">optional</span>
+            </span>
+            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={NAME_MAX} autoComplete="off" className="rounded-xl border-2 border-line bg-white px-3 py-3 text-[17px] font-normal text-[#1a1a1a]" />
+          </label>
+          <button type="button" onClick={preview} className="btn btn-check w-full text-[18px]">
             Preview my feedback
           </button>
         </>
