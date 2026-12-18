@@ -144,7 +144,7 @@ function sceneHtml(sid, s) {
     }
     case "wall": {
       // one full picture. every note on one screen
-      body = `<img id="${sid}-w" src="${asset(s.image)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain" />`;
+      body = `<img id="${sid}-w" src="${asset(s.image)}" alt="" style="position:absolute;top:0;left:0;width:100%;height:85%;object-fit:contain" />`;
       tl.push(`tl.fromTo("#${sid}-w",{scale:1.06},{scale:1,duration:0.8,ease:"power2.out"},0);`);
       break;
     }

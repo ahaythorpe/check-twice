@@ -11,7 +11,7 @@ import { VillainCaught } from "./VillainCaught";
 import { useState } from "react";
 import { bibliography } from "@/lib/country";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
-import type { CheckResult, Verdict } from "@/lib/brain";
+import { shortReason, type CheckResult, type Verdict } from "@/lib/brain";
 import { highlight } from "@/lib/highlight";
 import { planId } from "@/lib/plan-progress";
 import { SealStamp } from "./SealStamp";
@@ -49,6 +49,8 @@ export const VERDICT_STYLE: Record<
     headline: "No red flags found. Still check in the official app.",
   },
 };
+
+const cap = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 
 function Badge({ n, className = "" }: { n: number; className?: string }) {
   return (
@@ -152,13 +154,33 @@ export function VerdictCard({
           </div>
         </div>
 
-        {result.score && <ScoreMeter score={result.score} />}
-
         {/* v3.12.0: the safest action comes before the flags. */}
         <DoNow key={`now-${result.reply}`} result={result} />
         <TranslateHelp key={`tr-${result.reply}`} message={message} />
         {onAnswer && <ElfWorkshop key={`shop-${result.reply}`} result={result} message={message} />}
 
+        {/* The result in a few words (@jammyverse. 18 Dec: "the results page is still quite long"). */}
+        {result.verdict !== "NICE" && (
+          <section data-in-short aria-labelledby="in-short-heading" className="flex flex-col gap-2 rounded-xl bg-white/80 p-3 ring-1 ring-[#d9c08a]">
+            <h4 id="in-short-heading" className="text-xs font-bold tracking-wider text-muted uppercase">
+              The key risks
+            </h4>
+            <ul className="flex flex-col gap-1.5 text-[16px] leading-snug font-semibold">
+              {flags.map((f) => (
+                <li key={f.reason} className="flex items-start gap-2">
+                  <Badge n={f.n} className="mt-0.5" />
+                  <span>{cap(shortReason(f.reason))}</span>
+                </li>
+              ))}
+            </ul>
+            {result.score && <ScoreMeter score={result.score} />}
+          </section>
+        )}
+
+        {/* Everything else. one tap away. Open for a NICE because it is already short. */}
+        <details data-details open={result.verdict === "NICE"} className="rounded-xl bg-white/50 px-3 py-2">
+          <summary className="min-h-9 cursor-pointer text-[16px] font-bold">Show the details</summary>
+          <div className="mt-2 flex flex-col gap-3">
         {flagged && (
           <blockquote className="rounded-xl bg-white/60 p-3 text-[15px] leading-relaxed ring-1 ring-[#d9c08a]">
             {/* Say what the marks are (@duc-34. 17 Dec: highlight the exact risky phrases). */}
@@ -305,6 +327,8 @@ export function VerdictCard({
             </div>
           </details>
         )}
+          </div>
+        </details>
       </motion.div>
       <span aria-hidden className="scroll-rod" />
     </motion.article>

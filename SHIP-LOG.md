@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.28.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.28.0) | In Short | Fri 18 Dec | @jammyverse: the result was too long. |
 | [v3.27.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.27.0) | Right Post Office | Fri 18 Dec | @josedelbanks: the wrong country's post office. |
 | [v3.26.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.26.0) | Warning Link | Fri 18 Dec | A tester: a shareable warning link. |
 | [v3.25.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.25.0) | Show the Thinking | Fri 18 Dec | A tester: the thinking was hidden and sudden. |

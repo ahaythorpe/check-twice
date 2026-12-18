@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
 import { NOTES } from "@/lib/story";
+import { FeedbackSummary } from "@/components/FeedbackSummary";
 import { WaitingNotes } from "@/components/WaitingNotes";
 import { VersionLinks } from "@/components/VersionLinks";
 import { SnowDayScene } from "@/components/HeroScene";
@@ -32,6 +33,8 @@ export default function Learned() {
           What people told us and what we learned. Each version ships because of something a real person said, and their words go here.
         </p>
       </header>
+
+      <FeedbackSummary />
 
       <Drawer name="versions" title="🎄 Every version">
       <section aria-labelledby="versions-heading" className="flex flex-col gap-4">

@@ -36,6 +36,7 @@ function show(selector: string) {
   const el = document.querySelector<HTMLElement>(selector);
   if (!el) return false;
   for (let d = el.closest("details"); d; d = d.parentElement?.closest("details") ?? null) d.open = true;
+  for (let box = el.closest("details"); box; box = box.parentElement?.closest("details") ?? null) box.open = true; // the tour can point inside Show the details
   el.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
   el.classList.add("guide-glow");
   setTimeout(() => el.classList.remove("guide-glow"), 1400);

@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.28.0 "In Short" - 2026-12-18
+
+Driven by: @jammyverse on 18 Dec: the result is still quite long.
+
+- 📋 The result shows what to do now and the key risks in a few words. The rest opens with Show the details. 1998px to 1152px on a phone.
+- 🗂️ All the feedback is summed up in five groups on Progress and Feedback.
+
 ## v3.27.0 "Right Post Office" - 2026-12-18
 
 Driven by: @josedelbanks on 18 Dec: a Mexican parcel scam was compared with Spain's correos.es.
