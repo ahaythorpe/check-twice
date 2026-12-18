@@ -4,6 +4,7 @@
 // order: the verdict, the seal, then Santa's pick. The conversation lives in
 // this tab only and is gone when it closes.
 import { MESSAGE_MAX } from "@/lib/limits";
+import { shouldAutoCheck } from "@/lib/one-tap";
 import Link from "next/link";
 import { ChatText } from "./ChatText";
 import { useReducedMotion } from "motion/react";
@@ -253,6 +254,14 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
             id="chat-msg"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
+            onPaste={(e) => {
+              // One paste. one verdict (a builder. 18 Dec): a whole message pasted into an empty box is checked at once.
+              const pasted = e.clipboardData.getData("text");
+              if (shouldAutoCheck(pasted, draft)) {
+                e.preventDefault();
+                send(pasted);
+              }
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
@@ -261,7 +270,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
             }}
             rows={1}
             maxLength={MESSAGE_MAX}
-            placeholder={home ? "Message" : "Paste a weird message"}
+            placeholder={home ? "Paste a message. It checks at once" : "Paste a weird message"}
             className="no-bar max-h-24 min-h-10 min-w-0 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
           />
           <button type="submit" data-keep-clear disabled={busy || !draft.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">

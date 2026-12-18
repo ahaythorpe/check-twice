@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.46.0 "One Tap Check" - 2026-12-18
+
+Driven by: a builder on 18 Dec: shorten the flow, one paste and one verdict, or a share-sheet entry.
+
+- ▸ A whole message pasted into the phone is checked at once.
+- ▸ A Paste and check button reads what you copied.
+- ▸ Check Twice can be installed and takes shared text on Android and Chrome. The text is sent in the body of a POST and kept only in that tab.
+- ▸ A folded guide: iPhone forwards to the Elf. Android and Chrome share. Anywhere pastes.
+
 ## v3.45.0 "Fits the Frame" - 2026-12-18
 
 Driven by: a builder on 18 Dec: make the verdict and the reply for family visible without scrolling inside the embedded frame.

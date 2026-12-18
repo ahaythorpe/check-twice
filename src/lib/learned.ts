@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.46.0",
+    name: "One Tap Check",
+    date: "2026-12-18",
+    shipped: ["One paste, one verdict: a whole message pasted into the phone is checked at once", "A Paste and check button reads what you copied and checks it with one tap", "Check Twice can be installed and then shows up in the share sheet on Android and Chrome, so Share then Check Twice gives a verdict with the message never in an address", "A folded guide: where each kind of phone can check a message without leaving it"],
+    drivenBy: "A builder on 18 Dec: the path was long because the text had to be forwarded to the site. Shorten it: one paste, one verdict, or a share-sheet entry.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.45.0",
     name: "Fits the Frame",
     date: "2026-12-18",

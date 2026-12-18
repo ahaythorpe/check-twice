@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.46.0 One Tap Check
+
+What changed: pasting a whole message into the phone checks it at once. A Paste and check button reads the clipboard. A web app manifest with a share_target (POST /share-target) plus a tiny service worker let Chrome on Android and on a computer install Check Twice and share text straight to it. The text goes in a POST body, is kept only in this tab's session storage and is cleared when it is sent. A folded guide on Home: iPhone forward to the Elf. Android or Chrome share. Anywhere paste. iPhone Safari has no share target.
+How to test: copy a scam text, tap Paste and check. Or paste into the phone. On Android Chrome install Check Twice, then Share a text to it.
+Which note drove it: a builder (18 Dec). Their words: "the path is long: I had to forward the text I received to the site... shorten the flow, one paste, one verdict, or a share-sheet entry so forwarding is a single tap." Handle to add.
+
 ## v3.45.0 Fits the Frame
 
 What changed: second pass on the embedded frame note. In a frame under 720 px high the big seal and the small labels are hidden and the text is a little smaller. The reply for family now fits on screen at 420 by 560. 360 by 520 and 320 by 500.
