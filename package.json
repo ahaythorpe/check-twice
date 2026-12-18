@@ -12,6 +12,7 @@
     "video:clips": "node scripts/record-clips.mjs",
     "video:demo": "node scripts/video-build.mjs demo60",
     "video:demo-long": "node scripts/video-build.mjs demo95",
+    "video:refresh": "node scripts/video-numbers.mjs && node scripts/notes-wall.mjs && ~/.cache/kokoro/venv/bin/python scripts/video-voice.py && node scripts/video-build.mjs progress",
     "video:progress": "node scripts/video-build.mjs progress",
     "video:learned": "node scripts/video-build.mjs learned",
     "log:commits": "git log --date=format:\"%d %b %H:%M\" --pretty=\"%ad  %h  %s\" --since",

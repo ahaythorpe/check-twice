@@ -2137,16 +2137,20 @@
       "caption": "Tested by real people. Built in the open.",
       "counts": [
         {
-          "to": "27",
+          "to": "{internalNotes}",
           "label": "internal notes"
         },
         {
-          "to": "25",
+          "to": "{internalTesters}",
           "label": "internal testers"
         },
         {
-          "to": "4",
+          "to": "{outsideTesters}",
           "label": "outside testers"
+        },
+        {
+          "to": "{cameBack}",
+          "label": "came back"
         }
       ],
       "sfx": [
@@ -2164,7 +2168,7 @@
         }
       ],
       "vo": {
-        "text": "Twenty seven notes from twenty five internal testers. Four people outside the hackathon tested it too. Every version is on GitHub.",
+        "text": "{internalNotes} notes from {internalTesters} internal testers. {outsideTesters} outside testers. And {cameBack} people came back to test again.",
         "file": "video/vo/x-testers.m4a"
       }
     },
@@ -2245,23 +2249,21 @@
       }
     },
     "x-jose": {
-      "layout": "split",
-      "dur": 6,
+      "layout": "reveal",
+      "dur": 8,
       "bg": "night",
-      "flipAt": 2.6,
+      "flipAt": 3.2,
       "stamp": "FIXED",
       "chapter": "2. Internal testers",
       "caption": "The right post office now.",
-      "who": "josedelbanks",
+      "who": "@josedelbanks. Internal tester",
       "before": {
-        "src": "public/progress/story/correos-before.jpg",
-        "label": "BEFORE",
-        "fit": "cover"
+        "src": "public/progress/story/correos-why-before.jpg",
+        "label": "BEFORE"
       },
       "after": {
-        "src": "public/progress/story/correos-after.jpg",
-        "label": "AFTER",
-        "fit": "cover"
+        "src": "public/progress/story/correos-why-after.jpg",
+        "label": "AFTER"
       },
       "sfx": [
         {
@@ -2272,7 +2274,9 @@
       "vo": {
         "text": "A Mexican scam now gets the Mexican post office.",
         "file": "video/vo/x-jose.m4a"
-      }
+      },
+      "quote": "it compared the link to correos.es (Spain). Matching the courier to the user's country would help.",
+      "stampAt": 4.6
     },
     "x-all": {
       "layout": "wall",
@@ -2286,7 +2290,7 @@
         }
       ],
       "vo": {
-        "text": "Here are all twenty seven notes. Who sent each one and what changed.",
+        "text": "Here are all {internalNotes} notes. Who sent each one and what changed.",
         "file": "video/vo/x-all.m4a"
       }
     },
@@ -2298,15 +2302,15 @@
       "caption": "Repeat users. The best sign.",
       "counts": [
         {
-          "to": "4",
+          "to": "{cameBack}",
           "label": "repeat users"
         },
         {
-          "to": "2",
+          "to": "{cameBackInternal}",
           "label": "internal testers"
         },
         {
-          "to": "2",
+          "to": "{cameBackOutside}",
           "label": "outside testers"
         }
       ],
@@ -2317,7 +2321,7 @@
         }
       ],
       "vo": {
-        "text": "Four people came back and used it again. Two internal testers and two outside. One tested three times.",
+        "text": "{cameBack} people came back and used it again. {cameBackInternal} internal testers and {cameBackOutside} outside.",
         "file": "video/vo/x-back.m4a"
       }
     }

@@ -5,7 +5,17 @@ import { KIND, WAITING } from "@/lib/story";
 export function WaitingNotes() {
   return (
     <>
-    <section data-kind aria-labelledby="kind-heading" className="card flex flex-col gap-3 text-left">
+    <section data-kind aria-labelledby="kind-heading" className="card candy-frame relative flex flex-col gap-3 text-left">
+      {/* A happy Elf jumps about and says thank you (Bella. 18 Dec). */}
+      <div aria-hidden className="thanks-elf">
+        <p className="thanks-bubble">Thank you!</p>
+        <img src="/art/chatgpt/postie-elf.png" alt="" width={72} height={72} className="thanks-jump" />
+        <span className="gift">
+          <i className="gift-star">✦</i>
+          <i className="gift-lid" />
+          <i className="gift-box" />
+        </span>
+      </div>
       <h3 id="kind-heading" className="display text-xl font-semibold">
         Kind words. No change asked
       </h3>

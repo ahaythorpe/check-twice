@@ -47,8 +47,12 @@ if (!version && existsSync(join(ROOT, "package.json"))) {
 }
 // {versions} {commits} and {prs} come from the repo so a number is never typed in by hand
 const totals = existsSync(join(ROOT, "src/lib/version-commits.json")) ? JSON.parse(readFileSync(join(ROOT, "src/lib/version-commits.json"), "utf8")) : {};
-const NUMBERS = { version, versions: (readFileSync(join(ROOT, "src/lib/learned.ts"), "utf8").match(/^ {4}tag: "v/gm) ?? []).length, commits: totals.commits, prs: totals.pullRequests };
+execFileSync("node", ["scripts/video-numbers.mjs"], { cwd: ROOT }); // counts come from the notes themselves
+const FROM_NOTES = JSON.parse(readFileSync(join(ROOT, "video/edit/numbers.json"), "utf8"));
+const NUMBERS = { ...FROM_NOTES, version, versions: (readFileSync(join(ROOT, "src/lib/learned.ts"), "utf8").match(/^ {4}tag: "v/gm) ?? []).length, commits: totals.commits, prs: totals.pullRequests };
 const fill = (s) => String(s ?? "").replace(/\{(\w+)\}/g, (m, k) => NUMBERS[k] ?? m);
+// the voice line and its caption say the same numbers as the screen
+for (const sc of Object.values(data.scenes ?? {})) if (sc.vo?.text) sc.vo.text = fill(sc.vo.text);
 
 // ---------- output folder ----------
 const OUT = join(ROOT, "video/out", cutName);
@@ -164,6 +168,33 @@ function sceneHtml(sid, s) {
       tl.push(`tl.fromTo("#${sid}-p",{opacity:0,x:-220},{opacity:1,x:0,duration:0.6,ease:"power3.out"},0);`);
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0,y:30},{opacity:1,y:0,duration:0.4},0.25);`);
       if (sub) tl.push(`tl.fromTo("#${sid}-s",{opacity:0},{opacity:1,duration:0.4},0.7);`);
+      break;
+    }
+    case "reveal": {
+      // one real screenshot. the BEFORE is wiped away by the AFTER from left to right. the tester's own words sit above it
+      const [w, h] = execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", join(ROOT, s.before.src)]).toString().trim().split(",").map(Number);
+      const H = s.frameH ?? 640;
+      const W = Math.round(H * (w / h));
+      const flip = s.flipAt ?? r2(dur / 2);
+      body = `<div class="rv-top"><h2 id="${sid}-h">${cap}</h2>${s.who ? `<p class="rv-who">${esc(onScreen(s.who, `${sid} who`))}</p>` : ""}${quote}</div>
+<div id="${sid}-f" class="rv" style="width:${W}px;height:${H}px">
+  <img class="rv-img" src="${asset(s.before.src)}" alt="" />
+  <img id="${sid}-a" class="rv-img rv-after" src="${asset(s.after.src)}" alt="" />
+  <i id="${sid}-l" class="rv-line"></i>
+  <p id="${sid}-tb" class="tag before rv-tag">${esc(onScreen(s.before.label ?? "BEFORE", `${sid} before label`))}</p>
+  <p id="${sid}-ta" class="tag after rv-tag">${esc(onScreen(s.after.label ?? "AFTER", `${sid} after label`))}</p>
+</div>${seal(`${sid}-seal`, s.seal)}`;
+      tl.push(`tl.fromTo("#${sid}-f",{opacity:0,y:60},{opacity:1,y:0,duration:0.5,ease:"power3.out"},0);`);
+      tl.push(`tl.fromTo("#${sid}-h",{opacity:0},{opacity:1,duration:0.4},0.2);`);
+      tl.push(`tl.set("#${sid}-a",{clipPath:"inset(0 100% 0 0)"},0);`);
+      tl.push(`tl.set("#${sid}-ta",{opacity:0},0);`);
+      tl.push(`tl.set("#${sid}-l",{left:"0%",opacity:0},0);`);
+      tl.push(`tl.to("#${sid}-l",{opacity:1,duration:0.2},${flip - 0.2});`);
+      tl.push(`tl.to("#${sid}-a",{clipPath:"inset(0 0% 0 0)",duration:1.2,ease:"power2.inOut"},${flip});`);
+      tl.push(`tl.to("#${sid}-l",{left:"100%",duration:1.2,ease:"power2.inOut"},${flip});`);
+      tl.push(`tl.to("#${sid}-l",{opacity:0,duration:0.2},${flip + 1.2});`);
+      tl.push(`tl.to("#${sid}-tb",{opacity:0,duration:0.3},${flip + 0.5});`);
+      tl.push(`tl.to("#${sid}-ta",{opacity:1,duration:0.3},${flip + 0.9});`);
       break;
     }
     case "split": {

@@ -451,10 +451,16 @@ export default function Progress() {
         <h2 id="versions-heading" className="display text-2xl font-semibold">
           The timeline. Every version with its day and time and commits
         </h2>
-        <Drawer name="timeline" title="🎄 Open the timeline">
+        <Drawer name="timeline" title="🎄 The timeline" open>
         {/* Bella. 17 Dec: a candy cane pole all the way down with ornaments hanging off it. */}
         <div className="cane">
           <span aria-hidden className="cane-hook" />
+          {/* Bella. 18 Dec: animated characters on the pole. The Elf chases the Parcel Gremlin up and down and Santa waves from the hook. */}
+          <span aria-hidden data-cane-crew className="cane-crew">
+            <img src="/art/chatgpt/parcel-gremlin.png" alt="" className="cane-pal cane-gremlin" width={56} height={56} />
+            <img src="/art/chatgpt/detective-elf-au.png" alt="" className="cane-pal cane-elf" width={64} height={64} />
+          </span>
+          <img src="/art/chatgpt/father-christmas.png" alt="" className="cane-santa" width={64} height={64} aria-hidden />
           <ol className="cane-line">
             {VERSIONS.slice(0, ON_SHOW).map((v, i) => (
               <Ornament key={v.tag} v={v} i={i} latest={i === 0} />
