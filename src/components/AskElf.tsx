@@ -31,11 +31,24 @@ export function AskElf({ sms }: { sms?: string }) {
       met = localStorage.getItem(MET_KEY) === "1";
     } catch {}
     if (met) return;
+    // Not inside another page (the Merry Shipmas preview). A tester said it covered the desk (18 Dec).
+    if (window.self !== window.top) return;
     const show = window.setTimeout(() => setGreet(true), 1200);
-    const hide = window.setTimeout(() => setGreet(false), 30000); // it never hangs around
+    const hide = window.setTimeout(() => setGreet(false), 12000); // it never hangs around
+    // Any use of the page puts it away. It covers the desk until you do something.
+    const away = (e: Event) => {
+      if (e.type === "pointerdown" && (e.target as Element | null)?.closest?.(".elf-popout")) return;
+      setGreet(false);
+      try {
+        localStorage.setItem(MET_KEY, "1");
+      } catch {}
+    };
+    const events = ["elf:say", "elf:card", "elf:scan", "pointerdown", "keydown"];
+    for (const e of events) window.addEventListener(e, away, { passive: true });
     return () => {
       window.clearTimeout(show);
       window.clearTimeout(hide);
+      for (const e of events) window.removeEventListener(e, away);
     };
   }, []);
 
