@@ -108,7 +108,7 @@ export default function Home() {
                 <SealArt />
               </span>
               <span className="flex flex-col items-start gap-1">
-                <span className="sticker -rotate-2 text-[1.35rem] sm:text-[1.7rem]">Naughty or Nice?</span>
+                <span className="sticker -rotate-2 text-[1.35rem] sm:text-[1.7rem]">Check Twice</span>
                 <span className="hero-kicker text-[10px] font-bold tracking-[0.2em] uppercase sm:text-xs">Santa&apos;s Scam Desk</span>
               </span>
               {/* v3.6: the 3D Elf. Loads after first paint. the drawn Elf shows until then. */}

@@ -13,8 +13,8 @@ import { SnowDayScene } from "@/components/HeroScene";
 import { characterArt } from "@/lib/art";
 
 export const metadata: Metadata = {
-  title: "Feedback · Naughty or Nice?",
-  description: "Every Naughty or Nice? version (formerly Check Twice), what shipped and the tester note that caused it.",
+  title: "Feedback · Check Twice",
+  description: "Every Check Twice version, what shipped and the tester note that caused it.",
 };
 
 const FRIENDS = ["santa", "postie-elf", "bin-chicken", "nerd-elf", "porch-pirate", "sheriff-elf", "card-shark", "globe-elf"];

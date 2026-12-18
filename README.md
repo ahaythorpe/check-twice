@@ -1,4 +1,4 @@
-# Naughty or Nice? 🔏 Santa's Scam Desk (formerly Check Twice)
+# Check Twice: Santa's Scam Desk 🔏
 
 **Try it: https://check-twice.vercel.app** (no login. On an iPhone tap **Text START**. On anything else use the chat on the page.)
 

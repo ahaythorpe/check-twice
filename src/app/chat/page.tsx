@@ -7,7 +7,7 @@ import { StartButton } from "@/components/StartButton";
 import { checkMessageRules } from "@/lib/brain";
 
 export const metadata: Metadata = {
-  title: "Chat with the Elf · Naughty or Nice?",
+  title: "Chat with the Elf · Check Twice",
   description: "No iPhone? Paste any weird text or email or link and chat with the Elf here. Free. No sign-up. It never opens your links.",
 };
 
