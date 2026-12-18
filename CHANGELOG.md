@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.30.1 "Clear Samples" - 2026-12-18
+
+Driven by: @rexchen1126 on 18 Dec (an AI-assisted test on their behalf): one tap on a sample filled and scanned at once and that was a surprise.
+
+- ▸ Each sample pill says it checks now and a line above them says so too.
+
 ## v3.30.0 "Phone First" - 2026-12-18
 
 Driven by: Bella on 18 Dec.

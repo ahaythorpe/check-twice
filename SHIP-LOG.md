@@ -20,6 +20,7 @@ The Shipped panel on Merry Shipmas says "Release notes unavailable" for v1 to v3
 
 | Release | Name | Published | What drove it |
 | --- | --- | --- | --- |
+| [v3.30.1](https://github.com/ahaythorpe/check-twice/releases/tag/v3.30.1) | Clear Samples | Fri 18 Dec | @rexchen1126: make auto run explicit. |
 | [v3.30.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.30.0) | Phone First | Fri 18 Dec | Bella: phone first. the Elf says hello. repeat users. |
 | [v3.29.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.29.0) | Help That Leads to Linq | Fri 18 Dec | Bella: Linq first. real steps. 3D. |
 | [v3.28.0](https://github.com/ahaythorpe/check-twice/releases/tag/v3.28.0) | In Short | Fri 18 Dec | @jammyverse: the result was too long. |

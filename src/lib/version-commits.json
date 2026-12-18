@@ -1,7 +1,7 @@
 {
- "upTo": "v3.30.0",
- "commits": 611,
- "pullRequests": 178,
+ "upTo": "v3.30.1",
+ "commits": 616,
+ "pullRequests": 181,
  "versions": {
   "v1.0.0": {
    "commits": 62,
@@ -472,7 +472,13 @@
   },
   "v3.30.0": {
    "commits": 3,
+   "sha": "38f01bc",
+   "at": "2026-12-18T11:57:45+11:00",
    "prev": "v3.29.0"
+  },
+  "v3.30.1": {
+   "commits": 5,
+   "prev": "v3.30.0"
   }
  }
 }
