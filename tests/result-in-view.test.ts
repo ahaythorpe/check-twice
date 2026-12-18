@@ -17,6 +17,6 @@ describe("the result is easy to find in a short frame", () => {
   });
   it("is more compact in a short frame", () => {
     const css = readFileSync("src/app/globals.css", "utf8");
-    expect(css).toMatch(/@media \(max-height: 720px\) \{[^}]*\[data-card-title\], \[data-quip\] \{ display: none; \}/);
+    expect(css).toMatch(/@media \(max-height: 720px\) \{[^}]*\[data-card-title\], \[data-quip\], \[data-risk\] \{ display: none; \}/);
   });
 });
