@@ -7,4 +7,5 @@ export const HELLO_LINES = [
   "Then I stamp it NAUGHTY or NICE and tell you what to do next.",
   "I am your extra helper. After the check I guide you step by step to stop the scam.",
 ];
+export const HELLO_PURPOSE = "Text me the weird message on iMessage. Tapped or paid already? I walk you through fixing it step by step.";
 export const MET_KEY = "nn-met-elf";

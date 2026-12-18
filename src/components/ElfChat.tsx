@@ -110,6 +110,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         setThought("");
       }
       setLast((before) => nextLast(result, before));
+      if (home && checked) window.dispatchEvent(new CustomEvent("elf:card", { detail: { result: checked, message: result.scanned_text ?? ("text" in body ? body.text : "") } }));
     } catch (e) {
       bubbles = [{ kind: "text", text: e instanceof Error && e.message ? e.message : FOGGED }];
     }
@@ -125,6 +126,18 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
     }
     setBusy(false);
   }
+
+  // On Home the sample buttons under the phone talk to it.
+  const speak = useRef(send);
+  useEffect(() => {
+    speak.current = send;
+  });
+  useEffect(() => {
+    if (!home) return;
+    const on = (e: Event) => void speak.current(String((e as CustomEvent<string>).detail ?? ""));
+    window.addEventListener("elf:say", on);
+    return () => window.removeEventListener("elf:say", on);
+  }, [home]);
 
   const flagged = last && last.verdict !== "NICE";
 
@@ -206,6 +219,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         </div>
 
         {/* One tap instead of typing. The same options as iMessage: 1 2 3 BLOCK DEMO after a warning. Sample scams and DEMO before one. */}
+        {(!home || flagged) && <>
         <p className="border-t border-[#e6d3a8] bg-[#fbf3e1] px-2.5 pt-1.5 text-[11px] font-semibold text-black/50">{flagged ? "Quick replies" : "Try a fake scam text"}</p>
         <div role="group" aria-label={flagged ? "Quick replies" : "Try a fake scam text"} className="flex flex-wrap gap-x-1 gap-y-1.5 bg-[#fbf3e1] px-2.5 pt-1">
           {(flagged ? QUICK_REPLIES.map((f) => ({ label: f.label, send: f.send })) : [...samplesFor(country).map((s) => ({ label: s.label, send: s.text })), { label: "DEMO", send: "DEMO" }]).map((chip, i) => (
@@ -214,6 +228,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
             </button>
           ))}
         </div>
+        </>}
         <form
           onSubmit={(e) => {
             e.preventDefault();

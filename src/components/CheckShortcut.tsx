@@ -16,7 +16,7 @@ function Glass() {
 
 // With a mouse and keyboard the cursor lands in the box. On a phone that would throw the keyboard over it.
 const ready = () => {
-  if (window.matchMedia("(pointer: fine)").matches) document.getElementById("msg")?.focus({ preventScroll: true });
+  if (window.matchMedia("(pointer: fine)").matches) document.getElementById("chat-msg")?.focus({ preventScroll: true });
 };
 
 export function CheckShortcut() {

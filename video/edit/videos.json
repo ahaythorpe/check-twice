@@ -2289,6 +2289,37 @@
         "text": "Here are all twenty seven notes. Who sent each one and what changed.",
         "file": "video/vo/x-all.m4a"
       }
+    },
+    "x-back": {
+      "layout": "count",
+      "dur": 6,
+      "bg": "beach",
+      "chapter": "They came back",
+      "caption": "Repeat users. The best sign.",
+      "counts": [
+        {
+          "to": "4",
+          "label": "repeat users"
+        },
+        {
+          "to": "2",
+          "label": "internal testers"
+        },
+        {
+          "to": "2",
+          "label": "outside testers"
+        }
+      ],
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.3
+        }
+      ],
+      "vo": {
+        "text": "Four people came back and used it again. Two internal testers and two outside. One tested three times.",
+        "file": "video/vo/x-back.m4a"
+      }
     }
   },
   "cuts": {
@@ -2333,6 +2364,7 @@
       "x-title",
       "x-count",
       "x-testers",
+      "x-back",
       "x-then",
       "x-ragen",
       "x-ragen2",

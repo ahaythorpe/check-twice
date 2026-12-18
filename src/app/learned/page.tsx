@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
 import { NOTES } from "@/lib/story";
+import { CameBack } from "@/components/CameBack";
 import { FeedbackSummary } from "@/components/FeedbackSummary";
 import { WaitingNotes } from "@/components/WaitingNotes";
 import { VersionLinks } from "@/components/VersionLinks";
@@ -33,6 +34,8 @@ export default function Learned() {
           What people told us and what we learned. Each version ships because of something a real person said, and their words go here.
         </p>
       </header>
+
+      <CameBack />
 
       <FeedbackSummary />
 
