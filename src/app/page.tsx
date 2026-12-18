@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FullScreenButton } from "@/components/FullScreenButton";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { CalmTop, FunSwitch } from "@/components/CalmTop";
@@ -139,6 +140,7 @@ export default function Home() {
         <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black shadow-[0_10px_30px_rgb(0_0_0/0.4)]" aria-label="A demo with music and captions. A parcel scam is stamped NAUGHTY with its reasons and what to do next. Real texts stay NICE. Each country has its own villain.">
           <source src="/progress/demo-home.mp4" type="video/mp4" />
         </video>
+        <FullScreenButton />
       </section>
 
       <section aria-labelledby="text-heading" className="flex w-full flex-col items-center gap-3 text-center">

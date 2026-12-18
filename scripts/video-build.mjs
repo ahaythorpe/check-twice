@@ -154,8 +154,7 @@ function sceneHtml(sid, s) {
   <h2 id="${sid}-h">${cap}</h2>${who}${quote}
   ${sub ? `<p id="${sid}-s" class="sub">${sub}</p>` : ""}
 </div>${seal(`${sid}-seal`, s.seal)}`;
-      tl.push(`tl.fromTo("#${sid}-p",{opacity:0,x:-220,rotationY:48,rotationZ:-6,transformPerspective:1400},{opacity:1,x:0,rotationY:14,rotationZ:-2,transformPerspective:1400,duration:0.75,ease:"power3.out"},0);`);
-      tl.push(`tl.to("#${sid}-p",{rotationY:-6,rotationZ:1,duration:${r2(Math.max(1, dur - 1))},ease:"sine.inOut"},0.75);`);
+      tl.push(`tl.fromTo("#${sid}-p",{opacity:0,x:-220},{opacity:1,x:0,duration:0.6,ease:"power3.out"},0);`);
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0,y:30},{opacity:1,y:0,duration:0.4},0.25);`);
       if (sub) tl.push(`tl.fromTo("#${sid}-s",{opacity:0},{opacity:1,duration:0.4},0.7);`);
       break;

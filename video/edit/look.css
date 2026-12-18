@@ -87,3 +87,10 @@ h1, h2 { text-shadow: 0 4px 0 #2a0b10, 0 6px 22px rgb(0 0 0 / 0.6); }
 /* Silver phones. the same frame as the chat on the site. */
 .phone { background: linear-gradient(135deg, #f5f5f7 0%, #b8bcc2 22%, #e9eaee 42%, #8d9198 62%, #f1f2f4 80%, #a7abb2 100%); box-shadow: 0 30px 70px rgb(0 0 0 / 0.5), inset 0 1px 1px #fff, inset 0 -1px 2px rgb(0 0 0 / 0.45); }
 .phone .screen { box-shadow: 0 0 0 4px #111; }
+
+/* 18 Dec: a zoomed phone keeps a real phone's shape. and captions sit above a video player's controls. */
+.phone.left.zoom { width: 452px; height: 978px; left: 170px; top: 51px; }
+.cc { bottom: 120px; }
+
+/* Bigger speech bubbles. easy to read on a phone (Bella. 18 Dec). */
+.cast .bubble { font-size: 44px; line-height: 1.2; max-width: 540px; width: max-content; padding: 20px 28px; border-radius: 30px; }
