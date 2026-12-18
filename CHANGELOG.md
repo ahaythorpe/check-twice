@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.48.0 "Scam Text? Text the Elf" - 2026-12-18
+
+Driven by: Bella on 18 Dec: the demo video plan.
+
+- ▸ New slogan: Scam text? Text the Elf. On the home page, the page title, the share text and the video scripts.
+- ▸ The demo cut opens on a phone with a scam text and a forward to the Elf. The title card and the villain parade are out. The end card shows the number to text.
+- ▸ docs/DEMO-RECORDING.md lists every clip and voice line to record. A draft thumbnail is in video/thumbnail.
+
 ## v3.47.0 "Nothing to Install" - 2026-12-18
 
 Driven by: Bella on 18 Dec, after reading the hackathon rules: the Linq challenge says no app download.

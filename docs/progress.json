@@ -1,7 +1,7 @@
 {
   "_readme": "DRAFT for the story video and a later Progress tab. Nothing on the site reads this file yet. This copy is in a public repo so a tester's name is shown only where permission is true: every other name is A tester and the private copy with names stays with Bella. Entries whose after picture does not exist yet are a plan. not proof.",
   "project": "Check Twice",
-  "tagline": "Don't click it. Text it.",
+  "tagline": "Scam text? Text the Elf.",
   "links": {
     "try": "https://check-twice.vercel.app",
     "repo": "https://github.com/ahaythorpe/check-twice",

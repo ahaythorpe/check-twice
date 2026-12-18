@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.48.0",
+    name: "Scam Text? Text the Elf",
+    date: "2026-12-18",
+    shipped: ["A new slogan on the page and in the videos: Scam text? Text the Elf.", "The demo video plan: no title card, the film opens on a phone with a scam text and a forward to the Elf", "A recording kit that lists every clip and voice line to record", "A draft thumbnail with the slogan, the real verdict card and the Elf"],
+    drivenBy: "Bella on 18 Dec: the demo video plan says open on a real iPhone, use her own voice and change the slogan because Don't click it. Text it. sits too close to another product's tagline.",
+    source: "own testing",
+  },
+  {
     tag: "v3.47.0",
     name: "Nothing to Install",
     date: "2026-12-18",

@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.48.0 Scam Text? Text the Elf
+
+What changed: new slogan everywhere. The demo60 cut now opens on d-forward (a real iPhone forward and the NAUGHTY seal). Title card and villain parade are out of the cut. The end card says Text START to +1 650 531 9005. docs/DEMO-RECORDING.md is the kit: the clips to record and the voice lines with their file names. video/thumbnail/youtube-thumbnail.jpg is a draft made from a real screenshot.
+How to test: open Home. The heading says Scam text? Text the Elf. Run node scripts/video-build.mjs demo60. It lists d-forward as still to record.
+Which note drove it: Bella (18 Dec) and her demo video plan. The published demo and progress videos still show the old slogan until they are re-rendered with the new clips.
+
 ## v3.47.0 Nothing to Install
 
 What changed: removed the web app manifest with its share target, the tiny service worker, the install line in the guide, the icons and the share-target route. The Merry Shipmas rules for the Linq challenge say No app download. Install is optional but it cut against that and was confusing. One paste for a verdict and Paste and check stay. The guide now names forward to the Elf in iMessage (iPhone) and paste (anywhere).

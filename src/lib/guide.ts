@@ -32,4 +32,4 @@ export function parseGuide(raw: string | null | undefined): GuideState {
 // Moving on never goes backwards: finishing step 1 twice does not undo step 3.
 export const advance = (s: GuideState, doneIndex: number): GuideState => ({ ...s, step: Math.min(GUIDE_STEPS.length, Math.max(s.step, doneIndex + 1)) });
 
-export const SHARE_TEXT = "Got a weird text? Don't click it. Text it to the Elf and it stamps it NAUGHTY or NICE in seconds. Free, no sign-up.";
+export const SHARE_TEXT = "Scam text? Text the Elf. It stamps a weird text NAUGHTY or NICE in seconds. Free, no sign-up.";

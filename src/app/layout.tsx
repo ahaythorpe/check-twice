@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://check-twice.vercel.app"),
   openGraph: { type: "website", siteName: "Check Twice: Santa's Scam Desk", url: "/" },
   twitter: { card: "summary_large_image" },
-  title: "Check Twice: Santa's Scam Desk. Don't click it, text it",
+  title: "Check Twice: Santa's Scam Desk. Scam text? Text the Elf",
   description: "Forward any weird text to Santa's Scam Desk. An Elf checks it twice and stamps it NAUGHTY or NICE in seconds. No app. No login.",
 };
 

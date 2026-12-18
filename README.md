@@ -4,7 +4,7 @@
 
 Text START to +1 650 531 9005
 
-**Don't click it. Text it.**
+**Scam text? Text the Elf.**
 
 Got a weird text about a parcel fee, a toll fine or "Hi Mum, new number"? Forward it to Check Twice in iMessage. An Elf checks it and stamps it **NAUGHTY**, **NOT SURE** or **NICE** with 3 plain reasons, then finishes the job: a warning for your family group, a ready-to-paste report, or the company's real contact details.
 
