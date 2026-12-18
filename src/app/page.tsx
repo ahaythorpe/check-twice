@@ -144,7 +144,7 @@ export default function Home() {
       </section>
 
       <div className="flex w-full flex-col items-center gap-3 text-center">
-        <h2 className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">Don&apos;t click it. Text it.</h2>
+        <h2 className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">Scam text? Text the Elf.</h2>
         <ThemeTip />
         <Link href="/chat" data-chat-link className="chip border-gold bg-gold/15 text-[15px]">
           <span aria-hidden>💬</span> Open the chat on its own page

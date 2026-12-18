@@ -666,8 +666,8 @@
     "d-end": {
       "layout": "parade",
       "dur": 4,
-      "caption": "Don't click it. Text it.",
-      "sub": "Check Twice: Santa's Scam Desk. check-twice.vercel.app",
+      "caption": "Scam text? Text the Elf.",
+      "sub": "Text START to +1 650 531 9005. check-twice.vercel.app",
       "sfx": [
         {
           "kind": "bell",
@@ -686,7 +686,7 @@
         "globe-elf"
       ],
       "vo": {
-        "text": "Check Twice. Free. No sign up. Merry Christmas.",
+        "text": "Check Twice. Free. No app. No sign up. Text the Elf. Merry Christmas.",
         "file": "video/vo/d-end.m4a"
       }
     },
@@ -695,7 +695,7 @@
       "dur": 5,
       "bg": "globe",
       "caption": "How Check Twice got better",
-      "sub": "Every fix came from a real person. Don't click it. Text it.",
+      "sub": "Every fix came from a real person. Scam text? Text the Elf.",
       "cast": [
         {
           "who": "nerd-elf",
@@ -1047,7 +1047,7 @@
     "p-end": {
       "layout": "end",
       "dur": 5,
-      "caption": "Don't click it. Text it.",
+      "caption": "Scam text? Text the Elf.",
       "sub": "check-twice.vercel.app. Text START to +1 650 531 9005. Every version is on GitHub.",
       "cast": [
         {
@@ -1813,7 +1813,7 @@
       "layout": "parade",
       "dur": 7,
       "bg": "globe",
-      "caption": "Don't click it. Text it.",
+      "caption": "Scam text? Text the Elf.",
       "sub": "Check Twice: Santa's Scam Desk. check-twice.vercel.app",
       "walkTo": -2900,
       "parade": [
@@ -1845,7 +1845,7 @@
         }
       ],
       "vo": {
-        "text": "Don't click it. Text it to the Elf. Merry Christmas.",
+        "text": "Scam text? Text the Elf. Merry Christmas.",
         "file": "video/vo/x-end.m4a"
       }
     },
@@ -2324,20 +2324,36 @@
         "text": "{cameBack} people came back and used it again. {cameBackInternal} internal testers and {cameBackOutside} outside.",
         "file": "video/vo/x-back.m4a"
       }
+    },
+    "d-forward": {
+      "layout": "phone",
+      "dur": 5,
+      "caption": "Got this text?",
+      "sub": "Forward it to the Elf.",
+      "media": {
+        "src": "video/clips/d-forward.mp4",
+        "in": 0,
+        "crop": {
+          "top": 0.07,
+          "bottom": 0.02
+        }
+      },
+      "vo": {
+        "text": "Got a text like this? Forward it to the Elf.",
+        "file": "video/vo/d-forward.m4a"
+      }
     }
   },
   "cuts": {
     "demo60": [
-      "d-title",
+      "d-forward",
       "d-paste",
-      "d-agent",
       "d-verdict",
+      "d-agent",
       "d-mail",
       "d-nice",
-      "d-caught",
       "d-calm",
       "d-shane",
-      "d-imessage",
       "d-end"
     ],
     "demo95": [
