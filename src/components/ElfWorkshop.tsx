@@ -33,7 +33,7 @@ function RoomElf({ move }: { move: ElfMood }) {
   }, [move]);
   return (
     <div data-room-elf className="room-elf3d">
-      <Elf3D size={150} mood={mood} />
+      <Elf3D size={move === "throw" ? 250 : 210} mood={mood} />
     </div>
   );
 }
@@ -87,7 +87,22 @@ export function ElfWorkshop({ result, message }: { result: CheckResult; message?
       </div>
 
       <motion.div key={`${stop.key}-${run}`} className="room-board" aria-live="polite" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4 / speed }}>
-        <RoomElf key={stop.key} move={stop.key === "mail" ? "throw" : "thinking"} />
+        {stop.key === "mail" ? (
+          <div data-mail-scene className="mail-scene">
+            <span aria-hidden className="mail-window" />
+            {[0, 1, 2].map((i) => (
+              <span key={i} aria-hidden className="mail-letter" style={{ animationDelay: `${i * 1.1}s` }} />
+            ))}
+            <RoomElf key={stop.key} move="throw" />
+            <span aria-hidden className="mail-counter" />
+            <span aria-hidden className="mail-box">
+              <i />
+              POST
+            </span>
+          </div>
+        ) : (
+          <RoomElf key={stop.key} move="thinking" />
+        )}
         <p className="room-name">
           {at + 1}. {stop.room} <span>“{stop.says}”</span>
         </p>

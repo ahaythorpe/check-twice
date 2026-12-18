@@ -1461,3 +1461,13 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 /* The loading bar is a candy cane filling up. */
 .thinking-fill { background: repeating-linear-gradient(135deg, #d4142f 0 8px, #ffffff 8px 16px); transition: width 0.45s ease-out; }
 :root:not([data-fun="1"]) .thinking-elf { display: none; }
+
+/* The mail room up close: snow at the window. a wooden counter. a red postbox and letters flying in. */
+.mail-scene { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 290px; margin-bottom: 8px; overflow: hidden; border-radius: 16px; border: 3px solid #f2c14e; background: radial-gradient(circle at 50% 70%, rgb(255 214 120 / 0.55), transparent 62%), repeating-linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 2px, transparent 2px 44px), #8a2b2b; }
+.mail-scene .room-elf3d { position: relative; z-index: 2; margin: 0 0 18px; }
+.mail-window { position: absolute; left: 14px; top: 16px; width: 70px; height: 84px; border: 5px solid #3a1d0c; border-radius: 35px 35px 6px 6px; background: radial-gradient(circle, #fff 1.3px, transparent 2px) 0 0 / 17px 21px, linear-gradient(#0b1d3a, #254a7a); animation: room-snow 3s linear infinite; }
+.mail-counter { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 42px; background: linear-gradient(#c98a4b, #7a4a22); border-top: 6px solid #e0a86a; }
+.mail-box { position: absolute; z-index: 4; right: 16px; bottom: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 62px; height: 96px; border-radius: 30px 30px 8px 8px; border: 3px solid #5c0a14; background: linear-gradient(90deg, #e5394b, #b3202a); color: #ffe9a8; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
+.mail-box i { width: 36px; height: 6px; border-radius: 3px; background: #2b0508; }
+.mail-letter { position: absolute; z-index: 4; left: -40px; top: 58%; width: 38px; height: 26px; border: 2px solid #7a4d06; border-radius: 3px; background: radial-gradient(circle, #c8102e 0 4px, transparent 5px) center, #fffaf0; opacity: 0; animation: mail-fly 3.3s ease-in-out infinite; }
+@keyframes mail-fly { 0% { transform: translate(0, 0) rotate(-20deg); opacity: 0; } 12% { opacity: 1; } 55% { transform: translate(170px, -130px) rotate(12deg); } 88% { opacity: 1; } 100% { transform: translate(min(330px, 82vw), -40px) rotate(80deg) scale(0.4); opacity: 0; } }
