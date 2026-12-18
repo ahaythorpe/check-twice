@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.36.0 Clear of the Words
+
+What changed: the jump arrow is hidden in embedded pages and under 340 px. Block sender and Report it wrap. Second pass on the same builder note as v3.35.0 after testing a 260. 320 and 420 px embedded frame.
+How to test: embed the live site in a 260 px frame and check the Parcel fee sample. No arrow over the text. Both buttons readable.
+Which note drove it: a builder (18 Dec). Handle to add.
+
 ## v3.35.0 No Clipping
 
 What changed: the verdict header wraps on a narrow screen. The Hello popup stays out of embedded pages and goes away when you use the page. Long buttons wrap.

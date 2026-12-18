@@ -8,6 +8,11 @@ const next = () => [...document.querySelectorAll<HTMLElement>(PARTS)].find((e) =
 export function NextSection() {
   const [more, setMore] = useState(true);
   useEffect(() => {
+    // Not inside another page: the arrow sat on top of the verdict in the embedded view (a builder. 18 Dec).
+    if (window.self !== window.top) {
+      setMore(false);
+      return;
+    }
     const look = () => setMore(Boolean(next()) && innerHeight + scrollY < document.documentElement.scrollHeight - 40);
     addEventListener("scroll", look, { passive: true });
     return () => removeEventListener("scroll", look);

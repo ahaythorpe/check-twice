@@ -39,7 +39,7 @@ export function ReportNow({ result, onBlock }: { result: Pick<CheckResult, "verd
   const place = agentFor(result.country).report.places[0]; // none for the rest of the world: copy only
   const report = reportText(result);
   const tap = () => void copyNow(report).then((ok) => setState(ok ? "copied" : "blocked"));
-  const look = "chip min-h-11 w-full justify-center border-ink px-2 text-[14px] font-bold whitespace-nowrap";
+  const look = "chip min-h-11 w-full justify-center border-ink px-2 py-1 text-center text-[14px] leading-tight font-bold whitespace-normal";
   const red = `${look} bg-[#b3202a] text-white`;
   return (
     <div data-report-now>

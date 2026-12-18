@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.36.0 "Clear of the Words" - 2026-12-18
+
+Driven by: a builder on 18 Dec: in the embedded view the verdict was cut off on the right with the Elf overlapping.
+
+- ▸ The jump arrow is hidden in embedded pages and under 340 px so it never covers the advice.
+- ▸ Block sender and Report it wrap on a narrow screen.
+
 ## v3.35.0 "No Clipping" - 2026-12-18
 
 Driven by: a builder on 18 Dec: the Hello popup covered the desk on load and in the embedded view the verdict card was cut off on the right.

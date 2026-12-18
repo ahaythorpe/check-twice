@@ -21,3 +21,15 @@ describe("embedded view and the hello popup", () => {
     for (const f of ["ElfPlan", "ElfHelper"]) expect(readFileSync(`src/components/${f}.tsx`, "utf8")).toContain("max-w-full border-ink bg-gold/30");
   });
 });
+
+describe("embedded view: nothing sits on top of the words", () => {
+  it("hides the jump arrow inside another page and on a very narrow screen", () => {
+    expect(readFileSync("src/components/NextSection.tsx", "utf8")).toContain("window.self !== window.top");
+    expect(readFileSync("src/app/globals.css", "utf8")).toMatch(/max-width: 340px\) \{ \.next-section \{ display: none; \} \}/);
+  });
+  it("lets Block sender and Report it wrap", () => {
+    const r = readFileSync("src/components/ReportNow.tsx", "utf8");
+    expect(r).toContain("whitespace-normal");
+    expect(r).not.toContain("whitespace-nowrap");
+  });
+});

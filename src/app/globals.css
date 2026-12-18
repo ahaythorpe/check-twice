@@ -1527,3 +1527,6 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 
 /* Feedback form steps (Bella. 18 Dec) */
 .step-dot { display: inline-grid; width: 30px; height: 30px; flex: none; place-items: center; border-radius: 9999px; background: #c8102e; color: #fff; font-size: 16px; font-weight: 900; }
+
+/* the jump arrow never sits on top of the words on a very narrow screen */
+@media (max-width: 340px) { .next-section { display: none; } }
