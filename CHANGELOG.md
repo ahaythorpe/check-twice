@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.42.0 "Message Bubble" - 2026-12-18
+
+Driven by: Bella on 18 Dec: format the family message as a message you can tap.
+
+- ▸ The family message is a blue text message bubble. Tap it to copy.
+
 ## v3.41.0 "Stop Line" - 2026-12-18
 
 Driven by: a builder on 18 Dec: a big Do not pay or do not tap line at the top would help panicked users.
