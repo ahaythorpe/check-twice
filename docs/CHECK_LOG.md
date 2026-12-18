@@ -1036,3 +1036,9 @@ Which note drove it: Bella (18 Dec).
 What changed: the phone replaces the paste box. the Elf pops out on a first visit. repeat users are shown.
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
+
+## v3.30.1 Clear Samples
+
+What changed: sample pills say they check now.
+How to test: open Home. Each pill says checks now. Tap one and watch the phone.
+Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).

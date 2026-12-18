@@ -1,4 +1,4 @@
-# Platform feedback: 27 notes from 25 internal testers (as of 18 Dec)
+# Platform feedback: 28 notes from 26 internal testers (as of 18 Dec)
 
 Read from the Merry Shipmas inbox on 18 Dec. Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
 
@@ -31,6 +31,7 @@ Read from the Merry Shipmas inbox on 18 Dec. Testers outside the hackathon are c
 | 25 | @liu-5 | 17 Dec | v27 | v3.26.0, PR #168. blank preview not fixed |
 | 26 | @josedelbanks | 18 Dec | v3.27.0 | v3.27.0, PR #170 |
 | 27 | @jammyverse | 18 Dec | none yet | v3.28.0, PR #174 |
+| 28 | @rexchen1126 | 18 Dec | none yet | v3.30.1, PR #180 (an AI-assisted test on their behalf) |
 
 ## Repeat users
 

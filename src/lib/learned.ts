@@ -31,6 +31,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.30.1",
+    name: "Clear Samples",
+    date: "2026-12-18",
+    shipped: ["Each sample pill says it checks now", "A line above the pills says the Elf checks at once", "The sample shows as your own chat bubble before the Elf replies"],
+    drivenBy: "@rexchen1126 (an AI-assisted test on their behalf) on 18 Dec: one tap filled and scanned at once and that was a surprise.",
+    source: "peer builder",
+    shots: [{ what: "The sample buttons", after: "after-pills.jpg", afterAt: "18 Dec" }],
+  },
+  {
     tag: "v3.30.0",
     name: "Phone First",
     date: "2026-12-18",
@@ -881,6 +890,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-18",
+    who: "@rexchen1126",
+    source: "peer builder",
+    words: "Suggestion: sample pills auto-start scanning and disable \"Check it twice\", which surprised me—making auto-run explicit or separating fill vs scan would help.",
+    change: "Each sample says it checks now and the sample appears as your own bubble first. Fill and scan are one tap on purpose and now both visible. This was an AI-assisted test on their behalf.",
+    pr: 180,
+  },
   {
     date: "2026-12-18",
     who: "@jammyverse",
