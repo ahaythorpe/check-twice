@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.31.0 One Calm Switch
+
+What changed: Calm view had five copies on Home. It now has one, in the top bar. On Home the phone says the verdict once and points to the card ("The full card is just below"), so the card no longer repeats the chat bubble.
+How to test: open Home. One Calm view button, in the top bar. Tap a sample. The phone ends with "The full card is just below".
+Which note drove it: a builder (18 Dec). Their words: "Too busy? Calm view repeats 5 times down the page, one toggle in the top bar cuts clutter, and the verdict card below repeats the chat bubble." Handle to add.
+
 ## v3.30.1 Clear Samples
 
 What changed: sample pills say they check now.

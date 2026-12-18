@@ -76,7 +76,6 @@ export function CalmTop() {
           <Link href="/learned">Feedback</Link>
           <Link href="/trust">Trust</Link>
           <ThemeSwitcher />
-          <FunSwitch className="calm-fun" />
         </div>
       </details>
     </nav>

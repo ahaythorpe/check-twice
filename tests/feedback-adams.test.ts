@@ -9,7 +9,11 @@ describe("@adams: the first tap counts and Calm view is by the box", () => {
     expect(box).toContain("data-sample={s.text}");
     expect(box).toContain("w.__awake = true;");
   });
-  it("puts the Calm view switch under the paste box", () => {
-    expect(readFileSync("src/app/page.tsx", "utf8")).toContain('<FunSwitch className="view-switch fun-inline" />');
+  it("keeps one Calm view switch, in the top bar (a tester: it repeated five times)", () => {
+    const page = readFileSync("src/app/page.tsx", "utf8");
+    expect(page).not.toContain("fun-inline");
+    expect(page).not.toContain("<FunSwitch");
+    expect(readFileSync("src/components/ThemeSwitcher.tsx", "utf8").match(/<FunSwitch/g)).toHaveLength(1);
+    expect(readFileSync("src/components/CalmTop.tsx", "utf8")).not.toContain("calm-fun");
   });
 });

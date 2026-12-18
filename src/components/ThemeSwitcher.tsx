@@ -130,7 +130,7 @@ export function TopTabs({ current = "/" }: { current?: string }) {
         ))}
       </div>
     </nav>
-    {/* One tap to quiet on every page (a builder: "distracting way too quickly"). */}
+    {/* The one Calm view switch on the page (a tester: it repeated five times). */}
     <FunSwitch className="view-switch" />
     </>
   );

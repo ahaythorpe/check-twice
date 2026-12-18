@@ -101,6 +101,8 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
       ]);
       if (result.command === "COUNTRY" && result.country) saveCountry(result.country); // "US" typed in the chat is remembered
       bubbles = chatBubbles(result);
+      // On Home the card under the phone carries the rest, so the phone says it once (a tester: the card repeats the bubble).
+      if (home && isVerdict(result) && !result.command) bubbles = [...bubbles.slice(0, 2), { kind: "text", text: "The full card is just below ↓" }];
       if (isVerdict(result) && !result.command) checked = result;
       if (checked && !calm.current) {
         for (const t of reasoning(checked)) {

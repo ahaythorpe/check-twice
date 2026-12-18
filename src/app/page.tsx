@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FullScreenButton } from "@/components/FullScreenButton";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { CalmTop, FunSwitch } from "@/components/CalmTop";
+import { CalmTop } from "@/components/CalmTop";
 import { CheckShortcut } from "@/components/CheckShortcut";
 import { DemoGallery } from "@/components/DemoGallery";
 import { ElfChat } from "@/components/ElfChat";
@@ -93,7 +93,6 @@ export default function Home() {
               <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
             </PhoneStage>
             <HomeCheck />
-            <FunSwitch className="view-switch fun-inline" />
           </div>
           {/* Box first and themes below it (@wang-5). The gap above them is the window onto the scene. */}
           <div data-themes-below className="fun-top themes-below relative z-[2] max-w-xl">
@@ -223,8 +222,6 @@ export default function Home() {
           <a href="https://github.com/ahaythorpe/check-twice" target="_blank" rel="noopener noreferrer" data-github-progress className="chip w-full max-w-sm justify-center border-white bg-[#1b1b1b] text-[15px] font-bold text-white no-underline">
             <GitHubMark /> See the code on GitHub
           </a>
-          {/* For anyone who finds the top too busy (Shane. 16 Dec). */}
-          <FunSwitch className="scene-note underline underline-offset-4" />
         </nav>
       </footer>
       </div>
