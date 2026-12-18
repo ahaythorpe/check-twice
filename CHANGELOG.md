@@ -699,6 +699,10 @@ Driven by: Jay's phone test, 13 to 14 Dec. "The message server can no longer rea
 
 Found on the way: iMessage never read pictures before this version. Not yet tried with a real iPhone photo through Linq. Proof: docs/proof/v3.0.md.
 
+## v2.3.1 "Loop Closed" - 2026-12-13
+
+No product change. @elodie tried v2.2.0 and replied 13 minutes after we did. Her reply is kept as proof that the loop closed.
+
 ## v2.3.0 "Fewer Shrugs" - 2026-12-13
 
 Driven by: @conrs (13 Dec 11:42). The example buttons were easy, but a message they wrote themselves got NOT SURE.
