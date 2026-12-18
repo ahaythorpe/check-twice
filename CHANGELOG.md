@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.37.0 "Samples Under the Pills" - 2026-12-18
+
+Driven by: Bella on 18 Dec: the sample scams shown as photos should be a collapsible tab under the sample buttons.
+
+- ▸ The twelve sample scam cards fold up right under the coloured pills.
+- ▸ No second copy in More ways to check.
+
 ## v3.36.0 "Clear of the Words" - 2026-12-18
 
 Driven by: a builder on 18 Dec: in the embedded view the verdict was cut off on the right with the Elf overlapping.

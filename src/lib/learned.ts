@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.37.0",
+    name: "Samples Under the Pills",
+    date: "2026-12-18",
+    shipped: ["The twelve sample scam cards fold up in a drop-down right under the coloured sample pills", "Tap a card and the Elf checks it in the phone above", "The More ways to check drawer no longer repeats them"],
+    drivenBy: "Bella on 18 Dec: the sample scams shown as photos should be a collapsible tab under the sample buttons.",
+    source: "own testing",
+  },
+  {
     tag: "v3.36.0",
     name: "Clear of the Words",
     date: "2026-12-18",

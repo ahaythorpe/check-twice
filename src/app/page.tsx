@@ -92,7 +92,7 @@ export default function Home() {
             <PhoneStage>
               <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
             </PhoneStage>
-            <HomeCheck />
+            <HomeCheck gallery={<DemoGallery />} />
           </div>
         </div>
 
@@ -165,7 +165,6 @@ export default function Home() {
         <div className="w-full max-w-xl">
           <HowItWorks />
         </div>
-        <DemoGallery />
         <div className="flex flex-wrap justify-center gap-2">
           <HowItWorksSheet className="chip border-gold bg-white px-5 text-[15px] font-bold text-ink" />
           <a href="https://github.com/ahaythorpe/check-twice" target="_blank" rel="noopener noreferrer" data-github-home className="chip border-white bg-[#1b1b1b] px-5 text-[15px] font-bold text-white no-underline">
