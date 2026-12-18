@@ -15,6 +15,11 @@ describe("the result is easy to find in a short frame", () => {
     expect(bubble).toBeGreaterThan(d.indexOf("data-family-short"));
     expect(bubble).toBeLessThan(d.indexOf("<details data-family-more"));
   });
+  it("hides the big seal and the small labels in a short frame so the reply for family fits", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain('[data-guide="stamp"] > *:first-child { display: none; }');
+    expect(css).toContain("[data-do-now] > h4");
+  });
   it("is more compact in a short frame", () => {
     const css = readFileSync("src/app/globals.css", "utf8");
     expect(css).toMatch(/@media \(max-height: 720px\) \{[^}]*\[data-card-title\], \[data-quip\], \[data-risk\] \{ display: none; \}/);

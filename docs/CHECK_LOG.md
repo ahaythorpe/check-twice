@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.45.0 Fits the Frame
+
+What changed: second pass on the embedded frame note. In a frame under 720 px high the big seal and the small labels are hidden and the text is a little smaller. The reply for family now fits on screen at 420 by 560. 360 by 520 and 320 by 500.
+How to test: embed the site in a 360 by 520 frame. Tap Parcel fee. The stop line. verdict. what to do and the whole reply bubble are on screen.
+Which note drove it: a builder (18 Dec). Handle to add.
+
 ## v3.44.0 No Hunting
 
 What changed: the result scrolls itself into view. The safe reply for family is a visible bubble under What to do (it was folded). In a frame under 720 px high the card hides the small title. the Elf's line and the risk line. and the safe reply comes before Block and Report.

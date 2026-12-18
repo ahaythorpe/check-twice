@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.45.0",
+    name: "Fits the Frame",
+    date: "2026-12-18",
+    shipped: ["In a short frame the big wax seal and the small labels step aside because the red stop line already says the verdict", "The reply for family fits on screen in a 420 by 560, 360 by 520 and 320 by 500 frame", "Checked on the live site with the verdict and the reply in view and no scrolling"],
+    drivenBy: "A builder on 18 Dec: make the verdict and the reply for family visible without scrolling inside the embedded frame.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.44.0",
     name: "No Hunting",
     date: "2026-12-18",

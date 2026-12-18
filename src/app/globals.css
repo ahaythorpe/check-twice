@@ -1550,4 +1550,10 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
   [data-do-now] [data-report-now] { order: 2; }
   [data-do-now] [data-family-more] { order: 3; }
   [data-do-now] .msg-bubble { font-size: 15px; padding: 8px 12px; }
+  /* the red stop line already says the verdict, so the big wax seal can wait for a taller frame */
+  [data-guide="stamp"] > *:first-child { display: none; }
+  [data-do-now] > h4, [data-family-short] > p:first-child { display: none; }
+  [data-do-now] > p { font-size: 18px; line-height: 1.25; }
 }
+
+@media (max-height: 720px) and (max-width: 340px) { [data-do-now] .msg-bubble { font-size: 13.5px; padding: 6px 10px; line-height: 1.25; } [data-do-now] > p { font-size: 16px; } }
