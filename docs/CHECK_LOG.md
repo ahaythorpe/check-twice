@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.44.0 No Hunting
+
+What changed: the result scrolls itself into view. The safe reply for family is a visible bubble under What to do (it was folded). In a frame under 720 px high the card hides the small title. the Elf's line and the risk line. and the safe reply comes before Block and Report.
+How to test: embed the site in a 420 by 560 frame. Tap Parcel fee. The stop line. verdict. what to do and the safe reply are all on screen.
+Which note drove it: a builder (18 Dec). Their words: "make the verdict and safe reply visible without scrolling inside the embedded frame, since they were easy to miss at first." They also wrote a 98% verdict: Check Twice shows points and never a percentage. Handle to add.
+
 ## v3.43.0 Points Explained
 
 What changed: the Risk score box is folded and shows the points total. Opened it lists each warning sign with its points, the total, and what the total means (NICE 0 to 1. NOT SURE 2 to 4. NAUGHTY 5 or more) with the current band marked.
