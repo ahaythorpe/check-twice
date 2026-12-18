@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.42.0 Message Bubble
+
+What changed: under See the message and checklist the family message is a blue text message bubble. Tapping it copies it.
+How to test: open Home. Tap Parcel fee. Open See the message and checklist. Tap the bubble.
+Which note drove it: Bella (18 Dec).
+
 ## v3.41.0 Stop Line
 
 What changed: a big red line at the very top of a NAUGHTY result says what not to do (DO NOT TAP. DO NOT PAY. or DO NOT SEND MONEY. or DO NOT SHARE ANY CODE.). A calmer amber STOP. CHECK ANOTHER WAY FIRST. for a NOT SURE. Nothing for a real message. Wraps on a narrow screen.

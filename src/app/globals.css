@@ -1535,3 +1535,7 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 .stop-line { margin: 0; border-radius: 18px; border: 4px solid; padding: 10px 12px; text-align: center; text-wrap: balance; overflow-wrap: anywhere; font-family: var(--font-fredoka), var(--font-baloo), ui-rounded, sans-serif; font-weight: 900; line-height: 1.05; letter-spacing: 0.02em; font-size: clamp(1.45rem, 7.4vw, 2.1rem); box-shadow: 0 4px 0 rgb(0 0 0 / 0.2); }
 .stop-line-red { background: #b3202a; border-color: #7a0c1e; color: #ffffff; }
 .stop-line-amber { background: #f2c14e; border-color: #7a5a14; color: #2a1600; font-size: clamp(1.2rem, 6vw, 1.6rem); }
+
+/* The family message as a text message (Bella. 18 Dec): a blue sent bubble. Tap it to copy. */
+.msg-bubble { display: block; width: fit-content; max-width: 92%; margin: 6px 0 0 auto; padding: 10px 14px; border: 0; border-radius: 20px 20px 4px 20px; background: #1f7aec; color: #ffffff; font-size: 16px; line-height: 1.3; text-align: left; cursor: pointer; overflow-wrap: anywhere; box-shadow: 0 2px 0 rgb(0 0 0 / 0.18); }
+.msg-bubble:active { transform: translateY(1px); }

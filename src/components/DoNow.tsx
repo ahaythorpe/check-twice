@@ -78,7 +78,14 @@ export function DoNow({ result }: { result: CheckResult }) {
       {checklist && (
         <details data-family-more className="mt-2">
           <summary className="cursor-pointer text-[14px] font-bold">See the message and checklist</summary>
-          <p className="mt-1 text-[14px] leading-snug">{familyNote(result)}</p>
+          {/* The family message looks like the text you will send, and tapping it copies it (Bella. 18 Dec). */}
+          <p className="mt-2 text-[12px] font-bold tracking-wider text-muted uppercase">Message to your family</p>
+          <button type="button" data-family-bubble onClick={copyShort} aria-label="Copy this message to your family" className="msg-bubble">
+            {familyNote(result)}
+          </button>
+          <p role="status" className="mt-1 text-right text-[12px] font-bold text-muted">
+            {sent === "copied" ? "✓ Copied. Paste it in your family chat" : sent === "blocked" ? "Your browser blocked the copy. Hold the words to copy them." : "Tap the message to copy it"}
+          </p>
         <button type="button" data-copy-checklist onClick={copy} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-gold/30 text-[14px] font-bold">
           {state === "copied" ? "Copied. Paste it in your family chat" : "Copy checklist for family"}
         </button>

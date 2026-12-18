@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.42.0",
+    name: "Message Bubble",
+    date: "2026-12-18",
+    shipped: ["The family message looks like a text message: a blue sent bubble", "Tap the bubble and it copies", "It says Tap the message to copy it and then Copied"],
+    drivenBy: "Bella on 18 Dec: format the family message as a message you can tap.",
+    source: "own testing",
+  },
+  {
     tag: "v3.41.0",
     name: "Stop Line",
     date: "2026-12-18",
