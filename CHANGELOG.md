@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.32.0 "Proof You Can See" - 2026-12-18
+
+Driven by: Bella (18 Dec): crystal clear proof for the repeat testers, a candy cane look for feedback, and videos that follow new feedback.
+
+- ▸ Repeat testers open to show their notes as 1, 2, 3.
+- ▸ You said, we changed in two columns. Their exact words in candy cane lettering.
+- ▸ Kind words on top. An Elf opens a present and says thank you.
+- ▸ The timeline is open with an Elf chasing a Gremlin down the pole.
+- ▸ Videos take their counts from the notes. New reveal scene with real screenshots.
+
 ## v3.31.0 "One Calm Switch" - 2026-12-18
 
 Driven by: a builder on 18 Dec: Calm view repeated five times down the page and the verdict card repeated the chat bubble.

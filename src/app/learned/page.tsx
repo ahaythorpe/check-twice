@@ -73,6 +73,9 @@ export default function Learned() {
       </section>
       </Drawer>
 
+      {/* Kind words sit on top of the feedback with the versions (Bella. 18 Dec). */}
+      <WaitingNotes />
+
       <section id="notes" aria-labelledby="notes-heading" className="flex scroll-mt-4 flex-col gap-4">
         <h2 id="notes-heading" className="display text-2xl font-semibold">
           You said, we changed
@@ -91,18 +94,33 @@ export default function Learned() {
         ) : (
           <ul className="flex flex-col gap-4">
             {FEEDBACK.map((f) => (
-              <li key={`${f.pr}-${f.words}`} className="card flex flex-col gap-2 text-[15px]">
+              <li key={`${f.pr}-${f.words}`} data-said-changed className="card flex flex-col gap-3 text-[15px]">
                 <p className="text-sm text-muted">
                   <time dateTime={f.date}>{day(f.date)}</time> · {f.who} ({f.source === "peer builder" ? "internal tester" : f.source})
                 </p>
-                <blockquote className="display text-lg leading-snug">“{f.words}”</blockquote>
-                <p>
-                  <strong>What we changed: </strong>
-                  {f.change}{" "}
-                  <a href={`${REPO_URL}/pull/${f.pr}`} className="font-semibold underline underline-offset-4">
-                    PR #{f.pr}
-                  </a>
-                </p>
+                {/* Two columns (Bella. 18 Dec): their exact words in candy cane lettering, and what we changed. */}
+                <div className="grid gap-3 md:grid-cols-2">
+                  <div className="said-col said-you">
+                    <p className="cane-letters" aria-hidden>
+                      YOU SAID
+                    </p>
+                    <blockquote className="display text-lg leading-snug">
+                      <span className="sr-only">You said: </span>“{f.words}”
+                    </blockquote>
+                  </div>
+                  <div className="said-col said-we">
+                    <p className="cane-letters cane-green" aria-hidden>
+                      WE CHANGED
+                    </p>
+                    <p>
+                      <span className="sr-only">We changed: </span>
+                      {f.change}{" "}
+                      <a href={`${REPO_URL}/pull/${f.pr}`} className="font-semibold underline underline-offset-4">
+                        PR #{f.pr}
+                      </a>
+                    </p>
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
@@ -110,8 +128,9 @@ export default function Learned() {
       </section>
 
       {/* Every note that changed something. outside people builders and my own tests. */}
+      <Drawer name="all-notes" title={`📋 Every note that changed something (${NOTES.length})`}>
       <section data-all-notes aria-labelledby="all-heading" className="card flex flex-col gap-3">
-        <h2 id="all-heading" className="display text-xl font-semibold">
+        <h2 id="all-heading" className="sr-only">
           Every note that changed something
         </h2>
         <ul className="flex flex-col gap-2 text-[15px]">
@@ -123,17 +142,17 @@ export default function Learned() {
           ))}
         </ul>
       </section>
+      </Drawer>
 
-      <WaitingNotes />
 
-      <footer className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5 text-sm font-semibold">
-        <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="underline underline-offset-4">
+      <footer className="flex flex-wrap gap-3 border-t border-line pt-5">
+        <a href={`${REPO_URL}/pulls?q=is%3Apr+is%3Amerged`} className="green-btn">
           Every merged PR
         </a>
-        <a href={`${REPO_URL}/releases`} className="underline underline-offset-4">
+        <a href={`${REPO_URL}/releases`} className="green-btn">
           All releases
         </a>
-        <a href={`${REPO_URL}/blob/main/docs/CHECK_LOG.md`} className="underline underline-offset-4">
+        <a href={`${REPO_URL}/blob/main/docs/CHECK_LOG.md`} className="green-btn">
           Check log
         </a>
       </footer>
