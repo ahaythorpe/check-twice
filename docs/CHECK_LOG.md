@@ -1024,3 +1024,9 @@ Which note drove it: @josedelbanks (18 Dec).
 What changed: a short result with the details folded. A summary of all feedback on Progress and Feedback.
 How to test: tap the Parcel fee sample. Then tap Show the details.
 Which note drove it: @jammyverse (18 Dec).
+
+## v3.29.0 Help That Leads to Linq
+
+What changed: the helper leads with iMessage. checklists with real links. five 3D rooms and the snatch.
+How to test: tap Step by step help. Tap I paid. Then check a sample and visit Santa's Workshop.
+Which note drove it: Bella (18 Dec).

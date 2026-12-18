@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.29.0 "Help That Leads to Linq" - 2026-12-18
+
+Driven by: Bella on 18 Dec: Linq first. real links and steps. graphs and checklists. 3D animations.
+
+- 💬 Step by step help (was the Elf agent) opens with iMessage by Linq and shows which word to text for a step.
+- ✅ Say what happened and get a checklist with a progress ring. report links and bank numbers to tap.
+- 🧝 All five workshop rooms are open as 3D scenes. A villain snatches your parcel or money and is netted.
+- 📊 Scam or real is a test you answer. with a match meter and the real company's site.
+
 ## v3.28.0 "In Short" - 2026-12-18
 
 Driven by: @jammyverse on 18 Dec: the result is still quite long.
