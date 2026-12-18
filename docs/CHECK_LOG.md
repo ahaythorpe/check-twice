@@ -1030,3 +1030,9 @@ Which note drove it: @jammyverse (18 Dec).
 What changed: the helper leads with iMessage. checklists with real links. five 3D rooms and the snatch.
 How to test: tap Step by step help. Tap I paid. Then check a sample and visit Santa's Workshop.
 Which note drove it: Bella (18 Dec).
+
+## v3.30.0 Phone First
+
+What changed: the phone replaces the paste box. the Elf pops out on a first visit. repeat users are shown.
+How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
+Which note drove it: Bella (18 Dec).
