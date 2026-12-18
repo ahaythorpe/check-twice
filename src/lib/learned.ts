@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.51.0",
+    name: "iMessage First",
+    date: "2026-12-19",
+    shipped: ["The first screen is about iMessage: Scam text? Text the Elf. then the Linq START button and three plain steps", "Real iMessage, powered by Linq, with a link to watch real iMessage checks", "The web phone is the same Elf for people without an iPhone", "Themes and the country fold into one small line so the first screen is calmer", "The Elf's hello waits until the page has settled so it never covers START", "A fix to the verdict clip in the demo so the picture matches the words"],
+    drivenBy: "A builder on 19 Dec: the site felt a little over-decorated and steered me toward the web more than iMessage. Given Linq, the iMessage screen might deserve the focus.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.50.0",
     name: "Card Under the Phone",
     date: "2026-12-19",

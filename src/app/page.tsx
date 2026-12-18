@@ -76,17 +76,45 @@ export default function Home() {
           {/* The candy cane bar is the main menu (Bella. 17 Dec). Calm view is a small link at the foot of the page. */}
           <CalmTop />
           <div className="fun-top">
-            <TopTabs above={<><ChristmasThemes /><ThemeSwitcher /></>} />
+            <TopTabs
+              above={
+                // Themes and the country are one small folded line so the first screen is about iMessage (a builder. 19 Dec: over-decorated).
+                <details data-look className="look-details w-full">
+                  <summary>🎨 Look and place</summary>
+                  <ChristmasThemes />
+                  <ThemeSwitcher />
+                </details>
+              }
+            />
             <CheckShortcut />
           </div>
         </div>
 
         {/* Check first (two testers. 16 Dec): the paste box and START are on the first phone screen. under the tabs and themes. */}
         <div data-check-first className="relative z-[2] flex w-full max-w-xl flex-col items-center gap-1">
-          <h1 className="display sticker text-center text-[1.55rem] leading-[1.05] font-bold sm:text-5xl">Is that message a scam?</h1>
-          {/* Linq is the main way in: the real message in Messages. The box below is for everyone else (Bella. 17 Dec). */}
+          <h1 className="display sticker text-center text-[1.75rem] leading-[1.05] font-bold sm:text-5xl">Scam text? Text the Elf.</h1>
+          {/* iMessage first (a builder. 19 Dec: given Linq, the iMessage screen deserves the focus). The web phone below is for people without an iPhone. */}
+          <p data-imessage-first className="scene-note text-center text-[15px] font-bold text-fg">Forward any weird text to the Elf in iMessage. It replies in seconds. No app. No login.</p>
           <StartButton />
-          <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? This phone is live. Paste a message into it.</p>
+          <ol data-imessage-steps className="mt-1 flex flex-wrap justify-center gap-1.5">
+            {["Text START", "Forward the weird text", "NAUGHTY or NICE in seconds"].map((t, i) => (
+              <li key={t} className="imsg-step">
+                <b aria-hidden>{i + 1}</b>
+                {t}
+              </li>
+            ))}
+          </ol>
+          <p data-linq-line className="scene-note text-center text-[13px] font-bold text-fg">
+            Real iMessage, powered by{" "}
+            <a href="https://linqapp.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              Linq
+            </a>
+            .{" "}
+            <Link href="/wall" className="underline underline-offset-2">
+              Watch real iMessage checks
+            </Link>
+          </p>
+          <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? The same Elf is here on the web:</p>
           {/* The phone replaces the paste box (Bella. 18 Dec): one place to type. and it looks like iMessage. */}
           <div id="scan-top" className="flex w-full scroll-mt-12 flex-col items-center gap-3 pt-3 pb-1">
             <PhoneStage>
@@ -144,7 +172,7 @@ export default function Home() {
       </section>
 
       <div className="flex w-full flex-col items-center gap-3 text-center">
-        <h2 className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">Scam text? Text the Elf.</h2>
+        <h2 className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">Santa&apos;s Scam Desk</h2>
         <ThemeTip />
         <Link href="/chat" data-chat-link className="chip border-gold bg-gold/15 text-[15px]">
           <span aria-hidden>💬</span> Open the chat on its own page

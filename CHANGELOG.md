@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.51.0 "iMessage First" - 2026-12-19
+
+Driven by: a builder on 19 Dec: the site felt over-decorated and steered toward the web more than iMessage. Given Linq the iMessage screen should have the focus.
+
+- ▸ The first screen: Scam text? Text the Elf. Then the Linq START button, three steps and Real iMessage powered by Linq.
+- ▸ The web phone is labelled as the same Elf for people without an iPhone.
+- ▸ Themes and the country fold into one small line. The Elf's hello waits 7 seconds.
+
 ## v3.50.0 "Card Under the Phone" - 2026-12-19
 
 Driven by: a builder on 19 Dec: the full result card sat far below the sample messages.
