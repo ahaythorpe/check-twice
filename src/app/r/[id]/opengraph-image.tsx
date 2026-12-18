@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { LABELS } from "@/lib/brain";
 import { getResult } from "@/lib/store";
 
-export const alt = "Naughty or Nice? The Elf's verdict on a message";
+export const alt = "Check Twice: the Elf's verdict on a message";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

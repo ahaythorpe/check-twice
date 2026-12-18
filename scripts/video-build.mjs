@@ -101,7 +101,14 @@ function phone(id, media, dur, cls = "") {
     const fit = media.fit ?? (media.crop ? "cover" : "contain");
     inner = `<img id="${id}-i" class="shot" src="${src}" alt="" style="${fit === "cover" ? style : "height:100%;top:0"};object-fit:${fit}" />`;
   }
-  return `<div id="${id}" class="phone ${cls}${media?.zoom ? " zoom" : ""}" style="--focus:${r2((media?.focus ?? 0) * -100)}%"><div class="screen">${inner}</div></div>`;
+  // a still picture in a before and after or a set of four gets a frame of its own shape
+  let width = "";
+  if (src && !isVideo(src) && cls !== "left") {
+    const [w, h] = execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", join(ROOT, media.src)]).toString().trim().split(",").map(Number);
+    const tall = cls === "small" ? 650 : 584;
+    width = `;width:${Math.round(Math.min(420, (tall - 20) * (w / h) + 20))}px`;
+  }
+  return `<div id="${id}" class="phone ${cls}${media?.zoom ? " zoom" : ""}" style="--focus:${r2((media?.focus ?? 0) * -100)}%${width}"><div class="screen">${inner}</div></div>`;
 }
 
 const SEALS = data.seals ?? {};
@@ -168,11 +175,11 @@ function sceneHtml(sid, s) {
   <div class="half"><p class="tag after">${al}</p>${phone(`${sid}-a`, s.after, dur)}${seal(`${sid}-as`, s.after?.seal)}</div>
 </div>
 <div class="bar"><h2 id="${sid}-h">${cap}</h2>${who}${quote}</div>`;
-      tl.push(`tl.fromTo("#${sid}-b",{opacity:0,y:120,rotationY:38,transformPerspective:1400},{opacity:1,y:0,rotationY:12,transformPerspective:1400,duration:0.6,ease:"power3.out"},0);`);
-      tl.push(`tl.fromTo("#${sid}-a",{opacity:0,y:120,rotationY:-38,transformPerspective:1400},{opacity:${s.compare ? 1 : 0.35},y:0,rotationY:-12,transformPerspective:1400,duration:0.6,ease:"power3.out"},0.12);`);
+      tl.push(`tl.fromTo("#${sid}-b",{opacity:0,y:120},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0);`);
+      tl.push(`tl.fromTo("#${sid}-a",{opacity:0,y:120},{opacity:${s.compare ? 1 : 0.35},y:0,duration:0.6,ease:"power3.out"},0.12);`);
       // compare: true shows both at full strength (two reviews side by side). else BEFORE dims when AFTER lands
       if (!s.compare) tl.push(`tl.to("#${sid}-b",{opacity:0.35,duration:0.3},${flip});`);
-      if (!s.compare) tl.push(`tl.to("#${sid}-a",{opacity:1,scale:1.08,rotationY:0,duration:0.4,ease:"back.out(2)"},${flip});`);
+      if (!s.compare) tl.push(`tl.to("#${sid}-a",{opacity:1,scale:1.05,duration:0.4,ease:"back.out(2)"},${flip});`);
       if (s.before?.seal) tl.push(`tl.fromTo("#${sid}-bs",{opacity:0,scale:2.4,rotation:-20},{opacity:1,scale:1,rotation:-8,duration:0.3,ease:"power4.in"},0.7);`);
       if (s.after?.seal) tl.push(`tl.fromTo("#${sid}-as",{opacity:0,scale:2.4,rotation:-20},{opacity:1,scale:1,rotation:-8,duration:0.3,ease:"power4.in"},${flip + 0.4});`);
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0},{opacity:1,duration:0.4},0.2);`);

@@ -25,8 +25,8 @@ import { Drawer } from "@/components/Drawer";
 import { RememberGrid } from "@/components/RememberGrid";
 
 export const metadata: Metadata = {
-  title: "Progress · Naughty or Nice?",
-  description: "Every version of Naughty or Nice? with before and after screenshots and what drove the change.",
+  title: "Progress · Check Twice",
+  description: "Every version of Check Twice with before and after screenshots and what drove the change.",
 };
 
 function Shot({ src, label, alt }: { src: string; label: string; alt: string }) {

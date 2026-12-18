@@ -110,7 +110,7 @@
       "dur": 5,
       "bg": "beach",
       "caption": "Watch Santa catch the villains.",
-      "sub": "Flip through the themes. Check the message twice.",
+      "sub": "Check Twice: Santa's Scam Desk",
       "sfx": [
         {
           "kind": "bell",
@@ -667,7 +667,7 @@
       "layout": "parade",
       "dur": 4,
       "caption": "Don't click it. Text it.",
-      "sub": "check-twice.vercel.app",
+      "sub": "Check Twice: Santa's Scam Desk. check-twice.vercel.app",
       "sfx": [
         {
           "kind": "bell",
@@ -1311,7 +1311,7 @@
       "dur": 6,
       "bg": "globe",
       "caption": "How far did the Elf move?",
-      "sub": "Check Twice. Don't click it. Text it.",
+      "sub": "Check Twice: Santa's Scam Desk",
       "walkTo": -1500,
       "parade": [
         "nerd-elf",
@@ -1333,7 +1333,7 @@
         }
       ],
       "vo": {
-        "text": "This is Check Twice. An Elf that tells you if a message is a scam.",
+        "text": "This is Check Twice. Santa's scam desk. An Elf tells you if a message is a scam.",
         "file": "video/vo/x-title.m4a"
       }
     },
@@ -1814,7 +1814,7 @@
       "dur": 7,
       "bg": "globe",
       "caption": "Don't click it. Text it.",
-      "sub": "check-twice.vercel.app",
+      "sub": "Check Twice: Santa's Scam Desk. check-twice.vercel.app",
       "walkTo": -2900,
       "parade": [
         "santa",

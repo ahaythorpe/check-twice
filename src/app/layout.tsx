@@ -30,9 +30,9 @@ const EARLY_TAP = `addEventListener("click",function(e){if(window.__awake)return
 export const metadata: Metadata = {
   // Link previews in Messages and social apps need full addresses for the picture (src/app/opengraph-image.jpg).
   metadataBase: new URL("https://check-twice.vercel.app"),
-  openGraph: { type: "website", siteName: "Naughty or Nice?", url: "/" },
+  openGraph: { type: "website", siteName: "Check Twice: Santa's Scam Desk", url: "/" },
   twitter: { card: "summary_large_image" },
-  title: "Naughty or Nice? · Santa's Scam Desk: don't click it, text it",
+  title: "Check Twice: Santa's Scam Desk. Don't click it, text it",
   description: "Forward any weird text to Santa's Scam Desk. An Elf checks it twice and stamps it NAUGHTY or NICE in seconds. No app. No login.",
 };
 

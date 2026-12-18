@@ -17,7 +17,7 @@ import { lastTurns } from "@/lib/store";
 import { safeTurns } from "@/lib/turns";
 
 export const metadata: Metadata = {
-  title: "The Naughty List · Naughty or Nice?",
+  title: "The Naughty List · Check Twice",
   description: "Scams the Elf caught this week, counted from real checks. No personal details.",
 };
 

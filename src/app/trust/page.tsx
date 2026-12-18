@@ -9,7 +9,7 @@ import { LanguageProof } from "@/components/LanguageProof";
 import { evalSummary, pct } from "@/lib/evalscore";
 
 export const metadata: Metadata = {
-  title: "Trust · Naughty or Nice?",
+  title: "Trust · Check Twice",
   description: "How often the Elf gets it right, what it gets wrong, and what happens to your message.",
 };
 

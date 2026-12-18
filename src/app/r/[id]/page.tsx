@@ -12,7 +12,7 @@ import { familyWarning } from "@/lib/stopit";
 import { getResult } from "@/lib/store";
 
 export const metadata: Metadata = {
-  title: "Your report · Naughty or Nice?",
+  title: "Your report · Check Twice",
   description: "The Elf checked a message twice. See the warning signs and what to do next.",
   robots: { index: false, follow: false },
 };

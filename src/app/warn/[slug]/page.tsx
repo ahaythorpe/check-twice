@@ -11,7 +11,7 @@ export const generateStaticParams = () => allWarnings();
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const w = parseWarning((await params).slug);
-  if (!w) return { title: "Naughty or Nice?" };
+  if (!w) return { title: "Check Twice: Santa's Scam Desk" };
   const title = `Family warning: ${warningTitle(w).toLowerCase()} is going around`;
   return { title, description: "Do not tap the link or pay. See what to do and check your own message.", openGraph: { title }, robots: { index: false, follow: false } };
 }
