@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.54.0 "Santa's Mail Room on Home" - 2026-12-19
+
+Driven by: Bella on 19 Dec: Santa's mail room too.
+
+- ▸ Santa's 3D Mail Room shows live on Home under the sleigh. It loads only when scrolled to.
+
 ## v3.53.0 "The Sleigh Flies on Home" - 2026-12-19
 
 Driven by: Bella on 19 Dec: where are the beautiful 3D animations we planned, like Santa's sleigh?

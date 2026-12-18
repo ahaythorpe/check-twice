@@ -20,6 +20,8 @@ import { NextSection } from "@/components/NextSection";
 import { PROMISES } from "@/lib/how-it-works";
 import { PasteHelp } from "@/components/PasteHelp";
 import { HomeCheck } from "@/components/HomeCheck";
+import { ElfScene3D } from "@/components/ElfScene3D";
+import { InView } from "@/components/InView";
 import { SleighRun3D } from "@/components/SleighRun3D";
 import { StartButton } from "@/components/StartButton";
 import { ChristmasThemes, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
@@ -130,6 +132,17 @@ export default function Home() {
               <Link href="/sleigh" data-sleigh-link className="green-btn no-underline">
                 🛷 Play the Sleigh Run
               </Link>
+            </section>
+            {/* Santa's Mail room, live on Home too. It loads only when scrolled to (Bella. 19 Dec). */}
+            <section data-mail-teaser aria-label="Santa's Mail room" className="flex w-full max-w-md flex-col items-center gap-2 pt-4">
+              <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Mail Room</h2>
+              <InView>
+                <ElfScene3D scene="mail" caption="Your message is in the post." />
+              </InView>
+              <p className="scene-note text-center text-[14px] font-bold text-fg">Every message is sorted here before the Elves read it.</p>
+              <a href="#scan-top" data-mail-link className="green-btn no-underline">
+                ✉️ Send it your own message
+              </a>
             </section>
           </div>
         </div>
