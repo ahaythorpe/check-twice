@@ -27,3 +27,19 @@ describe("iMessage first", () => {
     expect(readFileSync("src/components/AskElf.tsx", "utf8")).toMatch(/setGreet\(true\), 7000/);
   });
 });
+
+describe("a big check with the Elf button in the hero block (Bella. 19 Dec)", () => {
+  it("has the START button again under the Check Twice header, with the web option under it", () => {
+    const page = readFileSync("src/app/page.tsx", "utf8");
+    const at = page.indexOf("data-check-with-elf");
+    expect(at).toBeGreaterThan(page.indexOf("data-hero-sub"));
+    expect(page.slice(at, at + 700)).toContain("<StartButton />");
+    expect(page.slice(at, at + 700)).toContain('href="#scan-top" data-check-here');
+  });
+});
+
+describe("the fake scam text drawer is readable (Bella. 19 Dec)", () => {
+  it("is solid and not see-through", () => {
+    expect(readFileSync("src/app/globals.css", "utf8")).toMatch(/\.page-drop \{ background: #12281f; color: #fff7e6;/);
+  });
+});

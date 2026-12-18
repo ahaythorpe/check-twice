@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.56.0",
+    name: "Back Out and Readable",
+    date: "2026-12-19",
+    shipped: ["The Sleigh Run has a way back before, during and after a run: a Back to the Elf link, an Exit button while playing and Back to Home on the score card", "A big START with the Elf button sits under the Check Twice header with the web option under it", "The Try a fake scam text drawer is solid so the words can be read over the snow globe"],
+    drivenBy: "Bella on 19 Dec: you should be able to click back out of the Sleigh Run, there should be a big check with the Elf button under the header, and the fake scam drawer is too transparent.",
+    source: "own testing",
+  },
+  {
     tag: "v3.55.0",
     name: "Notes Up To Date",
     date: "2026-12-19",

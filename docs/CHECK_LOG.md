@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.56.0 Back Out and Readable
+
+What changed: /sleigh has Back to the Elf at the top. an Exit button during a run and Back to Home on the score card. Home has the START button again under the Check Twice header plus Or check a message here on the web. The page-drop drawers are solid dark green.
+How to test: open Sleigh Run, play, tap Exit or Back. Open Home and scroll to the Check Twice header block. Read the Try a fake scam text bar.
+Which note drove it: Bella (19 Dec).
+
 ## v3.55.0 Notes Up To Date
 
 What changed: read the Merry Shipmas inbox (36 notes). Added the eight new ones to src/lib/story.ts with handles and exact words, grouped them in themes.ts and listed them in docs/PLATFORM-NOTES.md and docs/FEEDBACK.md. Added one kind comment (handle not known) to KIND. Handles put into the version history. Regenerated the all-notes picture (37). The Merry Shipmas version count is 37.

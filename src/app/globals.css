@@ -1561,3 +1561,7 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 .look-details > summary::-webkit-details-marker { display: none; }
 .imsg-step { display: flex; align-items: center; gap: 6px; border-radius: 9999px; border: 2px solid #1b1b1b; background: #fffdf6; padding: 4px 11px 4px 5px; font-size: 13px; font-weight: 800; color: #1b1b1b; }
 .imsg-step b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 9999px; background: #c8102e; color: #fff; font-size: 13px; }
+
+/* The fake scam text drawer was see-through over the snow globe and hard to read (Bella. 19 Dec). Solid dark green. */
+.page-drop { background: #12281f; color: #fff7e6; border-color: #f2c14e; box-shadow: 0 4px 0 rgb(0 0 0 / 0.25); }
+.page-drop > summary span { opacity: 1; color: #f1e6c8; }
