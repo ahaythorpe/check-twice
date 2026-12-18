@@ -31,6 +31,16 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.27.0",
+    name: "Right Post Office",
+    date: "2026-12-18",
+    shipped: ["A Mexican parcel scam is compared with Correos de México", "Chile and Costa Rica have their own Correos too", "With no clue in the message no country's site is named"],
+    drivenBy: "@josedelbanks on 18 Dec: a Mexican scam was compared with Spain's correos.es.",
+    source: "peer builder",
+    noteAt: "18 Dec, 10:49 am",
+    shots: [{ what: "Why a Mexican parcel scam is a scam", before: "before-correos.jpg", after: "after-correos.jpg", beforeAt: "18 Dec, 10:58 am", afterAt: "18 Dec, 11:00 am" }],
+  },
+  {
     tag: "v3.26.0",
     name: "Warning Link",
     date: "2026-12-18",
@@ -845,6 +855,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-18",
+    who: "@josedelbanks",
+    source: "peer builder",
+    words: "a Mexican parcel scam in Spanish was caught (10 pts), but it compared the link to correos.es (Spain). Matching the courier to the user's country would help.",
+    change: "The Elf now picks the post office from clues in the message: Mexico. Chile. Costa Rica or Spain. With no clue it names none.",
+    pr: 170,
+  },
   {
     date: "2026-12-18",
     who: "@liu-5",
