@@ -12,7 +12,7 @@ import { siteCounts } from "@/lib/visits";
 import { feedbackSummary } from "@/lib/feedback-form";
 import { characterArt } from "@/lib/art";
 import { EVAL_ITEMS, score } from "@/lib/evalscore";
-import { KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
+import { KIND, KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
 import { WaitingNotes } from "@/components/WaitingNotes";
 import { REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
 import { COMMIT_TOTALS, releaseTime } from "@/lib/version-commits";
@@ -159,7 +159,7 @@ const CAME_BACK = new Set(NOTES.filter((n) => n.back).map((n) => n.who)).size;
 const OUTSIDE = ["Shane", "Delia", "Ragen", "Shri"];
 const RIGHT = EVAL_ITEMS.length - score((v) => v === "NAUGHTY").fn - score((v) => v !== "NICE").fp;
 const PARADE = ["santa", "porch-pirate", "bin-chicken", "postie-elf", "card-shark", "father-christmas", "krampus", "catfish", "sheriff-elf", "drop-bear", "snake-oil-snake", "parcel-fox", "tax-weasel", "world-santa", "chip-thief-seagull", "nerd-elf"];
-const WHOSE = { "outside user": "Outside person", "peer builder": "Builder", "own testing": "My own test" } as const;
+const WHOSE = { "outside user": "Outside person", "peer builder": "Internal tester", "own testing": "My own test" } as const;
 
 // Two phone-sized pictures side by side. Tap one to see it whole.
 function Pair({ before, after, what, beforeLabel = "Before", afterLabel = "After" }: { before?: string; after: string; what: string; beforeLabel?: string; afterLabel?: string }) {
@@ -366,8 +366,8 @@ export default function Progress() {
         <ul data-facts className="card grid grid-cols-2 gap-2 text-[14px] sm:grid-cols-4">
           {[
             [NOTES.filter((n) => n.part === "outside").length, "external: outside users", "#part-outside"],
-            [NOTES.filter((n) => n.part === "builder").length, "builder feedback", "#part-builder"],
-            [NOTES.filter((n) => n.part === "own").length, "internal testing", "#part-own"],
+            [NOTES.filter((n) => n.part === "builder").length + KIND.length, "notes from internal testers", "#part-builder"],
+            [NOTES.filter((n) => n.part === "own").length, "my own tests", "#part-own"],
             [DAYS, `days. ${day(VERSIONS[VERSIONS.length - 1].date)} to ${day(VERSIONS[0].date)}`, "#versions"],
           ].map(([n, label, href]) => (
             <li key={label}>

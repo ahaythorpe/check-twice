@@ -142,6 +142,12 @@ function sceneHtml(sid, s) {
       if (sub) tl.push(`tl.fromTo("#${sid}-s",{opacity:0},{opacity:1,duration:0.5},0.8);`);
       break;
     }
+    case "wall": {
+      // one full picture. every note on one screen
+      body = `<img id="${sid}-w" src="${asset(s.image)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain" />`;
+      tl.push(`tl.fromTo("#${sid}-w",{scale:1.06},{scale:1,duration:0.8,ease:"power2.out"},0);`);
+      break;
+    }
     case "phone": {
       body = `${phone(`${sid}-p`, s.media, dur, "left")}
 <div class="side">

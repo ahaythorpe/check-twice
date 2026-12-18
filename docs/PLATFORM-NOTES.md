@@ -1,8 +1,8 @@
-# Platform feedback: 26 notes from 24 builders (as of 18 Dec)
+# Platform feedback: 26 notes from 24 internal testers (as of 18 Dec)
 
 Read from the Merry Shipmas inbox on 18 Dec. Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
 
-| # | Builder | Received | Inbox link | Proof in this repo |
+| # | Internal tester | Received | Inbox link | Proof in this repo |
 | --- | --- | --- | --- | --- |
 | 1 | @conrs | 13 Dec | v3 | v2.3.0, PR #65 |
 | 2 | @elodie | 13 Dec | v2 | v2.2.0, PR #64 |

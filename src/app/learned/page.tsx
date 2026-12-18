@@ -57,7 +57,7 @@ export default function Learned() {
                 ))}
               </ul>
               <p className="rounded-xl bg-white p-3 text-[15px] ring-1 ring-line">
-                <strong>What drove it ({v.source}): </strong>
+                <strong>What drove it ({v.source === "peer builder" ? "internal tester" : v.source}): </strong>
                 {v.drivenBy}
               </p>
               <VersionLinks tag={v.tag} />
@@ -87,7 +87,7 @@ export default function Learned() {
             {FEEDBACK.map((f) => (
               <li key={`${f.pr}-${f.words}`} className="card flex flex-col gap-2 text-[15px]">
                 <p className="text-sm text-muted">
-                  <time dateTime={f.date}>{day(f.date)}</time> · {f.who} ({f.source})
+                  <time dateTime={f.date}>{day(f.date)}</time> · {f.who} ({f.source === "peer builder" ? "internal tester" : f.source})
                 </p>
                 <blockquote className="display text-lg leading-snug">“{f.words}”</blockquote>
                 <p>

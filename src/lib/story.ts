@@ -65,8 +65,8 @@ export const WAITING: { who: string; time: string; words: string; state: string 
 
 export const PARTS: { id: Part; title: string; line: string }[] = [
   { id: "outside", title: "External feedback: outside users", line: "Real people (20 points) and Progress (40 points). The only people we count as users." },
-  { id: "builder", title: "Builder feedback: other hackathon builders", line: "Progress (40 points): feedback fixes. Builders are not counted as users." },
-  { id: "own", title: "Internal testing: my own", line: "Progress (40 points): feedback fixes. I texted the Elf my own scams and fixed what it missed." },
+  { id: "builder", title: "Internal testers: other hackathon builders", line: "Progress (40 points): feedback fixes. They tested it and did not build it. They are not counted as users." },
+  { id: "own", title: "My own testing", line: "Progress (40 points): feedback fixes. I texted the Elf my own scams and fixed what it missed." },
 ];
 
 // The four questions judges score. word for word from merryshipmas.com/rules (read 17 Dec 2026).
