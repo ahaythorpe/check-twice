@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.30.0 "Phone First" - 2026-12-18
+
+Driven by: Bella on 18 Dec.
+
+- 📱 The live phone is the first thing on Home, in place of the paste box. Coloured samples sit under it and the full result follows.
+- 🧝 On a first visit the whole 3D Elf pops out of the round button and says who he is.
+- 🔁 Repeat users on Progress and Feedback: two internal testers and two outside testers came back.
+
 ## v3.29.0 "Help That Leads to Linq" - 2026-12-18
 
 Driven by: Bella on 18 Dec: Linq first. real links and steps. graphs and checklists. 3D animations.

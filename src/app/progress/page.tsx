@@ -16,6 +16,7 @@ import { EVAL_ITEMS, score } from "@/lib/evalscore";
 import { KIND, KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
 import { WaitingNotes } from "@/components/WaitingNotes";
 import { FeedbackSummary } from "@/components/FeedbackSummary";
+import { CameBack } from "@/components/CameBack";
 import { REPO_URL, VERSIONS, day, type Version } from "@/lib/learned";
 import { COMMIT_TOTALS, releaseTime } from "@/lib/version-commits";
 import { githubTotals } from "@/lib/github-totals";
@@ -399,6 +400,8 @@ export default function Progress() {
 
 
 
+
+      <CameBack />
 
       <FeedbackSummary />
 

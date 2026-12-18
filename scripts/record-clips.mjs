@@ -91,11 +91,11 @@ async function expectVerdict(word) {
   if (!got.includes(word)) throw new Error(`expected ${word} and got "${got}". Do not film this: it is a bug to fix first`);
 }
 async function check(words) {
-  await type("#msg", words);
-  await tap("button[type=submit]", "Check it");
+  await type("#chat-msg", words);
+  await tap("button[aria-label=Send]");
   await landed();
 }
-const sample = (label) => tap("[aria-label='Sample scams'] button", label);
+const sample = (label) => tap("[aria-label='Sample scams'] button[data-sample]", label);
 
 async function film(name, act) {
   frames = [];
@@ -154,7 +154,7 @@ const clips = {
     })),
   "d-paste": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sleep(1500), await sample("Parcel fee"), await sleep(1600)))),
   "d-inspect": async (n) => (await open(), await jump("#scan-top", 0.12), await sample("Parcel fee"), await film(n, async () => await sleep(1500))),
-  "d-verdict": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sample("Parcel fee"), await landed(), await sleep(3200), await glide("[data-guide=why]", 0.1, 1200), await sleep(1800), await glide("[data-score-meter]", 0.3, 1000), await sleep(1500)))),
+  "d-verdict": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sample("Parcel fee"), await landed(), await sleep(3200), await glide("[data-do-now]", 0.1, 1200), await sleep(1800), await glide("[data-in-short]", 0.2, 1000), await sleep(1500)))),
   "d-bonus-after": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await check(BONUS), await expectVerdict("NAUGHTY"), await sleep(3000)))),
   "bonus-after": async (n) => (await open(), await check(BONUS), await expectVerdict("NAUGHTY"), await sleep(2500), await toCard(), await still(n)),
   "d-samples": async (n) =>
@@ -192,21 +192,17 @@ const clips = {
     await film(n, async () => {
       await sleep(400);
       await js(`document.querySelector("[data-ask-elf]").click()`);
-      await sleep(3600);
-      await tap("[data-show-me]");
-      // watch the Elves work and the tree light up. then the answer lands
-      await sleep(700);
-      await js(`document.querySelector("[data-ask-panel] [data-agents]").scrollIntoView({block:"start",behavior:"smooth"})`);
-      await until(`document.querySelector("[data-check-elf]")`);
-      await js(`document.querySelector("[data-light-tree]").scrollIntoView({block:"center",behavior:"smooth"})`);
-      await sleep(1800);
-      await js(`document.querySelector("[data-check-elf]").scrollIntoView({block:"end",behavior:"smooth"})`);
+      await sleep(2600);
+      await tap("[data-elf-helper] button", "I paid");
+      await sleep(1400);
+      await tap("[data-elf-helper] input[type=checkbox]");
+      await sleep(1200);
+      await js(`document.querySelector("[data-ask-panel] [data-show-me]").scrollIntoView({block:"center",behavior:"smooth"})`);
       await sleep(900);
-      for (let i = 0; i < 4; i++) {
-        await js(`document.querySelectorAll("[data-check-elf] input")[${i}].click()`);
-        await sleep(380);
-      }
-      await sleep(900);
+      await tap("[data-ask-panel] [data-show-me]");
+      await until(`document.querySelector("[data-ask-panel] [data-scene=snatch]")`);
+      await js(`document.querySelector("[data-ask-panel] [data-scene=snatch]").scrollIntoView({block:"center",behavior:"smooth"})`);
+      await sleep(6500);
     })),
   "unknown1-after": async (n) => {
     await open("/chat");

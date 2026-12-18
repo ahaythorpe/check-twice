@@ -32,6 +32,10 @@ Read from the Merry Shipmas inbox on 18 Dec. Testers outside the hackathon are c
 | 26 | @josedelbanks | 18 Dec | v3.27.0 | v3.27.0, PR #170 |
 | 27 | @jammyverse | 18 Dec | none yet | v3.28.0, PR #174 |
 
+## Repeat users
+
+Four testers came back. Internal testers: @duc-34 (three rounds) and @elodie. Outside testers: Shane and Delia.
+
 "Inbox link" is the Merry Shipmas ship the note is linked to. It is a different numbering from the repo releases.
 
 One ask is still open: two builders (@wenfeng and @liu-5) saw a blank preview inside Merry Shipmas. It could not be reproduced.

@@ -19,12 +19,11 @@ import { HowItWorksSheet } from "@/components/HowItWorksSheet";
 import { NextSection } from "@/components/NextSection";
 import { PROMISES } from "@/lib/how-it-works";
 import { PasteHelp } from "@/components/PasteHelp";
-import { ScanBox } from "@/components/ScanBox";
+import { HomeCheck } from "@/components/HomeCheck";
 import { StartButton } from "@/components/StartButton";
 import { ChristmasThemes, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
 import { VillainRow } from "@/components/VillainRow";
 import { safeWall } from "@/lib/crowd";
-import { canReadScreenshots } from "@/lib/llm";
 import { checkMessageRules } from "@/lib/brain";
 
 // The layout of Bella's regional themes canvas (14 Dec): pick your country.
@@ -87,10 +86,13 @@ export default function Home() {
           <h1 className="display sticker text-center text-[1.55rem] leading-[1.05] font-bold sm:text-5xl">Is that message a scam?</h1>
           {/* Linq is the main way in: the real message in Messages. The box below is for everyone else (Bella. 17 Dec). */}
           <StartButton />
-          <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? Paste it here and check it.</p>
-          <div id="scan-top" className="w-full scroll-mt-12 pt-4 pb-1 sm:pt-14">
-            <ScanBox canReadImages={canReadScreenshots()} />
-            {/* Calm view right under the paste box. for parents (@adams. 17 Dec). */}
+          <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? This phone is live. Paste a message into it.</p>
+          {/* The phone replaces the paste box (Bella. 18 Dec): one place to type. and it looks like iMessage. */}
+          <div id="scan-top" className="flex w-full scroll-mt-12 flex-col items-center gap-3 pt-3 pb-1">
+            <PhoneStage>
+              <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
+            </PhoneStage>
+            <HomeCheck />
             <FunSwitch className="view-switch fun-inline" />
           </div>
           {/* Box first and themes below it (@wang-5). The gap above them is the window onto the scene. */}
@@ -143,20 +145,13 @@ export default function Home() {
         <FullScreenButton />
       </section>
 
-      <section aria-labelledby="text-heading" className="flex w-full flex-col items-center gap-3 text-center">
-        <h2 id="text-heading" className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">
-          Don&apos;t click it. Text it.
-        </h2>
-        <p className="scene-note max-w-md !rounded-2xl text-base text-fg sm:text-lg">This phone is live. Paste a weird message and the Elf answers. Same Elf as iMessage.</p>
+      <div className="flex w-full flex-col items-center gap-3 text-center">
+        <h2 className="display sticker text-[2rem] leading-[1.05] font-bold sm:text-5xl">Don&apos;t click it. Text it.</h2>
         <ThemeTip />
-        <PhoneStage>
-          {/* The real chat. not a recording: it talks to the same brain as iMessage and opens with the reply START gets there. */}
-          <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
-        </PhoneStage>
-        <Link href="/chat" data-chat-link className="chip mt-7 border-gold bg-gold/15 text-[15px]">
+        <Link href="/chat" data-chat-link className="chip border-gold bg-gold/15 text-[15px]">
           <span aria-hidden>💬</span> Open the chat on its own page
         </Link>
-      </section>
+      </div>
       </div>
 
       {/* v3.16.6 Room for the Globe: clear gaps between the sheets so the globe and the trees show whole. Never any words in a gap. */}
