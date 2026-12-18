@@ -20,6 +20,7 @@ export interface Note {
 }
 
 export const NOTES: Note[] = [
+  { part: "builder", who: "@jammyverse", date: "2026-12-18", time: "11:07", words: "the results page is still quite long. A concise summary of the key risks and next steps, with detailed explanations expandable, could help", fix: "The result shows what to do and the key risks. The explanations open with Show the details.", tag: "v3.28.0", pr: 174, shots: ["short-before", "short-after"] },
   { part: "builder", who: "@josedelbanks", date: "2026-12-18", time: "10:49", words: "it compared the link to correos.es (Spain). Matching the courier to the user's country would help.", fix: "The post office is picked from clues in the message. With no clue none is named.", tag: "v3.27.0", pr: 170, shots: ["correos-before", "correos-after"] },
   { part: "builder", who: "@liu-5", date: "2026-12-18", words: "a shareable verdict link would help people warn family members.", summary: "They also saw a blank preview inside Merry Shipmas. I could not make it happen again so that part is not fixed.", fix: "Share a warning link sends a page with the kind of scam and what to do. Never the message.", tag: "v3.26.0", pr: 168, shots: ["share-before", "share-after"] },
   { part: "builder", who: "@ul7ragamer", date: "2026-12-18", words: "the actual thinking process is quite hidden and very sudden. You could maybe add like a fun little loading bar there.", fix: "A loading bar with the 3D Elf shows each finding as it is made.", tag: "v3.25.0", pr: 167, shots: ["thinking-before", "thinking-after"] },

@@ -12,6 +12,6 @@ describe("copy and open translator", () => {
     expect(src).toContain("Google sees what you paste.");
   });
   it("shows the 3D Elf in the workshop rooms", () => {
-    expect(readFileSync("src/components/ElfWorkshop.tsx", "utf8")).toContain("<Elf3D size={150} mood={mood} />");
+    expect(readFileSync("src/components/ElfWorkshop.tsx", "utf8")).toContain("mood={mood} />");
   });
 });

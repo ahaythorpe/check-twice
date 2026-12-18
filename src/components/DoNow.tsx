@@ -11,7 +11,8 @@ import { SITE, warnPath } from "@/lib/share";
 // Opens the How to block steps in the Stop it list below.
 function showBlock() {
   const row = document.getElementById("stop-row-block");
-  row?.closest("[data-more-help]")?.setAttribute("open", ""); // the steps start shut
+  // the steps start shut inside drop-downs that start shut: open every one on the way
+  for (let box = row?.closest("details"); box; box = box.parentElement?.closest("details")) box.open = true;
   row?.querySelector("details")?.setAttribute("open", "");
   row?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
 }
@@ -62,7 +63,6 @@ export function DoNow({ result }: { result: CheckResult }) {
       {result.verdict !== "NICE" && <ReportNow result={result} onBlock={showBlock} />}
       {checklist && (
         <div data-family-short className="mt-2 rounded-lg bg-gold/15 p-2">
-          <p className="text-[14px] leading-snug">{familyNote(result)}</p>
           <button type="button" data-copy-family onClick={copyShort} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-white text-[15px] font-bold">
             {sent === "copied" ? "✓ Copied. Paste it in your family chat" : "Copy family message"}
           </button>
@@ -76,9 +76,13 @@ export function DoNow({ result }: { result: CheckResult }) {
         </div>
       )}
       {checklist && (
+        <details data-family-more className="mt-2">
+          <summary className="cursor-pointer text-[14px] font-bold">See the message and checklist</summary>
+          <p className="mt-1 text-[14px] leading-snug">{familyNote(result)}</p>
         <button type="button" data-copy-checklist onClick={copy} className="chip mt-2 min-h-11 w-full justify-center border-ink bg-gold/30 text-[14px] font-bold">
           {state === "copied" ? "Copied. Paste it in your family chat" : "Copy checklist for family"}
         </button>
+        </details>
       )}
       <span role="status" className="sr-only">
         {state === "copied" ? "Checklist copied" : ""}

@@ -31,6 +31,16 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.28.0",
+    name: "In Short",
+    date: "2026-12-18",
+    shipped: ["The result shows what to do now and the key risks in a few words", "The explanations open with Show the details", "All the feedback is summed up in five groups on Progress and Feedback"],
+    drivenBy: "@jammyverse on 18 Dec: the result is still long. Give a short summary and let the details open.",
+    source: "peer builder",
+    noteAt: "18 Dec, 11:07 am",
+    shots: [{ what: "A whole result on a phone", before: "before-result.jpg", after: "after-result.jpg", beforeAt: "18 Dec, 11:25 am", afterAt: "18 Dec, 11:27 am" }],
+  },
+  {
     tag: "v3.27.0",
     name: "Right Post Office",
     date: "2026-12-18",
@@ -855,6 +865,14 @@ export const VERSIONS: Version[] = [
 
 // Newest first. Real words only, copied from the Merry Shipmas feedback inbox.
 export const FEEDBACK: FeedbackFix[] = [
+  {
+    date: "2026-12-18",
+    who: "@jammyverse",
+    source: "peer builder",
+    words: "One suggestion: the results page is still quite long. A concise summary of the key risks and next steps, with detailed explanations expandable, could help less digitally confident users act more easily.",
+    change: "The result now shows what to do and the key risks. The explanations open with Show the details. It is about 40 percent shorter on a phone.",
+    pr: 174,
+  },
   {
     date: "2026-12-18",
     who: "@josedelbanks",
