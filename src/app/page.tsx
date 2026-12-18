@@ -93,6 +93,10 @@ export default function Home() {
               <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
             </PhoneStage>
             <HomeCheck gallery={<DemoGallery />} />
+            {/* A small way to the game. Below the result and never above START (Bella. 18 Dec). */}
+            <Link href="/sleigh" data-sleigh-link className="scene-note text-[15px] font-bold underline underline-offset-4">
+              🛷 Play the Sleigh Run
+            </Link>
           </div>
         </div>
 
