@@ -2137,11 +2137,11 @@
       "caption": "Tested by real people. Built in the open.",
       "counts": [
         {
-          "to": "26",
+          "to": "27",
           "label": "internal notes"
         },
         {
-          "to": "24",
+          "to": "25",
           "label": "internal testers"
         },
         {
@@ -2164,7 +2164,7 @@
         }
       ],
       "vo": {
-        "text": "Twenty six notes from twenty four internal testers. Four people outside the hackathon tested it too. Every version is on GitHub.",
+        "text": "Twenty seven notes from twenty five internal testers. Four people outside the hackathon tested it too. Every version is on GitHub.",
         "file": "video/vo/x-testers.m4a"
       }
     },
@@ -2286,7 +2286,7 @@
         }
       ],
       "vo": {
-        "text": "Here are all twenty six notes. Who sent each one and what changed.",
+        "text": "Here are all twenty seven notes. Who sent each one and what changed.",
         "file": "video/vo/x-all.m4a"
       }
     }

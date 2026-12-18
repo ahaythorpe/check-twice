@@ -1018,3 +1018,9 @@ Which note drove it: a tester (18 Dec). The blank preview in the same note is no
 What changed: "Correos" is matched to the country the message points to.
 How to test: paste a Correos de México parcel message with an MXN fee. The reason names correosdemexico.gob.mx.
 Which note drove it: @josedelbanks (18 Dec).
+
+## v3.28.0 In Short
+
+What changed: a short result with the details folded. A summary of all feedback on Progress and Feedback.
+How to test: tap the Parcel fee sample. Then tap Show the details.
+Which note drove it: @jammyverse (18 Dec).
