@@ -57,12 +57,13 @@ export function HomeCheck() {
 
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-3">
-      <p className="scene-note text-[14px] font-extrabold">Nothing to paste? Tap a sample and watch the phone:</p>
+      <p className="scene-note text-[14px] font-extrabold">Tap a sample. The Elf checks it at once. Watch the phone:</p>
       <div role="group" aria-label="Sample scams" className="flex flex-wrap justify-center gap-2">
         {samplesFor(country ?? undefined).map((s) => (
-          <button key={s.label} type="button" data-sample={s.text} onClick={() => say(s.text)} className="chip min-h-11 bg-white font-bold text-ink" style={{ borderColor: s.colour, boxShadow: `0 0 12px ${s.colour}55` }}>
+          <button key={s.label} type="button" data-sample={s.text} aria-label={`${s.label}. Checks it now`} onClick={() => say(s.text)} className="chip min-h-11 bg-white font-bold text-ink" style={{ borderColor: s.colour, boxShadow: `0 0 12px ${s.colour}55` }}>
             <span aria-hidden className="size-2.5 rounded-full" style={{ background: s.colour }} />
             {s.label}
+            <span aria-hidden className="text-[12px] opacity-70">▸ checks now</span>
           </button>
         ))}
       </div>
