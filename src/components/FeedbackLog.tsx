@@ -1,11 +1,16 @@
 // Feedback form logs (Bella. 17 Dec): the notes people sent, shown under the form.
 import { connection } from "next/server";
 import { publicNotes } from "@/lib/feedback-form";
+import { KIND, NOTES } from "@/lib/story";
 
-// Testers who agreed to be named. Outside people and platform builders stay apart. Anyone marked "name held" is left out.
+// Testers by name. Outside people and internal testers (other hackathon builders. who tried it
+// and did not build it) stay apart. The internal list is counted from the notes so it always adds up.
+const OUTSIDE = ["Shane", "Delia", "Ragen", "Shri"];
+const INTERNAL = [...NOTES.filter((n) => n.part === "builder"), ...KIND].reduce((all, n) => all.set(n.who, (all.get(n.who) ?? 0) + 1), new Map<string, number>());
+const INTERNAL_NOTES = [...INTERNAL.values()].reduce((a, b) => a + b, 0);
 const TESTERS = [
-  ["Outside testers", ["Shane", "Delia", "Ragen", "Shri"]],
-  ["Builders on the platform", ["@adams", "@amanshah0844", "@conrs", "@dlong", "@duc-34", "@elodie", "@geerken", "@josedelbanks", "@li-ning", "@liu-5", "@lix-7", "@lyj3178436141", "@lyx", "@mauribntz", "@mrx960626", "@rafatsayed180", "@s755102", "@syahberry77", "@taiga", "@tarwin", "@ul7ragamer", "@wang-5", "@wenfeng", "@yeluo"]],
+  ["Outside testers", OUTSIDE],
+  [`Internal testers: ${INTERNAL_NOTES} notes from ${INTERNAL.size} people`, [...INTERNAL].sort(([a], [b]) => a.localeCompare(b)).map(([who, n]) => (n > 1 ? `${who} ×${n}` : who))],
 ] as const;
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "short", timeZone: "Australia/Melbourne" });

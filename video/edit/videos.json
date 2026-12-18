@@ -1576,7 +1576,7 @@
       "bg": "globe",
       "flipAt": 1.8,
       "stamp": "FIXED",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "The first thing to do now comes first.",
       "who": "duc-34",
       "before": {
@@ -1606,7 +1606,7 @@
       "bg": "globe",
       "flipAt": 1.8,
       "stamp": "FIXED",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "It catches scams in ten languages.",
       "who": "taiga",
       "before": {
@@ -1943,7 +1943,7 @@
       "bg": "globe",
       "flipAt": 2.6,
       "stamp": "FIXED",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "A nice message now has nothing marked.",
       "who": "li-ning",
       "before": {
@@ -1963,7 +1963,7 @@
         }
       ],
       "vo": {
-        "text": "A builder saw Hey mum marked in a nice message. Now nothing is marked.",
+        "text": "A tester saw Hey mum marked in a nice message. Now nothing is marked.",
         "file": "video/vo/x-lining.m4a"
       }
     },
@@ -1973,7 +1973,7 @@
       "bg": "night",
       "flipAt": 2.6,
       "stamp": "FIXED",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "Warnings are never cut off now.",
       "who": "wenfeng",
       "before": {
@@ -1993,7 +1993,7 @@
         }
       ],
       "vo": {
-        "text": "A builder saw a warning cut in half. Now every word is there.",
+        "text": "A tester saw a warning cut in half. Now every word is there.",
         "file": "video/vo/x-wenfeng.m4a"
       }
     },
@@ -2003,7 +2003,7 @@
       "bg": "night",
       "flipAt": 2.6,
       "stamp": "FIXED",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "A softer Calm view and a down arrow.",
       "who": "mauribntz",
       "before": {
@@ -2023,7 +2023,7 @@
         }
       ],
       "vo": {
-        "text": "A builder asked for a softer green and an arrow. Done.",
+        "text": "A tester asked for a softer green and an arrow. Done.",
         "file": "video/vo/x-mauribntz.m4a"
       }
     },
@@ -2033,7 +2033,7 @@
       "bg": "night",
       "flipAt": 2.6,
       "stamp": "FIXED",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "Your first tap counts now.",
       "who": "adams",
       "before": {
@@ -2053,7 +2053,7 @@
         }
       ],
       "vo": {
-        "text": "A builder tapped early and nothing happened. Now it does.",
+        "text": "A tester tapped early and nothing happened. Now it does.",
         "file": "video/vo/x-adams.m4a"
       }
     },
@@ -2063,7 +2063,7 @@
       "bg": "night",
       "flipAt": 2.6,
       "stamp": "FIXED",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "A scam in Dari is caught now.",
       "who": "rafatsayed180",
       "before": {
@@ -2093,7 +2093,7 @@
       "bg": "night",
       "flipAt": 2.6,
       "stamp": "FIXED",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "One tap copies the family message.",
       "who": "duc-34",
       "before": {
@@ -2121,7 +2121,7 @@
       "layout": "card",
       "dur": 6,
       "bg": "globe",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "Builders on the platform asked for less.",
       "sub": "A calm view. Drop-downs. The verdict first.",
       "vo": {
@@ -2137,12 +2137,12 @@
       "caption": "Tested by real people. Built in the open.",
       "counts": [
         {
-          "to": "25",
-          "label": "builder notes"
+          "to": "26",
+          "label": "internal notes"
         },
         {
-          "to": "23",
-          "label": "platform builders"
+          "to": "24",
+          "label": "internal testers"
         },
         {
           "to": "4",
@@ -2164,7 +2164,7 @@
         }
       ],
       "vo": {
-        "text": "Twenty five notes from twenty three builders. Four people outside the hackathon tested it too. Every version is on GitHub.",
+        "text": "Twenty six notes from twenty four internal testers. Four people outside the hackathon tested it too. Every version is on GitHub.",
         "file": "video/vo/x-testers.m4a"
       }
     },
@@ -2187,7 +2187,7 @@
       "dur": 7,
       "stagger": 0.5,
       "bg": "night",
-      "chapter": "2. Other builders",
+      "chapter": "2. Internal testers",
       "caption": "Score. Loading bar. Share link. One tap copy.",
       "tiles": [
         {
@@ -2243,6 +2243,52 @@
         "text": "Then visit Santa's mail room and watch the Elves at work.",
         "file": "video/vo/d-mail.m4a"
       }
+    },
+    "x-jose": {
+      "layout": "split",
+      "dur": 6,
+      "bg": "night",
+      "flipAt": 2.6,
+      "stamp": "FIXED",
+      "chapter": "2. Internal testers",
+      "caption": "The right post office now.",
+      "who": "josedelbanks",
+      "before": {
+        "src": "public/progress/story/correos-before.jpg",
+        "label": "BEFORE",
+        "fit": "cover"
+      },
+      "after": {
+        "src": "public/progress/story/correos-after.jpg",
+        "label": "AFTER",
+        "fit": "cover"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 2.8
+        }
+      ],
+      "vo": {
+        "text": "A Mexican scam now gets the Mexican post office.",
+        "file": "video/vo/x-jose.m4a"
+      }
+    },
+    "x-all": {
+      "layout": "wall",
+      "dur": 10,
+      "bg": "night",
+      "image": "public/progress/story/all-notes.jpg",
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.3
+        }
+      ],
+      "vo": {
+        "text": "Here are all twenty six notes. Who sent each one and what changed.",
+        "file": "video/vo/x-all.m4a"
+      }
     }
   },
   "cuts": {
@@ -2295,14 +2341,14 @@
       "x-shane2",
       "x-delia",
       "x-delia2",
-      "x-builders",
+      "x-jose",
       "x-lining",
       "x-wenfeng",
       "x-mauribntz",
       "x-adams",
       "x-rafat",
-      "x-taiga",
       "x-more",
+      "x-all",
       "x-caught",
       "x-end"
     ],
