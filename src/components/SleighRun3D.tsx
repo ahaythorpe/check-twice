@@ -23,7 +23,10 @@ interface Hud {
 }
 const START: Hud = { phase: "ready", gifts: 0, dodged: 0, left: RUN_SECONDS, paused: false, flag: "", flagTitle: "" };
 
-export function SleighRun3D() {
+// `attract` is the little live preview on Home (Bella. 19 Dec: where are the beautiful 3D animations?). The sleigh flies
+// by itself, catching gifts and dodging scam traps. No buttons and no keys, so the page still scrolls. It loads three.js
+// only when it is on screen. With Reduce Motion it is a still picture.
+export function SleighRun3D({ attract = false }: { attract?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const game = useRef<{ start: () => void; steer: (d: number) => void } | null>(null);
   const [mode, setMode] = useState<"loading" | "3d" | "still">("loading");
@@ -39,7 +42,14 @@ export function SleighRun3D() {
     }
     let gone = false;
     let stop = () => {};
-    void import("three").then((THREE) => {
+    let waitFor: IntersectionObserver | undefined;
+    const ready = attract
+      ? new Promise<void>((go) => {
+          waitFor = new IntersectionObserver(([e]) => e.isIntersecting && go());
+          waitFor.observe(el);
+        })
+      : Promise.resolve();
+    void ready.then(() => import("three")).then((THREE) => {
       if (gone) return;
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;
       try {
@@ -213,6 +223,18 @@ export function SleighRun3D() {
       };
 
       const draw = () => {
+        if (attract) {
+          // the sleigh flies itself: it goes for the gifts and slides round the scam traps
+          if (phase !== "run") game.current?.start();
+          else if (run.pause === 0) {
+            const ahead = run.things.filter((t) => progress(run, t) > 0.4).sort((a, b) => progress(run, b) - progress(run, a));
+            const next = ahead[0];
+            let want = run.lane;
+            if (next?.kind === "gift") want = next.lane;
+            else if (next && next.lane === run.lane) want = [0, 1, 2].find((l) => l !== next.lane && !ahead.some((o) => o.kind !== "gift" && o.lane === l)) ?? run.lane;
+            if (want !== run.lane) steer(run, want > run.lane ? 1 : -1);
+          }
+        }
         const dt = Math.min(clock.getDelta(), 0.05);
         const playing = phase === "run" && seen && !document.hidden;
         if (playing) {
@@ -286,9 +308,11 @@ export function SleighRun3D() {
         game.current?.steer(Math.abs(dx) > 30 ? dx : e.clientX < r.left + r.width / 2 ? -1 : 1);
         down = null;
       };
-      addEventListener("keydown", key);
-      el.addEventListener("pointerdown", pdown);
-      el.addEventListener("pointerup", pup);
+      if (!attract) {
+        addEventListener("keydown", key);
+        el.addEventListener("pointerdown", pdown);
+        el.addEventListener("pointerup", pup);
+      }
       const resize = () => (size(), draw());
       addEventListener("resize", resize);
       stop = () => {
@@ -309,12 +333,24 @@ export function SleighRun3D() {
       };
     });
     return () => {
+      waitFor?.disconnect();
       gone = true;
       stop();
     };
   }, [force]);
 
   const card = scoreCard(hud);
+  if (attract) {
+    return (
+      <div aria-hidden className="relative w-full">
+        <div ref={box} data-sleigh-attract className={`pointer-events-none h-[230px] w-full overflow-hidden rounded-3xl bg-[#15264a] ring-4 ring-white sm:h-[300px] ${mode === "still" ? "hidden" : ""}`} />
+        {mode === "still" && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src="/art/chatgpt/father-christmas.png" alt="" width={160} height={160} className="mx-auto h-40 w-auto" />
+        )}
+      </div>
+    );
+  }
   return (
     <section aria-label="Sleigh Run game" className="flex w-full flex-col gap-3">
       <div className="relative">

@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.53.0 The Sleigh Flies on Home
+
+What changed: SleighRun3D has an attract mode. On Home a small live 3D sleigh flies by itself under the result area: it steers for the gifts and round the scam traps. It waits until it is on screen to load three.js. No keys. no touch capture. Reduce Motion gets a picture. A Play the Sleigh Run button goes to /sleigh.
+How to test: open Home and scroll below the sample cards. The sleigh is flying. Press the down arrow and the page still scrolls.
+Which note drove it: Bella (19 Dec).
+
 ## v3.52.0 Demo Matches the Words
 
 What changed: the d-verdict clip is re-recorded to start on the verdict card (stop line and seal) and move to what to do and the key risks at normal speed. The scene shows the whole phone (fit contain). New demo-home.mp4 (72 s).
