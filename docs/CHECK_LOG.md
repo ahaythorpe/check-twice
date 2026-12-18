@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.57.0 Tighter Page
+
+What changed: the scene windows (scene-gap. the hero scene window) were about two screens of blank: now 40 px or less. A More below row of solid chips (data-jump). The sleigh and the mail room are side by side on wide screens. All translucent buttons and chips are solid (bg-gold/NN. theme-chip. the sample cards).
+How to test: open Home on a phone. Scroll. The page is much shorter. Tap More below chips. No see-through buttons.
+Which note drove it: Bella (19 Dec).
+
 ## v3.56.0 Back Out and Readable
 
 What changed: /sleigh has Back to the Elf at the top. an Exit button during a run and Back to Home on the score card. Home has the START button again under the Check Twice header plus Or check a message here on the web. The page-drop drawers are solid dark green.

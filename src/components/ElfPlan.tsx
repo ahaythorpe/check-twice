@@ -104,7 +104,7 @@ export function ElfPlan({ result, id, autoStart = false }: { result: CheckResult
             {say}
           </p>
           {phase === "start" && !finished && (
-            <button type="button" data-ask-plan className="chip mt-1.5 min-h-11 max-w-full border-ink bg-gold/30 text-[14px] font-bold whitespace-normal" onClick={() => setPhase("ask")}>
+            <button type="button" data-ask-plan className="chip mt-1.5 min-h-11 max-w-full border-ink bg-[#f6e3a6] text-[14px] font-bold whitespace-normal" onClick={() => setPhase("ask")}>
               Walk me through it
             </button>
           )}
@@ -180,7 +180,7 @@ export function ElfPlan({ result, id, autoStart = false }: { result: CheckResult
                             href={a.href}
                             {...(/^(tel:|#)/.test(a.href) ? {} : { target: "_blank" })}
                             rel="noopener noreferrer"
-                            className="chip min-h-11 border-ink bg-gold/30 text-[14px] font-bold underline"
+                            className="chip min-h-11 border-ink bg-[#f6e3a6] text-[14px] font-bold underline"
                             onClick={(e) => {
                               if (!a.href.startsWith("#")) return;
                               e.preventDefault();
