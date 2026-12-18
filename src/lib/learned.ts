@@ -31,6 +31,22 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.37.0",
+    name: "Samples Under the Pills",
+    date: "2026-12-18",
+    shipped: ["The twelve sample scam cards fold up in a drop-down right under the coloured sample pills", "Tap a card and the Elf checks it in the phone above", "The More ways to check drawer no longer repeats them"],
+    drivenBy: "Bella on 18 Dec: the sample scams shown as photos should be a collapsible tab under the sample buttons.",
+    source: "own testing",
+  },
+  {
+    tag: "v3.36.0",
+    name: "Clear of the Words",
+    date: "2026-12-18",
+    shipped: ["The jump arrow is hidden in embedded pages and on very narrow screens so it never sits on the advice", "Block sender and Report it wrap instead of touching the edge", "Checked in a 260, 320 and 420 pixel embedded frame: nothing cut off"],
+    drivenBy: "A builder on 18 Dec: in the embedded view the verdict was cut off on the right with the Elf overlapping. Fix overflow.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.35.0",
     name: "No Clipping",
     date: "2026-12-18",

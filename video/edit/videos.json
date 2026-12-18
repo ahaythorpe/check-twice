@@ -2058,23 +2058,21 @@
       }
     },
     "x-rafat": {
-      "layout": "split",
-      "dur": 6,
+      "layout": "reveal",
+      "dur": 8,
       "bg": "night",
-      "flipAt": 2.6,
+      "flipAt": 3.2,
       "stamp": "FIXED",
       "chapter": "2. Internal testers",
       "caption": "A scam in Dari is caught now.",
-      "who": "rafatsayed180",
+      "who": "@rafatsayed180. Internal tester",
       "before": {
-        "src": "public/progress/story/dari-before.jpg",
-        "label": "BEFORE",
-        "fit": "cover"
+        "src": "public/progress/story/dari-verdict.jpg",
+        "label": "THE VERDICT"
       },
       "after": {
-        "src": "public/progress/story/dari-after.jpg",
-        "label": "AFTER",
-        "fit": "cover"
+        "src": "public/progress/story/dari-why.jpg",
+        "label": "WHY"
       },
       "sfx": [
         {
@@ -2083,9 +2081,11 @@
         }
       ],
       "vo": {
-        "text": "A scam in Dari was not caught. Now it is.",
+        "text": "A Hi Mom scam in Dari is caught now. The Elf marks the new number trick and says why.",
         "file": "video/vo/x-rafat.m4a"
-      }
+      },
+      "stampAt": 4.6,
+      "quote": "a \"Hi Mom\" scam in Dari was called Arabic and Not sure."
     },
     "x-duc": {
       "layout": "split",
