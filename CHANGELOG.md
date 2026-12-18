@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.41.0 "Stop Line" - 2026-12-18
+
+Driven by: a builder on 18 Dec: a big Do not pay or do not tap line at the top would help panicked users.
+
+- ▸ A big red line at the top of a warning: DO NOT TAP. DO NOT PAY. The words fit the scam.
+- ▸ A calmer amber line for a NOT SURE. Nothing on a real message.
+
 ## v3.40.0 "Videos Up To Date" - 2026-12-18
 
 Driven by: Bella on 18 Dec: make sure the videos show real proof and follow the feedback.

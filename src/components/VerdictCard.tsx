@@ -15,6 +15,7 @@ import { shortReason, type CheckResult, type Verdict } from "@/lib/brain";
 import { highlight } from "@/lib/highlight";
 import { planId } from "@/lib/plan-progress";
 import { SealStamp } from "./SealStamp";
+import { stopLine } from "@/lib/stop-line";
 import { StopIt } from "./StopIt";
 import { ElfPlan } from "./ElfPlan";
 import { AgentTrace } from "./AgentTrace";
@@ -75,6 +76,7 @@ export function VerdictCard({
 }) {
   const [shrug, setShrug] = useState(false);
   const s = VERDICT_STYLE[result.verdict];
+  const stop = stopLine(result);
   const flags = result.flags?.length
     ? result.flags
     : result.reasons.map((reason, i) => ({
@@ -121,6 +123,12 @@ export function VerdictCard({
     >
       <span aria-hidden className="scroll-rod" />
       <motion.div className="scroll-paper flex flex-col gap-3" animate={paper}>
+        {/* The one thing NOT to do. Big. first (a tester. 18 Dec: panicked people need it at the top). */}
+        {stop && (
+          <p data-stop-line data-tone={stop.tone} className={`stop-line ${stop.tone === "stop" ? "stop-line-red" : "stop-line-amber"}`}>
+            {stop.line}
+          </p>
+        )}
         <p className="text-center text-[11px] font-bold tracking-[0.25em] text-[#7a5a2b] uppercase">
           The Naughty or Nice List
         </p>

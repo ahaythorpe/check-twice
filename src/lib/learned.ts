@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.41.0",
+    name: "Stop Line",
+    date: "2026-12-18",
+    shipped: ["A big red line at the very top of a warning says the one thing not to do: DO NOT TAP. DO NOT PAY.", "The words fit the scam: do not send money, do not share any code, do not log in", "A calmer amber line for a NOT SURE. Nothing on a real message", "It wraps on a narrow screen so it is never cut off"],
+    drivenBy: "A builder on 18 Dec: the one-tap samples were perfect, and a big Do not pay or do not tap line at the top would help panicked users.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.40.0",
     name: "Videos Up To Date",
     date: "2026-12-18",
