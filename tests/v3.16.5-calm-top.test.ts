@@ -18,7 +18,7 @@ describe("v3.16.5 Calm Top", () => {
     expect(css).toMatch(/\.fun-top \{ display: none;/);
     expect(css).toMatch(/:root\[data-fun="1"\] \.fun-top \{ display: flex; \}/);
     expect(read("src/app/layout.tsx")).toContain('localStorage.getItem("nn-fun")==="0"');
-    expect(read("src/app/page.tsx")).toMatch(/<CalmTop \/>\s*<div className="fun-top">\s*<TopTabs \/>/);
+    expect(read("src/app/page.tsx")).toMatch(/<CalmTop \/>\s*<div className="fun-top">\s*<TopTabs /);
     expect(read("src/app/layout.tsx")).toContain('data-fun="1"');
     expect(calm).toContain("Calm view");
   });
