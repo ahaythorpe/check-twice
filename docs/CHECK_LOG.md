@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.50.0 Card Under the Phone
+
+What changed: in HomeCheck the result card comes first, right under the phone. The sample pills. Paste and check. the guide and the sample cards follow it.
+How to test: open Home. Tap Parcel fee. The card is right under the phone with the Do this now steps. No long scroll.
+Which note drove it: a builder (19 Dec). Their words: "after the verdict, the full result card sits far below the sample messages... Putting that card right under the phone chat would help." Handle to add.
+
 ## v3.49.0 Nothing Pinned
 
 What changed: removed the pinned Check a message copy that followed the scroll (it was the only one shown on Home). New demo video published (71 s). The progress video script has new scenes (x-new. x-paste. x-sleigh) and the stills in public/progress/story/new-*.jpg. The published progress video is still the older cut. Its re-render failed with Page.captureScreenshot timeouts on part 1 (the first four scenes) three times in a row. Parts 2 to 5 are done. Part 1 and the last part still need rendering.

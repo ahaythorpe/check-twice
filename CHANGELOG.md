@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.50.0 "Card Under the Phone" - 2026-12-19
+
+Driven by: a builder on 19 Dec: the full result card sat far below the sample messages.
+
+- ▸ The result card lands right under the phone chat. The samples, Paste and check, the guide and the sample cards sit below it.
+
 ## v3.49.0 "Nothing Pinned" - 2026-12-19
 
 Driven by: Bella on 19 Dec: the Check a message button was stuck at the top. And all the new feedback should be in the videos.
