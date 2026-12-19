@@ -56,7 +56,7 @@ Six more notes arrived on 17 Dec after the one above. @wenfeng's and @mauribntz'
 | Time | Who | Their words |
 | --- | --- | --- |
 | 17 Dec 15:07 | @geerken | "I thought the idea was lovely and really clear. This was one of my favorite experiences!" |
-| 19 Dec | A tester (handle to add) | "What a beautiful project! It's well designed, clear instructions and fun to play!" |
+| 19 Dec 08:58 | @tcx | "What a beautiful project! It's well designed, clear instructions and fun to play!" |
 
 ## Tester confirmed
 
@@ -70,7 +70,11 @@ Before screenshots for @lyx's message are in `docs/screens/v2.1.0` and on `/prog
 
 | Time | Who | Their words | Where it stands |
 | --- | --- | --- | --- |
+| 19 Dec 16:05 | @ilgassq | "Works: parcel sample instantly flagged Likely scam with evidence + safe next step. Confusing: text small in embed, gift card samples hidden. Bigger type please." | v3.62.0 |
 | 19 Dec 14:47 | @aratagandesblood | "The verdict card sits below the phone, so I had to scroll to read the full reasons. Moving it higher up would help." | v3.61.0 |
+| 19 Dec 14:45 | @aratagandesblood | "The verdict card sits below the phone mockup, so I had to scroll to read the full reasons; placing it beside the phone mockup or higher up would help." | v3.61.0. Same note as 14:47, two minutes earlier. |
+| 19 Dec 12:40 | @joy | "One wish: a short 'what to do now' checklist (don't click, report, contact courier via official app) after each verdict, for stressed users." | v3.60.0 |
+| 19 Dec 12:16 | @w1281683192 | "Showing the verdict reasons inline would help me explain it to family." | v3.59.0 |
 | 19 Dec 02:11 | @talos-ii | "the site felt a little over-decorated, and seemed to steer me toward the web more than iMessage. I wonder if, given Linq, the iMessage screen might deserve the focus." | v3.51.0 |
 | 18 Dec 20:47 | @elias | "after the verdict, the full result card sits far below the sample messages, so I had to scroll a long way to find the Do-this-now steps. Putting that card right under the phone chat would help." | v3.50.0 |
 | 18 Dec 17:50 | @xulq002 | "the path is long: I had to forward the text I received to the site to get it checked... Suggestion: shorten the flow, one paste, one verdict, or a share-sheet entry so forwarding is a single tap." | v3.47.0 |

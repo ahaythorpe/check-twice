@@ -1256,3 +1256,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: the free screenshot reader can no longer crash the server if its language download fails; the web chat stops waiting after 9 s (text, then the rules answer) or 20 s (pictures, then the fogged-up line); /api/counts always returns 200; /api/health shows 3.62.0; README has a Built with (disclosure) section.
 - How to test: `npx vitest run tests/hardening.test.ts`. Open /api/counts and /api/health on production after merge.
 - Which note drove it: Bella, 19 Dec: "give me list of everything that could go wrong like linq going down and test it".
+
+## 📝 All 42 notes counted, newest first
+- What changed: the five notes missing from the lists are in with their exact words (@ilgassq, a second @aratagandesblood, @joy, @w1281683192) and @tcx is named on the kind comment. PLATFORM-NOTES opens with New on 19 Dec, inbox links now match the inbox, and the README says 42 notes from 39 internal testers. A note sent twice two minutes apart counts as a note, not as coming back.
+- How to test: open /learned and /progress: the counts say 42 notes. `npx vitest run tests/in-short.test.ts tests/came-back.test.ts`.
+- Which note drove it: Bella, 19 Dec: integrate all the feedback, she has 42.

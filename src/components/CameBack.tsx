@@ -8,7 +8,7 @@ export function repeatUsers() {
   for (const n of NOTES) {
     if (n.part === "own") continue;
     const x = by.get(n.who) ?? { who: n.who, internal: n.part === "builder", notes: 0, back: false };
-    x.notes += 1;
+    if (!n.dupe) x.notes += 1;
     x.back ||= Boolean(n.back);
     by.set(n.who, x);
   }

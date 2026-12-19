@@ -17,10 +17,15 @@ export interface Note {
   proof?: string[]; // a photo of the message as it arrived. in public/progress. no surnames or numbers
   shots?: [before: string | undefined, after: string]; // files in public/progress/story
   back?: boolean; // they came back and used it again
+  dupe?: boolean; // the same note sent again minutes later: counted as a note, not as coming back
 }
 
 export const NOTES: Note[] = [
+  { part: "builder", who: "@ilgassq", date: "2026-12-19", time: "16:05", words: "Works: parcel sample instantly flagged Likely scam with evidence + safe next step. Confusing: text small in embed, gift card samples hidden. Bigger type please.", fix: "Inside another page nothing is under 14 px and body text is 16 px. A Gift cards sample is among the samples in every country.", tag: "v3.62.0", pr: 218 },
   { part: "builder", who: "@aratagandesblood", date: "2026-12-19", time: "14:47", words: "The verdict card sits below the phone, so I had to scroll to read the full reasons. Moving it higher up would help.", summary: "They tried the Parcel fee sample and got a clear NAUGHTY with DO NOT TAP. DO NOT PAY, and a dentist message that was correctly NICE.", fix: "On a laptop the card sits beside the phone. On a phone it lands at the top of the screen after a check. The reasons are open on it.", tag: "v3.61.0", pr: 215 },
+  { part: "builder", who: "@aratagandesblood", date: "2026-12-19", time: "14:45", words: "The verdict card sits below the phone mockup, so I had to scroll to read the full reasons; placing it beside the phone mockup or higher up would help.", summary: "The same note as their 14:47 one, sent two minutes earlier.", dupe: true, fix: "On a laptop the card sits beside the phone. On a phone it lands at the top of the screen after a check.", tag: "v3.61.0", pr: 215 },
+  { part: "builder", who: "@joy", date: "2026-12-19", time: "12:40", words: "One wish: a short 'what to do now' checklist (don't click, report, contact courier via official app) after each verdict, for stressed users.", summary: "They said the elf clearly flagged the fake redelivery fee, the privacy note builds trust, and to keep the one-tap samples.", fix: "A short what to do now checklist sits under every verdict, each step a big button you can tick off.", tag: "v3.60.0", pr: 214 },
+  { part: "builder", who: "@w1281683192", date: "2026-12-19", time: "12:16", words: "Showing the verdict reasons inline would help me explain it to family.", summary: "They said one tap loaded the Parcel sample, the privacy note made it feel safe, and the Naughty and Nice framing is memorable.", fix: "The reasons are open on the card in plain words, with a Copy the reasons for my family button.", tag: "v3.59.0", pr: 213 },
   { part: "builder", who: "@talos-ii", date: "2026-12-19", time: "02:11", words: "the site felt a little over-decorated, and seemed to steer me toward the web more than iMessage. I wonder if, given Linq, the iMessage screen might deserve the focus.", summary: "They also called it a wonderfully practical app where suspicious content is checked in the same messaging app it arrived in.", fix: "Home leads with iMessage: the Linq START button, the number and three steps. The web phone is for people without an iPhone. Themes fold into one line.", tag: "v3.51.0" },
   { part: "builder", who: "@elias", date: "2026-12-18", time: "20:47", words: "after the verdict, the full result card sits far below the sample messages, so I had to scroll a long way to find the Do-this-now steps. Putting that card right under the phone chat would help.", summary: "They liked the 9 point breakdown, the highlighted words and the copyable note for family.", fix: "The result card lands right under the phone chat.", tag: "v3.50.0" },
   { part: "builder", who: "@xulq002", date: "2026-12-18", time: "17:50", words: "the path is long: I had to forward the text I received to the site to get it checked, instead of the check happening where the message already is. Suggestion: shorten the flow — one paste, one verdict — or a share-sheet entry so forwarding is a single tap.", summary: "They said the cartoon look fits the Christmas theme and feels friendly.", fix: "One paste gives a verdict and Paste and check reads what you copied. On iPhone you forward the text to the Elf in iMessage. Nothing to install.", tag: "v3.47.0" },
@@ -68,7 +73,7 @@ export const NOTES: Note[] = [
 
 // Kind words with no change asked. Their words exactly.
 export const KIND: { who: string; time: string; words: string; date?: string }[] = [
-  { who: "A tester (handle to add)", date: "19 Dec", time: "", words: "What a beautiful project! It's well designed, clear instructions and fun to play!" },
+  { who: "@tcx", date: "19 Dec", time: "08:58", words: "What a beautiful project! It's well designed, clear instructions and fun to play!" },
   { who: "@geerken", time: "15:07", words: "I thought the idea was lovely and really clear. This was one of my favorite experiences!" },
 ];
 
