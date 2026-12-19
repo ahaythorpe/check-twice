@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.62.0 "Bigger in the Frame" - 2026-12-19
+
+Driven by: a tester on 19 Dec: the text is small in the embed and the gift card samples are hidden.
+
+- ▸ Inside another page the small type is lifted (nothing under 14 px. body text 16 px). No sideways scroll at 260. 320. 420 and 720 px.
+- ▸ A Gift cards sample button in every country.
+- ▸ A fake boss or family text gets the step Call them on a number you already have.
+
 ## v3.61.2 "Note Counted" - 2026-12-19
 
 Driven by: @aratagandesblood on 19 Dec: the verdict card sits below the phone.
