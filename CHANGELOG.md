@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.59.0 "Why It Says So" - 2026-12-19
+
+Driven by: a tester on 19 Dec: showing the verdict reasons inline would help explain it to family.
+
+- ▸ The card now says Why this verdict with each reason in plain words and the exact words from the message. Nothing to open first.
+- ▸ A Copy the reasons for my family button. Links are left out.
+
 ## v3.58.0 "Big Gap Gone" - 2026-12-19
 
 Driven by: Bella on 19 Dec: a big gap before the UI.

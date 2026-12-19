@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.59.0",
+    name: "Why It Says So",
+    date: "2026-12-19",
+    shipped: ["The reasons behind a verdict are now open on the card, in plain words with the exact words from the message, instead of folded away", "A Copy the reasons for my family button copies the verdict and the reasons ready to paste", "Links are never repeated back in the reasons"],
+    drivenBy: "A tester on 19 Dec liked the Parcel sample and the Naughty and Nice framing, and said showing the verdict reasons inline would help explain it to family.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.58.0",
     name: "Big Gap Gone",
     date: "2026-12-19",

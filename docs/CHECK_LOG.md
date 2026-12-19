@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.59.0 Why It Says So
+
+What changed: the key risks box on the result card is now Why this verdict: numbered reasons in plain words, the exact words from the message (never a link) and one line of why. New src/lib/reasons-inline.ts and CopyReasons.tsx (solid button copies the verdict and reasons). The brain is untouched.
+How to test: tap Parcel fee under the phone. The reasons are open with It says quotes. Tap Copy the reasons for my family and paste.
+Which note drove it: a tester (19 Dec). Handle to add.
+
 ## v3.58.0 Big Gap Gone
 
 What changed: :root[data-fun="1"] [data-scene-window] was 92svh (776 px on a phone). It is 56 px now. The page lost about 720 px on a phone.

@@ -6,7 +6,7 @@ import { THEMES, TOTAL_NOTES } from "@/lib/themes";
 
 describe("a short result", () => {
   const card = readFileSync("src/components/VerdictCard.tsx", "utf8");
-  it("shows the next step and the key risks and folds the rest", () => {
+  it("shows the next step and the reasons and folds the rest", () => {
     expect(card.indexOf("<DoNow")).toBeLessThan(card.indexOf("data-in-short"));
     expect(card.indexOf("data-in-short")).toBeLessThan(card.indexOf("data-details"));
     expect(card.indexOf("data-details")).toBeLessThan(card.indexOf('data-guide="why"'));

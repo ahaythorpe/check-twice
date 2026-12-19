@@ -11,10 +11,12 @@ import { VillainCaught } from "./VillainCaught";
 import { useState } from "react";
 import { bibliography } from "@/lib/country";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
-import { shortReason, type CheckResult, type Verdict } from "@/lib/brain";
+import { type CheckResult, type Verdict } from "@/lib/brain";
 import { highlight } from "@/lib/highlight";
 import { planId } from "@/lib/plan-progress";
 import { SealStamp } from "./SealStamp";
+import { reasonRows, reasonsText } from "@/lib/reasons-inline";
+import { CopyReasons } from "@/components/CopyReasons";
 import { stopLine } from "@/lib/stop-line";
 import { StopIt } from "./StopIt";
 import { ElfPlan } from "./ElfPlan";
@@ -51,7 +53,6 @@ export const VERDICT_STYLE: Record<
   },
 };
 
-const cap = (words: string) => words.charAt(0).toUpperCase() + words.slice(1);
 
 function Badge({ n, className = "" }: { n: number; className?: string }) {
   return (
@@ -171,16 +172,26 @@ export function VerdictCard({
         {result.verdict !== "NICE" && (
           <section data-in-short aria-labelledby="in-short-heading" className="flex flex-col gap-2 rounded-xl bg-white/80 p-3 ring-1 ring-[#d9c08a]">
             <h4 id="in-short-heading" className="text-xs font-bold tracking-wider text-muted uppercase">
-              The key risks
+              Why this verdict
             </h4>
-            <ul className="flex flex-col gap-1.5 text-[16px] leading-snug font-semibold">
-              {flags.map((f) => (
-                <li key={f.reason} className="flex items-start gap-2">
-                  <Badge n={f.n} className="mt-0.5" />
-                  <span>{cap(shortReason(f.reason))}</span>
+            {/* Each reason in plain words, with the exact words from the message, so it can be read out to family. */}
+            <ul data-reasons className="flex flex-col gap-2.5 text-[16px] leading-snug">
+              {reasonRows(flags).map((r) => (
+                <li key={r.label} className="flex items-start gap-2">
+                  <Badge n={r.n as 1 | 2 | 3} className="mt-0.5" />
+                  <span className="flex flex-col gap-0.5">
+                    <span className="font-bold">{r.label}</span>
+                    {r.quote && (
+                      <span data-reason-quote className="text-[14px] font-semibold text-muted italic">
+                        It says: &ldquo;{r.quote}&rdquo;
+                      </span>
+                    )}
+                    {r.why && <span data-reason-why className="text-[14px] text-ink/80">{r.why}</span>}
+                  </span>
                 </li>
               ))}
             </ul>
+            <CopyReasons text={reasonsText(s.headline, reasonRows(flags))} />
             {result.score && <ScoreMeter score={result.score} />}
           </section>
         )}
