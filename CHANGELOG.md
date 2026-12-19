@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.61.1 "Elf Perch" - 2026-12-19
+
+Driven by: Bella on 19 Dec: move the Elf decoration now the card is beside the phone.
+
+- ▸ From 1024 px the big Elf perches on the top corner of the phone. It no longer sits where the answer is.
+
 ## v3.61.0 "Answer Beside the Phone" - 2026-12-19
 
 Driven by: a tester on 19 Dec: the verdict card sits below the phone, so beside it or higher up would help.

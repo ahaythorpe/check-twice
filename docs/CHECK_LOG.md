@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.61.1 Elf Perch
+
+What changed: from 1024 px the big Elf (#scan-top .animate-bob) is 4.25rem wide and sits above the phone's top right corner. It is not hidden. The page is only 1024 px wide at most so the margin beside the phone clips anything put there.
+How to test: open Home at 1024 and 1440 px wide. The Elf is on the phone. Tap Parcel fee: the card is on the right and nothing covers it.
+Which note drove it: Bella (19 Dec).
+
 ## v3.61.0 Answer Beside the Phone
 
 What changed: from 1024 px #scan-top is a two column grid (phone 19rem. answer 34rem). The phone is sticky. The big Elf beside the phone is hidden there. The phone bubble says The full answer is on the card.

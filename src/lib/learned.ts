@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.61.1",
+    name: "Elf Perch",
+    date: "2026-12-19",
+    shipped: ["On a wide screen the big Elf now perches on top of the phone instead of sitting on the answer", "Nothing is clipped at any width from 1024 px up", "The phone and the verdict card beside it are unchanged"],
+    drivenBy: "Bella on 19 Dec: move the Elf decoration somewhere else now the verdict card sits beside the phone.",
+    source: "own testing",
+  },
+  {
     tag: "v3.61.0",
     name: "Answer Beside the Phone",
     date: "2026-12-19",

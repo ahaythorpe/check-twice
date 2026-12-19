@@ -13,3 +13,11 @@ describe("the answer beside the phone on wide screens", () => {
     expect(home.indexOf("data-verdict-at")).toBeLessThan(home.indexOf("data-sample"));
   });
 });
+
+describe("the big Elf beside the phone", () => {
+  const css = readFileSync("src/app/globals.css", "utf8");
+  it("perches on top of the phone from 1024 px so it never covers the answer", () => {
+    expect(css).toMatch(/#scan-top \.animate-bob \{ top: -3\.4rem; right: 1\.5rem;/);
+    expect(css).not.toContain("#scan-top .animate-bob { display: none; }");
+  });
+});
