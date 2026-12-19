@@ -70,6 +70,7 @@ Before screenshots for @lyx's message are in `docs/screens/v2.1.0` and on `/prog
 
 | Time | Who | Their words | Where it stands |
 | --- | --- | --- | --- |
+| 19 Dec 14:47 | @aratagandesblood | "The verdict card sits below the phone, so I had to scroll to read the full reasons. Moving it higher up would help." | v3.61.0 |
 | 19 Dec 02:11 | @talos-ii | "the site felt a little over-decorated, and seemed to steer me toward the web more than iMessage. I wonder if, given Linq, the iMessage screen might deserve the focus." | v3.51.0 |
 | 18 Dec 20:47 | @elias | "after the verdict, the full result card sits far below the sample messages, so I had to scroll a long way to find the Do-this-now steps. Putting that card right under the phone chat would help." | v3.50.0 |
 | 18 Dec 17:50 | @xulq002 | "the path is long: I had to forward the text I received to the site to get it checked... Suggestion: shorten the flow, one paste, one verdict, or a share-sheet entry so forwarding is a single tap." | v3.47.0 |
