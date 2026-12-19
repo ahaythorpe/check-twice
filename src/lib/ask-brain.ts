@@ -7,10 +7,16 @@ import { isCountry } from "./country";
 type Ask = { text?: string; image?: string; last?: CheckContext["last"]; country?: unknown; hint?: unknown };
 export type Answer = CheckResult & { scanned_text?: string };
 
+// If the server hangs (cold start, an outage) the page must not wait forever with
+// the typing dots showing (found 19 Dec). Text falls back to the rules in the
+// browser. A picture needs the server, so it gets longer and then the canned line.
+export const TEXT_WAIT_MS = 9000;
+export const IMAGE_WAIT_MS = 20000;
+
 export async function askBrain(ask: Ask): Promise<Answer> {
   let problem = "My magnifying glass fogged up. Send it again?";
   try {
-    const res = await fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(ask) });
+    const res = await fetch("/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(ask), signal: AbortSignal.timeout(ask.text ? TEXT_WAIT_MS : IMAGE_WAIT_MS) });
     const data = (await res.json()) as Answer & { error?: string };
     if (res.ok) return data;
     if (data.error) problem = data.error;

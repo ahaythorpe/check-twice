@@ -1251,3 +1251,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: the 45-second iPhone screen recording (`public/progress/demo.mp4`) now plays on /learned under the feedback summary, with the same poster, full screen button and description as /progress. Nothing moved; /progress keeps its copy.
 - How to test: open /learned. "Watch it work on a real phone" sits under the summary and above Every version. Press play, then Watch full screen.
 - Which note drove it: Bella, 18 Dec: the screen recording was only on /progress and she wanted it on /learned too.
+
+## 🛡️ Pre-judging hardening
+- What changed: the free screenshot reader can no longer crash the server if its language download fails; the web chat stops waiting after 9 s (text, then the rules answer) or 20 s (pictures, then the fogged-up line); /api/counts always returns 200; /api/health shows 3.62.0; README has a Built with (disclosure) section.
+- How to test: `npx vitest run tests/hardening.test.ts`. Open /api/counts and /api/health on production after merge.
+- Which note drove it: Bella, 19 Dec: "give me list of everything that could go wrong like linq going down and test it".

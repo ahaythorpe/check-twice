@@ -22,7 +22,10 @@ async function tesseract(bytes: Buffer, timeoutMs: number): Promise<string | und
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const read = (async () => {
-      worker = await createWorker("eng", 1, { cachePath: tmpdir() });
+      // errorHandler: without it a failed language download (CDN down or slow) is
+      // thrown from tesseract's message listener as an uncaught exception, which
+      // can take the whole server instance down mid-reply (found 19 Dec).
+      worker = await createWorker("eng", 1, { cachePath: tmpdir(), errorHandler: () => undefined });
       const { data } = await worker.recognize(bytes);
       return data.confidence >= MIN_CONFIDENCE ? tidy(data.text) : undefined;
     })();
