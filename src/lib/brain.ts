@@ -198,10 +198,30 @@ function brandInText(lower: string): string | undefined {
   return Object.keys(BRANDS).find((k) => new RegExp(`\\b${k}\\b`, "i").test(lower));
 }
 
+// A quote cut off by a pattern's length limit ("transfer $850 for my re", "$8")
+// is carried on to the end of the word or number it stopped in, so the person
+// sees their own words whole (Jay, 19 Dec). Only ever extends with what is
+// really in the message; a link is left as it is.
+export function wholeWord(text: string, quote?: string): string | undefined {
+  if (!quote || /\.[a-z]{2,}\b|https?:|www\./i.test(quote)) return quote;
+  const at = text.toLowerCase().indexOf(quote.toLowerCase());
+  if (at < 0) return quote;
+  let end = at + quote.length;
+  // Spaced scripts only: Chinese or Japanese has no spaces, so a word can't be "finished".
+  const WORD = /[A-Za-z0-9\u00C0-\u024F\u0400-\u04FF'’]/;
+  if (!WORD.test(quote.slice(-1))) return quote;
+  while (end < text.length && WORD.test(text[end])) end++;
+  while (end < text.length - 1 && /[.,]/.test(text[end]) && /\d/.test(text[end - 1]) && /\d/.test(text[end + 1])) {
+    end++;
+    while (end < text.length && /\d/.test(text[end])) end++;
+  }
+  return text.slice(at, end);
+}
+
 function collectSignals(text: string, assumeReadable = false): { signals: Signal[]; brand?: string; hosts?: string[] } {
   const lower = text.toLowerCase();
   const signals: Signal[] = [];
-  const add = (weight: number, type: ScamType, reason: string, quote?: string) => signals.push({ weight, type, reason, quote: quote?.trim() || undefined });
+  const add = (weight: number, type: ScamType, reason: string, quote?: string) => signals.push({ weight, type, reason, quote: wholeWord(text, quote?.trim()) || undefined });
   // First match of a pattern, as written in the message.
   const hit = (re: RegExp) => text.match(re)?.[0];
 
@@ -376,7 +396,8 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
     // The other warning signs in the same message. Weight 0: they explain the
     // verdict with the person's own words, they never change it.
     const ask = hit(/\b(help me pay( (a|the|my|this) \w+)?|pay (a|the|my|this) \w+|send (me )?(some )?money|lend me[^.?!,]{0,15}|transfer[^.?!,]{0,15})/i);
-    if (ask) add(0, "family_impersonation", "It asks you for money, which a real family member would do in a call.", ask);
+    // One money sign is enough: the money guard may already have quoted it (19 Dec: two "asks you for money" lines).
+    if (ask && !signals.some((x) => /asks you for money/.test(x.reason))) add(0, "family_impersonation", "It asks you for money, which a real family member would do in a call.", ask);
     const rush = hit(/\b(today|tonight|right now|straight away|asap|urgently|quickly)\b/i);
     if (rush && !URGENT.test(text)) add(0, "family_impersonation", "It rushes you so you don't stop to check.", rush);
     const excuse = hit(/\b(dropped|broke|lost|smashed) my phone\b|\bphone (is )?(broken|smashed|died)\b/i);
@@ -676,11 +697,14 @@ export function shortReason(reason: string): string {
 export const FILLERS = ["You can't confirm who sent this from the message itself.", "Real senders don't mind you checking first. Scammers do.", "When in doubt, contact the company or person directly."];
 
 // The warning signs, one per line, each starting with the exact words from the
-// message that gave it away. A quoted link is left out (no links in a first reply).
-function signsBlock(flags: Pick<Flag, "reason" | "quote" | "source">[]): string {
+// message that gave it away. A quoted link is left out of a first reply (Linq: no
+// links). Later it is named, but broken with [.] so it can never be tapped (Jay, 19 Dec:
+// "the warning should quote the dodgy part").
+export const defang = (link: string) => link.replace(/^https?:\/\//i, "").replace(/\./g, "[.]");
+function signsBlock(flags: Pick<Flag, "reason" | "quote" | "source">[], noLinks = true): string {
   const real = flags.filter((f) => !FILLERS.includes(f.reason) && !/I read English best|in a script I cannot read|not in English so I cannot/.test(f.reason)).slice(0, 3); // the language is never listed as a warning sign
   if (!real.length) return "";
-  return `Warning signs:\n\n${real.map((f, i) => `${i + 1}) ${f.quote && !hasLink(f.quote) ? `"${f.quote}": ` : ""}${shortReason(f.reason)}${f.source ? ` (${f.source})` : ""}`).join("\n\n")}\n\n`;
+  return `Warning signs:\n\n${real.map((f, i) => `${i + 1}) ${f.quote && !hasLink(f.quote) ? `"${f.quote}": ` : f.quote && !noLinks ? `${defang(f.quote)}: ` : ""}${shortReason(f.reason)}${f.source ? ` (${f.source})` : ""}`).join("\n\n")}\n\n`;
 }
 
 // The one thing to do right now, for scams where "don't tap the link" is the wrong advice.
@@ -724,12 +748,12 @@ export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string
   const say = quip ? `${quip}\n\n` : "";
   if (verdict === "NAUGHTY") {
     const next_step = DO_NOW[scamType] ?? `Don't tap the link or pay. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n\n${say}${signsBlock(flags)}Do this now: ${next_step}`;
+    const reply = `🔴 NAUGHTY: reject it. ${villain ? `Classic ${villain.name}: ` : ""}${LABELS[scamType]}.\n\n${say}${signsBlock(flags, noLinks)}Do this now: ${next_step}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   if (verdict === "NOT_SURE") {
     const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🟡 NOT SURE: if in doubt, don't.\n\n${riskLine(verdict, flags)}\n\n${say}${signsBlock(flags)}Do this now: ${next_step}\n\n${ASK_SENDER_CHAT}`;
+    const reply = `🟡 NOT SURE: if in doubt, don't.\n\n${riskLine(verdict, flags)}\n\n${say}${signsBlock(flags, noLinks)}Do this now: ${next_step}\n\n${ASK_SENDER_CHAT}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   const next_step = code ? UNASKED_CODE : "If it asks for money or details, check with the sender another way first.";
