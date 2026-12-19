@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.63.0",
+    name: "No Blank Wait",
+    date: "2026-12-20",
+    shipped: ["The moment a check starts the answer spot shows The Elf is checking it with Don't tap any link or reply while it checks", "A first look lists up to three real signs from the message in under half a second, before the full answer", "The full card now lands as soon as the answer is ready, about one second instead of four, while the phone goes on telling the story"],
+    drivenBy: "A tester on 20 Dec loved the Parcel fee card but said the verdict took a while and a progress hint or partial signals would help, since anxious people may click the bad link while waiting.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.62.0",
     name: "Bigger in the Frame",
     date: "2026-12-19",

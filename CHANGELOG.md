@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.63.0 "No Blank Wait" - 2026-12-20
+
+Driven by: a tester on 20 Dec: the verdict took a while, a progress hint or partial signals would help.
+
+- ▸ A check shows The Elf is checking it and Don't tap any link or reply while it checks at once, with a first look of up to three real signs.
+- ▸ The card lands when the answer is ready (about one second). The phone goes on telling the story after.
+
 ## v3.62.0 "Bigger in the Frame" - 2026-12-19
 
 Driven by: a tester on 19 Dec: the text is small in the embed and the gift card samples are hidden.

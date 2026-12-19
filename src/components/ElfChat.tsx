@@ -91,6 +91,9 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
   async function ask(body: { text: string } | { image: string }, mine: Bubble) {
     setBusy(true);
     setReading("image" in body);
+    // On Home the answer's place shows a first look at once, so nobody waits at a blank spot (a tester. 20 Dec).
+    // (Not for a one word reply like BLOCK or 1: the card from before stays.)
+    if (home && ("image" in body || (body.text.length >= 20 && /\s/.test(body.text)))) window.dispatchEvent(new CustomEvent("elf:checking", { detail: "text" in body ? body.text : "" }));
     add("me", mine);
     setTyping(true);
     let bubbles: Bubble[];
@@ -105,6 +108,9 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
       // On Home the card under the phone carries the rest, so the phone says it once (a tester: the card repeats the bubble).
       if (home && isVerdict(result) && !result.command) bubbles = [...bubbles.slice(0, 2), { kind: "text", text: "The full answer is on the card" }];
       if (isVerdict(result) && !result.command) checked = result;
+      // The card lands now. The phone goes on telling the story while it is read (a tester. 20 Dec: the wait was long).
+      if (home && checked) window.dispatchEvent(new CustomEvent("elf:card", { detail: { result: checked, message: result.scanned_text ?? ("text" in body ? body.text : "") } }));
+      if (!checked && home) window.dispatchEvent(new CustomEvent("elf:checking-end"));
       if (checked && !calm.current) {
         for (const t of reasoning(checked)) {
           setThought(`${t.who}: ${t.line}`);
@@ -113,8 +119,8 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         setThought("");
       }
       setLast((before) => nextLast(result, before));
-      if (home && checked) window.dispatchEvent(new CustomEvent("elf:card", { detail: { result: checked, message: result.scanned_text ?? ("text" in body ? body.text : "") } }));
     } catch (e) {
+      if (home) window.dispatchEvent(new CustomEvent("elf:checking-end"));
       bubbles = [{ kind: "text", text: e instanceof Error && e.message ? e.message : FOGGED }];
     }
     setReading(false);
