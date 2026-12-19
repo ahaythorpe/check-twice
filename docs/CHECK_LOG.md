@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.61.0 Answer Beside the Phone
+
+What changed: from 1024 px #scan-top is a two column grid (phone 19rem. answer 34rem). The phone is sticky. The big Elf beside the phone is hidden there. The phone bubble says The full answer is on the card.
+How to test: open Home on a laptop. Tap Parcel fee. The card appears on the right with its top in view. On a phone it is still under the phone.
+Which note drove it: a tester (19 Dec). Handle to add.
+
 ## v3.60.0 What To Do Now
 
 What changed: src/lib/now-checklist.ts and NowChecklist.tsx. Three steps for NOT SURE and four for NAUGHTY sit right under the Do this now line. The real company step names the brand's own app (BRANDS). A short frame hides the small lines.
