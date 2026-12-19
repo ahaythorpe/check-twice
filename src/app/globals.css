@@ -1600,6 +1600,6 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
   }
   #scan-top > :first-child { position: sticky; top: 1rem; }
   #scan-top > [data-explore] { grid-column: 1 / -1; justify-self: center; }
-  /* the big Elf beside the phone would sit on top of the answer */
-  #scan-top .animate-bob { display: none; }
+  /* The big Elf used to sit on the phone's right edge, which is now the answer. It perches on top of the phone instead. */
+  #scan-top .animate-bob { top: -3.4rem; right: 1.5rem; bottom: auto; left: auto; width: 4.25rem; }
 }
