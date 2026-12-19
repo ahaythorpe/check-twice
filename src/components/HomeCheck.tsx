@@ -10,6 +10,7 @@ import { samplesFor } from "@/lib/samples";
 import { nextLast } from "@/lib/webchat";
 import { effectiveCountry, useTheme } from "./CountryPill";
 import { VerdictCard } from "./VerdictCard";
+import { CheckingNow } from "./CheckingNow";
 
 // Say something to the phone above.
 export const say = (text: string) => window.dispatchEvent(new CustomEvent("elf:say", { detail: text }));
@@ -19,9 +20,25 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
   const [shown, setShown] = useState<{ result: CheckResult; message: string } | null>(null);
   const card = useRef<HTMLDivElement>(null);
   const [hint, setHint] = useState("");
+  const [checking, setChecking] = useState<string | null>(null); // the message being checked, until the card lands
 
   useEffect(() => {
+    const toView = () =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const el = card.current;
+          if (!el) return;
+          const top = el.getBoundingClientRect().top;
+          if (top > innerHeight * 0.55 || top < 0) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        }),
+      );
+    const onChecking = (e: Event) => {
+      setChecking(String((e as CustomEvent<string>).detail ?? ""));
+      toView();
+    };
+    const onCheckingEnd = () => setChecking(null);
     const onCard = (e: Event) => {
+      setChecking(null);
       const next = (e as CustomEvent<{ result: CheckResult; message: string }>).detail;
       startFresh(planId(next.result.reply));
       setShown(next);
@@ -40,6 +57,8 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
     // the sample cards and the tour ask for a check by name
     const onScan = (e: Event) => say(String((e as CustomEvent<string>).detail ?? ""));
     window.addEventListener("elf:card", onCard);
+    window.addEventListener("elf:checking", onChecking);
+    window.addEventListener("elf:checking-end", onCheckingEnd);
     window.addEventListener("elf:scan", onScan);
     // a sample tapped while the page was still loading (@adams. 17 Dec)
     const w = window as Window & { __awake?: boolean; __sample?: string };
@@ -49,6 +68,8 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
     const run = early ? setTimeout(() => say(early), 100) : undefined;
     return () => {
       window.removeEventListener("elf:card", onCard);
+      window.removeEventListener("elf:checking", onChecking);
+      window.removeEventListener("elf:checking-end", onCheckingEnd);
       window.removeEventListener("elf:scan", onScan);
       clearTimeout(run);
     };
@@ -83,7 +104,8 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
     <div className="flex w-full max-w-xl flex-col items-center gap-3">
       {/* The result sits right under the phone chat (a builder. 19 Dec: it was far below the samples). */}
       <div ref={card} data-verdict-at className="w-full scroll-mt-3 text-left">
-        {shown && <VerdictCard result={shown.result} message={shown.message} onAnswer={answer} />}
+        {checking !== null && <CheckingNow text={checking} />}
+        {checking === null && shown && <VerdictCard result={shown.result} message={shown.message} onAnswer={answer} />}
       </div>
       <p className="scene-note text-[14px] font-extrabold">Tap a sample. The Elf checks it at once. The answer lands right under the phone:</p>
       <div role="group" aria-label="Sample scams" className="flex flex-wrap justify-center gap-2">

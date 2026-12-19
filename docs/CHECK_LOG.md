@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.63.0 No Blank Wait
+
+What changed: ElfChat sends elf:checking when a check starts. HomeCheck shows CheckingNow in the answer spot (Don't tap line plus a first look from src/lib/early-look.ts, which runs the same rule check the Elf starts with). The card is sent as soon as the answer is back, before the phone's thoughts (they used to hold it back about 2 seconds). The server answers in about 0.45 s live. The reviewer's 15 s was not seen here: the wait I could find was about 4 s and is now about 1 s.
+How to test: tap Parcel fee. The checking panel is there at once with three signs, then the card. Slow the network: the panel stays until the card lands.
+Which note drove it: a tester (20 Dec). Handle to add.
+
 ## v3.62.0 Bigger in the Frame
 
 What changed: EmbedFlag.tsx sets data-embedded on the page when it is in a frame. globals.css lifts text-[10..13px] and text-xs to 15 and 14 px and text-[14px] and text-sm to 16 px there only. A Gift cards sample (a fake boss text) is the last sample button in the four country sets. now-checklist.ts says Call them on a number you already have for gift card and family scams. The note also asked me to review another project at a link: not opened, it is not part of the request.
