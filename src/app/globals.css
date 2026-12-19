@@ -1578,3 +1578,9 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 
 /* In the Christmas view this window was 92svh: nearly a whole screen of blank (Bella. 19 Dec). Now a short gap. */
 :root[data-fun="1"] [data-scene-window]:not([data-scene-window="above"]) { height: 56px; }
+
+/* Short frames: the checklist keeps its titles and drops the small lines so the verdict and reply stay in view. */
+@media (max-height: 720px) {
+  [data-now-checklist] .now-detail { display: none; }
+  [data-now-checklist] button { min-height: 40px; padding-block: 6px; }
+}
