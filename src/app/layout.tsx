@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { OpenOnJump } from "@/components/OpenOnJump";
 import { AskElf } from "@/components/AskElf";
 import { Snow } from "@/components/Snow";
+import { EmbedFlag } from "@/components/EmbedFlag";
 import { SMS_LINK } from "@/components/StartButton";
 import { MS_PROJECT_ID } from "@/lib/track";
 import "./globals.css";
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div aria-hidden className="theme-sky" />
         <div aria-hidden className="status-shade" />
         <Snow />
+        <EmbedFlag />
         <Suspense fallback={null}>
           <OpenOnJump />
         </Suspense>

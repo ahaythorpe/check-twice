@@ -26,3 +26,13 @@ describe("the what to do now checklist", () => {
     expect(d.indexOf("<NowChecklist")).toBeLessThan(d.indexOf("<ReportNow"));
   });
 });
+
+describe("scams that pretend to be a person", () => {
+  it("say call them on a number you already have, not check with the real company", () => {
+    const r = checkMessageRules("Hi, it's your boss. I'm in a meeting and need a quick favour. Buy five $100 Apple gift cards and send me the codes here. I'll pay you back today.", { country: "AU" });
+    const steps = nowChecklist(r);
+    expect(steps[0].title).toMatch(/Don't reply or send anything/);
+    expect(steps[1].title).toMatch(/Call them on a number you already have/);
+    expect(steps.some((s) => /real Apple/.test(s.title))).toBe(false);
+  });
+});

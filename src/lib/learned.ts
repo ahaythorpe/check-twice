@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.62.0",
+    name: "Bigger in the Frame",
+    date: "2026-12-19",
+    shipped: ["Inside another page, like the Merry Shipmas preview, the small type is bigger: nothing is under 14 px and body text is 16 px", "A Gift cards sample is among the sample buttons in every country, with a fake boss text that is a scam", "For a fake boss or family text the checklist says to call them on a number you already have, not to check with a company"],
+    drivenBy: "A tester on 19 Dec found the Parcel fee sample instant and clear but said the text is small in the embed and the gift card samples are hidden, and asked for bigger type.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.61.2",
     name: "Note Counted",
     date: "2026-12-19",

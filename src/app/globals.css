@@ -1603,3 +1603,14 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
   /* The big Elf used to sit on the phone's right edge, which is now the answer. It perches on top of the phone instead. */
   #scan-top .animate-bob { top: -3.4rem; right: 1.5rem; bottom: auto; left: auto; width: 4.25rem; }
 }
+
+/* Inside another page (a tester, 19 Dec: "text small in embed"): nothing reads smaller than 15 px, and the small body text is 16 px. */
+:root[data-embedded="1"] [class*="text-[10px]"],
+:root[data-embedded="1"] [class*="text-[11px]"],
+:root[data-embedded="1"] [class*="text-[12px]"],
+:root[data-embedded="1"] [class*="text-[13px]"] { font-size: 15px; line-height: 1.35; }
+:root[data-embedded="1"] [class*="text-[14px]"] { font-size: 16px; line-height: 1.35; }
+:root[data-embedded="1"] [data-sample] { font-size: 16px; }
+:root[data-embedded="1"] .text-xs { font-size: 14px; line-height: 1.35; }
+:root[data-embedded="1"] .text-sm { font-size: 16px; line-height: 1.35; }
+:root[data-embedded="1"] [data-do-now] .msg-bubble { font-size: 15px; }

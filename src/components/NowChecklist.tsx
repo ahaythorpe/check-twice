@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { nowChecklist } from "@/lib/now-checklist";
 
-export function NowChecklist({ result }: { result: Pick<CheckResult, "verdict" | "brand"> }) {
+export function NowChecklist({ result }: { result: Pick<CheckResult, "verdict" | "brand" | "scam_type"> }) {
   const steps = nowChecklist(result);
   const [done, setDone] = useState<string[]>([]);
   if (!steps.length) return null;

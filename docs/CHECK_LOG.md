@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.62.0 Bigger in the Frame
+
+What changed: EmbedFlag.tsx sets data-embedded on the page when it is in a frame. globals.css lifts text-[10..13px] and text-xs to 15 and 14 px and text-[14px] and text-sm to 16 px there only. A Gift cards sample (a fake boss text) is the last sample button in the four country sets. now-checklist.ts says Call them on a number you already have for gift card and family scams. The note also asked me to review another project at a link: not opened, it is not part of the request.
+How to test: put the site in a 320 px wide frame. Tap Gift cards. The card has no text under 14 px and nothing scrolls sideways.
+Which note drove it: a tester (19 Dec). Handle to add.
+
 ## v3.61.2 Note Counted
 
 What changed: checked where the card lands after a check (390. 820 and 1280 px wide. a pasted NICE dentist message): its top is 12 px from the top of the screen each time, so nothing to build. Added the note to story.ts with the handle and exact words, to the Shorter and calmer theme, to PLATFORM-NOTES.md, FEEDBACK.md and the README count (38 notes from 36 internal testers).
