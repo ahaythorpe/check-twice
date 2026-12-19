@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.60.0 "What To Do Now" - 2026-12-19
+
+Driven by: a tester on 19 Dec: a short what to do now checklist after each verdict for stressed users.
+
+- ▸ Under the verdict: don't tap or reply, check with the real company in its own app, report it, and call your bank if you already paid. Tap a step to tick it off.
+- ▸ In a short frame the small lines hide.
+
 ## v3.59.0 "Why It Says So" - 2026-12-19
 
 Driven by: a tester on 19 Dec: showing the verdict reasons inline would help explain it to family.

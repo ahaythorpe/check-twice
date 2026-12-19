@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.60.0",
+    name: "What To Do Now",
+    date: "2026-12-19",
+    shipped: ["A short what to do now checklist sits under the verdict: don't tap or reply, check with the real company in its own app, report it, and call your bank if you already paid", "Each step is a big button you can tick off", "In a short frame the small lines hide so the verdict and reply stay in view"],
+    drivenBy: "A tester on 19 Dec liked the Parcel fee sample and the one tap samples and asked for a short what to do now checklist after each verdict for stressed users.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.59.0",
     name: "Why It Says So",
     date: "2026-12-19",

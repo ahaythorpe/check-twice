@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { CheckResult } from "@/lib/brain";
 import { familyChecklist, familyNote } from "@/lib/checklist";
 import { ReportNow } from "./ReportNow";
+import { NowChecklist } from "./NowChecklist";
 import { SITE, warnPath } from "@/lib/share";
 
 // Opens the How to block steps in the Stop it list below.
@@ -59,6 +60,8 @@ export function DoNow({ result }: { result: CheckResult }) {
         Do this now
       </h4>
       <p className="mt-0.5 text-[21px] leading-snug font-bold">{result.next_step}</p>
+      {/* The steps as a short checklist, easy to tick off when stressed (a tester, 19 Dec). */}
+      <NowChecklist result={result} />
       {/* v3.15.1: what to do next is one row. block or report (a tester on 16 Dec. above the fold on a phone). */}
       {result.verdict !== "NICE" && <ReportNow result={result} onBlock={showBlock} />}
       {checklist && (

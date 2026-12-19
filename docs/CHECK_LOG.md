@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.60.0 What To Do Now
+
+What changed: src/lib/now-checklist.ts and NowChecklist.tsx. Three steps for NOT SURE and four for NAUGHTY sit right under the Do this now line. The real company step names the brand's own app (BRANDS). A short frame hides the small lines.
+How to test: tap Parcel fee under the phone. Four steps show under the big line. Tap one: it ticks. Open a 260 px frame: no sideways scroll.
+Which note drove it: a tester (19 Dec). Handle to add.
+
 ## v3.59.0 Why It Says So
 
 What changed: the key risks box on the result card is now Why this verdict: numbered reasons in plain words, the exact words from the message (never a link) and one line of why. New src/lib/reasons-inline.ts and CopyReasons.tsx (solid button copies the verdict and reasons). The brain is untouched.
