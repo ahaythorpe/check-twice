@@ -6,10 +6,18 @@ import { describe, expect, it } from "vitest";
 describe("the demo plan", () => {
   const v = JSON.parse(readFileSync("video/edit/videos.json", "utf8"));
   it("opens on the phone, with no title card and no villain parade", () => {
-    expect(v.cuts.demo60[0]).toBe("d-forward");
+    // d-forward waits for a real iPhone clip. Until it exists the demo opens on d-open (Bella. 20 Dec: it began half way in).
+    expect(v.cuts.demo60[0]).toBe(existsSync("video/clips/d-forward.mp4") ? "d-forward" : "d-open");
     expect(v.cuts.demo60).not.toContain("d-title");
     expect(v.cuts.demo60).not.toContain("d-caught");
     expect(v.scenes["d-forward"].media.src).toBe("video/clips/d-forward.mp4");
+  });
+  it("never lists a scene whose clip is missing, so it never starts half way in", () => {
+    for (const id of v.cuts.demo60) {
+      const src = v.scenes[id].media?.src;
+      // clips are not kept in git: the ones recorded by script are checked on this machine only when present
+      if (src && existsSync("video/clips")) expect(existsSync(src), `${id} needs ${src}`).toBe(true);
+    }
   });
   it("ends on the slogan with the number to text", () => {
     const end = v.scenes["d-end"];

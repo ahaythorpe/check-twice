@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.63.1",
+    name: "Demo Opening",
+    date: "2026-12-20",
+    shipped: ["The demo video now opens on Scam text? Text the Elf. with the real first screen of the site, instead of cutting in half way", "The paste scene starts on a fresh phone and shows the first look and the card landing", "The demo is 82 seconds"],
+    drivenBy: "Bella on 20 Dec: the demo video was bad, with a weird cut off start at Paste any message you are not sure about.",
+    source: "own testing",
+  },
+  {
     tag: "v3.63.0",
     name: "No Blank Wait",
     date: "2026-12-20",

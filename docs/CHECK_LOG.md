@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.63.1 Demo Opening
+
+What changed: the opening scene d-forward needs a real iPhone clip that does not exist, so the build skipped it and the film began mid way on the paste clip. New scene d-open (a real recording of the top of Home sliding down to the phone, voice Got a scam text? Text the Elf.) now opens the demo60 cut. d-paste is re-recorded to start on the fresh phone. d-forward stays in videos.json for the real iPhone clip.
+How to test: play the demo on Home. It opens on the slogan and the first screen, then the phone, then the paste check.
+Which note drove it: Bella (20 Dec).
+
 ## v3.63.0 No Blank Wait
 
 What changed: ElfChat sends elf:checking when a check starts. HomeCheck shows CheckingNow in the answer spot (Don't tap line plus a first look from src/lib/early-look.ts, which runs the same rule check the Elf starts with). The card is sent as soon as the answer is back, before the phone's thoughts (they used to hold it back about 2 seconds). The server answers in about 0.45 s live. The reviewer's 15 s was not seen here: the wait I could find was about 4 s and is now about 1 s.
