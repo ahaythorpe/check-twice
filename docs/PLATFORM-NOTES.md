@@ -1,4 +1,4 @@
-# Platform feedback: 36 notes from 34 internal testers (as of 19 Dec)
+# Platform feedback: 37 notes from 35 internal testers (as of 19 Dec)
 
 Read from the Merry Shipmas inbox on 19 Dec (36 notes). One more kind comment came in by another route (see the end). Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
 
@@ -40,6 +40,7 @@ Read from the Merry Shipmas inbox on 19 Dec (36 notes). One more kind comment ca
 | 34 | @xulq002 | 18 Dec | v35 | v3.46.0 and v3.47.0 |
 | 35 | @elias | 18 Dec | v36 | v3.50.0 |
 | 36 | @talos-ii | 19 Dec | v37 | v3.51.0 |
+| 37 | @aratagandesblood | 19 Dec | v39 | v3.61.0, PR #215 (also v3.59.0 and v3.60.0 for the reasons and the checklist, if they wrote those) |
 
 ## Repeat users
 

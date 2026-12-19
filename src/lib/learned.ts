@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.61.2",
+    name: "Note Counted",
+    date: "2026-12-19",
+    shipped: ["The note from @aratagandesblood is in with their exact words and what we did: the card beside the phone on a laptop and at the top of the screen on a phone", "The counts follow: 38 notes from 36 internal testers", "The theme group Shorter and calmer lists it"],
+    drivenBy: "@aratagandesblood on 19 Dec: the verdict card sits below the phone, so moving it higher up would help.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.61.1",
     name: "Elf Perch",
     date: "2026-12-19",
@@ -43,7 +51,7 @@ export const VERSIONS: Version[] = [
     name: "Answer Beside the Phone",
     date: "2026-12-19",
     shipped: ["On a wide screen the verdict card now sits beside the phone instead of below it, so the reasons are read without scrolling", "The phone stays in view while the card is read", "The samples and Paste and check sit under the card on the right", "On a phone the card still lands right under the phone chat"],
-    drivenBy: "A tester on 19 Dec got a clear NAUGHTY on the Parcel fee sample and a NICE on a dentist message, but had to scroll to read the reasons and asked for the card beside the phone or higher up.",
+    drivenBy: "@aratagandesblood on 19 Dec got a clear NAUGHTY on the Parcel fee sample and a NICE on a dentist message, but had to scroll to read the reasons and asked for the card higher up.",
     source: "peer builder",
   },
   {

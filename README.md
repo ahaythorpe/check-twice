@@ -55,7 +55,7 @@ No iPhone? Tap a sample on the home page, or use [/chat](https://check-twice.ver
 | Points | What earns them | Where to look |
 | --- | --- | --- |
 | **40 Progress** | Dozens of releases from 13 Dec, each with what drove it | [/progress](https://check-twice.vercel.app/progress) · [Releases](https://github.com/ahaythorpe/check-twice/releases) · [SHIP-LOG](SHIP-LOG.md) |
-| | 37 notes from 35 internal testers (other hackathon builders), all answered except one blank preview we could not reproduce | [Every note](docs/PLATFORM-NOTES.md) · [/learned](https://check-twice.vercel.app/learned) |
+| | 38 notes from 36 internal testers (other hackathon builders), all answered except one blank preview we could not reproduce | [Every note](docs/PLATFORM-NOTES.md) · [/learned](https://check-twice.vercel.app/learned) |
 | | 4 testers outside the hackathon, their words and before and after pictures | [/progress](https://check-twice.vercel.app/progress) · [FEEDBACK](docs/FEEDBACK.md) |
 | **20 Works** | Text START in iMessage, or paste or screenshot on the web. Warning signs quoted with official sources | Home page · [red-flags.json](https://github.com/ahaythorpe/check-twice/blob/main/data/red-flags.json) |
 | | Replies 1, 2, 3, BLOCK. A score, a family message, a warning link to share | Tap **Parcel fee** on the home page |

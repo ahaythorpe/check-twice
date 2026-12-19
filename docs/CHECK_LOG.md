@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.61.2 Note Counted
+
+What changed: checked where the card lands after a check (390. 820 and 1280 px wide. a pasted NICE dentist message): its top is 12 px from the top of the screen each time, so nothing to build. Added the note to story.ts with the handle and exact words, to the Shorter and calmer theme, to PLATFORM-NOTES.md, FEEDBACK.md and the README count (38 notes from 36 internal testers).
+How to test: open Feedback. The note from @aratagandesblood is there. The counts say 38 and 36.
+Which note drove it: @aratagandesblood (19 Dec, v39).
+
 ## v3.61.1 Elf Perch
 
 What changed: from 1024 px the big Elf (#scan-top .animate-bob) is 4.25rem wide and sits above the phone's top right corner. It is not hidden. The page is only 1024 px wide at most so the margin beside the phone clips anything put there.
