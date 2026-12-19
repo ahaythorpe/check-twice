@@ -1584,3 +1584,22 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
   [data-now-checklist] .now-detail { display: none; }
   [data-now-checklist] button { min-height: 40px; padding-block: 6px; }
 }
+
+/* Wide screens: the phone on the left and the answer on the right, so the verdict is never below the fold
+   (a tester, 19 Dec: "the card sits below the phone, I had to scroll"). The phone stays in view as the page scrolls. */
+@media (min-width: 1024px) {
+  #scan-top {
+    display: grid;
+    grid-template-columns: 19rem minmax(0, 34rem);
+    column-gap: 3rem;
+    align-items: start;
+    justify-content: center;
+    width: min(60rem, calc(100vw - 2rem));
+    max-width: none;
+    align-self: center;
+  }
+  #scan-top > :first-child { position: sticky; top: 1rem; }
+  #scan-top > [data-explore] { grid-column: 1 / -1; justify-self: center; }
+  /* the big Elf beside the phone would sit on top of the answer */
+  #scan-top .animate-bob { display: none; }
+}

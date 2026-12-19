@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.61.0 "Answer Beside the Phone" - 2026-12-19
+
+Driven by: a tester on 19 Dec: the verdict card sits below the phone, so beside it or higher up would help.
+
+- ▸ From 1024 px wide the phone is on the left (it stays in view) and the verdict card on the right. Samples sit under the card.
+- ▸ On a phone nothing moves: the card is right under the phone chat and scrolls into view.
+
 ## v3.60.0 "What To Do Now" - 2026-12-19
 
 Driven by: a tester on 19 Dec: a short what to do now checklist after each verdict for stressed users.

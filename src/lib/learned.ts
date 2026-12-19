@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.61.0",
+    name: "Answer Beside the Phone",
+    date: "2026-12-19",
+    shipped: ["On a wide screen the verdict card now sits beside the phone instead of below it, so the reasons are read without scrolling", "The phone stays in view while the card is read", "The samples and Paste and check sit under the card on the right", "On a phone the card still lands right under the phone chat"],
+    drivenBy: "A tester on 19 Dec got a clear NAUGHTY on the Parcel fee sample and a NICE on a dentist message, but had to scroll to read the reasons and asked for the card beside the phone or higher up.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.60.0",
     name: "What To Do Now",
     date: "2026-12-19",
