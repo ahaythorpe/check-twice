@@ -158,7 +158,7 @@
     },
     "d-paste": {
       "layout": "phone",
-      "dur": 4,
+      "dur": 6,
       "caption": "Got a weird text? Paste it.",
       "media": {
         "src": "video/clips/d-paste.mp4",
@@ -2428,11 +2428,27 @@
         "text": "Or play Santa's Sleigh Run and learn the red flags.",
         "file": "video/vo/d-sleigh.m4a"
       }
+    },
+    "d-open": {
+      "layout": "phone",
+      "dur": 5,
+      "caption": "Scam text? Text the Elf.",
+      "sub": "Real iMessage. No app. No login.",
+      "media": {
+        "src": "video/clips/d-open.mp4",
+        "in": 0,
+        "fit": "cover"
+      },
+      "vo": {
+        "text": "Got a scam text? Text the Elf.",
+        "file": "video/vo/d-open.m4a"
+      },
+      "bg": "night"
     }
   },
   "cuts": {
     "demo60": [
-      "d-forward",
+      "d-open",
       "d-paste",
       "d-verdict",
       "d-agent",

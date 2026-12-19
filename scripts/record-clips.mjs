@@ -152,7 +152,10 @@ const clips = {
         await sleep(950);
       }
     })),
-  "d-paste": async (n) => (await open(), await jump("#scan-top", 0.12), await film(n, async () => (await sleep(1500), await sample("Parcel fee"), await sleep(1600)))),
+  // The first screen of the site: the slogan and the three iMessage steps (Bella. 20 Dec: the demo began mid way with no opening).
+  "d-open": async (n) => (await open(), await film(n, async () => (await sleep(1700), await glide("#scan-top", 0.1, 2200), await sleep(1500)))),
+  // Starts on the fresh phone, then the check: the first look shows at once and the card lands (Bella. 20 Dec: it began half way through the welcome).
+  "d-paste": async (n) => (await open(), await jump("#scan-top", 0.12), await js(`const l=document.querySelector("[role=log]");if(l)l.scrollTop=0`), await film(n, async () => (await sleep(1500), await sample("Parcel fee"), await sleep(3600)))),
   "d-inspect": async (n) => (await open(), await jump("#scan-top", 0.12), await sample("Parcel fee"), await film(n, async () => await sleep(1500))),
   // The verdict card from its top: the stop line and NAUGHTY first, then what to do, then the reasons and the score.
   // The check runs before filming so the clip starts on the card and matches the words (Bella. 19 Dec).

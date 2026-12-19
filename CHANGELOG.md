@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.63.1 "Demo Opening" - 2026-12-20
+
+Driven by: Bella on 20 Dec: the demo video started with a weird cut off.
+
+- ▸ The demo opens on Scam text? Text the Elf. with the real first screen. The paste scene starts on a fresh phone. Re-recorded from the live site and re-rendered (82 s).
+
 ## v3.63.0 "No Blank Wait" - 2026-12-20
 
 Driven by: a tester on 20 Dec: the verdict took a while, a progress hint or partial signals would help.
