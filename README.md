@@ -110,6 +110,15 @@ Going live with Linq and Vercel: [docs/SETUP.md](docs/SETUP.md). Keys go in `.en
 - [docs/prompts/claude-code-ui-restyle-prompt.md](docs/prompts/claude-code-ui-restyle-prompt.md): the UI restyle brief
 - [public/art/README.md](public/art/README.md): the art made so far and which prompt made each image
 
+## Built with (disclosure)
+
+Built during Merry Shipmas: the first commit is 13 Dec 2026 and every change since is in the git history.
+
+- **AI tools used to build it:** Claude Code (most code, tests and docs, with the prompts in `docs/BUILD_PROMPT.md` and `docs/prompts/`), Claude Design (the look, `docs/design/`), ChatGPT for the art (each image and its prompt is listed in `public/art/README.md`), Kokoro TTS for the draft video voice.
+- **AI inside the app:** an optional OpenAI model as a second opinion and to read screenshots. Without a key, or if it is slow or down, the rule layer answers alone, so the app never depends on it.
+- **Services:** Linq (iMessage), Vercel (hosting), Upstash Redis (dedupe, rate limits, counts; falls back to memory if it is down).
+- **Open-source libraries:** Next.js, React, three.js, Tesseract.js (free screenshot reading), motion, canvas-confetti, Tailwind CSS. Licences are in `package-lock.json`.
+
 ## Privacy
 
 - Phone numbers are hashed before anything is stored or logged. Raw numbers and message text are never logged.
