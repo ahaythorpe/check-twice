@@ -1,6 +1,22 @@
-# Platform feedback: 37 notes from 35 internal testers (as of 19 Dec)
+# Platform feedback: 42 notes from 39 internal testers (as of 19 Dec)
 
-Read from the Merry Shipmas inbox on 19 Dec (36 notes). One more kind comment came in by another route (see the end). Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
+Read from the Merry Shipmas inbox on 19 Dec (42 notes). Every note is linked to the release that answered it, or marked as kind words with no change asked. One ask is still open: a blank embedded preview that could not be reproduced (see below). Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
+
+## New on 19 Dec
+
+The latest loop, newest first. Times are Sydney time, as the inbox shows them.
+
+| Tester | Received | What they asked | What changed |
+| --- | --- | --- | --- |
+| @ilgassq | 4:05 pm | Text is small in the embed and the gift card samples are hidden. Bigger type please | v3.62.0 Bigger in the Frame, PR #218: nothing under 14 px in a frame, body text 16 px, a Gift cards sample in every country |
+| @aratagandesblood | 2:47 pm | The verdict card sits below the phone. Moving it higher up would help | v3.61.0 Answer Beside the Phone, PR #215: beside the phone on a laptop, at the top of the screen on a phone |
+| @aratagandesblood | 2:45 pm | Same note two minutes earlier (beside the phone or higher up) | v3.61.0, PR #215 |
+| @joy | 12:40 pm | A short what to do now checklist after each verdict for stressed users | v3.60.0 What To Do Now, PR #214: a tick-off checklist under the verdict |
+| @w1281683192 | 12:16 pm | Showing the verdict reasons inline would help explain it to family | v3.59.0 Why It Says So, PR #213: reasons open on the card, plus Copy the reasons for my family |
+| @tcx | 8:58 am | Kind words, no change asked | none needed |
+| @talos-ii | 2:11 am | Over-decorated, and the iMessage screen might deserve the focus | v3.51.0: Home leads with iMessage and the Linq START button |
+
+## Every note
 
 | # | Internal tester | Received | Inbox link | Proof in this repo |
 | --- | --- | --- | --- | --- |
@@ -22,25 +38,30 @@ Read from the Merry Shipmas inbox on 19 Dec (36 notes). One more kind comment ca
 | 16 | @li-ning | 17 Dec | v19 | v3.19.4, PR #153 |
 | 17 | @wenfeng | 17 Dec | v20 | v3.19.5, PR #154. blank preview not fixed |
 | 18 | @mauribntz | 17 Dec | v21 | v3.19.6, PR #155 |
-| 19 | @geerken | 17 Dec | none | kind words, no change asked |
+| 19 | @geerken | 17 Dec | resolved | kind words, no change asked |
 | 20 | @adams | 17 Dec | v22 | v3.19.7, PR #158 |
 | 21 | @rafatsayed180 | 17 Dec | v23 | v3.19.8, v3.21.0 and v3.22.0 |
 | 22 | @duc-34 | 17 Dec | v24 | v3.23.0, PR #164 |
 | 23 | @duc-34 | 17 Dec | v25 | v3.24.0, PR #166 |
 | 24 | @ul7ragamer | 17 Dec | v26 | v3.25.0, PR #167 |
 | 25 | @liu-5 | 17 Dec | v27 | v3.26.0, PR #168. blank preview not fixed |
-| 26 | @josedelbanks | 18 Dec | v3.27.0 | v3.27.0, PR #170 |
-| 27 | @jammyverse | 18 Dec | none yet | v3.28.0, PR #174 |
-| 28 | @rexchen1126 | 18 Dec | none yet | v3.30.1, PR #180 (an AI-assisted test on their behalf) |
+| 26 | @josedelbanks | 18 Dec | v28 | v3.27.0, PR #170 |
+| 27 | @jammyverse | 18 Dec | v29 | v3.28.0, PR #174 |
+| 28 | @rexchen1126 | 18 Dec | v30 | v3.30.1, PR #180 (an AI-assisted test on their behalf) |
 | 29 | @unisong | 18 Dec | v31 | v3.31.0, PR #183 |
 | 30 | @plucky-koala | 18 Dec | v32 | v3.35.0 and v3.36.0. the blank preview is still not reproduced |
-| 31 | @chaol2562 | 18 Dec | v31 (resolved) | v3.41.0 |
+| 31 | @chaol2562 | 18 Dec | resolved | v3.41.0 |
 | 32 | @tsai-qd | 18 Dec | v33 | v3.43.0. they quoted a 98% the app never shows. blank preview not reproduced |
 | 33 | @shenrui20071026 | 18 Dec | v34 | v3.44.0 and v3.45.0. they also quoted a 98% the app never shows |
 | 34 | @xulq002 | 18 Dec | v35 | v3.46.0 and v3.47.0 |
 | 35 | @elias | 18 Dec | v36 | v3.50.0 |
 | 36 | @talos-ii | 19 Dec | v37 | v3.51.0 |
-| 37 | @aratagandesblood | 19 Dec | v39 | v3.61.0, PR #215 (also v3.59.0 and v3.60.0 for the reasons and the checklist, if they wrote those) |
+| 37 | @aratagandesblood | 19 Dec | v41 | v3.61.0, PR #215 |
+| 38 | @aratagandesblood | 19 Dec | v40 | v3.61.0, PR #215. a near-duplicate of #37, sent two minutes earlier |
+| 39 | @w1281683192 | 19 Dec | v38 | v3.59.0, PR #213 |
+| 40 | @joy | 19 Dec | v39 | v3.60.0, PR #214 |
+| 41 | @ilgassq | 19 Dec | v42 | v3.62.0, PR #218 |
+| 42 | @tcx | 19 Dec | resolved | kind words, no change asked |
 
 ## Repeat users
 
@@ -49,7 +70,3 @@ Four testers came back. Counted from the notes: anyone with more than one note, 
 "Inbox link" is the Merry Shipmas ship the note is linked to. It is a different numbering from the repo releases.
 
 One ask is still open: two builders (@wenfeng and @liu-5) saw a blank preview inside Merry Shipmas. It could not be reproduced.
-
-## Kind comment, no change asked
-
-"What a beautiful project! It's well designed, clear instructions and fun to play!" Received 19 Dec. The handle is not known yet. It is counted on the site as one note from one tester and will be corrected if it turns out to be someone already counted.

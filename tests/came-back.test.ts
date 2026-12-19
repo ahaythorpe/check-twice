@@ -10,3 +10,9 @@ describe("repeat users", () => {
     expect(people.filter((p) => !p.internal)).toHaveLength(2);
   });
 });
+
+describe("a note sent twice", () => {
+  it("is not counted as coming back", () => {
+    expect(repeatUsers().map((p) => p.who)).not.toContain("@aratagandesblood");
+  });
+});
