@@ -1,23 +1,16 @@
-// A tester, 19 Dec: the verdict card sits below the phone, so place it beside the phone or higher up.
+// Bella. 20 Dec: the side by side phone and card caused overlap when scrolling. The card sits under the phone again.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-describe("the answer beside the phone on wide screens", () => {
+describe("the answer sits under the phone", () => {
   const css = readFileSync("src/app/globals.css", "utf8");
-  it("puts the phone and the answer in two columns from 1024 px", () => {
-    expect(css).toMatch(/@media \(min-width: 1024px\) \{\s*#scan-top \{\s*display: grid;/);
-    expect(css).toContain("#scan-top > :first-child { position: sticky;");
+  it("has no two column grid or sticky phone", () => {
+    expect(css).not.toMatch(/#scan-top \{\s*display: grid/);
+    expect(css).not.toContain("#scan-top > :first-child { position: sticky;");
+    expect(css).not.toContain("#scan-top .animate-bob");
   });
-  it("keeps the answer first in its column and on a phone below the phone", () => {
+  it("keeps the answer first under the phone with the samples after it", () => {
     const home = readFileSync("src/components/HomeCheck.tsx", "utf8");
     expect(home.indexOf("data-verdict-at")).toBeLessThan(home.indexOf("data-sample"));
-  });
-});
-
-describe("the big Elf beside the phone", () => {
-  const css = readFileSync("src/app/globals.css", "utf8");
-  it("perches on top of the phone from 1024 px so it never covers the answer", () => {
-    expect(css).toMatch(/#scan-top \.animate-bob \{ top: -3\.4rem; right: 1\.5rem;/);
-    expect(css).not.toContain("#scan-top .animate-bob { display: none; }");
   });
 });

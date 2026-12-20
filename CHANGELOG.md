@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.69.1 "Mail Room Loading" - 2026-12-20
+
+Driven by: Bella on 20 Dec: reverse the side by side layout (it overlapped when scrolling). Santa's Mail Room as the loading sign.
+
+- ▸ While the Elf checks, the panel shows Santa's Mail Room (after a moment, so a quick check never loads it).
+- ▸ The card sits under the phone again on wide screens. No sticky phone.
+
 ## v3.69.0 "Games Tab" - 2026-12-20
 
 Driven by: Bella on 20 Dec: games on their own tab. Naughty List as characters before the phone. Count the outside users. Remove Look and place. A welcome bubble.

@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.69.1",
+    name: "Mail Room Loading",
+    date: "2026-12-20",
+    shipped: ["Santa's Mail Room is the loading sign: while the Elf checks, the checking panel shows the mail room scene", "The card sits under the phone again on wide screens, with no sticky phone, so nothing overlaps when the page scrolls", "The don't tap warning and the first look stay with it"],
+    drivenBy: "Bella on 20 Dec: reverse the side by side layout because it overlapped when scrolling, and use Santa's Mail Room as the loading sign like the demo.",
+    source: "own testing",
+  },
+  {
     tag: "v3.69.0",
     name: "Games Tab",
     date: "2026-12-20",
