@@ -18,6 +18,7 @@ import { SealStamp } from "./SealStamp";
 import { reasonRows, reasonsText } from "@/lib/reasons-inline";
 import { CopyReasons } from "@/components/CopyReasons";
 import { stopLine } from "@/lib/stop-line";
+import { riskSummary } from "@/lib/risk-summary";
 import { PinnedVerdict } from "./PinnedVerdict";
 import { StopIt } from "./StopIt";
 import { ElfPlan } from "./ElfPlan";
@@ -129,6 +130,15 @@ export function VerdictCard({
       <span aria-hidden className="scroll-rod" />
       <motion.div className="scroll-paper flex flex-col gap-3" animate={paper}>
         {/* The one thing NOT to do. Big. first (a tester. 18 Dec: panicked people need it at the top). */}
+        {/* One plain line first: the risk level and how many signs (a tester, 20 Dec). */}
+        {(() => {
+          const r = riskSummary(result);
+          return (
+            <p data-risk-summary data-tone={r.tone} className={`risk-summary risk-summary-${r.tone}`}>
+              <b>{r.level}.</b> {r.line}
+            </p>
+          );
+        })()}
         {stop && (
           <p data-stop-line data-tone={stop.tone} className={`stop-line ${stop.tone === "stop" ? "stop-line-red" : "stop-line-amber"}`}>
             {stop.line}

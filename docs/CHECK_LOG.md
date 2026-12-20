@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.68.0 Risk At A Glance
+
+What changed: src/lib/risk-summary.ts and a pill above the stop line on the card (HIGH. MEDIUM or LOW RISK and the number of warning signs).
+How to test: tap Parcel fee: HIGH RISK. 4 warning signs found. is the first line.
+Which note drove it: a tester (20 Dec). Handle to add.
+
 ## v3.67.3 Reason Always Shows
 
 What changed: removed the rule that hid the reason sentence in frames under 720 px tall. Found on the live site in a 640 px frame.

@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.68.0",
+    name: "Risk At A Glance",
+    date: "2026-12-20",
+    shipped: ["Every result starts with one plain line: HIGH RISK. 4 warning signs found. Or MEDIUM RISK for not sure and LOW RISK for nice", "It sits above the big stop line so an older relative sees the level at once, even in a forwarded screenshot", "The line is a solid coloured pill: red for high. amber for medium. green for low"],
+    drivenBy: "A tester on 20 Dec (in Chinese) said the Parcel fee result was clear and not scary and asked for a one sentence risk level summary above the result so older relatives understand it at a glance when forwarded.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.67.3",
     name: "Reason Always Shows",
     date: "2026-12-20",
