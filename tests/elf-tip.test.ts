@@ -5,7 +5,8 @@ import { ELF_TIP } from "@/lib/elf-hello";
 
 describe("the offer of help next to the Elf", () => {
   it("says it plainly: guided help and the person stays in charge", () => {
-    expect(ELF_TIP.title).toBe("Want some help?");
+    expect(ELF_TIP.title).toBe("Welcome! I am the Elf.");
+    expect(ELF_TIP.body).toContain("Santa's extra helper");
     expect(ELF_TIP.body).toContain("guide you step by step");
     expect(ELF_TIP.body).toContain("You do it yourself");
     expect(`${ELF_TIP.title} ${ELF_TIP.body}`).not.toMatch(/safe|guarantee|[—–]/i);

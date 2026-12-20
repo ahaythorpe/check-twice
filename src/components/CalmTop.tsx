@@ -74,6 +74,8 @@ export function CalmTop() {
         <summary className="calm-btn">More</summary>
         <div className="calm-list">
           <Link href="/learned">Feedback</Link>
+          <Link href="/#demo">Demo</Link>
+          <Link href="/games">Games</Link>
           <Link href="/trust">Trust</Link>
           <ThemeSwitcher />
         </div>

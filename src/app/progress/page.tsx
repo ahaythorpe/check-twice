@@ -16,6 +16,7 @@ import { EVAL_ITEMS, score } from "@/lib/evalscore";
 import { KIND, KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
 import { WaitingNotes } from "@/components/WaitingNotes";
 import { NewestNotes } from "@/components/NewestNotes";
+import { OutsideUsers } from "@/components/OutsideUsers";
 import { FeedbackSummary } from "@/components/FeedbackSummary";
 import { CameBack } from "@/components/CameBack";
 import { WhyNumbersDiffer } from "@/components/WhyNumbersDiffer";
@@ -199,7 +200,7 @@ function NoteCard({ n }: { n: Note }) {
           <img src={friend} alt="" width={56} height={56} loading="lazy" className="mr-2 inline-block size-14 object-contain align-middle" />
           {n.who} · <time dateTime={n.date}>{day(n.date)}</time>
           {n.time && ` · ${n.time}`}
-          {n.back && <span className="note-back">Came back</span>}
+          {n.back && <span className="note-back">↩ Came back</span>}
         </p>
         {n.words && <blockquote className="display text-[17px] leading-snug">“{n.words}”</blockquote>}
         {n.summary && <p className="text-[14px] leading-snug">{n.summary}</p>}
@@ -505,6 +506,7 @@ export default function Progress() {
               {p.title}
             </h3>
             <p className="text-[14px]">{p.line}</p>
+            {p.id === "outside" && <OutsideUsers />}
             {p.id === "outside" && (
               <Suspense fallback={null}>
                 <WebFormCount />

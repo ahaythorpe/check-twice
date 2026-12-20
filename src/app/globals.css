@@ -1046,7 +1046,7 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
    it looks the same on every theme and on the snowy pages. */
 .candy-bar { border-radius: 26px; padding: 7px; background: repeating-linear-gradient(135deg, #d4142f 0 14px, #ffffff 14px 28px); background-size: 39.6px 39.6px; box-shadow: 0 5px 0 rgb(0 0 0 / 0.22), 0 10px 22px rgb(0 0 0 / 0.25); animation: candy-turn 2.4s linear infinite; }
 @keyframes candy-turn { to { background-position: 39.6px 0; } }
-.candy-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; border-radius: 20px; background: #fff8ec; padding: 5px; }
+.candy-tabs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px; border-radius: 20px; background: #fff8ec; padding: 5px; }
 .candy-tab { position: relative; display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 4px 3px; border-radius: 16px; text-align: center; text-decoration: none; font-family: var(--font-fredoka), var(--font-baloo), ui-rounded, sans-serif; font-weight: 700; font-size: 13.5px; line-height: 1.05; letter-spacing: 0.01em; color: #ffffff; background: #c8102e; border: 2.5px solid #7a0c1e; box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.18), 0 3px 0 #7a0c1e; text-shadow: -1.5px -1.5px 0 #7a0c1e, 1.5px -1.5px 0 #7a0c1e, -1.5px 1.5px 0 #7a0c1e, 1.5px 1.5px 0 #7a0c1e, 0 2.5px 0 #7a0c1e; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); overflow: hidden; }
 .candy-tab:nth-child(even) { background: #1f7a43; border-color: #0f4424; box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.18), 0 3px 0 #0f4424; text-shadow: -1.5px -1.5px 0 #0f4424, 1.5px -1.5px 0 #0f4424, -1.5px 1.5px 0 #0f4424, 1.5px 1.5px 0 #0f4424, 0 2.5px 0 #0f4424; }
 /* the shine on top of each bubble */
@@ -1676,3 +1676,11 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 .risk-summary-high { background: #fde0de; color: #8f1620; }
 .risk-summary-medium { background: #fbe9b0; color: #6b4a00; }
 .risk-summary-low { background: #d8ecd3; color: #1f5a37; }
+
+/* Seven tabs: four on the top row. three wider under them. */
+.candy-tab { grid-column: span 3; }
+.candy-tab:nth-child(n+5) { grid-column: span 4; }
+
+/* Candy cane writing for the short why (Bella. 20 Dec: make the white writing candy cane coloured). Red and white stripes with a dark red edge: it reads on cream. */
+.cane-letters.cane-title { font-size: 28px; line-height: 1.05; text-shadow: none; }
+.cane-letters.cane-para { font-size: 21px; line-height: 1.3; font-weight: 800; letter-spacing: 0.015em; -webkit-text-stroke-width: 1.4px; text-shadow: none; background-size: 18px 18px; }

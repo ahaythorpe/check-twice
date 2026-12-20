@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.69.0 "Games Tab" - 2026-12-20
+
+Driven by: Bella on 20 Dec: games on their own tab. Naughty List as characters before the phone. Count the outside users. Remove Look and place. A welcome bubble.
+
+- ▸ Main tabs: Home. Demo. Games. Feedback. Progress. Naughty List. Trust. The Sleigh Run and Mail Room moved to /games.
+- ▸ Under every result: Stressed about your message? Want a holiday game?
+- ▸ The Naughty List is a row of the naughty characters before the phone. Look and place is gone.
+- ▸ Progress: 4 outside users. 5 notes. 2 came back. with who came back.
+- ▸ The Elf says Welcome. I am the Elf. I am Santa's extra helper. The why strip is in candy cane writing.
+
 ## v3.68.0 "Risk At A Glance" - 2026-12-20
 
 Driven by: a tester on 20 Dec: a one sentence risk level above the result for older relatives.

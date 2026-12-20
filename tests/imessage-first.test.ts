@@ -19,9 +19,9 @@ describe("iMessage first", () => {
   it("calls the web phone the version for people without an iPhone", () => {
     expect(page).toMatch(/data-no-iphone[^>]*>No iPhone\? The same Elf is here on the web:/);
   });
-  it("folds the themes and the country into one small closed line", () => {
-    expect(page).toMatch(/<details data-look className="look-details w-full">\s*<summary>🎨 Look and place<\/summary>/);
-    expect(page).not.toMatch(/<details data-look[^>]*\bopen\b/);
+  it("has no Look and place button (Bella. 20 Dec: it had no purpose)", () => {
+    expect(page).not.toContain("Look and place");
+    expect(page).not.toContain("data-look");
   });
   it("keeps the Elf's hello off the first screen so START stays clear", () => {
     expect(readFileSync("src/components/AskElf.tsx", "utf8")).toMatch(/setGreet\(true\), 7000/);
@@ -50,11 +50,13 @@ describe("a tighter page and solid buttons (Bella. 19 Dec)", () => {
     expect(css).toMatch(/\.scene-gap, \.scene-gap-sm, \.scene-gap-tall \{ height: 40px; \}/);
     expect(readFileSync("src/app/page.tsx", "utf8")).toContain("h-[clamp(24px,5svh,48px)]");
   });
-  it("shows what is further down in one row and puts the sleigh and the mail room side by side", () => {
+  it("has the games on their own tab and the sleigh and the mail room side by side there", () => {
     const page = readFileSync("src/app/page.tsx", "utf8");
-    expect(page).toContain("data-jump");
-    for (const id of ['id="demo"', 'id="sleigh"', 'id="mail"']) expect(page).toContain(id);
-    expect(page).toMatch(/data-explore className="grid [^"]*sm:grid-cols-2"/);
+    expect(page).not.toContain("data-jump"); // the chips became main tabs
+    expect(page).toContain('id="demo"');
+    const games = readFileSync("src/app/games/page.tsx", "utf8");
+    for (const id of ['id="sleigh"', 'id="mail"']) expect(games).toContain(id);
+    expect(games).toMatch(/data-games className="grid [^"]*sm:grid-cols-2"/);
   });
   it("has no see-through buttons or chips", () => {
     for (const f of ["src/app/page.tsx", "src/app/progress/page.tsx", "src/app/trust/page.tsx", "src/components/DoNow.tsx", "src/components/ElfPlan.tsx", "src/components/DemoGallery.tsx"]) expect(readFileSync(f, "utf8"), f).not.toMatch(/bg-gold\/\d+|bg-\[var\(--panel\)\]/);
