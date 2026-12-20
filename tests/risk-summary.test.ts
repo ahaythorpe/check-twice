@@ -11,6 +11,12 @@ describe("the risk level line", () => {
     expect(r.line).toMatch(/\d+ warning signs? found\./);
     expect(r.tone).toBe("high");
   });
+  it("leads with a big badge: Likely scam. Not sure. Looks nice", () => {
+    expect(riskSummary({ verdict: "NAUGHTY" } as never).badge).toBe("LIKELY SCAM");
+    expect(riskSummary({ verdict: "NOT_SURE" } as never).badge).toBe("NOT SURE");
+    expect(riskSummary({ verdict: "NICE" } as never).badge).toBe("LOOKS NICE");
+    expect(readFileSync("src/components/VerdictCard.tsx", "utf8")).toContain("data-badge");
+  });
   it("says MEDIUM for not sure and LOW for nice", () => {
     expect(riskSummary({ verdict: "NOT_SURE" } as never).level).toBe("MEDIUM RISK");
     expect(riskSummary({ verdict: "NICE" } as never)).toMatchObject({ level: "LOW RISK", line: "No warning signs found." });

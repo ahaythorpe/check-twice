@@ -60,3 +60,13 @@ describe("the reason is never hidden", () => {
     expect(readFileSync("src/app/globals.css", "utf8")).not.toContain(".embed-banner-body { display: none; }");
   });
 });
+
+describe("the instant cover", () => {
+  it("is plain HTML in the layout, fades when ready and by itself after four seconds", () => {
+    expect(readFileSync("src/app/layout.tsx", "utf8")).toContain('id="cover"');
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain("animation: cover-out 0.5s ease 4s forwards");
+    expect(css).toContain(':root[data-ready="1"] .page-cover');
+    expect(readFileSync("src/components/EmbedFlag.tsx", "utf8")).toContain('dataset.ready = "1"');
+  });
+});

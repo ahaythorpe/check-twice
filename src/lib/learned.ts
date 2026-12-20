@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.71.0",
+    name: "Big Badge and Cover",
+    date: "2026-12-20",
+    shipped: ["Every result now leads with a big verdict badge: LIKELY SCAM, NOT SURE or LOOKS NICE, with the risk level and the number of signs under it", "An instant cover of the Elf and the name shows before the page loads, so a preview is never a white or blank card, and it fades by itself", "The cover also fades after four seconds if scripts are blocked"],
+    drivenBy: "A tester on 20 Dec liked the Parcel fee sample but found the verdict panel dense and asked for a big Likely scam badge first. And Bella on 20 Dec: some apps show well in the preview and ours shows a white front cover.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.70.1",
     name: "Mail Room Explained",
     date: "2026-12-20",

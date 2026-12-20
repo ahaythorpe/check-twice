@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.71.0 Big Badge and Cover
+
+What changed: risk-summary.ts gives a badge. The card top is a big badge with the level and signs under it. layout.tsx has a plain HTML cover (id cover) that EmbedFlag fades by setting data-ready. A CSS animation fades it after 4 s even with scripts blocked (checked with JavaScript off).
+How to test: tap Parcel fee: LIKELY SCAM first. Reload on a slow connection: the Elf cover shows first.
+Which note drove it: a tester (20 Dec). Handle to add. And Bella (20 Dec).
+
 ## v3.70.1 Mail Room Explained
 
 What changed: one sentence on the Home Mail Room card and in the Elf helper window: it plays while the Elf helper checks on the web. In iMessage the Elf replies by text (iMessage cannot show an animation).
