@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.63.2",
+    name: "No Stray Tabs",
+    date: "2026-12-20",
+    shipped: ["Watch full screen no longer opens the video file in another tab: where the page may not go full screen, as in the Merry Shipmas preview, the button is not shown and the video plays in place", "The video's own controls still play, pause and go back", "A test stops any window.open coming back to it"],
+    drivenBy: "Bella on 20 Dec: watching the videos and pressing buttons opened links in other tabs to the app, which it should not do.",
+    source: "own testing",
+  },
+  {
     tag: "v3.63.1",
     name: "Demo Opening",
     date: "2026-12-20",
