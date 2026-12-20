@@ -9,10 +9,10 @@ export const WHY = {
 export function WhyWeBuiltIt() {
   return (
     <section data-why aria-labelledby="why-heading" className="flex w-full max-w-3xl flex-col items-center gap-2 rounded-3xl bg-[#fbefc9] p-4 text-center text-ink ring-2 ring-[#d9c08a]">
-      <h2 id="why-heading" className="cane-letters cane-title">
+      <h2 id="why-heading" className="cane-letters cane-title cane-black">
         Why Bella built it
       </h2>
-      <p data-why-text className="cane-letters cane-para">
+      <p data-why-text className="cane-letters cane-para cane-black">
         {WHY.problem} {WHY.answer}
       </p>
       <ol className="flex w-full flex-col items-stretch gap-1.5 sm:flex-row sm:items-center sm:justify-center">

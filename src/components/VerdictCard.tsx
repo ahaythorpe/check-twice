@@ -136,17 +136,16 @@ export function VerdictCard({
           return (
             <div data-risk-summary data-tone={r.tone} className={`risk-summary risk-summary-${r.tone}`}>
               <b data-badge className="risk-badge">{r.badge}</b>
-              <span className="risk-line">
-                <b>{r.level}.</b> {r.line}
-              </span>
+              {/* One headline: the badge, the one thing not to do, then the count. Not the same point three times (a tester, 20 Dec). */}
+              {stop && (
+                <p data-stop-line data-tone={stop.tone} className={`stop-line ${stop.tone === "stop" ? "stop-line-red" : "stop-line-amber"}`}>
+                  {stop.line}
+                </p>
+              )}
+              <span className="risk-line">{r.line}</span>
             </div>
           );
         })()}
-        {stop && (
-          <p data-stop-line data-tone={stop.tone} className={`stop-line ${stop.tone === "stop" ? "stop-line-red" : "stop-line-amber"}`}>
-            {stop.line}
-          </p>
-        )}
         <p data-card-title className="text-center text-[11px] font-bold tracking-[0.25em] text-[#7a5a2b] uppercase">
           The Naughty or Nice List
         </p>

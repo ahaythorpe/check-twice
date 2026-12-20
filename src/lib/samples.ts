@@ -39,6 +39,12 @@ export const SAMPLE_SCAMS_WORLD = [
   { label: "Bonus email", colour: "#2b6cb0", text: "Dear team member, your €2,500 bonus has been approved. Confirm your details today to release the payment. HR Rewards Desk" },
   { label: "Gift cards", colour: "#0f8b8d", text: "Hi, it's your boss. I'm in a meeting and need a quick favour. Buy five 100 Apple gift cards and send me the codes here. I'll pay you back today." },
 ] as const;
+// A real message too, so a first tap can show a NICE (a tester, 20 Dec: "show a NICE example too").
+const REAL_TEXT: Sample = { label: "Real text", colour: "#1f7a43", text: "Running late, sorry! Be there by 6:30. Save me a seat?" };
+
 export function samplesFor(country: "AU" | "US" | "UK" | "OTHER" | undefined): readonly Sample[] {
   return country === "US" ? SAMPLE_SCAMS_US : country === "UK" ? SAMPLE_SCAMS_UK : country === "OTHER" ? SAMPLE_SCAMS_WORLD : SAMPLE_SCAMS;
 }
+
+// The chips on the page: the scams for your country, then one real text.
+export const chipsFor = (country: "AU" | "US" | "UK" | "OTHER" | undefined): readonly Sample[] => [...samplesFor(country), REAL_TEXT];

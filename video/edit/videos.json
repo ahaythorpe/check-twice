@@ -544,8 +544,8 @@
     "d-imessage": {
       "layout": "phone",
       "dur": 5,
-      "caption": "Or just text the Elf.",
-      "sub": "Tap START. Paste the text. The Elf replies.",
+      "caption": "Chat in iMessage. Directly.",
+      "sub": "Text START to the Elf. Paste the scam. It replies in your texts.",
       "media": {
         "src": "video/clips/d-imessage.mp4",
         "in": 0,
@@ -2282,8 +2282,8 @@
       "layout": "phone",
       "dur": 7,
       "bg": "night",
-      "caption": "Visit Santa's Mail room.",
-      "sub": "Watch your message being sorted.",
+      "caption": "Or chat with the Elf helper in the Mail Room.",
+      "sub": "On the web the Elf helper checks your message while the Elves sort it.",
       "media": {
         "src": "video/clips/d-mail.mp4",
         "in": 0,
