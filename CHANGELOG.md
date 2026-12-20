@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.70.1 "Mail Room Explained" - 2026-12-20
+
+Driven by: Bella on 20 Dec: make it clear the Mail Room is only through the Elf helper.
+
+- ▸ The Mail Room card and the Elf helper window say it plays while the Elf helper checks on the web. In iMessage the Elf replies by text.
+
 ## v3.70.0 "Games Home Again" - 2026-12-20
 
 Driven by: Bella on 20 Dec: room for the snow globe. Games back on Home. The mail room in the phone while it thinks.

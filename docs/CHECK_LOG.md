@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.70.1 Mail Room Explained
+
+What changed: one sentence on the Home Mail Room card and in the Elf helper window: it plays while the Elf helper checks on the web. In iMessage the Elf replies by text (iMessage cannot show an animation).
+How to test: read the Mail Room card on Home and the top of Step by step help.
+Which note drove it: Bella (20 Dec).
+
 ## v3.70.0 Games Home Again
 
 What changed: removed /games and the Games tab. The sleigh and mail room sections are back in Home under HomeCheck (data-explore). ElfChat shows the mail scene 500 ms after a check starts (Home phone only). The checking panel no longer has it. A globe-room spacer (4.5 to 11 rem) sits at the top of the check column in the Christmas view. The game nudge links to #sleigh.

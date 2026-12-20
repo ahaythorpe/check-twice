@@ -23,3 +23,10 @@ describe("the direct forward to the Elf", () => {
     expect(p).toContain("bg-[#0b3f8a]");
   });
 });
+
+describe("the mail room is only through the Elf helper", () => {
+  it("says so on Home and in the helper", () => {
+    expect(readFileSync("src/app/page.tsx", "utf8")).toContain("It plays while the Elf helper checks on the web. In iMessage the Elf replies by text.");
+    expect(readFileSync("src/components/AskElfPanel.tsx", "utf8")).toContain("In iMessage the Elf replies by text.");
+  });
+});
