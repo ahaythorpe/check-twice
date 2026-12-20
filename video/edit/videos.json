@@ -14,7 +14,7 @@
   "maxSeconds": {
     "demo60": 90,
     "demo95": 150,
-    "progress": 175,
+    "progress": 250,
     "learned": 145
   },
   "music": {

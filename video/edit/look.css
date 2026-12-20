@@ -127,5 +127,5 @@ h1, h2 { text-shadow: 0 4px 0 #2a0b10, 0 6px 22px rgb(0 0 0 / 0.6); }
 .cast:has(.bubble) .bubble { max-width: 480px; }
 /* The four picture scenes: the voice line sits at the very bottom and the scene caption above it, so neither covers the other. */
 .grid4 ~ .cc { bottom: 24px; }
-.grid4 ~ .bar { bottom: 192px; }
+.grid4 ~ .bar { bottom: auto; top: 14px; }
 .wall ~ .cc { bottom: 14px; }

@@ -242,7 +242,7 @@ function sceneHtml(sid, s) {
       break;
     }
     case "count": {
-      body = `<div class="center"><h2 id="${sid}-h">${cap}</h2><div class="counts">${(s.counts ?? []).map((c, i) => `<div id="${sid}-n${i}" class="count"><b id="${sid}-v${i}">0</b><span>${esc(onScreen(c.label, `${sid} count`))}</span>${c.desc ? `<em>${esc(onScreen(c.desc, `${sid} count`))}</em>` : ""}</div>`).join("")}</div></div>`;
+      body = `<div class="center"><h2 id="${sid}-h">${cap}</h2><div class="counts">${(s.counts ?? []).map((c, i) => `<div id="${sid}-n${i}" class="count"><b id="${sid}-v${i}">0</b><span>${esc(onScreen(fill(c.label), `${sid} count`))}</span>${c.desc ? `<em>${esc(onScreen(fill(c.desc), `${sid} count`))}</em>` : ""}</div>`).join("")}</div></div>`;
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0,y:-20},{opacity:1,y:0,duration:0.4},0.1);`);
       (s.counts ?? []).forEach((c, i) => {
         const to = Number(fill(String(c.to)));

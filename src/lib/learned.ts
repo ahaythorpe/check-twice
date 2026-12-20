@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.66.1",
+    name: "Counting Video",
+    date: "2026-12-20",
+    shipped: ["The progress video says 42 notes so far and counting and ends the notes with a scene that points to the Progress page for the newest", "The four picture scenes keep their caption at the top so the labels are not covered", "The video is 3 minutes 58"],
+    drivenBy: "Bella on 20 Dec: show that there is more feedback on the platform and counting, and do not make the videos again each time.",
+    source: "own testing",
+  },
+  {
     tag: "v3.66.0",
     name: "Pinned Verdict",
     date: "2026-12-20",

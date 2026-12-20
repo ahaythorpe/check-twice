@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.66.1 Counting Video
+
+What changed: the progress video was re-rendered (238 s). x-testers says so far and counting. x-live follows the three notes slides. The caption of the four picture scenes (grid4) sits at the top. The count labels fill from numbers.json. maxSeconds for the progress cut is 250.
+How to test: play the progress video to the notes slides: an And counting scene follows. Open Progress: Newest notes. And counting.
+Which note drove it: Bella (20 Dec).
+
 ## v3.66.0 Pinned Verdict
 
 What changed: PinnedVerdict.tsx (a fixed one line bar. shows when the headline has scrolled off and the card is still in view. aria-hidden). NewestNotes.tsx reads data/latest-notes.json and sits at the top of the feedback part of Progress. docs/ADD-A-NOTE.md. videos.json: x-testers says so far and counting. a new x-live scene follows the three notes slides. The mp4 for that is not rendered yet: the disk was full (371 MB free) and the render failed at part 5. Another session's dev server was also running on port 3000 and was left alone.
