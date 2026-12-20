@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.65.0",
+    name: "Want Some Help",
+    date: "2026-12-20",
+    shipped: ["A small card by the Elf button says Want some help? I can guide you step by step. You do it yourself. I only show you how. It shows once a visit and a tap opens the help", "The Elves light the tree card is now The Elf team and shows the five Elf agents' faces", "Never inside another page and never on a second look in the same visit"],
+    drivenBy: "Bella on 20 Dec: an intro by the Elf, want some help, the Elf can guide you through it, to build trust with users. And make the Elves card the Elf team.",
+    source: "own testing",
+  },
+  {
     tag: "v3.64.0",
     name: "Clear Proof",
     date: "2026-12-20",
