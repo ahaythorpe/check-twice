@@ -11,9 +11,9 @@ describe("v3.11.0 Christmas Themes", () => {
     for (const label of ["Snow", "Snow Globe", "Beach Santa", "World Santa"]) expect(switcher).toContain(`label: "${label}"`);
     for (const f of ["snow", "snow-globe", "beach-santa"]) for (const end of [".webp", "-thumb.webp"]) expect(existsSync(`public/art/scenes/${f}${end}`)).toBe(true);
     const page = read("src/app/page.tsx");
-    // Bella. 20 Dec: the Look and place button had no purpose and is gone from Home. The cards stay in the code for the Calm menu.
-    expect(page).not.toContain("<ChristmasThemes />");
-    expect(page.indexOf("<TopTabs")).toBeLessThan(page.indexOf('id="scan-top"'));
+    // Bella. 18 Dec: the themes and the country sit under the tabs and above the Calm view switch
+    expect(page.indexOf("<TopTabs")).toBeLessThan(page.indexOf("<ChristmasThemes />"));
+    expect(page.indexOf("<ChristmasThemes />")).toBeLessThan(page.indexOf('id="scan-top"'));
     expect(switcher.indexOf("{above}")).toBeLessThan(switcher.indexOf('<FunSwitch className="view-switch" />'));
   });
 

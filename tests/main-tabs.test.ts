@@ -37,3 +37,11 @@ describe("room for the snow globe after Calm view", () => {
     expect(readFileSync("src/app/globals.css", "utf8")).toContain(':root[data-fun="1"] .globe-room { height: clamp(4.5rem, 18svh, 11rem); }');
   });
 });
+
+describe("the whole snow globe on a wide screen", () => {
+  it("has a bigger gap on laptops and keeps the small one on phones", () => {
+    const css = readFileSync("src/app/globals.css", "utf8");
+    expect(css).toContain('@media (min-width: 900px) and (min-height: 820px) {\n  :root[data-fun="1"] .globe-room { height: clamp(7rem, 26svh, 20rem); }');
+    expect(css).toContain(':root[data-fun="1"] .globe-room { height: clamp(4.5rem, 18svh, 11rem); }');
+  });
+});

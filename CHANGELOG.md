@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.72.0 "Themes Back" - 2026-12-20
+
+Driven by: Bella on 20 Dec: put the theme buttons back. A bigger gap for the snow globe. Remove the blue text. A message at the end of the game.
+
+- ▸ The theme cards and the country picker are back, open under the tabs. (They had gone with the Look and place button.)
+- ▸ A bigger gap after Calm view on a tall screen. The blue note under the Mail Room is gone.
+- ▸ The end of the Sleigh Run says Got an odd message? Send it to the Elf. with a Text the Elf button and a web check.
+
 ## v3.71.0 "Big Badge and Cover" - 2026-12-20
 
 Driven by: a tester on 20 Dec: lead with a big Likely scam badge. And Bella: the preview showed a white front cover.

@@ -97,7 +97,7 @@ describe("the page is safe", () => {
     expect(home.indexOf("data-sleigh-link")).toBeGreaterThan(home.indexOf("<HomeCheck"));
   });
   it("has its own page and leaves the brain and the health route alone", () => {
-    expect(readFileSync("src/app/sleigh/page.tsx", "utf8")).toContain("<SleighRun3D />");
+    expect(readFileSync("src/app/sleigh/page.tsx", "utf8")).toContain("<SleighRun3D sms={SMS_LINK} />");
     expect(game + readFileSync("src/lib/sleigh.ts", "utf8")).not.toMatch(/from "@\/lib\/brain"|\/api\/health/);
   });
 });
@@ -108,5 +108,15 @@ describe("backing out of the Sleigh Run (Bella. 19 Dec)", () => {
     const game = readFileSync("src/components/SleighRun3D.tsx", "utf8");
     expect(game).toContain('href="/" data-sleigh-exit');
     expect(game).toContain('href="/" data-sleigh-home');
+  });
+});
+
+describe("a message at the end of the run (Bella. 20 Dec)", () => {
+  it("says send it to the Elf and offers iMessage and the web", () => {
+    const g = readFileSync("src/components/SleighRun3D.tsx", "utf8");
+    expect(g).toContain("Got an odd message? Send it to the Elf.");
+    expect(g).toContain("data-sleigh-sms");
+    expect(g).toContain("Check it here on the web");
+    expect(readFileSync("src/app/sleigh/page.tsx", "utf8")).toContain("<SleighRun3D sms={SMS_LINK} />");
   });
 });

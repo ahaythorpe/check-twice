@@ -117,7 +117,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
               ➡️ {lastMessage ? "Forward this message to the Elf" : "Forward a message to the Elf"}
             </a>
           )}
-          <p className="mt-1.5 text-[13px] leading-snug">Forward the weird message and finish it there: reply 1 to report. 2 for the real number. 3 to warn family. BLOCK to block. The window below is extra help for peace of mind. Santa&apos;s Mail Room plays here while the Elf helper checks. In iMessage the Elf replies by text.</p>
+          <p className="mt-1.5 text-[13px] leading-snug">Forward the weird message and finish it there: reply 1 to report. 2 for the real number. 3 to warn family. BLOCK to block. The window below is extra help for peace of mind.</p>
         </div>
         {!rows.length && (
           // The introduction. It makes room as soon as you send something.
