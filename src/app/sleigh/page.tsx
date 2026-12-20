@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SnowDayScene } from "@/components/HeroScene";
 import { SleighRun3D } from "@/components/SleighRun3D";
+import { SMS_LINK } from "@/components/StartButton";
 import { TopTabs } from "@/components/ThemeSwitcher";
 import { TRAPS, TRAP_NAME, flagLabel, flagLine } from "@/lib/sleigh";
 
@@ -25,7 +26,7 @@ export default function SleighPage() {
         <h1 className="display sticker text-4xl leading-tight font-bold">Sleigh Run</h1>
         <p className="scene-note text-[15px] font-bold">45 seconds. Catch the gifts. Dodge the scam traps.</p>
       </header>
-      <SleighRun3D />
+      <SleighRun3D sms={SMS_LINK} />
       <section aria-labelledby="flags-heading" className="card w-full text-left">
         <h2 id="flags-heading" className="display text-xl font-bold">
           The red flags in the game

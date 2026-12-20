@@ -25,7 +25,7 @@ import { SleighRun3D } from "@/components/SleighRun3D";
 import { WhyWeBuiltIt } from "@/components/WhyWeBuiltIt";
 import { EmbedHero } from "@/components/EmbedHero";
 import { SMS_LINK, StartButton } from "@/components/StartButton";
-import { ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
+import { ChristmasThemes, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
 import { VillainRow } from "@/components/VillainRow";
 import { NaughtyCast } from "@/components/NaughtyCast";
 import { checkMessageRules } from "@/lib/brain";
@@ -50,7 +50,15 @@ export default function Home() {
           {/* The candy cane bar is the main menu (Bella. 17 Dec). Calm view is a small link at the foot of the page. */}
           <CalmTop />
           <div className="fun-top">
-            <TopTabs />
+            <TopTabs
+              above={
+                // The theme cards and the country, open under the tabs as before (Bella. 20 Dec: put the theme buttons back).
+                <>
+                  <ChristmasThemes />
+                  <ThemeSwitcher />
+                </>
+              }
+            />
             <CheckShortcut />
           </div>
         </div>
@@ -105,7 +113,6 @@ export default function Home() {
               <InView>
                 <ElfScene3D scene="mail" caption="Your message is in the post." />
               </InView>
-              <p data-mail-note className="scene-note text-center text-[14px] font-bold text-fg">Every message is sorted here before the Elves read it. It plays while the Elf helper checks on the web. In iMessage the Elf replies by text.</p>
               <a href="#scan-top" data-mail-link className="green-btn no-underline">
                 ✉️ Send it your own message
               </a>

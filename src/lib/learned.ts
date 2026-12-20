@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.72.0",
+    name: "Themes Back",
+    date: "2026-12-20",
+    shipped: ["The theme buttons and the country picker are back, open under the tabs, as in the older versions", "The gap after Too busy? Calm view is bigger on a tall screen so the whole snow globe shows", "The blue text under the Mail Room is gone", "At the end of the Sleigh Run a message says Got an odd message? Send it to the Elf, with a button to text the Elf on iMessage and one to check it on the web"],
+    drivenBy: "Bella on 20 Dec: put the theme buttons back, make the gap bigger to show the whole snow globe, remove the blue text, and send a message at the end of the game.",
+    source: "own testing",
+  },
+  {
     tag: "v3.71.0",
     name: "Big Badge and Cover",
     date: "2026-12-20",

@@ -19,9 +19,10 @@ describe("iMessage first", () => {
   it("calls the web phone the version for people without an iPhone", () => {
     expect(page).toMatch(/data-no-iphone[^>]*>No iPhone\? The same Elf is here on the web:/);
   });
-  it("has no Look and place button (Bella. 20 Dec: it had no purpose)", () => {
+  it("has the theme cards and the country open under the tabs. with no Look and place button (Bella. 20 Dec)", () => {
     expect(page).not.toContain("Look and place");
-    expect(page).not.toContain("data-look");
+    expect(page).toContain("<ChristmasThemes />");
+    expect(page).toContain("<ThemeSwitcher />");
   });
   it("keeps the Elf's hello off the first screen so START stays clear", () => {
     expect(readFileSync("src/components/AskElf.tsx", "utf8")).toMatch(/setGreet\(true\), 7000/);

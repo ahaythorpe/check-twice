@@ -26,7 +26,7 @@ const START: Hud = { phase: "ready", gifts: 0, dodged: 0, left: RUN_SECONDS, pau
 // `attract` is the little live preview on Home (Bella. 19 Dec: where are the beautiful 3D animations?). The sleigh flies
 // by itself, catching gifts and dodging scam traps. No buttons and no keys, so the page still scrolls. It loads three.js
 // only when it is on screen. With Reduce Motion it is a still picture.
-export function SleighRun3D({ attract = false }: { attract?: boolean }) {
+export function SleighRun3D({ attract = false, sms }: { attract?: boolean; sms?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const game = useRef<{ start: () => void; steer: (d: number) => void } | null>(null);
   const [mode, setMode] = useState<"loading" | "3d" | "still">("loading");
@@ -390,9 +390,14 @@ export function SleighRun3D({ attract = false }: { attract?: boolean }) {
                 <div data-score-card className="card flex max-w-sm flex-col gap-3 text-center">
                   <h2 className="display text-2xl font-bold">That is the run</h2>
                   <p className="display text-xl font-bold">{card}</p>
-                  <p className="text-[14px]">Real scams use the same tricks. Check the next odd message before you tap.</p>
-                  <Link href="/#scan-top" className="btn btn-check w-full justify-center text-[17px] no-underline">
-                    Check a real message
+                  <p data-sleigh-send className="text-[15px] font-bold">Got an odd message? Send it to the Elf.</p>
+                  {sms && (
+                    <a href={sms} data-sleigh-sms className="btn btn-check w-full justify-center text-[17px] no-underline">
+                      💬 Text the Elf on iMessage
+                    </a>
+                  )}
+                  <Link href="/#scan-top" className="chip w-full justify-center border-ink bg-white text-[16px] font-bold no-underline">
+                    Check it here on the web
                   </Link>
                   <button type="button" onClick={() => game.current?.start()} className="chip w-full justify-center border-ink bg-white text-[16px] font-bold">
                     Play again

@@ -1037,6 +1037,13 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.72.0 Themes Back
+
+What changed: ChristmasThemes and ThemeSwitcher are open under the tabs again (page.tsx TopTabs above). The Look and place wrapper stays gone. The globe gap is clamp(7rem, 26svh, 20rem) at 900 px wide and 820 px tall or more. The blue Mail Room note is removed. SleighRun3D takes sms and the done card says Got an odd message? Send it to the Elf.
+Mistake to remember: removing the Look and place button also removed the theme cards inside it. Say so when a removal takes other things with it.
+How to test: Home shows the four theme cards under the tabs. Finish a Sleigh Run: the card has Text the Elf on iMessage.
+Which note drove it: Bella (20 Dec).
+
 ## v3.71.0 Big Badge and Cover
 
 What changed: risk-summary.ts gives a badge. The card top is a big badge with the level and signs under it. layout.tsx has a plain HTML cover (id cover) that EmbedFlag fades by setting data-ready. A CSS animation fades it after 4 s even with scripts blocked (checked with JavaScript off).

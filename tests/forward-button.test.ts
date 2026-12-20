@@ -24,9 +24,9 @@ describe("the direct forward to the Elf", () => {
   });
 });
 
-describe("the mail room is only through the Elf helper", () => {
-  it("says so on Home and in the helper", () => {
-    expect(readFileSync("src/app/page.tsx", "utf8")).toContain("It plays while the Elf helper checks on the web. In iMessage the Elf replies by text.");
-    expect(readFileSync("src/components/AskElfPanel.tsx", "utf8")).toContain("In iMessage the Elf replies by text.");
+describe("no extra text about the mail room", () => {
+  it("has no blue note under the Mail Room card and no sentence in the helper (Bella. 20 Dec)", () => {
+    expect(readFileSync("src/app/page.tsx", "utf8")).not.toContain("data-mail-note");
+    expect(readFileSync("src/components/AskElfPanel.tsx", "utf8")).not.toContain("In iMessage the Elf replies by text.");
   });
 });
