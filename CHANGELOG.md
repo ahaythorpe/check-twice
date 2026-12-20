@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.67.2 "Open In A New Tab" - 2026-12-20
+
+Driven by: Bella on 20 Dec: the open in a new window button with the reason why, and a better preview.
+
+- ▸ The preview opens with a note first: Preview blank, or something not working? Open Check Twice in a new browser tab. Why: embedded previews can block copying and photos. A big Open in a new tab button.
+- ▸ A preview is also recognised from a Merry Shipmas visit or ?embed=1.
+
 ## v3.67.1 "Marked Words Open" - 2026-12-20
 
 Driven by: a tester on 20 Dec: show the flagged phrases highlighted inside the original message.

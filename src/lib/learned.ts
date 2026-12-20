@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.67.2",
+    name: "Open In A New Tab",
+    date: "2026-12-20",
+    shipped: ["The preview opens with a clear note first: Preview blank, or something not working? Open Check Twice in a new browser tab, with the reason why and a big Open in a new tab button", "The preview is also recognised when the visit comes from Merry Shipmas or the address ends with ?embed=1", "The Elf help button stays off the preview buttons"],
+    drivenBy: "Bella on 20 Dec: where is the open in a new window button with the reason it is needed, and make the preview better like the reference photos.",
+    source: "own testing",
+  },
+  {
     tag: "v3.67.1",
     name: "Marked Words Open",
     date: "2026-12-20",

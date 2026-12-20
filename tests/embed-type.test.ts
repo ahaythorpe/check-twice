@@ -7,7 +7,7 @@ import { SAMPLE_SCAMS, SAMPLE_SCAMS_UK, SAMPLE_SCAMS_US, SAMPLE_SCAMS_WORLD } fr
 describe("bigger type in an embed", () => {
   it("flags the page when it is inside a frame", () => {
     const f = readFileSync("src/components/EmbedFlag.tsx", "utf8");
-    expect(f).toContain("window.self !== window.top");
+    expect(f).toContain("isEmbedded()");
     expect(f).toContain('dataset.embedded = "1"');
     expect(readFileSync("src/app/layout.tsx", "utf8")).toContain("<EmbedFlag />");
   });

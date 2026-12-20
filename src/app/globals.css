@@ -1661,3 +1661,11 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 /* the note about opening in a new tab sits quietly at the bottom of the hero */
 .embed-hero .embed-banner { margin: 6px 0 0; padding: 8px 40px 8px 12px; width: 100%; text-align: left; font-size: 14px; }
 .embed-hero .embed-banner-words b { font-size: 15px; }
+
+/* The note first in the preview, like a clear sign above the door: an icon, the reason and a big button. */
+.embed-banner-icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; border: 2px solid #f2c14e; color: #f2c14e; font-size: 22px; font-weight: 900; line-height: 1; }
+.embed-banner-body { font-size: 14px; opacity: 0.95; }
+.embed-banner-go { width: 100%; }
+.embed-hero .embed-banner { background: #0e1a33; margin: 0 0 4px; }
+/* the Elf button never sits on the preview's buttons */
+:root[data-embedded="1"] .ask-elf { bottom: calc(10px + env(safe-area-inset-bottom)); }

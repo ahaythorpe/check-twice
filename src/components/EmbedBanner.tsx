@@ -3,10 +3,11 @@
 // and the clipboard and photo upload can be refused. This says so plainly and gives a one tap way out to a full tab.
 // Only shown in a frame. Never in a normal tab. (Bella. 20 Dec: "i like that idea", from another project's banner.)
 import { useEffect, useState } from "react";
+import { isEmbedded } from "@/lib/embedded";
 
 export const EMBED_NOTE = {
   title: "Preview blank, or something not working?",
-  body: "Open Check Twice in a new browser tab. Embedded previews can block copying and photos. Everything works in a full tab.",
+  body: "Open Check Twice in a new browser tab. Why: embedded previews can block copying a message and uploading a photo. Everything works in a full tab.",
   button: "Open in a new tab",
 };
 const KEY = "nn-embed-banner";
@@ -14,7 +15,7 @@ const KEY = "nn-embed-banner";
 export function EmbedBanner() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    if (window.self === window.top) return;
+    if (!isEmbedded()) return;
     try {
       if (sessionStorage.getItem(KEY) === "shut") return;
     } catch {}
@@ -29,6 +30,7 @@ export function EmbedBanner() {
   };
   return (
     <aside data-embed-banner className="embed-banner">
+      <span aria-hidden className="embed-banner-icon">⧉</span>
       <div className="embed-banner-words">
         <b>{EMBED_NOTE.title}</b>
         <span className="embed-banner-body">{EMBED_NOTE.body}</span>
