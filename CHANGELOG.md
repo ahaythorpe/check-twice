@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.63.2 "No Stray Tabs" - 2026-12-20
+
+Driven by: Bella on 20 Dec: videos and buttons opened other tabs.
+
+- ▸ Watch full screen never opens the video file in a new tab. In a frame that may not go full screen (the Merry Shipmas preview) the button is hidden and the video plays in place.
+
 ## v3.63.1 "Demo Opening" - 2026-12-20
 
 Driven by: Bella on 20 Dec: the demo video started with a weird cut off.

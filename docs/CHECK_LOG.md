@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.63.2 No Stray Tabs
+
+What changed: FullScreenButton fell back to window.open(video file) when requestFullscreen failed. In a sandboxed frame (the Merry Shipmas preview) document.fullscreenEnabled is false so every press opened the mp4 in a new tab. Reproduced in a headless frame: a new tab with progress-video.mp4. Now the button is hidden there and never opens a tab.
+How to test: put /progress in a sandboxed iframe. No Watch full screen button and no new tab. On the real page it still goes full screen.
+Which note drove it: Bella (20 Dec).
+
 ## v3.63.1 Demo Opening
 
 What changed: the opening scene d-forward needs a real iPhone clip that does not exist, so the build skipped it and the film began mid way on the paste clip. New scene d-open (a real recording of the top of Home sliding down to the phone, voice Got a scam text? Text the Elf.) now opens the demo60 cut. d-paste is re-recorded to start on the fresh phone. d-forward stays in videos.json for the real iPhone clip.
