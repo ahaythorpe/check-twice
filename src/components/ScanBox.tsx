@@ -11,7 +11,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { askBrain } from "@/lib/ask-brain";
 import type { CheckResult } from "@/lib/brain";
-import { samplesFor } from "@/lib/samples";
+import { chipsFor } from "@/lib/samples";
 import { planId, startFresh } from "@/lib/plan-progress";
 import { VerdictCard } from "./VerdictCard";
 import { ThinkingBar } from "./ThinkingBar";
@@ -333,7 +333,7 @@ export function ScanBox({
           role="group"
           aria-label="Sample scams"
         >
-          {samplesFor(country ?? undefined).map((s) => (
+          {chipsFor(country ?? undefined).map((s) => (
             <button
               key={s.label}
               type="button"

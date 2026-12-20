@@ -34,14 +34,14 @@ describe("candy cane writing in the why strip", () => {
 describe("room for the snow globe after Calm view", () => {
   it("has a spacer at the top of the check column that only the Christmas view shows", () => {
     expect(readFileSync("src/app/page.tsx", "utf8")).toContain("data-globe-room");
-    expect(readFileSync("src/app/globals.css", "utf8")).toContain(':root[data-fun="1"] .globe-room { height: clamp(4.5rem, 18svh, 11rem); }');
+    expect(readFileSync("src/app/globals.css", "utf8")).toContain(':root[data-fun="1"] .globe-room { height: clamp(11rem, 52svh, 26rem); }');
   });
 });
 
 describe("the whole snow globe on a wide screen", () => {
   it("has a bigger gap on laptops and keeps the small one on phones", () => {
     const css = readFileSync("src/app/globals.css", "utf8");
-    expect(css).toContain('@media (min-width: 900px) and (min-height: 820px) {\n  :root[data-fun="1"] .globe-room { height: clamp(7rem, 26svh, 20rem); }');
-    expect(css).toContain(':root[data-fun="1"] .globe-room { height: clamp(4.5rem, 18svh, 11rem); }');
+    expect(css).toContain('@media (min-width: 900px) {\n  :root[data-fun="1"] .globe-room { height: clamp(15rem, 62svh, 34rem); }');
+    expect(css).toContain(':root[data-fun="1"] .globe-room { height: clamp(11rem, 52svh, 26rem); }');
   });
 });

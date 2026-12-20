@@ -75,6 +75,7 @@ export const NOTES: Note[] = [
 export const KIND: { who: string; time: string; words: string; date?: string }[] = [
   { who: "@tcx", date: "19 Dec", time: "08:58", words: "What a beautiful project! It's well designed, clear instructions and fun to play!" },
   { who: "@geerken", time: "15:07", words: "I thought the idea was lovely and really clear. This was one of my favorite experiences!" },
+  { who: "A tester", date: "20 Dec", time: "", words: "I love the UI, looks amazing. everything works perfectly well for me. will keep testing and will give feedback or suggestions if i have any." },
 ];
 
 // Notes received and recorded but not built yet. Their words exactly. Never counted as fixed.

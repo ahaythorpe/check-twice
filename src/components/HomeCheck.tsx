@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { askBrain } from "@/lib/ask-brain";
 import type { CheckResult } from "@/lib/brain";
 import { planId, startFresh } from "@/lib/plan-progress";
-import { samplesFor } from "@/lib/samples";
+import { chipsFor } from "@/lib/samples";
 import { nextLast } from "@/lib/webchat";
 import { effectiveCountry, useTheme } from "./CountryPill";
 import { VerdictCard } from "./VerdictCard";
@@ -111,7 +111,7 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
       {shown && checking === null && <GameNudge />}
       <p className="scene-note text-[14px] font-extrabold">Tap a sample. The Elf checks it at once. The answer lands right under the phone:</p>
       <div role="group" aria-label="Sample scams" className="flex flex-wrap justify-center gap-2">
-        {samplesFor(country ?? undefined).map((s) => (
+        {chipsFor(country ?? undefined).map((s) => (
           <button key={s.label} type="button" data-sample={s.text} aria-label={`${s.label}. Checks it now`} onClick={() => say(s.text)} className="chip min-h-11 bg-white font-bold text-ink" style={{ borderColor: s.colour, boxShadow: `0 0 12px ${s.colour}55` }}>
             <span aria-hidden className="size-2.5 rounded-full" style={{ background: s.colour }} />
             {s.label}
