@@ -1614,3 +1614,9 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 :root[data-embedded="1"] .text-xs { font-size: 14px; line-height: 1.35; }
 :root[data-embedded="1"] .text-sm { font-size: 16px; line-height: 1.35; }
 :root[data-embedded="1"] [data-do-now] .msg-bubble { font-size: 15px; }
+
+/* "Want some help?" A small solid card above the Elf button. Never over START or a verdict: it goes with the button. */
+.elf-tip { position: fixed; z-index: 54; right: calc(12px + env(safe-area-inset-right)); bottom: calc(108px + env(safe-area-inset-bottom)); width: min(250px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 3px; text-align: left; border-radius: 18px; border: 3px solid #f2c14e; background: #fff8ec; color: #1b1b1b; padding: 10px 14px 11px; box-shadow: 0 10px 26px rgb(0 0 0 / 0.4); animation: tip-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.elf-tip::after { content: ""; position: absolute; right: 30px; bottom: -13px; width: 20px; height: 20px; background: #fff8ec; border-right: 3px solid #f2c14e; border-bottom: 3px solid #f2c14e; transform: rotate(45deg); }
+@keyframes tip-in { from { opacity: 0; transform: translateY(14px) scale(0.9); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .elf-tip { animation: none; } }

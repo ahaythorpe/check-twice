@@ -4,7 +4,7 @@
 // steps aside when it would cover something that matters and while you type.
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { HELLO, HELLO_PURPOSE, HELLO_SHORT, MET_KEY } from "@/lib/elf-hello";
+import { ELF_TIP, HELLO, HELLO_PURPOSE, HELLO_SHORT, MET_KEY, TIP_KEY } from "@/lib/elf-hello";
 import { Elf3D } from "./Elf3D";
 
 const AskElfPanel = dynamic(() => import("./AskElfPanel").then((m) => m.AskElfPanel), { ssr: false });
@@ -16,6 +16,7 @@ export function AskElf({ sms }: { sms?: string }) {
   const [aside, setAside] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const [greet, setGreet] = useState(false); // the hello bubble. once per browser
+  const [tip, setTip] = useState(false); // the short offer of help. once per visit
 
   const meet = () => {
     setGreet(false);
@@ -42,6 +43,32 @@ export function AskElf({ sms }: { sms?: string }) {
       try {
         localStorage.setItem(MET_KEY, "1");
       } catch {}
+    };
+    const events = ["elf:say", "elf:card", "elf:scan", "pointerdown", "keydown"];
+    for (const e of events) window.addEventListener(e, away, { passive: true });
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+      for (const e of events) window.removeEventListener(e, away);
+    };
+  }, []);
+
+  // "Want some help?" Once a visit. A few seconds after the page loads. Any use of the page puts it away.
+  useEffect(() => {
+    if (window.self !== window.top) return; // not inside another page
+    try {
+      if (sessionStorage.getItem(TIP_KEY) === "1") return;
+    } catch {}
+    const show = window.setTimeout(() => {
+      setTip(true);
+      try {
+        sessionStorage.setItem(TIP_KEY, "1");
+      } catch {}
+    }, 4000);
+    const hide = window.setTimeout(() => setTip(false), 14000);
+    const away = (e: Event) => {
+      if (e.type === "pointerdown" && (e.target as Element | null)?.closest?.("[data-elf-tip]")) return;
+      setTip(false);
     };
     const events = ["elf:say", "elf:card", "elf:scan", "pointerdown", "keydown"];
     for (const e of events) window.addEventListener(e, away, { passive: true });
@@ -103,6 +130,13 @@ export function AskElf({ sms }: { sms?: string }) {
             </button>
           </div>
         </div>
+      )}
+      {tip && !greet && !open && !aside && (
+        <button type="button" data-elf-tip className="elf-tip" onClick={() => (meet(), setTip(false), setOpen(true))}>
+          <b className="display text-[17px]">{ELF_TIP.title}</b>
+          <span className="text-[14px] leading-snug">{ELF_TIP.body}</span>
+          <span className="text-[13px] font-extrabold text-[#1f5fbf]">Tap the Elf to start</span>
+        </button>
       )}
       <button ref={button} type="button" data-ask-elf aria-label="Step by step help from the Elf" aria-haspopup="dialog" aria-hidden={aside || undefined} tabIndex={aside ? -1 : undefined} className={`ask-elf ${aside ? "ask-elf-aside" : ""}`} onClick={() => (meet(), setOpen(true))}>
         <span aria-hidden className={`ask-elf-face ${greet ? "ask-elf-wave" : ""}`} />

@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.65.0 "Want Some Help" - 2026-12-20
+
+Driven by: Bella on 20 Dec: an intro by the Elf to build trust. And the Elf team.
+
+- ▸ A small card by the Elf button: Want some help? I can guide you step by step. You do it yourself. I only show you how. Once a visit. A tap opens the help.
+- ▸ The Elves light the tree card is The Elf team with the five agents' faces.
+
 ## v3.64.0 "Clear Proof" - 2026-12-20
 
 Driven by: Bella on 20 Dec: a direct forward button, a clearer before and after, versions and commits shown, all the feedback over a few slides.
