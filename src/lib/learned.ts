@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.67.3",
+    name: "Reason Always Shows",
+    date: "2026-12-20",
+    shipped: ["The reason for opening in a new tab always shows in the preview note, even in a short frame", "Embedded previews can block copying a message and uploading a photo, and everything works in a full tab", "The Open in a new tab button sits right under the reason"],
+    drivenBy: "Bella on 20 Dec: the open in a new tab note needs the explanation of why it is needed.",
+    source: "own testing",
+  },
+  {
     tag: "v3.67.2",
     name: "Open In A New Tab",
     date: "2026-12-20",

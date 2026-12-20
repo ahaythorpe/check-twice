@@ -54,3 +54,9 @@ describe("knowing it is a preview", () => {
     expect(EMBED_NOTE.body).toContain("Why:");
   });
 });
+
+describe("the reason is never hidden", () => {
+  it("shows in a short frame too", () => {
+    expect(readFileSync("src/app/globals.css", "utf8")).not.toContain(".embed-banner-body { display: none; }");
+  });
+});

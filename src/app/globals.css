@@ -1633,8 +1633,8 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 .embed-banner-words b { font-size: 16px; }
 .embed-banner-go { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 9999px; background: #f6e3a6; color: #1b1b1b; padding: 0 16px; font-weight: 800; text-decoration: none; border: 2px solid #1b1b1b; }
 .embed-banner-x { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border-radius: 9999px; font-size: 24px; color: #fff; }
-/* a short frame keeps the title and the button and drops the long sentence so the verdict stays in view */
-@media (max-height: 720px) { .embed-banner-body { display: none; } }
+
+/* the reason always shows, even in a short frame (Bella. 20 Dec) */
 
 /* The embedded preview hero: the Elf waves, the slogan, two big buttons. Solid and calm so the gallery card invites a tap
    (Bella. 20 Dec). Only shown inside a frame. */
