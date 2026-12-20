@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.66.1 "Counting Video" - 2026-12-20
+
+Driven by: Bella on 20 Dec: more feedback keeps arriving and the videos cannot be made again each time.
+
+- ▸ The progress video says notes so far and counting. After the three notes slides a scene says new notes arrive every day and the newest are on the Progress page.
+- ▸ The picture scenes keep their caption at the top.
+
 ## v3.66.0 "Pinned Verdict" - 2026-12-20
 
 Driven by: a tester on 20 Dec: pin a one line verdict at the top of the long card. And Bella: new notes without making the videos again.
