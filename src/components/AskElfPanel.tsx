@@ -39,12 +39,21 @@ function Heist({ result }: { result?: CheckResult }) {
   return <ElfScene3D scene="snatch" loot={h.loot} sneak={h.sneak} colour={h.colour} caption={`${h.who} tried to snatch your ${h.what}. Caught in the net!`} />;
 }
 
+// The same number as the START link. With a message it opens Messages with that message ready to send.
+export function forwardLink(sms: string, message?: string): string {
+  const number = sms.replace(/\?.*$/, "");
+  const text = (message ?? "").trim().slice(0, 600);
+  return text ? `${number}?&body=${encodeURIComponent(text)}` : number;
+}
+
 export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const id = useRef(0);
   const [text, setText] = useState("");
   const [rows, setRows] = useState<Row[]>([]);
+  // the last thing you sent in this window, so it can be forwarded to the Elf in one tap
+  const lastMessage = [...rows].reverse().find((r) => r.me && !r.me.startsWith("data:"))?.me;
   const [last, setLast] = useState<CheckContext["last"]>();
   const [lit, setLit] = useState(0); // how many agents have had their turn
   const [busy, setBusy] = useState(false);
@@ -101,6 +110,12 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
             </a>
           ) : (
             <p className="mt-1 text-[16px] font-bold">Text START to the Elf from your iPhone.</p>
+          )}
+          {/* A direct forward: opens Messages to the Elf with your message already in it (Bella. 20 Dec). Nothing is sent until you press send in Messages. */}
+          {sms && (
+            <a href={forwardLink(sms, lastMessage)} data-panel-forward className="mt-2 flex min-h-12 w-full items-center justify-center rounded-full bg-[#0b3f8a] px-3 text-center text-[16px] font-bold text-white no-underline">
+              ➡️ {lastMessage ? "Forward this message to the Elf" : "Forward a message to the Elf"}
+            </a>
           )}
           <p className="mt-1.5 text-[13px] leading-snug">Forward the weird message and finish it there: reply 1 to report. 2 for the real number. 3 to warn family. BLOCK to block. The window below is extra help for peace of mind.</p>
         </div>

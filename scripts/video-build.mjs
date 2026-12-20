@@ -131,6 +131,19 @@ function castImgs(sid, list = []) {
     .join("");
 }
 
+// The proof line: which version. which pull request and which commit fixed it (Bella. 20 Dec: make the commits and versions clear).
+function proofHtml(sid, s) {
+  const p = s.proof;
+  if (!p) return "";
+  return `<p id="${sid}-pf" class="proof"><b>Fixed in ${esc(p.tag)}${p.pr ? ` &middot; change #${esc(p.pr)}` : ""}</b><span>commit ${esc(p.commit)} &middot; ${esc(p.subject)}</span></p>`;
+}
+function proofTl(tl, sid, s, flip) {
+  if (s.proof) {
+    tl.push(`tl.set("#${sid}-pf",{opacity:0,y:30},0);`);
+    tl.push(`tl.to("#${sid}-pf",{opacity:1,y:0,duration:0.5,ease:"power3.out"},${r2(flip + 0.5)});`);
+  }
+}
+
 // ---------- scene layouts ----------
 function sceneHtml(sid, s) {
   const dur = s.dur;
@@ -155,7 +168,7 @@ function sceneHtml(sid, s) {
     }
     case "wall": {
       // one full picture. every note on one screen
-      body = `<img id="${sid}-w" src="${asset(s.image)}" alt="" style="position:absolute;top:0;left:0;width:100%;height:85%;object-fit:contain" />`;
+      body = `<img id="${sid}-w" class="wall" src="${asset(s.image)}" alt="" style="position:absolute;top:0;left:0;width:100%;height:85%;object-fit:contain" />`;
       tl.push(`tl.fromTo("#${sid}-w",{scale:1.06},{scale:1,duration:0.8,ease:"power2.out"},0);`);
       break;
     }
@@ -173,7 +186,7 @@ function sceneHtml(sid, s) {
     case "reveal": {
       // one real screenshot. the BEFORE is wiped away by the AFTER from left to right. the tester's own words sit above it
       const [w, h] = execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", join(ROOT, s.before.src)]).toString().trim().split(",").map(Number);
-      const H = s.frameH ?? 640;
+      const H = s.frameH ?? 480;
       const W = Math.round(H * (w / h));
       const flip = s.flipAt ?? r2(dur / 2);
       body = `<div class="rv-top"><h2 id="${sid}-h">${cap}</h2>${s.who ? `<p class="rv-who">${esc(onScreen(s.who, `${sid} who`))}</p>` : ""}${quote}</div>
@@ -183,7 +196,8 @@ function sceneHtml(sid, s) {
   <i id="${sid}-l" class="rv-line"></i>
   <p id="${sid}-tb" class="tag before rv-tag">${esc(onScreen(s.before.label ?? "BEFORE", `${sid} before label`))}</p>
   <p id="${sid}-ta" class="tag after rv-tag">${esc(onScreen(s.after.label ?? "AFTER", `${sid} after label`))}</p>
-</div>${seal(`${sid}-seal`, s.seal)}`;
+</div>${seal(`${sid}-seal`, s.seal)}${proofHtml(sid, s)}`;
+      proofTl(tl, sid, s, flip);
       tl.push(`tl.fromTo("#${sid}-f",{opacity:0,y:60},{opacity:1,y:0,duration:0.5,ease:"power3.out"},0);`);
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0},{opacity:1,duration:0.4},0.2);`);
       tl.push(`tl.set("#${sid}-a",{clipPath:"inset(0 100% 0 0)"},0);`);
@@ -198,18 +212,22 @@ function sceneHtml(sid, s) {
       break;
     }
     case "split": {
-      const bl = esc(onScreen(s.before?.label ?? "BEFORE", `${sid} before label`));
-      const al = esc(onScreen(s.after?.label ?? "AFTER", `${sid} after label`));
+      const bl = esc(onScreen(!s.before?.label || s.before.label === "BEFORE" ? "BEFORE: the problem" : s.before.label, `${sid} before label`));
+      const al = esc(onScreen(!s.after?.label || s.after.label === "AFTER" ? "AFTER: how we fixed it" : s.after.label, `${sid} after label`));
       const flip = s.flipAt ?? r2(dur / 2);
       body = `<div class="split">
   <div class="half"><p class="tag before">${bl}</p>${phone(`${sid}-b`, s.before, dur)}${seal(`${sid}-bs`, s.before?.seal)}</div>
   <div class="half"><p class="tag after">${al}</p>${phone(`${sid}-a`, s.after, dur)}${seal(`${sid}-as`, s.after?.seal)}</div>
 </div>
-<div class="bar"><h2 id="${sid}-h">${cap}</h2>${who}${quote}</div>`;
+<i id="${sid}-ar" class="mid-arrow" aria-hidden="true">&#10140;</i>
+<div class="bar"><h2 id="${sid}-h">${cap}</h2>${who}${quote}</div>${proofHtml(sid, s)}`;
+      tl.push(`tl.set("#${sid}-ar",{opacity:0,scale:0.4},0);`);
+      tl.push(`tl.to("#${sid}-ar",{opacity:1,scale:1,duration:0.5,ease:"back.out(2.4)"},${flip});`);
+      proofTl(tl, sid, s, flip);
       tl.push(`tl.fromTo("#${sid}-b",{opacity:0,y:120},{opacity:1,y:0,duration:0.6,ease:"power3.out"},0);`);
       tl.push(`tl.fromTo("#${sid}-a",{opacity:0,y:120},{opacity:${s.compare ? 1 : 0.35},y:0,duration:0.6,ease:"power3.out"},0.12);`);
       // compare: true shows both at full strength (two reviews side by side). else BEFORE dims when AFTER lands
-      if (!s.compare) tl.push(`tl.to("#${sid}-b",{opacity:0.35,duration:0.3},${flip});`);
+      if (!s.compare) tl.push(`tl.to("#${sid}-b",{opacity:0.62,duration:0.3},${flip});`);
       if (!s.compare) tl.push(`tl.to("#${sid}-a",{opacity:1,scale:1.05,duration:0.4,ease:"back.out(2)"},${flip});`);
       if (s.before?.seal) tl.push(`tl.fromTo("#${sid}-bs",{opacity:0,scale:2.4,rotation:-20},{opacity:1,scale:1,rotation:-8,duration:0.3,ease:"power4.in"},0.7);`);
       if (s.after?.seal) tl.push(`tl.fromTo("#${sid}-as",{opacity:0,scale:2.4,rotation:-20},{opacity:1,scale:1,rotation:-8,duration:0.3,ease:"power4.in"},${flip + 0.4});`);
@@ -224,7 +242,7 @@ function sceneHtml(sid, s) {
       break;
     }
     case "count": {
-      body = `<div class="center"><h2 id="${sid}-h">${cap}</h2><div class="counts">${(s.counts ?? []).map((c, i) => `<div id="${sid}-n${i}" class="count"><b id="${sid}-v${i}">0</b><span>${esc(onScreen(c.label, `${sid} count`))}</span></div>`).join("")}</div></div>`;
+      body = `<div class="center"><h2 id="${sid}-h">${cap}</h2><div class="counts">${(s.counts ?? []).map((c, i) => `<div id="${sid}-n${i}" class="count"><b id="${sid}-v${i}">0</b><span>${esc(onScreen(c.label, `${sid} count`))}</span>${c.desc ? `<em>${esc(onScreen(c.desc, `${sid} count`))}</em>` : ""}</div>`).join("")}</div></div>`;
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0,y:-20},{opacity:1,y:0,duration:0.4},0.1);`);
       (s.counts ?? []).forEach((c, i) => {
         const to = Number(fill(String(c.to)));

@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.64.0 Clear Proof
+
+What changed: AskElfPanel has a Forward button (sms: link to the Elf number with the last message you sent in the window as the body. 600 characters at most. never START). Video: split and reveal scenes say BEFORE: the problem and AFTER: how we fixed it. An arrow sits between. A proof line shows the tag. change number and fix commit from git for each fix scene. correos pictures have a red box on correos.es and a green box on correosdemexico.gob.mx. notes-wall.mjs makes three slides of fourteen big rows. The count scene says what versions. commits and merged changes are. Speech bubbles and the voice line no longer overlap. Both videos were re-rendered once the disk had room (the renderer was failing on low disk).
+How to test: play the progress video. Open Step by step help, send a message, tap Forward.
+Which note drove it: Bella (20 Dec).
+
 ## v3.63.2 No Stray Tabs
 
 What changed: FullScreenButton fell back to window.open(video file) when requestFullscreen failed. In a sandboxed frame (the Merry Shipmas preview) document.fullscreenEnabled is false so every press opened the mp4 in a new tab. Reproduced in a headless frame: a new tab with progress-video.mp4. Now the button is hidden there and never opens a tab.
