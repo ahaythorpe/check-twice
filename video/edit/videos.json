@@ -2200,7 +2200,8 @@
         },
         {
           "to": "{cameBack}",
-          "label": "came back"
+          "label": "came back",
+          "desc": "{cameBackInternal} internal and {cameBackOutside} outside"
         }
       ],
       "sfx": [
@@ -2218,9 +2219,10 @@
         }
       ],
       "vo": {
-        "text": "{internalNotes} notes from {internalTesters} internal testers. {outsideTesters} outside testers. And {cameBack} people came back to test again.",
+        "text": "{internalNotes} notes so far from {internalTesters} internal testers. {outsideTesters} outside testers. And {cameBack} people came back to test again.",
         "file": "video/vo/x-testers.m4a"
-      }
+      },
+      "sub": "{internalNotes} notes so far. And counting."
     },
     "d-calm": {
       "layout": "phone",
@@ -2355,11 +2357,11 @@
       "dur": 6,
       "bg": "beach",
       "chapter": "They came back",
-      "caption": "Repeat users. The best sign.",
+      "caption": "Repeat testers. The best sign.",
       "counts": [
         {
           "to": "{cameBack}",
-          "label": "repeat users"
+          "label": "repeat testers"
         },
         {
           "to": "{cameBackInternal}",
@@ -2531,6 +2533,23 @@
       "bg": "night",
       "image": "public/progress/story/all-notes-3.jpg",
       "sfx": []
+    },
+    "x-live": {
+      "layout": "card",
+      "dur": 6,
+      "bg": "night",
+      "caption": "And counting.",
+      "sub": "New notes arrive every day. The newest are on the Progress page.",
+      "vo": {
+        "text": "More notes keep arriving. The newest ones are always on the Progress page.",
+        "file": "video/vo/x-live.m4a"
+      },
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.4
+        }
+      ]
     }
   },
   "cuts": {
@@ -2593,6 +2612,7 @@
       "x-all1",
       "x-all2",
       "x-all3",
+      "x-live",
       "x-new",
       "x-paste",
       "x-sleigh",

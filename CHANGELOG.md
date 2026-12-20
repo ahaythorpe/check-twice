@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.66.0 "Pinned Verdict" - 2026-12-20
+
+Driven by: a tester on 20 Dec: pin a one line verdict at the top of the long card. And Bella: new notes without making the videos again.
+
+- ▸ A one line verdict (NAUGHTY. DO NOT TAP. DO NOT PAY.) stays at the top of the screen once the headline has scrolled away.
+- ▸ Progress has Newest notes. And counting. New notes go in data/latest-notes.json (see docs/ADD-A-NOTE.md). No video needs to be made again.
+- ▸ The progress video source has an And counting scene. The new video file is still to be rendered (the disk was full).
+
 ## v3.65.0 "Want Some Help" - 2026-12-20
 
 Driven by: Bella on 20 Dec: an intro by the Elf to build trust. And the Elf team.

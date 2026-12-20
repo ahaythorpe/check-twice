@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.66.0",
+    name: "Pinned Verdict",
+    date: "2026-12-20",
+    shipped: ["A one line verdict stays at the top of the screen while the long card is scrolled, for example NAUGHTY. DO NOT TAP. DO NOT PAY.", "A Newest notes list on Progress takes new tester notes from one small file, so the videos never need to be made again", "The progress video source says so far and counting and points to the Progress page"],
+    drivenBy: "A tester on 20 Dec got instant NAUGHTY verdicts on the Parcel fee sample and their own locked account message but found the card long and asked for a one line verdict pinned at the top. And Bella on 20 Dec: more notes keep arriving and the videos cannot be made again each time.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.65.0",
     name: "Want Some Help",
     date: "2026-12-20",

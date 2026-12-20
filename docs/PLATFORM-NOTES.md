@@ -63,7 +63,7 @@ The latest loop, newest first. Times are Sydney time, as the inbox shows them.
 | 41 | @ilgassq | 19 Dec | v42 | v3.62.0, PR #218 |
 | 42 | @tcx | 19 Dec | resolved | kind words, no change asked |
 
-## Repeat users
+## Repeat testers
 
 Four testers came back. Counted from the notes: anyone with more than one note, or who tried a fix and came back. Internal testers: @duc-34 (three rounds) and @elodie. Outside testers: Shane and Delia.
 

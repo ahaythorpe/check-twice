@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.66.0 Pinned Verdict
+
+What changed: PinnedVerdict.tsx (a fixed one line bar. shows when the headline has scrolled off and the card is still in view. aria-hidden). NewestNotes.tsx reads data/latest-notes.json and sits at the top of the feedback part of Progress. docs/ADD-A-NOTE.md. videos.json: x-testers says so far and counting. a new x-live scene follows the three notes slides. The mp4 for that is not rendered yet: the disk was full (371 MB free) and the render failed at part 5. Another session's dev server was also running on port 3000 and was left alone.
+How to test: tap Parcel fee then scroll down the card: the bar shows at the top. Open Progress: Newest notes. And counting.
+Which note drove it: a tester (20 Dec). Handle to add. And Bella (20 Dec).
+
 ## v3.65.0 Want Some Help
 
 What changed: AskElf shows a small card (data-elf-tip) 4 seconds after load. once a visit (sessionStorage). not in a frame. any use of the page puts it away. A tap opens Step by step help. RememberGrid: Elves light the tree is The Elf team with the five ELF_AGENTS faces.

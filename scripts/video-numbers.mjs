@@ -7,16 +7,19 @@ const src = readFileSync("src/lib/story.ts", "utf8");
 const block = (start) => src.slice(src.indexOf(start), src.indexOf("\n];", src.indexOf(start)));
 const str = (line, key) => (line.match(new RegExp(`${key}: "((?:[^"\\\\]|\\\\.)*)"`)) ?? [])[1] ?? "";
 const rows = block("export const NOTES").split("\n").filter((l) => l.includes("part: \""))
-  .map((l) => ({ part: str(l, "part"), who: str(l, "who"), back: /\bback: true\b/.test(l) }));
+  .map((l) => ({ part: str(l, "part"), who: str(l, "who"), back: /\bback: true\b/.test(l), dupe: /\bdupe: true\b/.test(l) }));
 const kind = block("export const KIND").split("\n").filter((l) => l.includes('who: "')).map((l) => ({ part: "builder", who: str(l, "who"), back: false }));
 
 const internal = [...rows.filter((r) => r.part === "builder"), ...kind];
 const outside = rows.filter((r) => r.part === "outside");
 const people = (list) => new Set(list.map((r) => r.who));
+// Who came back. This mirrors repeatUsers() in src/components/CameBack.tsx line for line so the video
+// and the website can never disagree: notes only (a kind word is not a round of testing) and a note
+// sent twice is not coming back (@aratagandesblood sent the same note two minutes apart).
 const byWho = new Map();
-for (const r of [...rows.filter((x) => x.part !== "own"), ...kind]) {
+for (const r of rows.filter((x) => x.part !== "own")) {
   const x = byWho.get(r.who) ?? { internal: r.part === "builder", notes: 0, back: false };
-  x.notes += 1;
+  if (!r.dupe) x.notes += 1;
   x.back ||= r.back;
   byWho.set(r.who, x);
 }

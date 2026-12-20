@@ -15,6 +15,7 @@ import { characterArt } from "@/lib/art";
 import { EVAL_ITEMS, score } from "@/lib/evalscore";
 import { KIND, KEY, KEY_SOURCE, NOTES, PARTS, type Note } from "@/lib/story";
 import { WaitingNotes } from "@/components/WaitingNotes";
+import { NewestNotes } from "@/components/NewestNotes";
 import { FeedbackSummary } from "@/components/FeedbackSummary";
 import { CameBack } from "@/components/CameBack";
 import { WhyNumbersDiffer } from "@/components/WhyNumbersDiffer";
@@ -478,6 +479,7 @@ export default function Progress() {
       </section>
 
       <KeySection k={KEY[0]}>
+        <NewestNotes />
         <div className="card grid items-center gap-5 sm:grid-cols-[1fr_auto]">
           <div className="flex flex-col gap-3 text-[16px] leading-snug">
             <p className="display text-2xl leading-tight font-semibold">
