@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.67.1",
+    name: "Marked Words Open",
+    date: "2026-12-20",
+    shipped: ["The message is shown again with the risky words marked and numbered, open on the card instead of folded away", "The numbers match the reasons right under it", "The details stay folded for the rest"],
+    drivenBy: "A tester on 20 Dec liked the Parcel fee verdict and asked to see the flagged phrases highlighted inside the original message so people can spot them next time.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.67.0",
     name: "Inviting Preview",
     date: "2026-12-20",
