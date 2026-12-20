@@ -8,7 +8,7 @@
 import { ChatText } from "./ChatText";
 import { NERD_ELF_SRC } from "@/lib/art";
 import { VillainCaught } from "./VillainCaught";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { bibliography } from "@/lib/country";
 import { motion, useAnimationControls, useReducedMotion } from "motion/react";
 import { type CheckResult, type Verdict } from "@/lib/brain";
@@ -18,6 +18,7 @@ import { SealStamp } from "./SealStamp";
 import { reasonRows, reasonsText } from "@/lib/reasons-inline";
 import { CopyReasons } from "@/components/CopyReasons";
 import { stopLine } from "@/lib/stop-line";
+import { PinnedVerdict } from "./PinnedVerdict";
 import { StopIt } from "./StopIt";
 import { ElfPlan } from "./ElfPlan";
 import { AgentTrace } from "./AgentTrace";
@@ -76,6 +77,7 @@ export function VerdictCard({
   onAnswer?: (answer: "KNOWN" | "UNKNOWN") => void;
 }) {
   const [shrug, setShrug] = useState(false);
+  const cardId = useId();
   const s = VERDICT_STYLE[result.verdict];
   const stop = stopLine(result);
   const flags = result.flags?.length
@@ -115,6 +117,7 @@ export function VerdictCard({
   return (
     <motion.article
       key={result.reply}
+      id={cardId}
       className="scroll text-left"
       aria-live="polite"
       // Unfurl from the top rod down (0.7 s). Reduced motion: it is simply there.
@@ -122,6 +125,7 @@ export function VerdictCard({
       animate={{ clipPath: "inset(-10px -14px -24px -14px)" }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
+      <PinnedVerdict result={result} cardId={cardId} />
       <span aria-hidden className="scroll-rod" />
       <motion.div className="scroll-paper flex flex-col gap-3" animate={paper}>
         {/* The one thing NOT to do. Big. first (a tester. 18 Dec: panicked people need it at the top). */}

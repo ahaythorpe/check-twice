@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { repeatUsers } from "@/components/CameBack";
 
-describe("repeat users", () => {
+describe("repeat testers", () => {
   it("counts who came back from the notes themselves", () => {
     const people = repeatUsers();
     expect(people.map((p) => p.who).sort()).toEqual(["@duc-34", "@elodie", "Delia", "Shane"]);

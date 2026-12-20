@@ -1,4 +1,4 @@
-// Repeat users: everyone who tested it more than once or came back to try a fix. counted
+// Repeat testers: everyone who tested it more than once or came back to try a fix. counted
 // from the notes themselves. Internal testers (other hackathon builders) and outside testers
 // are labelled so the two are never mixed up.
 import { NOTES } from "@/lib/story";
@@ -28,7 +28,7 @@ export function CameBack() {
   return (
     <section data-came-back aria-labelledby="back-heading" className="card candy-frame flex flex-col gap-3 text-left">
       <h2 id="back-heading" className="display text-2xl font-semibold">
-        🔁 {people.length} repeat users. They came back
+        🔁 {people.length} repeat testers. They came back
       </h2>
       <p className="text-[15px] font-semibold">
         {internal} internal testers and {people.length - internal} outside testers used it again. Coming back is the best sign it is worth using.
