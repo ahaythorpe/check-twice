@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.67.1 Marked Words Open
+
+What changed: the Your message. Risky words marked block moved out of Show the details into the first section of the card, above the reasons.
+How to test: tap Parcel fee. The message shows with $1.99. within 24h and the link marked 2. 3 and 1 without opening anything.
+Which note drove it: a tester (20 Dec). Handle to add.
+
 ## v3.67.0 Inviting Preview
 
 What changed: EmbedHero.tsx (shown only in a frame: animated Elf. slogan. START and Watch it check a scam. the open in a new tab note). WhyWeBuiltIt.tsx on Home. README why sentence. The newest note (@duc-34) is in data/latest-notes.json. The unfinished video changes (a why scene) were dropped: the live videos stay as they are.

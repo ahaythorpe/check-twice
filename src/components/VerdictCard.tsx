@@ -178,6 +178,29 @@ export function VerdictCard({
             <h4 id="in-short-heading" className="text-xs font-bold tracking-wider text-muted uppercase">
               Why this verdict
             </h4>
+            {/* The message again with the risky words marked, open at once so they can be spotted next time (a tester, 20 Dec). */}
+            {flagged && (
+          <blockquote className="rounded-xl bg-white/60 p-3 text-[15px] leading-relaxed ring-1 ring-[#d9c08a]">
+            {/* Say what the marks are (@duc-34. 17 Dec: highlight the exact risky phrases). */}
+            <span data-marked-label className="mb-1 block text-xs font-bold tracking-wider text-muted uppercase">
+              Your message. Risky words marked
+            </span>
+            {pieces.map((p, i) =>
+              p.n ? (
+                <mark
+                  key={i}
+                  className={`rounded px-0.5 font-semibold text-ink underline decoration-2 underline-offset-2 ${s.mark}`}
+                >
+                  {p.text}
+                  <Badge n={p.n} className="ml-1 align-text-top" />
+                  <span className="sr-only"> (red flag {p.n})</span>
+                </mark>
+              ) : (
+                <span key={i}>{p.text}</span>
+              ),
+            )}
+          </blockquote>
+        )}
             {/* Each reason in plain words, with the exact words from the message, so it can be read out to family. */}
             <ul data-reasons className="flex flex-col gap-2.5 text-[16px] leading-snug">
               {reasonRows(flags).map((r) => (
@@ -204,28 +227,6 @@ export function VerdictCard({
         <details data-details open={result.verdict === "NICE"} className="rounded-xl bg-white/50 px-3 py-2">
           <summary className="min-h-9 cursor-pointer text-[16px] font-bold">Show the details</summary>
           <div className="mt-2 flex flex-col gap-3">
-        {flagged && (
-          <blockquote className="rounded-xl bg-white/60 p-3 text-[15px] leading-relaxed ring-1 ring-[#d9c08a]">
-            {/* Say what the marks are (@duc-34. 17 Dec: highlight the exact risky phrases). */}
-            <span data-marked-label className="mb-1 block text-xs font-bold tracking-wider text-muted uppercase">
-              Your message. Risky words marked
-            </span>
-            {pieces.map((p, i) =>
-              p.n ? (
-                <mark
-                  key={i}
-                  className={`rounded px-0.5 font-semibold text-ink underline decoration-2 underline-offset-2 ${s.mark}`}
-                >
-                  {p.text}
-                  <Badge n={p.n} className="ml-1 align-text-top" />
-                  <span className="sr-only"> (red flag {p.n})</span>
-                </mark>
-              ) : (
-                <span key={i}>{p.text}</span>
-              ),
-            )}
-          </blockquote>
-        )}
 
         {result.verdict !== "NICE" && <ScamOrReal result={result} />}
 
