@@ -1626,3 +1626,38 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 .pinned-verdict b { flex: none; font-weight: 900; }
 .pinned-verdict span { overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
 :root[data-embedded="1"] .pinned-verdict { font-size: 15px; }
+
+/* The note shown only inside an embedded preview, with a way out to a full tab. Solid. It sits in the page, so nothing is covered. */
+.embed-banner { position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 8px 0; padding: 10px 40px 10px 14px; border-radius: 16px; border: 2px solid #f2c14e; background: #1b2a4a; color: #fff; font-size: 15px; line-height: 1.3; }
+.embed-banner-words { display: flex; flex-direction: column; gap: 2px; flex: 1 1 200px; min-width: 0; }
+.embed-banner-words b { font-size: 16px; }
+.embed-banner-go { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 9999px; background: #f6e3a6; color: #1b1b1b; padding: 0 16px; font-weight: 800; text-decoration: none; border: 2px solid #1b1b1b; }
+.embed-banner-x { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border-radius: 9999px; font-size: 24px; color: #fff; }
+/* a short frame keeps the title and the button and drops the long sentence so the verdict stays in view */
+@media (max-height: 720px) { .embed-banner-body { display: none; } }
+
+/* The embedded preview hero: the Elf waves, the slogan, two big buttons. Solid and calm so the gallery card invites a tap
+   (Bella. 20 Dec). Only shown inside a frame. */
+.embed-hero { position: relative; z-index: 3; width: 100%; max-width: 30rem; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 14px 14px; border-radius: 28px; border: 4px solid #f2c14e; background: radial-gradient(circle at 50% 18%, #27507c 0%, #12281f 72%); color: #fff7e6; text-align: center; overflow: hidden; box-shadow: 0 12px 30px rgb(0 0 0 / 0.45); }
+.eh-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.eh-bubble { margin: 0; padding: 8px 14px; border-radius: 18px; background: #fff8ec; color: #1b1b1b; font-weight: 800; font-size: 16px; line-height: 1.2; animation: eh-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both; position: relative; }
+.eh-bubble::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 16px; height: 16px; margin-left: -8px; background: #fff8ec; transform: rotate(45deg); }
+.eh-elf { width: 120px; height: auto; transform-origin: 50% 100%; filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.5)); animation: eh-bob 2.8s ease-in-out infinite; }
+.eh-title { margin: 2px 0 0; font-size: 1.75rem; line-height: 1.05; color: #fff7e6; text-shadow: 0 3px 0 rgb(0 0 0 / 0.45); }
+.eh-sub { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.eh-buttons { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px; }
+.eh-btn { display: flex; min-height: 50px; align-items: center; justify-content: center; border-radius: 9999px; border: 3px solid #1b1b1b; padding: 0 16px; font-size: 18px; font-weight: 800; text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 rgb(0 0 0 / 0.35); }
+.eh-btn-red { background: #b3202a; color: #fff; animation: eh-glow 2.4s ease-in-out infinite; }
+.eh-btn-green { background: #1e7a4a; color: #fff; }
+.eh-spark { position: absolute; color: #f2c14e; font-size: 22px; animation: eh-twinkle 2.2s ease-in-out infinite; }
+.eh-spark-a { top: 14px; left: 18px; } .eh-spark-b { top: 60px; right: 22px; animation-delay: 0.7s; font-size: 16px; } .eh-spark-c { top: 120px; left: 26px; animation-delay: 1.3s; color: #fff; font-size: 18px; }
+@keyframes eh-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 25% { transform: translateY(-6px) rotate(3deg); } 50% { transform: translateY(0) rotate(-3deg); } 75% { transform: translateY(-4px) rotate(2deg); } }
+@keyframes eh-pop { from { opacity: 0; transform: scale(0.3) translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes eh-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+@keyframes eh-glow { 0%, 100% { box-shadow: 0 4px 0 rgb(0 0 0 / 0.35), 0 0 0 0 rgb(242 193 78 / 0.7); } 50% { box-shadow: 0 4px 0 rgb(0 0 0 / 0.35), 0 0 0 8px rgb(242 193 78 / 0); } }
+@media (prefers-reduced-motion: reduce) { .eh-elf, .eh-spark, .eh-bubble, .eh-btn-red { animation: none; } .eh-spark { opacity: 0.8; } }
+/* a very short frame: the Elf and the slogan and the buttons, no sparkle or sentence */
+@media (max-height: 520px) { .eh-sub, .eh-spark { display: none; } .eh-elf { width: 84px; } }
+/* the note about opening in a new tab sits quietly at the bottom of the hero */
+.embed-hero .embed-banner { margin: 6px 0 0; padding: 8px 40px 8px 12px; width: 100%; text-align: left; font-size: 14px; }
+.embed-hero .embed-banner-words b { font-size: 15px; }

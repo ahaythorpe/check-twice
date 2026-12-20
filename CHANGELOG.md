@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.67.0 "Inviting Preview" - 2026-12-20
+
+Driven by: Bella on 20 Dec: the gallery preview is not inviting. Make it better with an Elf animation. Add a short why.
+
+- ▸ Only inside an embedded preview: a waving Elf, the slogan and two big buttons, with a note to open in a new tab if it is blank.
+- ▸ Home has Why Bella built it: the problem and three steps. The README says it in one sentence.
+
 ## v3.66.1 "Counting Video" - 2026-12-20
 
 Driven by: Bella on 20 Dec: more feedback keeps arriving and the videos cannot be made again each time.

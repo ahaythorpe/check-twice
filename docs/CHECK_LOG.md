@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.67.0 Inviting Preview
+
+What changed: EmbedHero.tsx (shown only in a frame: animated Elf. slogan. START and Watch it check a scam. the open in a new tab note). WhyWeBuiltIt.tsx on Home. README why sentence. The newest note (@duc-34) is in data/latest-notes.json. The unfinished video changes (a why scene) were dropped: the live videos stay as they are.
+How to test: put the site in a 330 px frame: the hero shows. In a normal tab it does not.
+Which note drove it: Bella (20 Dec).
+
 ## v3.66.1 Counting Video
 
 What changed: the progress video was re-rendered (238 s). x-testers says so far and counting. x-live follows the three notes slides. The caption of the four picture scenes (grid4) sits at the top. The count labels fill from numbers.json. maxSeconds for the progress cut is 250.

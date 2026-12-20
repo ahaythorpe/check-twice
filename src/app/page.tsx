@@ -20,10 +20,12 @@ import { NextSection } from "@/components/NextSection";
 import { PROMISES } from "@/lib/how-it-works";
 import { PasteHelp } from "@/components/PasteHelp";
 import { HomeCheck } from "@/components/HomeCheck";
+import { WhyWeBuiltIt } from "@/components/WhyWeBuiltIt";
+import { EmbedHero } from "@/components/EmbedHero";
 import { ElfScene3D } from "@/components/ElfScene3D";
 import { InView } from "@/components/InView";
 import { SleighRun3D } from "@/components/SleighRun3D";
-import { StartButton } from "@/components/StartButton";
+import { SMS_LINK, StartButton } from "@/components/StartButton";
 import { ChristmasThemes, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
 import { VillainRow } from "@/components/VillainRow";
 import { safeWall } from "@/lib/crowd";
@@ -72,6 +74,7 @@ export default function Home() {
       {/* The scene is the background of the whole page. not a picture in a box (Bella. 15 Dec). */}
       <HeroScene />
       <NextSection />
+      <EmbedHero sms={SMS_LINK} />
       {/* The first screen is the scene itself: the words and the two buttons at the top. the tree and the snow below them. */}
       <div className="flex w-full flex-col items-center gap-3">
         {/* The very top: the candy cane tabs. the Christmas theme cards (always the second row). the way to the scan box. then one line for your country. */}
@@ -193,6 +196,7 @@ export default function Home() {
 
       {/* Everything else sits on a see-through sheet so the words read on any part of the scene. */}
       <div className="scene-sheet relative flex w-full flex-col items-center gap-10 px-3 py-8 sm:px-6 sm:py-10">
+      <WhyWeBuiltIt />
       <section id="demo" aria-labelledby="demo-heading" data-home-demo className="flex w-full max-w-3xl scroll-mt-4 flex-col items-center gap-3 text-center">
         <h2 id="demo-heading" className="display sticker text-[1.8rem] leading-[1.05] font-bold sm:text-4xl">
           See it in action
