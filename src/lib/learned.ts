@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.70.0",
+    name: "Games Home Again",
+    date: "2026-12-20",
+    shipped: ["The Games tab is gone and the Sleigh Run and the Mail Room are back on Home below the result", "Santa's Mail Room is the thinking sign inside the phone chat while the Elf checks", "There is room for the snow globe right after Too busy? Calm view", "The Demo tab stays and the tabs sit three and three"],
+    drivenBy: "Bella on 20 Dec: leave room for the snow globe after Calm view, remove the Games tab and put the games back where they were, and put Santa's Mail Room in the phone as the thinking sign.",
+    source: "own testing",
+  },
+  {
     tag: "v3.69.1",
     name: "Mail Room Loading",
     date: "2026-12-20",

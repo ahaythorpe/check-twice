@@ -19,6 +19,7 @@ import { samplesFor } from "@/lib/samples";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
 import { AgentTrace } from "./AgentTrace";
+import { ElfScene3D } from "./ElfScene3D";
 import { reasoning } from "@/lib/reasoning";
 
 type Line = Bubble & { id: number; from: "me" | "elf"; checked?: CheckResult }; // checked: the last bubble of a verdict shows what each Elf agent did
@@ -42,6 +43,13 @@ const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 export function ElfChat({ welcome, home = false }: { welcome: string; home?: boolean }) {
   const [lines, setLines] = useState<Line[]>([{ id: 0, from: "elf", kind: "text", text: welcome }]);
   const [typing, setTyping] = useState(false);
+  // Santa's Mail Room is the thinking sign inside the phone chat (Bella. 20 Dec). It starts a moment in, so a quick check never loads it.
+  const [mailIn, setMailIn] = useState(false);
+  useEffect(() => {
+    if (!home || !typing) return void queueMicrotask(() => setMailIn(false));
+    const t = window.setTimeout(() => setMailIn(true), 500);
+    return () => window.clearTimeout(t);
+  }, [home, typing]);
   const [thought, setThought] = useState("");
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
@@ -218,6 +226,11 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
               <i className="typing-dot [animation-delay:0.15s]" />
               <i className="typing-dot [animation-delay:0.3s]" />
             </p>
+          )}
+          {home && typing && mailIn && (
+            <div data-mail-phone className="ml-[2.15rem] w-[11rem] self-start">
+              <ElfScene3D scene="mail" caption="Your message is in the post." />
+            </div>
           )}
           {thought && (
             <p data-thought role="status" className="ml-[2.15rem] self-start text-[12px] font-semibold text-black/60">
