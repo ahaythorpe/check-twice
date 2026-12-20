@@ -348,7 +348,7 @@ export default function Progress() {
         {/* Bella. 17 Dec: the video first. then the timeline. then the feedback boxes. */}
         <section id="video" aria-labelledby="video-heading" className="flex scroll-mt-4 flex-col gap-2">
           <h2 id="video-heading" className="display text-2xl font-semibold">
-            Before and after in two minutes
+            Before and after: every fix with its proof
           </h2>
           <TesterBrag />
           <video controls preload="none" playsInline poster="/progress/progress-video-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black" aria-label="What testers said and what changed. With music. a voice and captions.">

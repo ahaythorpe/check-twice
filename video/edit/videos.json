@@ -1345,15 +1345,18 @@
       "counts": [
         {
           "to": "{versions}",
-          "label": "versions"
+          "label": "versions",
+          "desc": "each one fixed something"
         },
         {
           "to": "{commits}",
-          "label": "commits"
+          "label": "commits",
+          "desc": "every saved change"
         },
         {
           "to": "{prs}",
-          "label": "merged changes"
+          "label": "merged changes",
+          "desc": "reviewed and merged"
         }
       ],
       "sfx": [
@@ -1453,6 +1456,12 @@
       "vo": {
         "text": "It came from a boxing club. Not myGov. Naughty.",
         "file": "video/vo/x-ragen2.m4a"
+      },
+      "proof": {
+        "tag": "v3.5.2",
+        "pr": "95",
+        "commit": "4175aff",
+        "subject": "fix(tester): a sender address that does not match the company it na"
       }
     },
     "x-shri": {
@@ -1524,6 +1533,12 @@
       "vo": {
         "text": "Not any more. Quadruple your money is naughty now.",
         "file": "video/vo/x-shane2.m4a"
+      },
+      "proof": {
+        "tag": "v3.16.1",
+        "pr": "129",
+        "commit": "857b3e8",
+        "subject": "fix(tester): investor pitches. gift card prizes and bonus emails ar"
       }
     },
     "x-delia": {
@@ -1567,6 +1582,12 @@
       "vo": {
         "text": "Reply Y to get the link is a trick. Now the Elf knows it.",
         "file": "video/vo/x-delia2.m4a"
+      },
+      "proof": {
+        "tag": "v3.16.2",
+        "pr": "131",
+        "commit": "1991057",
+        "subject": "fix(tester): a short reply never clears a warning. courier reply Y t"
       }
     },
     "x-builders": {
@@ -1964,6 +1985,12 @@
       "vo": {
         "text": "A tester saw Hey mum marked in a nice message. Now nothing is marked.",
         "file": "video/vo/x-lining.m4a"
+      },
+      "proof": {
+        "tag": "v3.19.4",
+        "pr": "153",
+        "commit": "394e82e",
+        "subject": "fix(li-ning): the count matches the list and a NICE marks no words"
       }
     },
     "x-wenfeng": {
@@ -1994,6 +2021,12 @@
       "vo": {
         "text": "A tester saw a warning cut in half. Now every word is there.",
         "file": "video/vo/x-wenfeng.m4a"
+      },
+      "proof": {
+        "tag": "v3.19.5",
+        "pr": "154",
+        "commit": "09dd5d2",
+        "subject": "fix(wenfeng): warnings are whole from the first moment. no white first"
       }
     },
     "x-mauribntz": {
@@ -2024,6 +2057,12 @@
       "vo": {
         "text": "A tester asked for a softer green and an arrow. Done.",
         "file": "video/vo/x-mauribntz.m4a"
+      },
+      "proof": {
+        "tag": "v3.19.6",
+        "pr": "155",
+        "commit": "03f42fe",
+        "subject": "fix(mauribntz): a down arrow on Home. softer green Calm view. tabs one"
       }
     },
     "x-adams": {
@@ -2054,6 +2093,12 @@
       "vo": {
         "text": "A tester tapped early and nothing happened. Now it does.",
         "file": "video/vo/x-adams.m4a"
+      },
+      "proof": {
+        "tag": "v3.19.7",
+        "pr": "158",
+        "commit": "da735cc",
+        "subject": "fix(adams): the first tap counts. Calm view under the paste box"
       }
     },
     "x-rafat": {
@@ -2067,11 +2112,11 @@
       "who": "@rafatsayed180. Internal tester",
       "before": {
         "src": "public/progress/story/dari-verdict.jpg",
-        "label": "THE VERDICT"
+        "label": "NOW: the verdict"
       },
       "after": {
         "src": "public/progress/story/dari-why.jpg",
-        "label": "WHY"
+        "label": "NOW: the reason"
       },
       "sfx": [
         {
@@ -2084,7 +2129,13 @@
         "file": "video/vo/x-rafat.m4a"
       },
       "stampAt": 4.6,
-      "quote": "a \"Hi Mom\" scam in Dari was called Arabic and Not sure."
+      "quote": "a \"Hi Mom\" scam in Dari was called Arabic and Not sure.",
+      "proof": {
+        "tag": "v3.19.8",
+        "pr": "159",
+        "commit": "6c0ca64",
+        "subject": "fix(rafatsayed180): warn about unasked codes. catch the Hi Mum scam in"
+      }
     },
     "x-duc": {
       "layout": "split",
@@ -2257,12 +2308,12 @@
       "caption": "The right post office now.",
       "who": "@josedelbanks. Internal tester",
       "before": {
-        "src": "public/progress/story/correos-why-before.jpg",
-        "label": "BEFORE"
+        "src": "public/progress/story/correos-why-before-hl.jpg",
+        "label": "BEFORE: the problem"
       },
       "after": {
-        "src": "public/progress/story/correos-why-after.jpg",
-        "label": "AFTER"
+        "src": "public/progress/story/correos-why-after-hl.jpg",
+        "label": "AFTER: how we fixed it"
       },
       "sfx": [
         {
@@ -2275,7 +2326,13 @@
         "file": "video/vo/x-jose.m4a"
       },
       "quote": "it compared the link to correos.es (Spain). Matching the courier to the user's country would help.",
-      "stampAt": 4.6
+      "stampAt": 4.6,
+      "proof": {
+        "tag": "v3.27.0",
+        "pr": "170",
+        "commit": "bda705b",
+        "subject": "fix(josedelbanks): compare a Correos scam with the right country's post office"
+      }
     },
     "x-all": {
       "layout": "wall",
@@ -2444,6 +2501,36 @@
         "file": "video/vo/d-open.m4a"
       },
       "bg": "night"
+    },
+    "x-all1": {
+      "layout": "wall",
+      "dur": 8,
+      "bg": "night",
+      "image": "public/progress/story/all-notes-1.jpg",
+      "sfx": [
+        {
+          "kind": "bell",
+          "at": 0.3
+        }
+      ],
+      "vo": {
+        "text": "Here are all {internalNotes} notes. Who sent each one and what changed.",
+        "file": "video/vo/x-all1.m4a"
+      }
+    },
+    "x-all2": {
+      "layout": "wall",
+      "dur": 8,
+      "bg": "night",
+      "image": "public/progress/story/all-notes-2.jpg",
+      "sfx": []
+    },
+    "x-all3": {
+      "layout": "wall",
+      "dur": 8,
+      "bg": "night",
+      "image": "public/progress/story/all-notes-3.jpg",
+      "sfx": []
     }
   },
   "cuts": {
@@ -2503,7 +2590,9 @@
       "x-adams",
       "x-rafat",
       "x-more",
-      "x-all",
+      "x-all1",
+      "x-all2",
+      "x-all3",
       "x-new",
       "x-paste",
       "x-sleigh",

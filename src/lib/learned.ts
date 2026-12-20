@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.64.0",
+    name: "Clear Proof",
+    date: "2026-12-20",
+    shipped: ["A direct Forward button in Step by step help opens Messages to the Elf with your message ready to send", "The progress video says BEFORE the problem and AFTER how we fixed it, with an arrow between, and each fix names its version, change number and commit", "The post office scene boxes the old and new link so the fix is visible", "All 42 notes are shown over three big slides", "The demo and progress videos no longer have captions on top of each other"],
+    drivenBy: "Bella on 20 Dec: add a direct forward button, make the before and after clear with the problem and the fix, show the versions and commits, and show all the feedback over two or three slides.",
+    source: "own testing",
+  },
+  {
     tag: "v3.63.2",
     name: "No Stray Tabs",
     date: "2026-12-20",

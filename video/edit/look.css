@@ -105,3 +105,27 @@ h1, h2 { text-shadow: 0 4px 0 #2a0b10, 0 6px 22px rgb(0 0 0 / 0.6); }
 .rv-line { position: absolute; top: 12px; bottom: 12px; width: 14px; margin-left: -7px; background: repeating-linear-gradient(135deg, #d4142f 0 10px, #fff 10px 20px); box-shadow: 0 0 14px rgb(0 0 0 / 0.6); z-index: 3; }
 .rv-tag { position: absolute; top: 28px; left: 28px; z-index: 4; margin: 0; }
 .rv ~ .shipped { top: 560px !important; right: 90px !important; }
+
+/* Before and after, in plain words: this was the problem. this is how we fixed it (Bella. 20 Dec). */
+.split .tag { font-size: 36px; padding: 8px 30px; }
+.split { gap: 250px; }
+.mid-arrow { position: absolute; left: 50%; top: 330px; transform: translateX(-50%); width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 70px; line-height: 1; color: #fff; background: var(--green); border: 8px solid #fff; box-shadow: 0 10px 26px rgb(0 0 0 / 0.5); }
+/* nothing sits on the caption: the caption is above the voice line and the proof line is the lowest thing */
+.split ~ .bar { bottom: 278px; } .split .phone { width: 250px; height: 540px; }
+.proof { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 34px 12px; border-radius: 22px; background: rgb(8 20 36 / 0.92); border: 4px solid var(--gold); max-width: 1640px; text-align: center; }
+.proof b { font-size: 40px; font-weight: 900; color: var(--gold); letter-spacing: 0.01em; }
+.proof span { font-size: 28px; font-weight: 700; color: #fff; font-family: ui-monospace, Menlo, monospace; }
+.split ~ .cc, .rv-top ~ .cc { bottom: 152px; }
+.count em { display: block; margin-top: 6px; font-size: 28px; font-style: normal; font-weight: 700; color: #5a4636; }
+
+/* A figure with a speech bubble is smaller and lower, the bubble stacked on top, so the bubble never reaches the caption
+   (Bella. 20 Dec: bubbles covered the words). Figures without a bubble are unchanged. */
+.cast:has(.bubble) { width: 360px; bottom: 56px; }
+.cast:has(.bubble) img { width: 230px; height: 230px; }
+.cast:has(.bubble) .bubble { margin: 0 0 4px; max-width: 520px; font-size: 38px; padding: 14px 22px; }
+.cast.at-right:has(.bubble) { right: 120px; }
+.cast:has(.bubble) .bubble { max-width: 480px; }
+/* The four picture scenes: the voice line sits at the very bottom and the scene caption above it, so neither covers the other. */
+.grid4 ~ .cc { bottom: 24px; }
+.grid4 ~ .bar { bottom: 192px; }
+.wall ~ .cc { bottom: 14px; }
