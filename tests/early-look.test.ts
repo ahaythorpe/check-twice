@@ -31,11 +31,13 @@ describe("the wiring", () => {
   });
 });
 
-describe("Santa's Mail Room is the loading sign", () => {
-  it("shows in the checking panel a moment after a check starts", () => {
-    const c = readFileSync("src/components/CheckingNow.tsx", "utf8");
+describe("Santa's Mail Room is the thinking sign in the phone", () => {
+  it("shows in the phone chat a moment after a check starts, on Home only", () => {
+    const c = readFileSync("src/components/ElfChat.tsx", "utf8");
     expect(c).toContain('<ElfScene3D scene="mail"');
-    expect(c).toContain("data-mail-loading");
-    expect(c).toContain("setMail(true), 600");
+    expect(c).toContain("data-mail-phone");
+    expect(c).toContain("setMailIn(true), 500");
+    expect(c).toContain("home && typing && mailIn");
+    expect(readFileSync("src/components/CheckingNow.tsx", "utf8")).not.toContain("ElfScene3D");
   });
 });

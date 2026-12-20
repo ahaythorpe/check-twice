@@ -19,6 +19,9 @@ import { NextSection } from "@/components/NextSection";
 import { PROMISES } from "@/lib/how-it-works";
 import { PasteHelp } from "@/components/PasteHelp";
 import { HomeCheck } from "@/components/HomeCheck";
+import { ElfScene3D } from "@/components/ElfScene3D";
+import { InView } from "@/components/InView";
+import { SleighRun3D } from "@/components/SleighRun3D";
 import { WhyWeBuiltIt } from "@/components/WhyWeBuiltIt";
 import { EmbedHero } from "@/components/EmbedHero";
 import { SMS_LINK, StartButton } from "@/components/StartButton";
@@ -54,6 +57,8 @@ export default function Home() {
 
         {/* Check first (two testers. 16 Dec): the paste box and START are on the first phone screen. under the tabs and themes. */}
         <div data-check-first className="relative z-[2] flex w-full max-w-xl flex-col items-center gap-1">
+          {/* Room for the snow globe right after Calm view (Bella. 20 Dec). */}
+          <div aria-hidden data-globe-room className="globe-room" />
           <h1 className="display sticker text-center text-[1.75rem] leading-[1.05] font-bold sm:text-5xl">Scam text? Text the Elf.</h1>
           {/* iMessage first (a builder. 19 Dec: given Linq, the iMessage screen deserves the focus). The web phone below is for people without an iPhone. */}
           <p data-imessage-first className="scene-note text-center text-[15px] font-bold text-fg">Forward any weird text to the Elf in iMessage. It replies in seconds. No app. No login.</p>
@@ -84,6 +89,28 @@ export default function Home() {
               <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
             </PhoneStage>
             <HomeCheck gallery={<DemoGallery />} />
+            {/* The 3D sleigh flies by itself here so it can be seen (Bella. 19 Dec). Below the result and never above START. */}
+            <div data-explore className="grid w-full max-w-2xl gap-5 pt-4 sm:grid-cols-2">
+            <section id="sleigh" data-sleigh-teaser aria-label="Santa's Sleigh Run" className="flex w-full scroll-mt-4 flex-col items-center gap-2">
+              <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Sleigh Run</h2>
+              <SleighRun3D attract />
+              <p className="scene-note text-center text-[14px] font-bold text-fg">Catch the gifts. Dodge the scam traps. Each trap teaches a red flag.</p>
+              <Link href="/sleigh" data-sleigh-link className="green-btn no-underline">
+                🛷 Play the Sleigh Run
+              </Link>
+            </section>
+            {/* Santa's Mail room, live on Home too. It loads only when scrolled to (Bella. 19 Dec). */}
+            <section id="mail" data-mail-teaser aria-label="Santa's Mail room" className="flex w-full scroll-mt-4 flex-col items-center gap-2">
+              <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Mail Room</h2>
+              <InView>
+                <ElfScene3D scene="mail" caption="Your message is in the post." />
+              </InView>
+              <p className="scene-note text-center text-[14px] font-bold text-fg">Every message is sorted here before the Elves read it.</p>
+              <a href="#scan-top" data-mail-link className="green-btn no-underline">
+                ✉️ Send it your own message
+              </a>
+            </section>
+            </div>
           </div>
         </div>
 

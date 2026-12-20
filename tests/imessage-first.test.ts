@@ -50,13 +50,12 @@ describe("a tighter page and solid buttons (Bella. 19 Dec)", () => {
     expect(css).toMatch(/\.scene-gap, \.scene-gap-sm, \.scene-gap-tall \{ height: 40px; \}/);
     expect(readFileSync("src/app/page.tsx", "utf8")).toContain("h-[clamp(24px,5svh,48px)]");
   });
-  it("has the games on their own tab and the sleigh and the mail room side by side there", () => {
+  it("has the sleigh and the mail room side by side on Home and no chip row (Bella. 20 Dec: back where they were)", () => {
     const page = readFileSync("src/app/page.tsx", "utf8");
-    expect(page).not.toContain("data-jump"); // the chips became main tabs
-    expect(page).toContain('id="demo"');
-    const games = readFileSync("src/app/games/page.tsx", "utf8");
-    for (const id of ['id="sleigh"', 'id="mail"']) expect(games).toContain(id);
-    expect(games).toMatch(/data-games className="grid [^"]*sm:grid-cols-2"/);
+    expect(page).not.toContain("data-jump");
+    for (const id of ['id="demo"', 'id="sleigh"', 'id="mail"']) expect(page).toContain(id);
+    expect(page).toMatch(/data-explore className="grid [^"]*sm:grid-cols-2"/);
+    expect(page.indexOf("data-explore")).toBeGreaterThan(page.indexOf("<HomeCheck"));
   });
   it("has no see-through buttons or chips", () => {
     for (const f of ["src/app/page.tsx", "src/app/progress/page.tsx", "src/app/trust/page.tsx", "src/components/DoNow.tsx", "src/components/ElfPlan.tsx", "src/components/DemoGallery.tsx"]) expect(readFileSync(f, "utf8"), f).not.toMatch(/bg-gold\/\d+|bg-\[var\(--panel\)\]/);

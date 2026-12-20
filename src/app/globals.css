@@ -1660,10 +1660,13 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 .risk-summary-medium { background: #fbe9b0; color: #6b4a00; }
 .risk-summary-low { background: #d8ecd3; color: #1f5a37; }
 
-/* Seven tabs: four on the top row. three wider under them. */
-.candy-tab { grid-column: span 3; }
-.candy-tab:nth-child(n+5) { grid-column: span 4; }
+/* Six tabs: three and three. */
+.candy-tab { grid-column: span 4; }
 
 /* Candy cane writing for the short why (Bella. 20 Dec: make the white writing candy cane coloured). Red and white stripes with a dark red edge: it reads on cream. */
 .cane-letters.cane-title { font-size: 28px; line-height: 1.05; text-shadow: none; }
 .cane-letters.cane-para { font-size: 21px; line-height: 1.3; font-weight: 800; letter-spacing: 0.015em; -webkit-text-stroke-width: 1.4px; text-shadow: none; background-size: 18px 18px; }
+
+/* Room for the snow globe right after the Calm view button, in the Christmas view only (Bella. 20 Dec). */
+.globe-room { height: 0; width: 100%; }
+:root[data-fun="1"] .globe-room { height: clamp(4.5rem, 18svh, 11rem); }

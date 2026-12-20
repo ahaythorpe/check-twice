@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.70.0 "Games Home Again" - 2026-12-20
+
+Driven by: Bella on 20 Dec: room for the snow globe. Games back on Home. The mail room in the phone while it thinks.
+
+- ▸ No Games tab. The Sleigh Run and the Mail Room are back on Home below the result.
+- ▸ Santa's Mail Room plays inside the phone chat while the Elf checks.
+- ▸ Room for the snow globe after Too busy? Calm view. Six tabs.
+
 ## v3.69.1 "Mail Room Loading" - 2026-12-20
 
 Driven by: Bella on 20 Dec: reverse the side by side layout (it overlapped when scrolling). Santa's Mail Room as the loading sign.

@@ -110,11 +110,10 @@ export function ChristmasThemes() {
 // The page tabs. v3.10.0 Candy Cane Tabs (Bella. 16 Dec: "a big tab bar in candy
 // cane stripes and bubble writing. something different and fun"). One bar on
 // every page. The page you are on is the gold bubble.
-// Seven tabs: four on the top row. three under (Bella. 20 Dec: Demo and the games are main tabs. The games are one tab, not on the phone).
+// Six tabs: three and three (Bella. 20 Dec: Demo is a main tab. The games are back on Home, not their own tab).
 export const TABS = [
   { href: "/", label: "Home" },
   { href: "/#demo", label: "Demo" },
-  { href: "/games", label: "Games" },
   { href: "/learned", label: "Feedback" },
   { href: "/progress", label: "Progress" },
   { href: "/wall", label: "Naughty List" },

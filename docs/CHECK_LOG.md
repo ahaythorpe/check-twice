@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.70.0 Games Home Again
+
+What changed: removed /games and the Games tab. The sleigh and mail room sections are back in Home under HomeCheck (data-explore). ElfChat shows the mail scene 500 ms after a check starts (Home phone only). The checking panel no longer has it. A globe-room spacer (4.5 to 11 rem) sits at the top of the check column in the Christmas view. The game nudge links to #sleigh.
+How to test: Home on a phone: six tabs. room under Calm view. Slow network: tap a sample and the mail room plays in the phone.
+Which note drove it: Bella (20 Dec).
+
 ## v3.69.1 Mail Room Loading
 
 What changed: removed the two column grid and the sticky phone (and the elf perch rules) from globals.css. CheckingNow shows ElfScene3D scene mail 600 ms after a check starts. Slow network test: the panel shows the mail room with the first look under it.
