@@ -11,6 +11,7 @@ import { nextLast } from "@/lib/webchat";
 import { effectiveCountry, useTheme } from "./CountryPill";
 import { VerdictCard } from "./VerdictCard";
 import { CheckingNow } from "./CheckingNow";
+import { GameNudge } from "./GameNudge";
 
 // Say something to the phone above.
 export const say = (text: string) => window.dispatchEvent(new CustomEvent("elf:say", { detail: text }));
@@ -107,6 +108,7 @@ export function HomeCheck({ gallery }: { gallery?: ReactNode }) {
         {checking !== null && <CheckingNow text={checking} />}
         {checking === null && shown && <VerdictCard result={shown.result} message={shown.message} onAnswer={answer} />}
       </div>
+      {shown && checking === null && <GameNudge />}
       <p className="scene-note text-[14px] font-extrabold">Tap a sample. The Elf checks it at once. The answer lands right under the phone:</p>
       <div role="group" aria-label="Sample scams" className="flex flex-wrap justify-center gap-2">
         {samplesFor(country ?? undefined).map((s) => (

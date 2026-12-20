@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.69.0 Games Tab
+
+What changed: TABS (Home. Demo. Games. Feedback. Progress. Naughty List. Trust in a 12 column grid: four then three). src/app/games/page.tsx holds the sleigh and the mail room (removed from Home). GameNudge under each result. NaughtyCast before the phone (the old counts card and drawer are gone). OutsideUsers at the top of the outside section. Look and place removed. ELF_TIP is the welcome. The why strip uses cane-letters.
+How to test: Home at 390 and 1280 px: no overlap. Tap Parcel fee: the game question is under the card. /games shows both. Progress: 4 outside users. 5 notes. 2 came back.
+Which note drove it: Bella (20 Dec).
+
 ## v3.68.0 Risk At A Glance
 
 What changed: src/lib/risk-summary.ts and a pill above the stop line on the card (HIGH. MEDIUM or LOW RISK and the number of warning signs).

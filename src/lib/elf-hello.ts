@@ -12,5 +12,5 @@ export const MET_KEY = "nn-met-elf";
 
 // The short offer next to the Elf button (Bella. 20 Dec: "want some help? the Elf can guide you through it. You do it yourself").
 // Plain and honest: the Elf shows the steps and you stay in charge. It builds trust with people who are worried.
-export const ELF_TIP = { title: "Want some help?", body: "I can guide you step by step. You do it yourself. I only show you how." };
+export const ELF_TIP = { title: "Welcome! I am the Elf.", body: "I am Santa's extra helper. Want some help? I can guide you step by step. You do it yourself. I only show you how." };
 export const TIP_KEY = "nn-elf-tip";

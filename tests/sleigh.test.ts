@@ -91,10 +91,9 @@ describe("the page is safe", () => {
     expect(game).toContain("prefers-reduced-motion: reduce");
     expect(game).toContain("data-sleigh-still");
   });
-  it("is a link below the START button on Home and never above it", () => {
-    const home = readFileSync("src/app/page.tsx", "utf8");
-    expect(home.indexOf("data-sleigh-link")).toBeGreaterThan(home.indexOf("<StartButton"));
-    expect(home.indexOf("data-sleigh-link")).toBeGreaterThan(home.indexOf("<HomeCheck"));
+  it("is linked from the Games tab and not on Home above START", () => {
+    expect(readFileSync("src/app/games/page.tsx", "utf8")).toContain("data-sleigh-link");
+    expect(readFileSync("src/app/page.tsx", "utf8")).not.toContain("data-sleigh-link");
   });
   it("has its own page and leaves the brain and the health route alone", () => {
     expect(readFileSync("src/app/sleigh/page.tsx", "utf8")).toContain("<SleighRun3D />");

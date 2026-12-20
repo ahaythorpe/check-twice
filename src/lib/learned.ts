@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.69.0",
+    name: "Games Tab",
+    date: "2026-12-20",
+    shipped: ["Demo and Games are main tabs. The Sleigh Run and the Mail Room live on their own Games tab and no longer sit on top of the phone", "Under every result: Stressed about your message? Want a holiday game? with a button to the Games tab", "The Naughty List is a row of the naughty characters before the phone. The Look and place button is gone", "The outside users are counted at the top of their section: 4 people. 5 notes. 2 came back", "The Elf's bubble says Welcome. I am the Elf. I am Santa's extra helper", "The why strip is in candy cane writing"],
+    drivenBy: "Bella on 20 Dec: the games overlapped the phone so give them a tab and link them under the results. Move the Naughty List before the phone as just the characters. Count the outside users and show who came back. Remove Look and place. A welcome bubble from the Elf. Candy cane writing.",
+    source: "own testing",
+  },
+  {
     tag: "v3.68.0",
     name: "Risk At A Glance",
     date: "2026-12-20",

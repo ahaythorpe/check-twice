@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { FullScreenButton } from "@/components/FullScreenButton";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { CalmTop } from "@/components/CalmTop";
 import { CheckShortcut } from "@/components/CheckShortcut";
@@ -22,13 +21,10 @@ import { PasteHelp } from "@/components/PasteHelp";
 import { HomeCheck } from "@/components/HomeCheck";
 import { WhyWeBuiltIt } from "@/components/WhyWeBuiltIt";
 import { EmbedHero } from "@/components/EmbedHero";
-import { ElfScene3D } from "@/components/ElfScene3D";
-import { InView } from "@/components/InView";
-import { SleighRun3D } from "@/components/SleighRun3D";
 import { SMS_LINK, StartButton } from "@/components/StartButton";
-import { ChristmasThemes, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
+import { ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
 import { VillainRow } from "@/components/VillainRow";
-import { safeWall } from "@/lib/crowd";
+import { NaughtyCast } from "@/components/NaughtyCast";
 import { checkMessageRules } from "@/lib/brain";
 
 // The layout of Bella's regional themes canvas (14 Dec): pick your country.
@@ -36,37 +32,6 @@ import { checkMessageRules } from "@/lib/brain";
 // like in iMessage. try it here. who the Elf is after. the Naughty List and
 // Krampus's sack. then what we learned. One column on every screen.
 
-// Real numbers only. The sack shows what scams asked people for this week. and
-// is left out altogether while that is nothing.
-async function LiveCounts() {
-  await connection();
-  const wall = await safeWall();
-  return (
-    <section aria-labelledby="list-heading" className="flex w-full max-w-xl flex-col gap-3">
-      <h2 id="list-heading" className="display sticker text-center text-[1.7rem] leading-tight font-bold">
-        The Naughty List
-      </h2>
-      <div className={`grid gap-2.5 ${wall.askedThisWeek > 0 ? "grid-cols-2" : "grid-cols-1"}`}>
-        <Link href="/wall" className="card flex flex-col items-center gap-1 !p-4 text-center no-underline">
-          <span className="display text-4xl font-bold text-naughty">{wall.caughtThisWeek}</span>
-          <span className="text-[13px] font-semibold">stamped NAUGHTY in iMessage this week</span>
-          <span className="text-[13px] font-bold underline underline-offset-4">See the list</span>
-        </Link>
-        {wall.askedThisWeek > 0 && (
-          <div data-sack className="card flex flex-col items-center gap-1 !p-4 text-center">
-            <picture>
-              {/* Krampus swings his sack once. Reduce Motion gets the still. */}
-              <source srcSet="/art/gif/krampus-sack-still.png" media="(prefers-reduced-motion: reduce)" />
-              <img src="/art/gif/krampus-sack-once.gif" alt="" width={56} height={56} className="size-14 object-contain" />
-            </picture>
-            <span className="display text-3xl font-bold">${wall.askedThisWeek.toLocaleString("en-AU")}</span>
-            <span className="text-[13px] font-semibold">in Krampus&apos;s sack: what those scams asked for</span>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
 
 export default function Home() {
   return (
@@ -82,16 +47,7 @@ export default function Home() {
           {/* The candy cane bar is the main menu (Bella. 17 Dec). Calm view is a small link at the foot of the page. */}
           <CalmTop />
           <div className="fun-top">
-            <TopTabs
-              above={
-                // Themes and the country are one small folded line so the first screen is about iMessage (a builder. 19 Dec: over-decorated).
-                <details data-look className="look-details w-full">
-                  <summary>🎨 Look and place</summary>
-                  <ChristmasThemes />
-                  <ThemeSwitcher />
-                </details>
-              }
-            />
+            <TopTabs />
             <CheckShortcut />
           </div>
         </div>
@@ -110,13 +66,6 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <nav data-jump aria-label="More on this page" className="flex w-full max-w-md gap-1.5 overflow-x-auto pb-1">
-            {[["#demo", "🎬 Demo"], ["#sleigh", "🛷 Sleigh Run"], ["#mail", "✉️ Mail room"], ["#feedback", "📝 Feedback"]].map(([h, t]) => (
-              <a key={h} href={h} className="jump-chip">
-                {t}
-              </a>
-            ))}
-          </nav>
           <p data-linq-line className="scene-note text-center text-[13px] font-bold text-fg">
             Real iMessage, powered by{" "}
             <a href="https://linqapp.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
@@ -127,6 +76,7 @@ export default function Home() {
               Watch real iMessage checks
             </Link>
           </p>
+          <NaughtyCast />
           <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? The same Elf is here on the web:</p>
           {/* The phone replaces the paste box (Bella. 18 Dec): one place to type. and it looks like iMessage. */}
           <div id="scan-top" className="flex w-full scroll-mt-12 flex-col items-center gap-3 pt-3 pb-1">
@@ -134,28 +84,6 @@ export default function Home() {
               <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
             </PhoneStage>
             <HomeCheck gallery={<DemoGallery />} />
-            {/* The 3D sleigh flies by itself here so it can be seen (Bella. 19 Dec). Below the result and never above START. */}
-            <div data-explore className="grid w-full max-w-2xl gap-5 pt-4 sm:grid-cols-2">
-            <section id="sleigh" data-sleigh-teaser aria-label="Santa's Sleigh Run" className="flex w-full scroll-mt-4 flex-col items-center gap-2">
-              <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Sleigh Run</h2>
-              <SleighRun3D attract />
-              <p className="scene-note text-center text-[14px] font-bold text-fg">Catch the gifts. Dodge the scam traps. Each trap teaches a red flag.</p>
-              <Link href="/sleigh" data-sleigh-link className="green-btn no-underline">
-                🛷 Play the Sleigh Run
-              </Link>
-            </section>
-            {/* Santa's Mail room, live on Home too. It loads only when scrolled to (Bella. 19 Dec). */}
-            <section id="mail" data-mail-teaser aria-label="Santa's Mail room" className="flex w-full scroll-mt-4 flex-col items-center gap-2">
-              <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Mail Room</h2>
-              <InView>
-                <ElfScene3D scene="mail" caption="Your message is in the post." />
-              </InView>
-              <p className="scene-note text-center text-[14px] font-bold text-fg">Every message is sorted here before the Elves read it.</p>
-              <a href="#scan-top" data-mail-link className="green-btn no-underline">
-                ✉️ Send it your own message
-              </a>
-            </section>
-            </div>
           </div>
         </div>
 
@@ -253,12 +181,6 @@ export default function Home() {
 
       <Drawer name="cast" title="🎅 Meet the cast">
       <VillainRow />
-      </Drawer>
-
-      <Drawer name="list" title="📜 The Naughty List">
-      <Suspense fallback={null}>
-        <LiveCounts />
-      </Suspense>
       </Drawer>
 
       <Drawer name="feedback" title="📝 Tell the Elf what to fix" open>
