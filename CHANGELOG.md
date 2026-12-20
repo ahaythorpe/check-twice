@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.68.0 "Risk At A Glance" - 2026-12-20
+
+Driven by: a tester on 20 Dec: a one sentence risk level above the result for older relatives.
+
+- ▸ Every result starts with HIGH RISK. 4 warning signs found. (MEDIUM for not sure. LOW for nice) above the stop line.
+
 ## v3.67.3 "Reason Always Shows" - 2026-12-20
 
 Driven by: Bella on 20 Dec: the new tab note needs its reason.

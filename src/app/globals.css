@@ -1669,3 +1669,10 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 .embed-hero .embed-banner { background: #0e1a33; margin: 0 0 4px; }
 /* the Elf button never sits on the preview's buttons */
 :root[data-embedded="1"] .ask-elf { bottom: calc(10px + env(safe-area-inset-bottom)); }
+
+/* The risk level line above the stop line. Solid and one line. */
+.risk-summary { margin: 0; border-radius: 9999px; padding: 6px 14px; text-align: center; font-size: 16px; line-height: 1.2; font-weight: 700; border: 3px solid #1b1b1b; }
+.risk-summary b { font-weight: 900; letter-spacing: 0.02em; }
+.risk-summary-high { background: #fde0de; color: #8f1620; }
+.risk-summary-medium { background: #fbe9b0; color: #6b4a00; }
+.risk-summary-low { background: #d8ecd3; color: #1f5a37; }
