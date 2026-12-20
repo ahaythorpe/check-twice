@@ -1585,24 +1585,7 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
   [data-now-checklist] button { min-height: 40px; padding-block: 6px; }
 }
 
-/* Wide screens: the phone on the left and the answer on the right, so the verdict is never below the fold
-   (a tester, 19 Dec: "the card sits below the phone, I had to scroll"). The phone stays in view as the page scrolls. */
-@media (min-width: 1024px) {
-  #scan-top {
-    display: grid;
-    grid-template-columns: 19rem minmax(0, 34rem);
-    column-gap: 3rem;
-    align-items: start;
-    justify-content: center;
-    width: min(60rem, calc(100vw - 2rem));
-    max-width: none;
-    align-self: center;
-  }
-  #scan-top > :first-child { position: sticky; top: 1rem; }
-  #scan-top > [data-explore] { grid-column: 1 / -1; justify-self: center; }
-  /* The big Elf used to sit on the phone's right edge, which is now the answer. It perches on top of the phone instead. */
-  #scan-top .animate-bob { top: -3.4rem; right: 1.5rem; bottom: auto; left: auto; width: 4.25rem; }
-}
+/* (The side by side phone and card on wide screens was taken out on 20 Dec: scrolling made things overlap. The card sits under the phone again.) */
 
 /* Inside another page (a tester, 19 Dec: "text small in embed"): nothing reads smaller than 15 px, and the small body text is 16 px. */
 :root[data-embedded="1"] [class*="text-[10px]"],

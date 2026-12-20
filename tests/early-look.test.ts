@@ -30,3 +30,12 @@ describe("the wiring", () => {
     expect(home).toContain("setChecking(null)");
   });
 });
+
+describe("Santa's Mail Room is the loading sign", () => {
+  it("shows in the checking panel a moment after a check starts", () => {
+    const c = readFileSync("src/components/CheckingNow.tsx", "utf8");
+    expect(c).toContain('<ElfScene3D scene="mail"');
+    expect(c).toContain("data-mail-loading");
+    expect(c).toContain("setMail(true), 600");
+  });
+});

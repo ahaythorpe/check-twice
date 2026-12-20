@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.69.1 Mail Room Loading
+
+What changed: removed the two column grid and the sticky phone (and the elf perch rules) from globals.css. CheckingNow shows ElfScene3D scene mail 600 ms after a check starts. Slow network test: the panel shows the mail room with the first look under it.
+How to test: Home on a laptop: the card is under the phone. Tap a sample on a slow network: the mail room shows while it checks.
+Which note drove it: Bella (20 Dec).
+
 ## v3.69.0 Games Tab
 
 What changed: TABS (Home. Demo. Games. Feedback. Progress. Naughty List. Trust in a 12 column grid: four then three). src/app/games/page.tsx holds the sleigh and the mail room (removed from Home). GameNudge under each result. NaughtyCast before the phone (the old counts card and drawer are gone). OutsideUsers at the top of the outside section. Look and place removed. ELF_TIP is the welcome. The why strip uses cane-letters.
