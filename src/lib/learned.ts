@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.67.0",
+    name: "Inviting Preview",
+    date: "2026-12-20",
+    shipped: ["Inside the Merry Shipmas preview the page opens on a waving Elf, the slogan and two big buttons, with a note to open in a new tab if the preview is blank", "A Why Bella built it strip on Home says the problem and the three steps that answer it", "The newest tester note is in the Newest notes list"],
+    drivenBy: "Bella on 20 Dec: the app preview in the gallery is not very inviting, so design a better one with an Elf animation. And a short why, from Bella.",
+    source: "own testing",
+  },
+  {
     tag: "v3.66.1",
     name: "Counting Video",
     date: "2026-12-20",

@@ -6,6 +6,8 @@ Text START to +1 650 531 9005
 
 **Scam text? Text the Elf.**
 
+**Why Bella built it:** scam texts look real, and people tap before they think, so Bella made a second pair of eyes that checks twice.
+
 Got a weird text about a parcel fee, a toll fine or "Hi Mum, new number"? Forward it to Check Twice in iMessage. An Elf checks it and stamps it **NAUGHTY**, **NOT SURE** or **NICE** with 3 plain reasons, then finishes the job: a warning for your family group, a ready-to-paste report, or the company's real contact details.
 
 No app. No login. It never opens your links, and it never calls a message "safe" (NICE means "No red flags found").

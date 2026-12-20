@@ -1,4 +1,11 @@
 {
   "_howto": "To add a note, add one line to the notes list below and save. Keep the newest first. Each note needs who (the handle), date (like 20 Dec), words (what they said, exact) and fix (what changed, or No change asked). Nothing else needs to change. The Progress page shows it as soon as the site updates. The videos never need to be made again.",
-  "notes": []
+  "notes": [
+    {
+      "who": "@duc-34",
+      "date": "20 Dec",
+      "words": "The Parcel fee sample and my own pasted account-locked message both got instant NAUGHTY verdicts, each naming concrete signs (fake fee link, official-sounding domain, locked urgency) plus copy-ready family warnings. Suggestion: the card is long, so pin a one-line verdict summary at top for older users who won't scroll.",
+      "fix": "A one line verdict (for example NAUGHTY. DO NOT TAP. DO NOT PAY.) now stays pinned at the top of the screen while the long card scrolls. Live in v3.66.0."
+    }
+  ]
 }
