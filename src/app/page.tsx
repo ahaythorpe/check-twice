@@ -105,7 +105,7 @@ export default function Home() {
               <InView>
                 <ElfScene3D scene="mail" caption="Your message is in the post." />
               </InView>
-              <p className="scene-note text-center text-[14px] font-bold text-fg">Every message is sorted here before the Elves read it.</p>
+              <p data-mail-note className="scene-note text-center text-[14px] font-bold text-fg">Every message is sorted here before the Elves read it. It plays while the Elf helper checks on the web. In iMessage the Elf replies by text.</p>
               <a href="#scan-top" data-mail-link className="green-btn no-underline">
                 ✉️ Send it your own message
               </a>

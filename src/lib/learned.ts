@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.70.1",
+    name: "Mail Room Explained",
+    date: "2026-12-20",
+    shipped: ["The Mail Room card on Home says it plays while the Elf helper checks on the web", "The Elf helper window says the same and that in iMessage the Elf replies by text", "No one expects an animation inside iMessage"],
+    drivenBy: "Bella on 20 Dec: make it clear that the Mail Room animation is only through the Elf helper.",
+    source: "own testing",
+  },
+  {
     tag: "v3.70.0",
     name: "Games Home Again",
     date: "2026-12-20",
