@@ -49,6 +49,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: EARLY_TAP }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
+        {/* An instant cover: plain HTML and CSS, so a preview never shows a white or blank card while the scripts load
+            (Bella. 20 Dec). It fades by itself after the page is ready, and after four seconds whatever happens. */}
+        <div id="cover" aria-hidden className="page-cover">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/art/web/elf-detective.webp" alt="" width={110} height={149} className="page-cover-elf" />
+          <b className="page-cover-title">Check Twice</b>
+          <span className="page-cover-sub">Santa&apos;s Scam Desk</span>
+        </div>
         <div aria-hidden className="theme-sky" />
         <div aria-hidden className="status-shade" />
         <Snow />

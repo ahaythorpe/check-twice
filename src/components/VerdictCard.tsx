@@ -134,9 +134,12 @@ export function VerdictCard({
         {(() => {
           const r = riskSummary(result);
           return (
-            <p data-risk-summary data-tone={r.tone} className={`risk-summary risk-summary-${r.tone}`}>
-              <b>{r.level}.</b> {r.line}
-            </p>
+            <div data-risk-summary data-tone={r.tone} className={`risk-summary risk-summary-${r.tone}`}>
+              <b data-badge className="risk-badge">{r.badge}</b>
+              <span className="risk-line">
+                <b>{r.level}.</b> {r.line}
+              </span>
+            </div>
           );
         })()}
         {stop && (

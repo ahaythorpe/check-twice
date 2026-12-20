@@ -6,6 +6,7 @@ import { isEmbedded } from "@/lib/embedded";
 export function EmbedFlag() {
   useEffect(() => {
     if (isEmbedded()) document.documentElement.dataset.embedded = "1";
+    document.documentElement.dataset.ready = "1"; // the cover fades
   }, []);
   return null;
 }

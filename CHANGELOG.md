@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.71.0 "Big Badge and Cover" - 2026-12-20
+
+Driven by: a tester on 20 Dec: lead with a big Likely scam badge. And Bella: the preview showed a white front cover.
+
+- ▸ A big badge first on every result: LIKELY SCAM. NOT SURE. LOOKS NICE. The risk level and the number of signs under it.
+- ▸ An instant cover (the Elf and the name on dark green) shows before the page loads. It fades when ready and by itself after four seconds.
+
 ## v3.70.1 "Mail Room Explained" - 2026-12-20
 
 Driven by: Bella on 20 Dec: make it clear the Mail Room is only through the Elf helper.
