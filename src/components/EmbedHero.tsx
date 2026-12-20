@@ -3,6 +3,7 @@
 // Only inside an embedded frame. One clear picture: the Elf waving, the slogan, two big buttons. The busy top of the page follows below.
 import { useEffect, useState } from "react";
 import { EmbedBanner } from "./EmbedBanner";
+import { isEmbedded } from "@/lib/embedded";
 
 export const HERO = {
   bubble: "Got a weird text? I check it twice.",
@@ -15,7 +16,7 @@ export const HERO = {
 export function EmbedHero({ sms }: { sms?: string }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
-    if (window.self !== window.top) queueMicrotask(() => setOn(true));
+    if (isEmbedded()) queueMicrotask(() => setOn(true));
   }, []);
   if (!on) return null;
   const tryIt = () => {
@@ -24,6 +25,7 @@ export function EmbedHero({ sms }: { sms?: string }) {
   };
   return (
     <section data-embed-hero aria-label="Check Twice" className="embed-hero">
+      <EmbedBanner />
       <span aria-hidden className="eh-spark eh-spark-a">✦</span>
       <span aria-hidden className="eh-spark eh-spark-b">✦</span>
       <span aria-hidden className="eh-spark eh-spark-c">❄</span>
@@ -44,7 +46,6 @@ export function EmbedHero({ sms }: { sms?: string }) {
           ▶ {HERO.try}
         </button>
       </div>
-      <EmbedBanner />
     </section>
   );
 }

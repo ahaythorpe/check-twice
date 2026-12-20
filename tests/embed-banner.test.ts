@@ -11,7 +11,7 @@ describe("the embedded preview note", () => {
   });
   it("is only shown inside a frame and can be closed", () => {
     const c = readFileSync("src/components/EmbedBanner.tsx", "utf8");
-    expect(c).toContain("window.self === window.top");
+    expect(c).toContain("isEmbedded()");
     expect(c).toContain('sessionStorage.setItem(KEY, "shut")');
     expect(c).toContain('target="_blank"');
     expect(readFileSync("src/components/EmbedHero.tsx", "utf8")).toContain("<EmbedBanner />");
@@ -28,7 +28,7 @@ describe("the embedded preview hero", () => {
   it("is an Elf animation. the slogan and two buttons. only in a frame", () => {
     const c = readFileSync("src/components/EmbedHero.tsx", "utf8");
     expect(HERO.title).toBe("Scam text? Text the Elf.");
-    expect(c).toContain("window.self !== window.top");
+    expect(c).toContain("isEmbedded()");
     expect(c).toContain("data-eh-start");
     expect(c).toContain("data-eh-try");
     expect(c).toContain("elf-detective.webp");
@@ -38,5 +38,19 @@ describe("the embedded preview hero", () => {
   it("keeps the new tab note inside the hero instead of above it", () => {
     expect(readFileSync("src/components/EmbedHero.tsx", "utf8")).toContain("<EmbedBanner />");
     expect(readFileSync("src/app/layout.tsx", "utf8")).not.toContain("<EmbedBanner />");
+  });
+});
+
+describe("knowing it is a preview", () => {
+  it("counts a frame. a visit from Merry Shipmas and ?embed=1", () => {
+    const e = readFileSync("src/lib/embedded.ts", "utf8");
+    expect(e).toContain("window.self !== window.top");
+    expect(e).toContain("merryshipmas");
+    expect(e).toContain('"embed") === "1"');
+  });
+  it("puts the new tab note first in the preview with the reason", () => {
+    const h = readFileSync("src/components/EmbedHero.tsx", "utf8");
+    expect(h.indexOf("<EmbedBanner />")).toBeLessThan(h.indexOf("eh-stage"));
+    expect(EMBED_NOTE.body).toContain("Why:");
   });
 });

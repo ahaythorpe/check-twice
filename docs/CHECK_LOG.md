@@ -1037,6 +1037,12 @@ What changed: the phone replaces the paste box. the Elf pops out on a first visi
 How to test: open the site in a private window. Close the Elf. Tap a sample under the phone.
 Which note drove it: Bella (18 Dec).
 
+## v3.67.2 Open In A New Tab
+
+What changed: src/lib/embedded.ts (a frame. a visit from Merry Shipmas. ?embed=1). The new tab note is the first thing in the preview hero with an icon. the reason and a big button. Checked on the live site in a sandboxed frame with no same-origin access: it hydrates and shows the hero (the failure seen on the dev server was dev only).
+How to test: open the site with ?embed=1 or inside a frame. The note is at the top. A normal tab shows nothing extra.
+Which note drove it: Bella (20 Dec).
+
 ## v3.67.1 Marked Words Open
 
 What changed: the Your message. Risky words marked block moved out of Show the details into the first section of the card, above the reasons.
