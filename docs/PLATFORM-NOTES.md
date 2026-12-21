@@ -1,6 +1,6 @@
-# Platform feedback: 50 notes from 41 internal testers (as of 21 Dec)
+# Platform feedback: 52 notes from 48 internal testers (as of 21 Dec)
 
-The Merry Shipmas inbox shows 52. Two are not in this repo yet. Five from 20 Dec have no handle on file and are listed as A tester.
+Every note in the Merry Shipmas inbox (52) is here with its handle.
 
 Read from the Merry Shipmas inbox on 19 Dec (42 notes). Every note is linked to the release that answered it, or marked as kind words with no change asked. One ask is still open: a blank embedded preview that could not be reproduced (see below). Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
 
@@ -10,11 +10,14 @@ Read from the Merry Shipmas inbox on 19 Dec (42 notes). Every note is linked to 
 | --- | --- | --- | --- |
 | @bimo | 11:58 pm | Three bugs: a sink phone money ask came back LOOKS NICE, Yes flipped an unreadable NOT SURE to NICE, and the chat counted 2 signs where the card said 1. Also STOP got a NICE verdict and a refresh cleared the chat | v3.72.1 Honest Unknowns: all five fixed |
 | @duc-34 | 20 Dec | Pin a one line verdict at the top of the long card for older users | v3.66.0 Pinned Verdict |
-| A tester | 20 Dec | One clear headline and a NICE example too | v3.72.1 |
-| A tester | 20 Dec | A big Likely scam badge first | v3.71.0 Big Badge and Cover |
-| A tester | 20 Dec | A one sentence risk level for older relatives | v3.68.0 Risk At A Glance |
-| A tester | 20 Dec | See the flagged phrases inside the message | v3.67.1 Marked Words Open |
-| A tester | 20 Dec | A progress hint while it checks | v3.63.0 No Blank Wait |
+| @hanmilton | 5:15 pm | A sample case button to see the flow | v3.72.1: samples check in one tap, with a real one too |
+| @lichunwei | 6:38 pm | Kind words, no change asked | none needed |
+| @mrnetwork0001 | 6:54 pm | Kind words, no change asked | none needed |
+| @mungyu6 | 6:51 pm | One clear headline and a NICE example too | v3.72.1 |
+| @normanarchibald | 4:22 pm | A big Likely scam badge first | v3.71.0 Big Badge and Cover |
+| @eliot | 3:49 pm | A one sentence risk level for older relatives | v3.68.0 Risk At A Glance |
+| @ailook1979 | 3:10 pm | See the flagged phrases inside the message | v3.67.1 Marked Words Open |
+| @oned | 19 Dec 9:19 pm | A progress hint while it checks | v3.63.0 No Blank Wait |
 
 ## New on 19 Dec
 

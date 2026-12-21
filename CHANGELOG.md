@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.73.5 "All 52 Notes" - 2026-12-21
+
+Driven by: Bella on 21 Dec: find the missing inbox notes.
+
+- ▸ Two notes that were never recorded are in: @hanmilton asked for a sample case button and @lichunwei sent kind words.
+- ▸ Six notes listed as A tester have their real handles: @mungyu6. @normanarchibald. @eliot. @ailook1979. @oned and @mrnetwork0001. Five of them have their exact words.
+- ▸ 52 notes from 48 internal testers. It matches the Merry Shipmas inbox.
+
 ## v3.73.4 "Every Note Has a Card" - 2026-12-21
 
 Driven by: Bella on 21 Dec: this should have all the feedback.
