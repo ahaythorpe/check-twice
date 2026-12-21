@@ -147,7 +147,7 @@ export default function Learned() {
                 {/* Two columns (Bella. 18 Dec): their exact words in candy cane lettering, and what we changed. */}
                 <div className="grid gap-3 md:grid-cols-2">
                   <div className="said-col said-you">
-                    <p className="cane-letters" aria-hidden>
+                    <p className="cane-letters cane-plain" aria-hidden>
                       YOU SAID
                     </p>
                     <blockquote className="display text-lg leading-snug">
@@ -155,7 +155,7 @@ export default function Learned() {
                     </blockquote>
                   </div>
                   <div className="said-col said-we">
-                    <p className="cane-letters cane-green" aria-hidden>
+                    <p className="cane-letters cane-plain cane-green" aria-hidden>
                       WE CHANGED
                     </p>
                     <p>

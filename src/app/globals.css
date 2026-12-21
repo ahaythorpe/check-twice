@@ -1709,10 +1709,21 @@ main .back-home { min-height: 44px; display: inline-flex; align-items: center; }
 main .pair figcaption { font-size: 16px; line-height: 1.2; }
 .top-panel .top-drop > summary { min-height: 44px; }
 /* Rows of links on Progress: each link is a full size target. Links inside a sentence stay as they are. */
-main p.flex > a.underline, main a.self-start.underline, main a[href*="/releases/tag/"], main a[href*="/pull/"] { display: inline-flex; min-height: 44px; align-items: center; }
+main p.flex > a.underline, main a.self-start.underline { display: inline-flex; min-height: 44px; align-items: center; }
 
 /* Start First (PRD v53): on Home the six tabs are one low row above the headline. On a phone it slides sideways, with the next tab peeking in. */
 .candy-bar[data-slim] { contain: inline-size; padding: 5px; border-radius: 20px; }
 .candy-bar[data-slim] .candy-tabs { display: flex; gap: 5px; padding: 4px; border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
 .candy-bar[data-slim] .candy-tabs::-webkit-scrollbar { display: none; }
 .candy-bar[data-slim] .candy-tab { flex: 1 0 auto; min-height: 44px; padding: 2px 11px; font-size: 16px; white-space: nowrap; }
+
+/* You said and We changed in solid letters (Bella. 21 Dec: the stripes made them too busy to read). The striped border stays. */
+.cane-letters.cane-plain { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #b10f2a; -webkit-text-stroke: 0; font-size: 28px; line-height: 1.1; }
+.cane-letters.cane-plain.cane-green { color: #14532d; }
+/* More tabs to the right on a phone: say so with an arrow, so none of the six looks missing. */
+@media (max-width: 639px) {
+  .candy-bar[data-slim] { padding-right: 24px; }
+  .candy-bar[data-slim] .candy-tabs { position: relative; }
+  .candy-bar[data-slim]::after { content: "\203A"; position: absolute; right: 5px; top: 50%; transform: translateY(-54%); width: 18px; height: 32px; border-radius: 9999px; background: #1b1b1b; color: #ffffff; font-size: 24px; line-height: 27px; font-weight: 900; text-align: center; pointer-events: none; }
+}
+@media (max-width: 639px) { [data-top] .candy-bar[data-slim] { position: relative; } }

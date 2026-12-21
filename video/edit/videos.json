@@ -2534,6 +2534,13 @@
       "image": "public/progress/story/all-notes-3.jpg",
       "sfx": []
     },
+    "x-all4": {
+      "layout": "wall",
+      "dur": 8,
+      "bg": "night",
+      "image": "public/progress/story/all-notes-4.jpg",
+      "sfx": []
+    },
     "x-live": {
       "layout": "card",
       "dur": 6,
@@ -2612,6 +2619,7 @@
       "x-all1",
       "x-all2",
       "x-all3",
+      "x-all4",
       "x-live",
       "x-new",
       "x-paste",

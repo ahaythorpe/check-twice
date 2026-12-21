@@ -5,6 +5,7 @@
 // a theme changes the scene. the colours. the villains. the Santa. the Elf's
 // tip and the samples in the phone. all at once and with no reload.
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { characterArt } from "@/lib/art";
 import { REPORT_PLACE, SOURCES, type Country } from "@/lib/country";
 import { castFor } from "@/lib/villains";
@@ -123,10 +124,16 @@ export const TABS = [
 // `slim` is Home (PRD v53 Start First. Shane: "8 buttons at the very top ... daunting"): all six tabs in one low row,
 // and the look controls move to just under the three steps.
 export function TopTabs({ current = "/", above, slim = false }: { current?: string; above?: React.ReactNode; slim?: boolean }) {
+  // On a phone the row slides, so start with the tab you are on in view.
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const tab = row.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (row.current && tab) row.current.scrollLeft = tab.offsetLeft - row.current.clientWidth / 2 + tab.offsetWidth / 2;
+  }, []);
   return (
     <>
-    <nav aria-label="Pages" data-top-tabs data-slim={slim || undefined} className="candy-bar w-full">
-      <div className="candy-tabs">
+    <nav aria-label="Pages" data-top-tabs data-slim className="candy-bar w-full">
+      <div ref={row} className="candy-tabs">
         {TABS.map((t) => (
           <Link key={t.href} href={t.href} aria-current={t.href === current ? "page" : undefined} className="candy-tab">
             <span>{t.label}</span>
