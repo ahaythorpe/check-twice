@@ -12,7 +12,7 @@
     "demo95"
   ],
   "maxSeconds": {
-    "demo60": 90,
+    "demo60": 110,
     "demo95": 150,
     "progress": 240,
     "learned": 145
@@ -163,7 +163,8 @@
       "media": {
         "src": "video/clips/d-paste.mp4",
         "in": 0,
-        "fit": "cover"
+        "fit": "cover",
+        "rate": 0.76
       },
       "cast": [
         {
@@ -179,7 +180,7 @@
       "bg": "night",
       "punch": {
         "y": 35,
-        "at": 1.8
+        "at": 2.3
       }
     },
     "d-inspect": {
@@ -207,7 +208,7 @@
     },
     "d-agent": {
       "layout": "phone",
-      "dur": 7,
+      "dur": 10.5,
       "bg": "beach",
       "veil": "light",
       "caption": "Step by step help. After the check.",
@@ -216,7 +217,7 @@
         "src": "video/clips/ask-elf.mp4",
         "in": 2,
         "fit": "cover",
-        "rate": 1.6
+        "rate": 1.2
       },
       "sfx": [
         {
@@ -263,6 +264,29 @@
         "y": 30,
         "at": 2.4
       }
+    },
+    "d-photo": {
+      "layout": "phone",
+      "dur": 10.5,
+      "caption": "Got an email? Upload a photo.",
+      "sub": "A made up myGov email. The Elf reads the picture and stamps it.",
+      "media": {
+        "src": "video/clips/d-photo.mp4",
+        "in": 0.5,
+        "fit": "cover",
+        "rate": 1
+      },
+      "sfx": [
+        {
+          "kind": "seal",
+          "at": 5.3
+        }
+      ],
+      "vo": {
+        "text": "Got a dodgy email? Upload a photo. The Elf reads it and stamps it naughty.",
+        "file": "video/vo/d-photo.m4a"
+      },
+      "bg": "night"
     },
     "d-bonus": {
       "layout": "split",
@@ -334,14 +358,14 @@
     },
     "d-nice": {
       "layout": "phone",
-      "dur": 5,
+      "dur": 5.4,
       "caption": "Real texts stay NICE.",
       "sub": "Dinner at 6. A shop sale. A dental reminder.",
       "media": {
         "src": "video/clips/d-nice.mp4",
         "in": 0,
         "fit": "cover",
-        "rate": 2.2
+        "rate": 1.15
       },
       "seal": "nice",
       "sealAt": 1.4,
@@ -664,7 +688,7 @@
     },
     "d-end": {
       "layout": "parade",
-      "dur": 4,
+      "dur": 8,
       "caption": "Scam text? Text the Elf.",
       "sub": "Text START to +1 650 531 9005. check-twice.vercel.app",
       "sfx": [
@@ -2231,7 +2255,8 @@
       "caption": "You asked for less. Tap Calm view.",
       "media": {
         "src": "video/clips/d-calm.mp4",
-        "fit": "cover"
+        "fit": "cover",
+        "rate": 0.68
       },
       "vo": {
         "text": "Testers asked for less. One tap gives a calm view.",
@@ -2287,7 +2312,8 @@
       "media": {
         "src": "video/clips/d-mail.mp4",
         "in": 0,
-        "fit": "cover"
+        "fit": "cover",
+        "rate": 0.94
       },
       "sfx": [
         {
@@ -2496,7 +2522,8 @@
       "media": {
         "src": "video/clips/d-open.mp4",
         "in": 0,
-        "fit": "cover"
+        "fit": "cover",
+        "rate": 0.86
       },
       "vo": {
         "text": "Got a scam text? Text the Elf.",
@@ -2564,6 +2591,7 @@
       "d-open",
       "d-paste",
       "d-verdict",
+      "d-photo",
       "d-agent",
       "d-mail",
       "d-nice",

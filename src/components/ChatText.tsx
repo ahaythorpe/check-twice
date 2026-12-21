@@ -14,6 +14,9 @@ const ART: Record<string, { src?: string; alt: string }> = {
 };
 const SPLIT = /(🧝|🎅|🔴|🟢|🟡)\s?/u;
 
+// The heading that opens a message in the chat is bold, so each one is clear at a glance.
+const HEADING = /^(👉 Do this now:|🔎 Warning signs:)([\s\S]*)$/u;
+
 // The same words with the character emoji taken out, for screen reader captions.
 export const plainChat = (text: string) => text.replace(/(🧝|🎅|🔴|🟢|🟡)\s?/gu, "");
 
@@ -22,7 +25,10 @@ export function ChatText({ text }: { text: string }) {
     <>
       {text.split(SPLIT).map((part, i) => {
         const art = i % 2 ? ART[part] : undefined;
-        if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
+        if (i % 2 === 0) {
+          const [, head = "", rest = part] = part.match(HEADING) ?? [];
+          return <Fragment key={i}>{head && <b className="text-[1.08em]">{head}</b>}{rest}</Fragment>;
+        }
         if (!art?.src) return null; // no art yet: no emoji either
         // eslint-disable-next-line @next/next/no-img-element
         return <img key={i} src={art.src} alt={art.alt} width={18} height={18} className={`mr-1 inline-block size-[1.15em] align-[-0.2em] ${part === "🧝" ? "rounded-full bg-nice-ink object-cover object-top" : "object-contain"}`} />;

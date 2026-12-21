@@ -19,7 +19,7 @@ const words = (b: { kind: string; text?: string; src?: string }) => (b.kind === 
   it("keeps the line breaks and the numbered warning signs", () => {
     const reply = lines.slice(3).map((l) => (l.kind === "text" ? l.text : "")).join("\n\n");
     expect(reply).toContain("Warning signs:\n\n1) ");
-    expect(reply).toContain("\nDo this now: ");
+    expect(reply).toContain("\n👉 Do this now:\n\n");
   });
   it("the first reply (to START) has no link in it", () => {
     expect(lines[1].kind === "text" && /\.(com|au|help)\b/.test(lines[1].text)).toBe(false);

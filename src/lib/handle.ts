@@ -9,7 +9,7 @@ import { addTurn, getLast, getPrefs, isFirstContact, setLast, setPrefs, saveResu
 import { phoneCountry } from "./country";
 import { fetchInboundImage, sendText, showWorking, type Inbound, type InboundImage, type Service } from "./linq";
 import { readImage } from "./ocr";
-import { elfPlan, isVerdict, isVerdictPart, sections } from "./elf-replies";
+import { elfPlan, isVerdict, isVerdictPart, readMs, sections } from "./elf-replies";
 import type { Villain } from "./villains";
 import { HOUR, rateLimit, SENDER_LIMIT } from "./ratelimit";
 import { catchUpUsers, trackLinqUser } from "./track";
@@ -61,8 +61,8 @@ export const readInboundImage: Reader = async (image) => {
   return readImage(bytes, image.mime, READ_CAP_MS - (Date.now() - started));
 };
 
-// The gap between two short messages: long enough to read one, short enough that all of them land inside 15 s.
-export const PAUSE_MS = process.env.NODE_ENV === "test" ? 0 : 1100;
+// The gap between two short messages: long enough to read the one before. At most 3.6 s so a whole answer still lands inside 15 s.
+const pause = (before: string) => new Promise((done) => setTimeout(done, process.env.NODE_ENV === "test" ? 0 : readMs(before, 3600)));
 
 type Check = typeof checkMessage;
 type Signal = (chatId: string, service?: Service) => Promise<void>;
@@ -184,12 +184,12 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
     const parts = plan.seal ? sections(result.reply) : [result.reply];
     const main = Math.max(0, parts.findIndex(isVerdictPart));
     for (const [i, part] of parts.entries()) {
-      if (i > 0) await new Promise((done) => setTimeout(done, PAUSE_MS));
+      if (i > 0) await pause(parts[i - 1]);
       const r = await send(msg.chatId, part, i === main ? `reply-${msg.eventId}` : `part${i}-${msg.eventId}`, msg.service, i === main ? art : undefined).catch(() => ({ ok: false, status: 0 }));
       if (i === main) sent = r;
       if (i === main && !r.ok) break; // the answer did not go out: nothing should follow it
     }
-    if (sent.ok && plan.santa && parts.length > 1) await new Promise((done) => setTimeout(done, PAUSE_MS));
+    if (sent.ok && plan.santa && parts.length > 1) await pause(parts[parts.length - 1]);
   } catch {
     // network error or timeout: logged below, never with the message text
   }

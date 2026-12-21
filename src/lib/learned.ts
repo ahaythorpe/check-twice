@@ -32,6 +32,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.79.0",
+    name: "The Last Word",
+    date: "2026-12-21",
+    shipped: ["On a NICE result the villain crosses the whole card, looks back for a last word and leaves in its own way. You can watch it again", "Chat messages wait until there has been time to read the one before, and each opens with a clear heading", "Twenty new parting jokes"],
+    drivenBy: "Bella on 21 Dec: show the character actually walking off with better animation and funnier sayings. The messages come too fast and need to be slower and more clear.",
+    source: "own testing",
+  },
+  {
     tag: "v3.78.0",
     name: "Bit by Bit",
     date: "2026-12-21",

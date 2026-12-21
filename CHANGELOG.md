@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.79.0 "The Last Word" - 2026-12-21
+
+Driven by: Bella on 21 Dec: the messages come too fast and need to be slower and more clear. When it is NICE show the character actually walking off, with better animation and funnier sayings.
+
+- ▸ On a NICE result the villain crosses the whole card. It stops, looks back for a last word and leaves in its own way. Birds fly, the toad hops, the snake slithers. It waits until you can see it and you can watch it again.
+- ▸ Chat messages wait until you have had time to read the one before: about 3 to 4 seconds and longer for a long one. Each opens with its own clear heading.
+- ▸ Twenty new parting jokes. None of the old ones were removed.
+
 ## v3.78.0 "Bit by Bit" - 2026-12-21
 
 Driven by: Bella on 21 Dec: the whole workflow comes at once. It needs to come bit by bit in sections so it is easier to read. Offer the Elf agent to step them through it. Improve the block button. Put example messages at the bottom of the phone. Show a fake myGov photo.

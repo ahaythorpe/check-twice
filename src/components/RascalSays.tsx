@@ -1,7 +1,8 @@
 "use client";
 // Verdict reactions, right after what to do. Each plays once when it is seen, after the seal has landed, in under 1.5 s.
 //   NAUGHTY: the caught villain slumps and drops its loot, with a joke and a way to the Elf agents.
-//   NICE: the villain shrugs, says its exit line and walks off to the left while the Elf hops. All five take turns.
+//   NICE: the villain shrugs, then crosses the card, stops, looks back for the last word and leaves its own way while the Elf hops. All five take turns.
+//         It takes about 9 s and can be watched again (Bella. 21 Dec: only the Elf was left by the time the card was seen).
 //   NOT SURE: the villain peeks in from the edge while the Elf lifts the magnifying glass.
 // Transform and opacity only, and nothing here ever covers a button. Calm view, Reduce Motion: one 200 ms fade and a plain tip.
 // After "I tapped" or "I paid" there is no joke at all, only the warm line.
@@ -9,13 +10,22 @@ import { motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Verdict } from "@/lib/brain";
 import { useMood } from "@/lib/joke-mood";
-import { exitFor, jokesFor, tipFor, WARM } from "@/lib/tour-guide";
+import { exitFor, gaitFor, jokesFor, partingFor, tipFor, WARM } from "@/lib/tour-guide";
 import { castFor, type CastCountry, type Villain } from "@/lib/villains";
 import { gifOnce, villainSlug } from "@/lib/art";
 import { CharacterArt } from "./CharacterArt";
 import { ElfFace, openAgents } from "./ElfAgentsButton";
 
 const SEAL_LANDED_MS = 1200; // the card unfurls, then the seal drops and settles
+const STEPS = Array.from({ length: 24 }, (_, i) => i); // left foot. right foot
+const beat = (even: number, odd: number) => [0, ...STEPS.map((i) => (i % 2 ? odd : even)), 0];
+// Each way of moving: a small loop of steps, and where the exit goes (birds leave upwards).
+const GAIT = {
+  waddle: { move: { rotate: beat(-8, 8), y: beat(-6, 0) }, up: 0 },
+  hop: { move: { y: beat(-22, 0), scaleY: beat(1.08, 0.86) }, up: 0 },
+  slither: { move: { skewX: beat(-13, 13), scaleY: beat(0.9, 1.04) }, up: 0 },
+  fly: { move: { y: beat(-12, -3), rotate: beat(-6, 4) }, up: -150 },
+} as const;
 const POP = [0.34, 1.56, 0.64, 1] as const;
 const OUT_SOFT = [0.22, 1, 0.36, 1] as const;
 const pick = (seed: string, n: number) => [...seed].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0) % Math.max(1, n); // the same message always gets the same one
@@ -35,8 +45,9 @@ function Loot({ country }: { country: CastCountry }) {
 export function RascalSays({ verdict, villain, country, seed, message }: { verdict: Verdict; villain?: Villain; country: CastCountry; seed: string; message?: string }) {
   const mood = useMood();
   const box = useRef<HTMLDivElement>(null);
-  const seen = useInView(box, { once: true, amount: 0.4 });
+  const seen = useInView(box, { once: true, amount: verdict === "NICE" ? 0.7 : 0.4 });
   const [go, setGo] = useState(false);
+  const [walk, setWalk] = useState(0); // which showing of the walk off this is
   const born = useRef(0);
   useEffect(() => {
     born.current ||= performance.now();
@@ -48,6 +59,7 @@ export function RascalSays({ verdict, villain, country, seed, message }: { verdi
   const cast = castFor(country);
   const who = villain ?? cast.villains[verdict === "NICE" ? pick(message ?? seed, cast.villains.length) : 0];
   const plays = mood === "jokes";
+  const gait = GAIT[gaitFor(who.key)];
   const own = jokesFor(who.key);
   const joke = own[pick(seed, own.length)] ?? tipFor(who.key)
   const elf = <CharacterArt slug={cast.elf.slug} name={cast.elf.name} size={84} />;
@@ -63,6 +75,24 @@ export function RascalSays({ verdict, villain, country, seed, message }: { verdi
 
   return (
     <motion.div ref={box} data-rascal data-verdict={verdict} data-mood={mood} data-played={go || undefined} className="overflow-hidden rounded-xl bg-[#fff1c9] p-3 ring-2 ring-gold" initial={plays ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+      {verdict === "NICE" && plays && (
+        <div key={walk} data-walk-off data-gait={gaitFor(who.key)} className="relative -mx-3 -mt-3 mb-3 h-[150px] overflow-hidden border-b-4 border-dotted border-[#d9b25f] bg-[#ffe9ad]">
+          {/* The whole strip slides, so it crosses the full width on any screen. In, stop, last word, gone. Transform only. */}
+          <motion.span aria-hidden className="absolute inset-0 flex items-end justify-end pr-2" {...(go ? { animate: { x: ["0%", "0%", "-54%", "-54%", "-125%"], y: [0, 0, 0, 0, gait.up] }, transition: { duration: 9.5, times: [0, 0.1, 0.42, 0.8, 1], ease: ["linear", "easeInOut", "linear", "easeIn"] } } : {})}>
+            {/* The art faces right, so it is turned to face the way it walks, turns to you for the last word, then turns back. */}
+            <motion.span initial={{ scaleX: -1 }} {...(go ? { animate: { scaleX: [-1, -1, 1, 1, -1, -1] }, transition: { duration: 9.5, times: [0, 0.43, 0.47, 0.76, 0.8, 1] } } : {})}>
+              <motion.span className="block origin-bottom" {...at({ ...gait.move }, 9.5, [0, 0, 1, 1])}>
+                <CharacterArt slug={villainSlug(who.key)} name={who.name} size={116} />
+              </motion.span>
+            </motion.span>
+          </motion.span>
+          {go && (
+            <motion.span data-parting className="absolute top-3 right-3 max-w-[48%] rounded-2xl border-2 border-ink bg-white px-3 py-2 text-[16px] leading-snug font-bold text-ink" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3, delay: 4.4, ease: POP }}>
+              &ldquo;{partingFor(who.key)}&rdquo;
+            </motion.span>
+          )}
+        </div>
+      )}
       <div className="flex items-end gap-2">
         <div aria-hidden className="relative h-[92px] w-[96px] shrink-0">
           {mood === "warm" || !plays ? (
@@ -80,11 +110,8 @@ export function RascalSays({ verdict, villain, country, seed, message }: { verdi
             </>
           ) : verdict === "NICE" ? (
             <>
-              <motion.span className="absolute bottom-0 left-1" initial={{ opacity: 0 }} {...at({ opacity: 1, y: [0, -14, 0] }, 0.5, POP, 0.95)}>
+              <motion.span key={walk} className="absolute bottom-0 left-1" {...at({ y: [0, -14, 0, -9, 0] }, 0.9, OUT_SOFT, 9)}>
                 {elf}
-              </motion.span>
-              <motion.span className="absolute bottom-0 left-1" {...at({ y: [0, -7, 0, 0], x: ["0%", "0%", "0%", "-135%"], rotate: [0, 5, 0, -6] }, 1.45)}>
-                {rascal}
               </motion.span>
             </>
           ) : (
@@ -108,6 +135,11 @@ export function RascalSays({ verdict, villain, country, seed, message }: { verdi
           {line}
         </p>
       </div>
+      {verdict === "NICE" && plays && (
+        <button type="button" data-walk-again disabled={!go} onClick={() => setWalk((n) => n + 1)} className="chip mt-3 min-h-11 w-full justify-center border-ink bg-white text-[16px] font-bold">
+          ▶ Watch {who.name} walk off again
+        </button>
+      )}
       {verdict !== "NICE" && (
         <button type="button" data-rascal-agents onClick={openAgents} className="green-btn mt-3 w-full">
           <ElfFace />

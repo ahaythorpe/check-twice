@@ -305,7 +305,7 @@ function sceneHtml(sid, s) {
   body += castImgs(sid, s.cast);
   (s.cast ?? []).forEach((c, i) => {
     if (!body.includes(`id="${sid}-c${i}"`)) return; // art not found: skip
-    tl.push(`tl.fromTo("#${sid}-c${i}",{opacity:0,y:120},{opacity:1,y:0,duration:0.5,ease:"back.out(1.7)"},${c.in ?? 0.6});`);
+    tl.push(`tl.fromTo("#${sid}-c${i}",{opacity:0,y:120},{opacity:1,y:0,duration:0.95,ease:"back.out(1.7)"},${c.in ?? 0.6});`);
   });
   // drop any tween whose element is not in the scene (missing art or seal)
   for (let i = tl.length - 1; i >= 0; i--) {
@@ -322,14 +322,14 @@ function sceneHtml(sid, s) {
   }
   // punch: zoom the screen in on what matters. the phone keeps its shape
   if (s.punch) {
-    for (const m of body.matchAll(/<(?:video|img) id="([^"]+-p-[vi])"/g)) tl.push(`tl.fromTo("#${m[1]}",{scale:1,transformOrigin:"50% ${s.punch.y}%"},{scale:${s.punch.scale ?? 1.45},duration:0.9,ease:"power2.inOut"},${s.punch.at ?? 2});`);
+    for (const m of body.matchAll(/<(?:video|img) id="([^"]+-p-[vi])"/g)) tl.push(`tl.fromTo("#${m[1]}",{scale:1,transformOrigin:"50% ${s.punch.y}%"},{scale:${s.punch.scale ?? 1.45},duration:1.6,ease:"power2.inOut"},${s.punch.at ?? 2});`);
   }
   if (s.seal && ["title", "card", "end", "phone"].includes(s.layout) && body.includes(`id="${sid}-seal"`)) {
     tl.push(`tl.fromTo("#${sid}-seal",{opacity:0,scale:2.6,rotation:-25},{opacity:1,scale:1,rotation:-8,duration:0.32,ease:"power4.in"},${s.sealAt ?? 1.2});`);
   }
   // characters bob gently (finite repeats only. never repeat -1)
   (s.cast ?? []).forEach((c, i) => {
-    if (body.includes(`id="${sid}-c${i}"`)) tl.push(`tl.fromTo("#${sid}-c${i} img",{y:0},{y:-14,duration:0.5,yoyo:true,repeat:${Math.max(1, Math.floor((dur - 1) / 0.5) - 1)},ease:"sine.inOut"},${(c.in ?? 0.6) + 0.5});`);
+    if (body.includes(`id="${sid}-c${i}"`)) tl.push(`tl.fromTo("#${sid}-c${i} img",{y:0},{y:-14,duration:0.95,yoyo:true,repeat:${Math.max(1, Math.floor((dur - 1.5) / 0.95) - 1)},ease:"sine.inOut"},${(c.in ?? 0.6) + 0.95});`);
   });
   return `<template>
 <style>

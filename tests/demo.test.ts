@@ -53,7 +53,7 @@ describe("DEMO in a chat", () => {
     await handleInbound(msg("1", "d3"), send, undefined, async () => undefined);
     expect(sent[1]).toMatch(/^🎬 Demo\./);
     // the sample, the verdict, what to do, the clues, then the menu: each its own short message (21 Dec)
-    expect(sent.slice(1, 6).map((t) => t.slice(0, 9))).toEqual(["🎬 Demo. ", expect.stringMatching(/^(🔴|🟡)/), "Do this n", "Warning s", expect.stringMatching(/^🎅/)]);
+    expect(sent.slice(1, 6).map((t) => t.slice(0, 9))).toEqual(["🎬 Demo. ", expect.stringMatching(/^(🔴|🟡)/), expect.stringMatching(/^👉 Do/u), expect.stringMatching(/^🔎 Wa/u), expect.stringMatching(/^🎅/)]);
     expect(sent[5]).not.toContain("/r/");
     expect(sent[6]).toMatch(/^📝 Report Elf/);
     expect((await wallData()).caughtThisWeek).toBe(0);

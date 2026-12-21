@@ -63,8 +63,8 @@ describe("reply 2: STOP IT sends the steps", () => {
     await handleInbound(inbound("FAMILY", "i3"), send);
 
     expect(hasLink(sent[0])).toBe(false);
-    expect(sent[1]).toMatch(/^Do this now: /);
-    expect(sent[2]).toMatch(/^Warning signs:/);
+    expect(sent[1]).toMatch(/^👉 Do this now:\n\n/u);
+    expect(sent[2]).toMatch(/^🔎 Warning signs:/u);
     expect(sent[3]).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\n\nOr reply:\n\n2 for the real number and what to say\n\n3 to warn your family\n\nBLOCK to stop them texting you\n\nSTOP IT to go through every step"));
     expect(sent[4]).toBe(
       "🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) Check with the real Australia Post: the AusPost app or auspost.com.au.\n5) Already paid or shared details? Reply PAID for your bank's number. IDCARE: 1800 595 160.\nNot in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.\n\nReply FAMILY and I'll write a warning for your group chat.",
