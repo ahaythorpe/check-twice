@@ -1410,3 +1410,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: TourGuide.tsx on Home, RascalSays.tsx on a scam result, frosted glass notes, more space. The plan for more teaching is in docs/TOUR-GUIDE-PLAN.md.
 - How to test: Home, tap the Bin Chicken for a new joke, then each of the three buttons. Tap Parcel fee and scroll past Do this now. `npx vitest run tests/tour-guide.test.ts`.
 - Which note drove it: Bella, 21 Dec.
+
+## 🎭 Rascal Reactions (v3.75.0)
+- What changed: data/jokes.json, verdict reactions in RascalSays.tsx, a line while checking, a five tap surprise, a Santa hat on 24 and 25 Dec, and no jokes after I tapped or I paid (src/lib/joke-mood.ts).
+- How to test: tap Parcel fee then Real text. Open Step by step help, answer Yes: the joke turns into the warm line. Turn on Calm view: tips only. `npx vitest run tests/jokes.test.ts`.
+- Which note drove it: My own idea (Bella, 21 Dec). Not tester feedback.

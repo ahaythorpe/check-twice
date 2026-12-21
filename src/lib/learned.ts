@@ -9,6 +9,7 @@ export interface Version {
   shipped: string[];
   drivenBy: string; // the note behind the version, in plain words
   source: NoteSource;
+  idea?: boolean; // Bella's own idea, not tester feedback and not a test
   // Real screenshots for /progress, in public/progress/<tag>/. Each pair is before then after.
   // beforeAt / afterAt: when each picture was taken (Melbourne time), so the order of events is on the page.
   shots?: { what: string; before?: string; after: string; beforeAt?: string; afterAt?: string }[];
@@ -30,6 +31,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 
 // Newest first.
 export const VERSIONS: Version[] = [
+  {
+    tag: "v3.75.0",
+    name: "Rascal Reactions",
+    date: "2026-12-21",
+    shipped: ["A joke bank: every villain in every country has a joke with a real tip in it, all in one file with one test over every line", "Verdict reactions that play once: the villain drops its loot on NAUGHTY, walks off on NICE and peeks in on NOT SURE", "A funny line while the Elf checks, five fast taps on the tour guide for a bonus line, and a Santa hat on 24 and 25 Dec", "Nobody who tapped or paid gets a joke. They get a warm line and a way to the Elf agents. Calm view and Reduce Motion get a plain tip and nothing moves"],
+    drivenBy: "My own idea. Bella on 21 Dec: more character humour and animation, kind to anyone who got fooled.",
+    source: "own testing",
+    idea: true,
+  },
   {
     tag: "v3.74.0",
     name: "Local Rascals",

@@ -20,6 +20,7 @@ import { heist } from "@/lib/heist";
 import { ScamOrReal } from "./ScamOrReal";
 import { Proof } from "./Proof";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
+import { noteHurt } from "@/lib/joke-mood";
 import { AgentTrace } from "./AgentTrace";
 import { Reasoning } from "./Reasoning";
 import { ChatText } from "./ChatText";
@@ -81,6 +82,7 @@ export function AskElfPanel({ sms, onClose }: { sms?: string; onClose: () => voi
         new Promise((done) => setTimeout(done, calm ? 0 : 3600)),
       ]);
       setRows((r) => [...r, { id: ++id.current, bubbles: chatBubbles(result), ...(isVerdict(result) && !result.command ? { result } : {}) }]);
+      if (result.command === "PAID" || result.command === "BANK") noteHurt();
       setLast((before) => nextLast(result, before));
     } catch (e) {
       setRows((r) => [...r, { id: ++id.current, bubbles: [{ kind: "text", text: e instanceof Error && e.message ? e.message : FOGGED }] }]);

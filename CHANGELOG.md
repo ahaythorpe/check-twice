@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.75.0 "Rascal Reactions" - 2026-12-21
+
+Driven by: My own idea. Bella on 21 Dec (a short character PRD). Not tester feedback.
+
+- ▸ A joke bank in data/jokes.json. Every villain in every country has a joke with a real tip in it. One test covers every line.
+- ▸ Verdict reactions, once each and under 1.5 s. NAUGHTY: the villain slumps and drops its loot. NICE: it walks off and the Elf hops. NOT SURE: it peeks in while the Elf lifts the magnifying glass.
+- ▸ A funny line while the Elf checks. It says Still checking if the answer is slow.
+- ▸ Tap the tour guide five times fast for one spin and a bonus line. It wears a Santa hat on 24 and 25 Dec.
+- ▸ No joke for anyone who says they tapped or paid. They get: This happens to smart people every day. Let's fix it together.
+- ▸ Calm view and Reduce Motion: a plain tip, no jokes and nothing moving. The Bin Chicken no longer pecks forever and the agent buttons show the real Elf.
+
 ## v3.74.0 "Local Rascals" - 2026-12-21
 
 Driven by: Bella on 21 Dec: more character and country humour with an Aussie Bin Chicken, lead people to the agents, spread the cards out and make the green strips see-through.

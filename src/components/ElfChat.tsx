@@ -17,6 +17,7 @@ import { askBrain } from "@/lib/ask-brain";
 import type { CheckContext, CheckResult } from "@/lib/brain";
 import { samplesFor } from "@/lib/samples";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
+import { noteHurt } from "@/lib/joke-mood";
 import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
 import { AgentTrace } from "./AgentTrace";
 import { ElfScene3D } from "./ElfScene3D";
@@ -164,6 +165,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         }
         setThought("");
       }
+      if (result.command === "PAID" || result.command === "BANK") noteHurt();
       setLast((before) => nextLast(result, before));
     } catch (e) {
       if (home) window.dispatchEvent(new CustomEvent("elf:checking-end"));

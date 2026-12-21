@@ -66,6 +66,13 @@
       "date": "2026-12-18",
       "note": "",
       "_what": "Motion and region art"
+    },
+    {
+      "ship": "v53",
+      "repo": "v3.75.0",
+      "date": "2026-12-21",
+      "note": "My own idea",
+      "_what": "Rascal Reactions"
     }
   ],
   "entries": [
