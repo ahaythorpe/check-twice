@@ -32,6 +32,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.77.1",
+    name: "Clear Cards",
+    date: "2026-12-21",
+    shipped: ["Cards on Bin Night are plain cream with a red, white and green candy cane edge. The stripes used to fill the card behind the writing", "The Elf's welcome bubbles only show where there is an empty spot, so they never land on a button or a link", "On Bin Night the Bin Chicken opens with his red bin joke"],
+    drivenBy: "Bella on 21 Dec: no stripes behind writing, a green and red candy cane border, and make sure no buttons or tabs overlap.",
+    source: "own testing",
+  },
+  {
     tag: "v3.77.0",
     name: "Bin Night",
     date: "2026-12-21",

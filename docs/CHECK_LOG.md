@@ -1435,3 +1435,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: a sixth scene, bins, and BinNightLife.tsx. When a theme's show plays is shared with the Mail Room in src/lib/scene-show.ts.
 - How to test: tap Bin Night under Choose your Christmas theme. On a phone scroll to the open space under Calm view. `npx vitest run tests/bin-night-theme.test.ts`.
 - Which note drove it: My own idea (Bella, 21 Dec). Not tester feedback.
+
+## 🧹 Clear Cards (v3.77.1)
+- What changed: a candy cane edge and not stripes behind words on Bin Night. AskElf.tsx measures for an empty spot before it shows a bubble.
+- How to test: pick Bin Night and open Tell the Elf what to fix. Scroll any page on a phone: no bubble sits on a button.
+- Which note drove it: Bella, 21 Dec.

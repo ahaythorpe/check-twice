@@ -16,8 +16,8 @@ describe("PRD v53 polish", () => {
   });
   it("the Elf's bubbles never sit on START on a phone", () => {
     const elf = readFileSync("src/components/AskElf.tsx", "utf8");
-    expect(elf).toContain("const greetSeen = greet && !open && !startShowing;");
-    expect(elf).toContain("const tipSeen = tip && !greet && !open && !aside && !startShowing;");
+    expect(elf).toContain("const greetSeen = greet && !open && room.hello;");
+    expect(elf).toContain("const tipSeen = tip && !greet && !open && !aside && room.tip;");
   });
   it("has the feedback form on the Feedback page as well as on Home", () => {
     expect(readFileSync("src/app/learned/page.tsx", "utf8")).toContain("<FeedbackForm />");

@@ -2,6 +2,15 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.77.1 "Clear Cards" - 2026-12-21
+
+Driven by: Bella on 21 Dec: no stripes behind writing. A green and red candy cane border. Make sure no buttons or tabs overlap.
+
+- ▸ The Bin Night stripes no longer fill the cards. They are plain cream with a red, white and green candy cane edge. A test keeps stripes from ever sitting behind writing.
+- ▸ The Elf's two welcome bubbles only show where there is an empty spot. They used to land on top of buttons and links. The round help button steps aside for more buttons too.
+- ▸ On Bin Night the Bin Chicken opens with his red bin joke.
+- ▸ Choose your Christmas theme has a candy cane border.
+
 ## v3.77.0 "Bin Night" - 2026-12-21
 
 Driven by: My own idea. Bella on 21 Dec painted an Aussie street on bin night for the Bin Chicken.

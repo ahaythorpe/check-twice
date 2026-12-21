@@ -23,6 +23,15 @@ describe("the Bin Night theme", () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce\) \{ \.bin-bird/);
     expect(read("src/components/BinNightLife.tsx")).toContain("if (!on) return null;");
   });
+  it("never puts stripes behind writing: a theme may only stripe the edge of a card (21 Dec)", () => {
+    for (const rule of css.match(/^:root\[data-scene="[a-z]+"\] \.(card|candy|scroll|chip|msg)[^\n]*/gm) ?? []) expect(rule).toContain("linear-gradient(#fffdf6, #fffdf6) padding-box");
+  });
+  it("gives the theme question a candy cane edge with a solid middle", () => {
+    expect(css).toMatch(/#xmas-q\.scene-note \{[^}]*linear-gradient\(#fffdf6, #fffdf6\) padding-box/);
+  });
+  it("opens with the red bin line when you are in Australia", () => {
+    expect(read("src/components/TourGuide.tsx")).toContain('scene === "bins" && country === "AU"');
+  });
   it("gives the Bin Chicken his red bin line", () => {
     expect(jokesFor("bin-chicken")).toContain("Into the red bin it goes. The scammer can sort through the rubbish.");
   });

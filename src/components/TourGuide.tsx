@@ -6,7 +6,7 @@ import { useMood } from "@/lib/joke-mood";
 import { BONUS, CHRISTMAS, GUIDE_JOKES, isChristmas, tipFor, WARM } from "@/lib/tour-guide";
 import { castFor } from "@/lib/villains";
 import { CharacterArt } from "./CharacterArt";
-import { useTheme } from "./CountryPill";
+import { useScene, useTheme } from "./CountryPill";
 import { ElfFace, openAgents } from "./ElfAgentsButton";
 
 const EGG_KEY = "nn-egg";
@@ -28,7 +28,10 @@ export function TourGuide() {
   const guide = castFor(country).villains[0];
   const mood = useMood();
   const xmas = useSyncExternalStore(never, () => isChristmas(new Date()), () => false);
-  const jokes = xmas ? [CHRISTMAS, ...GUIDE_JOKES[country]] : GUIDE_JOKES[country];
+  const scene = useScene();
+  // On Bin Night the Bin Chicken opens with his red bin line. It is the last one in his list, so it goes first.
+  const own = scene === "bins" && country === "AU" ? [GUIDE_JOKES.AU[GUIDE_JOKES.AU.length - 1], ...GUIDE_JOKES.AU.slice(0, -1)] : GUIDE_JOKES[country];
+  const jokes = xmas ? [CHRISTMAS, ...own] : own;
   const [n, setN] = useState(0);
   const [egg, setEgg] = useState(false);
   const taps = useRef<number[]>([]);

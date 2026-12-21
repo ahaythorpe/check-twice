@@ -1867,6 +1867,9 @@ main .key-card, main .key-card span { font-size: 16px; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(620deg) scale(0.4); }
 }
 @keyframes bin-blink { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -50%) scaleY(0.1); } }
-/* council stripes: green and gold round the cards on Bin Night only */
-:root[data-scene="bins"] .candy-frame, :root[data-scene="bins"] .candy-bar { background-image: repeating-linear-gradient(135deg, #1f6b43 0 14px, #f2c14e 14px 28px); }
 @media (prefers-reduced-motion: reduce) { .bin-bird, .bin-stage[data-play] .bin-bird { transform: translateY(36%); animation: none; } .bin-stage[data-play] .bin-chip, .bin-stage[data-play] .bin-eyes, .bin-stage .lit { animation: none; } }
+/* Bin Night has a red, white and green candy cane edge (Bella. 21 Dec: no stripes behind writing. a green and red border).
+   Solid cream fills the card and only the 8 px edge is striped. */
+:root[data-scene="bins"] .card.candy-frame { background: linear-gradient(#fffdf6, #fffdf6) padding-box, repeating-linear-gradient(135deg, #d4142f 0 12px, #ffffff 12px 20px, #1f7a43 20px 32px, #ffffff 32px 40px) border-box; }
+/* The theme question wears a candy cane edge in every theme (Bella. 21 Dec). Solid inside, so the words stay clear. */
+:root[data-fun="1"] main #xmas-q.scene-note { border: 5px solid transparent; border-radius: 9999px; padding: 6px 18px; background: linear-gradient(#fffdf6, #fffdf6) padding-box, repeating-linear-gradient(135deg, #d4142f 0 9px, #ffffff 9px 15px, #1f7a43 15px 24px, #ffffff 24px 30px) border-box; box-shadow: 0 3px 0 rgb(0 0 0 / 0.22); }
