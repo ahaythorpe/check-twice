@@ -202,10 +202,10 @@ function sceneHtml(sid, s) {
       tl.push(`tl.fromTo("#${sid}-h",{opacity:0},{opacity:1,duration:0.4},0.2);`);
       tl.push(`tl.set("#${sid}-a",{clipPath:"inset(0 100% 0 0)"},0);`);
       tl.push(`tl.set("#${sid}-ta",{opacity:0},0);`);
-      tl.push(`tl.set("#${sid}-l",{left:"0%",opacity:0},0);`);
+      tl.push(`tl.set("#${sid}-l",{x:0,opacity:0},0);`);
       tl.push(`tl.to("#${sid}-l",{opacity:1,duration:0.2},${flip - 0.2});`);
       tl.push(`tl.to("#${sid}-a",{clipPath:"inset(0 0% 0 0)",duration:1.2,ease:"power2.inOut"},${flip});`);
-      tl.push(`tl.to("#${sid}-l",{left:"100%",duration:1.2,ease:"power2.inOut"},${flip});`);
+      tl.push(`tl.to("#${sid}-l",{x:${W},duration:1.2,ease:"power2.inOut"},${flip});`);
       tl.push(`tl.to("#${sid}-l",{opacity:0,duration:0.2},${flip + 1.2});`);
       tl.push(`tl.to("#${sid}-tb",{opacity:0,duration:0.3},${flip + 0.5});`);
       tl.push(`tl.to("#${sid}-ta",{opacity:1,duration:0.3},${flip + 0.9});`);

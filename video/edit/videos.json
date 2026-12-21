@@ -19,7 +19,7 @@
   },
   "music": {
     "_licence": "Jingle Bells. 1857. public domain. Every note is made by scripts/video-music.py",
-    "file": "video/audio/music.mp3",
+    "file": "video/audio/music-long.mp3",
     "in": 0,
     "volume": 0.15,
     "duckTo": 0.3,
