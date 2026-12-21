@@ -32,6 +32,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.79.0",
+    name: "The Last Word",
+    date: "2026-12-21",
+    shipped: ["On a NICE result the villain crosses the whole card, looks back for a last word and leaves in its own way. You can watch it again", "Twenty new parting jokes", "The demo video shows a photo of a fake myGov email going in through the camera button", "The Elf reads the photo and stamps it NAUGHTY on screen. The email is made up and says so", "The paste scene is filmed again on the new phone with its example messages"],
+    drivenBy: "Bella on 21 Dec: show the character actually walking off with better animation and funnier sayings, and make the demo video show a real upload of the fake myGov scam photo.",
+    source: "own testing",
+  },
+  {
     tag: "v3.78.0",
     name: "Bit by Bit",
     date: "2026-12-21",

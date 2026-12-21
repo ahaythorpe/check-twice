@@ -12,6 +12,12 @@ export const { warm: WARM, bonus: BONUS, christmas: CHRISTMAS, checking: CHECKIN
 export const jokesFor = (key: string): string[] => JOKES[villainSlug(key)] ?? [];
 // What a villain says as it walks off a NICE result. It never claims what is or is not in the message: NICE is not a promise.
 export const exitFor = (key: string): string => (bank.exits as Record<string, string>)[villainSlug(key)] ?? "";
+// The last word: half way out it stops, looks back and says this (Bella. 21 Dec: better animation and funnier sayings).
+export const partingFor = (key: string): string => (bank.parting as Record<string, string>)[villainSlug(key)] ?? "";
+// How each one moves. Birds fly out. The toad hops. The long ones slither. Everyone else waddles.
+export type Gait = "waddle" | "hop" | "slither" | "fly";
+const GAITS: Record<string, Gait> = { "dodgy-galah": "fly", "thieving-magpie": "fly", "dodgy-pigeon": "fly", "chip-thief-seagull": "fly", "cane-toad": "hop", "drop-bear": "hop", "parcel-gremlin": "hop", "wrong-number-imp": "hop", "jackpot-jester": "hop", "snake-oil-snake": "slither", "tax-croc": "slither", catfish: "slither", "card-shark": "slither", "tax-weasel": "slither", "tax-ferret": "slither" };
+export const gaitFor = (key: string): Gait => GAITS[villainSlug(key)] ?? "waddle";
 const forCountry = (c: CastCountry) => jokesFor(CASTS[c].villains[0].key);
 export const GUIDE_JOKES: Record<CastCountry, string[]> = { AU: forCountry("AU"), US: forCountry("US"), UK: forCountry("UK"), OTHER: forCountry("OTHER") };
 

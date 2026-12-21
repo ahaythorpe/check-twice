@@ -3,10 +3,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import bank from "../data/jokes.json";
 import { CHARACTERS } from "@/lib/art";
-import { checkingLines, exitFor, isChristmas, jokesFor, tipFor } from "@/lib/tour-guide";
+import { checkingLines, exitFor, isChristmas, jokesFor, partingFor, tipFor } from "@/lib/tour-guide";
 import { CASTS } from "@/lib/villains";
 
-const lines = [...Object.values(bank.characters).flat(), ...Object.values(bank.exits), ...bank.checking, ...Object.values(bank.tips), bank.warm, bank.bonus, bank.christmas];
+const lines = [...Object.values(bank.characters).flat(), ...Object.values(bank.exits), ...Object.values(bank.parting), ...bank.checking, ...Object.values(bank.tips), bank.warm, bank.bonus, bank.christmas];
 const read = (p: string) => readFileSync(p, "utf8");
 
 describe("the joke bank", () => {
@@ -30,7 +30,8 @@ describe("the joke bank", () => {
   });
   it("gives every villain an exit line that never says what is in the message", () => {
     for (const c of Object.values(CASTS)) for (const v of c.villains) expect([v.key, exitFor(v.key).length > 5]).toEqual([v.key, true]);
-    for (const l of Object.values(bank.exits)) expect(l).not.toMatch(/no (link|scam|fee|money|code)|real message|trust it/i);
+    for (const c of Object.values(CASTS)) for (const v of c.villains) expect([v.key, partingFor(v.key).length > 5]).toEqual([v.key, true]);
+    for (const l of [...Object.values(bank.exits), ...Object.values(bank.parting)]) expect(l).not.toMatch(/no (link|scam|fee|money|code)|real message|trust it/i);
   });
   it("names the local rascal in the checking line", () => {
     expect(checkingLines("Parcel Fox")).toContain("Parcel Fox is sniffing the URL. Please hold.");

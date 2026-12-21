@@ -10,7 +10,7 @@
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 const SITE = process.env.SITE ?? "https://check-twice.vercel.app";
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -156,6 +156,25 @@ const clips = {
   "d-open": async (n) => (await open(), await film(n, async () => (await sleep(1700), await glide("#scan-top", 0.1, 2200), await sleep(1500)))),
   // Starts on the fresh phone, then the check: the first look shows at once and the card lands (Bella. 20 Dec: it began half way through the welcome).
   "d-paste": async (n) => (await open(), await jump("#scan-top", 0.12), await js(`const l=document.querySelector("[role=log]");if(l)l.scrollTop=0`), await film(n, async () => (await sleep(1500), await sample("Parcel fee"), await sleep(3600)))),
+  // The camera button and a real upload: the made up myGov email goes in as a photo and the Elf reads it (Bella. 21 Dec).
+  "d-photo": async (n) => {
+    await open("/chat");
+    await js(`document.querySelector("[data-elf-phone]").scrollIntoView({block:"center",behavior:"instant"})`);
+    await send("Page.setInterceptFileChooserDialog", { enabled: true });
+    await film(n, async () => {
+      await sleep(900);
+      await tap("[data-upload]");
+      await sleep(700);
+      const { root } = await send("DOM.getDocument");
+      const { nodeId } = await send("DOM.querySelector", { nodeId: root.nodeId, selector: "#chat-photo" });
+      const t = Date.now();
+      await send("DOM.setFileInputFiles", { nodeId, files: [resolve("public/examples/fake-mygov-email.jpg")] });
+      await until(`[...document.querySelectorAll("[role=log] p")].some((e)=>e.innerText.includes("NAUGHTY: reject"))`, 20000);
+      console.log(`        NAUGHTY ${((Date.now() - t) / 1000).toFixed(1)} s after the upload`);
+      await sleep(5000);
+    });
+    await send("Page.setInterceptFileChooserDialog", { enabled: false });
+  },
   "d-inspect": async (n) => (await open(), await jump("#scan-top", 0.12), await sample("Parcel fee"), await film(n, async () => await sleep(1500))),
   // The verdict card from its top: the stop line and NAUGHTY first, then what to do, then the reasons and the score.
   // The check runs before filming so the clip starts on the card and matches the words (Bella. 19 Dec).

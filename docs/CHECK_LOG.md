@@ -1445,3 +1445,9 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: sections() in src/lib/elf-replies.ts splits a warning into short messages for iMessage and the web chat. The full reply on /api/brain and /api/turns is unchanged. Example messages and a fake myGov photo at the foot of the phone.
 - How to test: open /chat and press Hi Mum. then Fake myGov email. In iMessage text START then the Hi Mum sample.
 - Which note drove it: Bella, 21 Dec.
+
+## 🎬 The Last Word (v3.79.0)
+- What changed: RascalSays.tsx plays the NICE walk off across the full card in about 9 seconds with a last word from partingFor and a gait per villain.
+- What changed: a new d-photo clip in scripts/record-clips.mjs uploads public/examples/fake-mygov-email.jpg through the camera button on /chat. A new scene in the demo60 cut. d-paste filmed again.
+- How to test: play the demo on the home page. The upload scene is about 25 seconds in.
+- Which note drove it: Bella, 21 Dec.
