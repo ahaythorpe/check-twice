@@ -10,11 +10,14 @@ describe("home page phone preview", () => {
   it("plays START, the real welcome, the scam, then the real replies in order", () => {
     const start = checkMessageRules("START", { noLinks: true });
     const verdict = checkMessageRules(PREVIEW_SCAM);
-    expect(lines.map((l) => (l.kind === "text" ? l.text : l.src))).toEqual(["START", start.reply, PREVIEW_SCAM, verdict.reply, "/art/gif/seal-naughty.gif", ...chatBubbles(verdict).slice(2).map((b) => (b.kind === "text" ? b.text : b.src))]);
+const words = (b: { kind: string; text?: string; src?: string }) => (b.kind === "text" ? b.text : b.src);
+    expect(lines.map(words)).toEqual(["START", start.reply, PREVIEW_SCAM, ...chatBubbles(verdict).map(words)]);
+    expect(words(lines[3])).toMatch(/^🔴 NAUGHTY/);
+    expect(words(lines[4])).toBe("/art/gif/seal-naughty.gif");
     expect(lines.at(-1)).toMatchObject({ from: "elf", text: verdict.santa });
   });
   it("keeps the line breaks and the numbered warning signs", () => {
-    const reply = lines[3].kind === "text" ? lines[3].text : "";
+    const reply = lines.slice(3).map((l) => (l.kind === "text" ? l.text : "")).join("\n\n");
     expect(reply).toContain("Warning signs:\n\n1) ");
     expect(reply).toContain("\nDo this now: ");
   });

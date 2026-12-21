@@ -114,8 +114,10 @@ describe("2. one shared Elf brain for both chats", () => {
     const webTexts = web.filter((b) => b.kind === "text").map((b) => (b.kind === "text" ? b.text : ""));
     const webArt = web.filter((b) => b.kind === "image").map((b) => (b.kind === "image" ? b.src : ""));
 
-    expect(texts[0].replace(/\n\nSee for yourself:\n[^\n]+(\n[^\n]+)*?(?=\n\nChecked)/, "")).toBe(`${webTexts[0]}\n\nChecked by 5 Elf agents`); // verdict, flags and joke. the web shows the agents in its own line
-    expect(texts[1].split("\n📜")[0]).toBe(webTexts[1]); // Santa's pick and the numbered options. iMessage adds only its report link
+    // Bit by bit, in the same order in both. iMessage adds only its sources, the agents line and its report link.
+    const same = (t: string) => t.split("\n📜")[0].split("\n\nSee for yourself:")[0].split("\n\nChecked by")[0];
+    expect(texts.map(same).filter((t) => t && !t.startsWith("See for yourself:"))).toEqual(webTexts);
+    expect(texts.join("\n")).toContain("Checked by 5 Elf agents");
     expect(art.map((u) => u.replace("https://check-twice.vercel.app", "").replace("/art/chat/", "").replace(".png", ""))).toEqual(webArt.map((u) => u.replace("/art/gif/", "").replace(".gif", ""))); // the same seal. iMessage gets the clean still
   });
   it("the web chat's bubbles are the shared module's, and the quick replies are 1 2 3 BLOCK DEMO", () => {
@@ -133,7 +135,9 @@ describe("3. the web chat has the same options as iMessage", () => {
     expect(src).toContain("QUICK_REPLIES");
     expect(src).toContain('aria-label="Upload a photo"');
     expect(src).toContain('type="file" accept="image/*"');
-    expect(src).toContain("Try a fake scam text");
+    expect(src).toContain("Example messages to send");
+    expect(src).toContain("Fake myGov email");
+    expect(src).toContain("Step me through it");
     expect(src).toContain("samplesFor(country)");
   });
 });

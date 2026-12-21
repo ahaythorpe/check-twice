@@ -10,12 +10,14 @@ const post = async (body: unknown) =>
 
 // docs/NEXT_BUILD.md item 8: the web chat uses the same brain as iMessage.
 describe("web chat: the same conversation as iMessage", () => {
-  it("a verdict is the words, then the seal, then Santa's pick", () => {
+  it("a verdict comes bit by bit: the verdict and its seal, what to do, the clues, then Santa's pick", () => {
     const bubbles = chatBubbles(checkMessageRules(PARCEL));
-    expect(bubbles.map((b) => b.kind)).toEqual(["text", "image", "text"]);
+    expect(bubbles.map((b) => b.kind)).toEqual(["text", "image", "text", "text", "text"]);
     expect(bubbles[0]).toMatchObject({ text: expect.stringMatching(/^🔴 NAUGHTY: reject it\. Classic Bin Chicken/) });
     expect(bubbles[1]).toEqual({ kind: "image", src: "/art/gif/seal-naughty.gif", alt: "Wax seal stamped NAUGHTY" });
-    expect(bubbles[2]).toMatchObject({ text: expect.stringMatching(/^🎅 Santa's pick/) });
+    expect(bubbles[2]).toMatchObject({ text: expect.stringMatching(/^Do this now:/) });
+    expect(bubbles[3]).toMatchObject({ text: expect.stringMatching(/^Warning signs:/) });
+    expect(bubbles[4]).toMatchObject({ text: expect.stringMatching(/^🎅 Santa's pick/) });
   });
 
   it("a NICE message gets its seal and no Santa's pick; a villain's sticker follows the seal when one is drawn", () => {
@@ -35,7 +37,7 @@ describe("web chat: the same conversation as iMessage", () => {
     expect(chatBubbles(report)).toEqual([{ kind: "text", text: report.reply }]); // words only, as in iMessage
     expect(nextLast(report, last)).toEqual(last); // a follow-up does not forget the scam
     expect((await post({ text: "2", last })).reply).toMatch(/Phone Book Elf/);
-    expect((await post({ text: "BLOCK", last })).reply).toMatch(/Block them/);
+    expect((await post({ text: "BLOCK", last })).reply).toMatch(/Stop them texting you/);
   });
 
   it("with nothing checked yet, a number gets the welcome, not a made-up report", async () => {

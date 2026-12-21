@@ -37,12 +37,34 @@ export function elfPlan(result: Checked): ElfPlan {
   };
 }
 
+// Bit by bit (Bella. 21 Dec: "the whole workflow comes at once"). One long reply becomes short messages: the sample if it is a demo,
+// the verdict, what to do now, the clues, then the question. What to do comes before why, because a worried person needs it first.
+// The full reply text is unchanged, so /api/brain and the public mirror say the same as before.
+export function sections(reply: string): string[] {
+  const parts = reply.split(/\n\n(?=🔴 |🟡 |Warning signs:|Do this now:|See for yourself:|🤔 )/);
+  const now = parts.findIndex((p) => p.startsWith("Do this now:"));
+  const why = parts.findIndex((p) => p.startsWith("Warning signs:"));
+  if (now > why && why >= 0) parts.splice(why, 0, ...parts.splice(now, 1));
+  // The official pages belong with the clues they back up, so they are not one more message.
+  const see = parts.findIndex((p) => p.startsWith("See for yourself:"));
+  const clues = parts.findIndex((p) => p.startsWith("Warning signs:"));
+  if (see > clues && clues >= 0) parts[clues] += `\n\n${parts.splice(see, 1)[0]}`;
+  return parts;
+}
+export const isVerdictPart = (part: string) => /^(🔴|🟡) /.test(part);
+
 // The same plan as chat bubbles in the order they are sent.
 export function elfMessages(result: Checked): Bubble[] {
   const plan = elfPlan(result);
-  const out: Bubble[] = [{ kind: "text", text: plan.words }];
-  if (plan.seal) out.push({ kind: "image", ...plan.seal });
-  if (plan.sticker) out.push({ kind: "image", ...plan.sticker });
+  const out: Bubble[] = [];
+  const parts = plan.seal ? sections(plan.words) : [plan.words];
+  const sealAfter = Math.max(0, parts.findIndex(isVerdictPart)); // the seal lands with the verdict
+  parts.forEach((text, i) => {
+    out.push({ kind: "text", text });
+    if (i !== sealAfter) return;
+    if (plan.seal) out.push({ kind: "image", ...plan.seal });
+    if (plan.sticker) out.push({ kind: "image", ...plan.sticker });
+  });
   if (plan.santa) out.push({ kind: "text", text: plan.santa });
   return out;
 }
@@ -50,9 +72,9 @@ export function elfMessages(result: Checked): Bubble[] {
 // The numbered options both chats offer after a warning. In iMessage you type
 // them. On the web they are buttons that send the same word.
 export const QUICK_REPLIES = [
-  { send: "1", label: "1 Report" },
-  { send: "2", label: "2 Real number" },
-  { send: "3", label: "3 Warn family" },
-  { send: "BLOCK", label: "BLOCK" },
+  { send: "1", label: "Write my report" },
+  { send: "2", label: "Real number" },
+  { send: "3", label: "Warn my family" },
+  { send: "BLOCK", label: "Block them" },
   { send: "DEMO", label: "DEMO" },
 ] as const;

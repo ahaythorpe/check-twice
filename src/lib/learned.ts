@@ -32,6 +32,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.78.0",
+    name: "Bit by Bit",
+    date: "2026-12-21",
+    shipped: ["The Elf answers in short messages one at a time: the verdict, what to do now, the clues, then the choices", "BLOCK gives numbered steps for iPhone and for Android", "Example messages sit at the foot of the phone: Hi Mum, a fake myGov email photo and more", "Step me through it opens the Elf agent after a warning"],
+    drivenBy: "Bella on 21 Dec: the whole workflow comes at once. It needs to come bit by bit in sections so it is easier to read.",
+    source: "own testing",
+  },
+  {
     tag: "v3.77.1",
     name: "Clear Cards",
     date: "2026-12-21",

@@ -34,7 +34,7 @@ describe("v3.16.3 Ask the Elf", () => {
     const sent: string[] = [];
     const send = async (_c: string, t: string) => (sent.push(t), { ok: true, status: 200 });
     await handleInbound({ eventId: "t1", chatId: "c", sender: "+61400000077", text: SAMPLE_SCAMS[0].text, isGroup: false }, send, undefined, async () => {});
-    expect(sent[0].endsWith(CHECKED_BY)).toBe(true);
+    expect(sent.filter((t) => t.endsWith(CHECKED_BY))).toHaveLength(1); // at the end of the clues, once
   });
 
   it("is still for Reduce Motion", () => {

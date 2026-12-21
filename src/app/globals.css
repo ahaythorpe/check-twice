@@ -1873,3 +1873,10 @@ main .key-card, main .key-card span { font-size: 16px; }
 :root[data-scene="bins"] .card.candy-frame { background: linear-gradient(#fffdf6, #fffdf6) padding-box, repeating-linear-gradient(135deg, #d4142f 0 12px, #ffffff 12px 20px, #1f7a43 20px 32px, #ffffff 32px 40px) border-box; }
 /* The theme question wears a candy cane edge in every theme (Bella. 21 Dec). Solid inside, so the words stay clear. */
 :root[data-fun="1"] main #xmas-q.scene-note { border: 5px solid transparent; border-radius: 9999px; padding: 6px 18px; background: linear-gradient(#fffdf6, #fffdf6) padding-box, repeating-linear-gradient(135deg, #d4142f 0 9px, #ffffff 9px 15px, #1f7a43 15px 24px, #ffffff 24px 30px) border-box; box-shadow: 0 3px 0 rgb(0 0 0 / 0.22); }
+
+/* The two rows at the foot of the phone: what next, and examples to send. They wrap, so no button is ever hidden past the edge. */
+.phone-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 1px 10px 5px; }
+.phone-row-name { flex: none; font-size: 14px; font-weight: 800; color: #5a4a36; }
+.phone-chip { min-height: 44px; display: inline-flex; align-items: center; border-radius: 9999px; border: 1.5px solid #1c5a43; background: #fffdf6; padding: 0 10px; font-size: 16px; font-weight: 700; color: #1b1b1b; }
+.phone-chip-main { background: #1c5a43; color: #ffffff; }
+.phone-chip:disabled { opacity: 0.5; }

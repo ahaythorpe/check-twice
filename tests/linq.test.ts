@@ -98,8 +98,8 @@ describe("inbound flow", () => {
     await handleInbound(parseInbound(event("REAL", "evt_2"))!, send);
 
     expect(sent[0]).toMatch(/^🔴 NAUGHTY: reject it\. Classic Bin Chicken: fake parcel fee\./);
-    expect(sent[1]).toMatch(/^🎅 Santa's pick: /);
-    expect(sent[2]).toContain("auspost.com.au");
+    expect(sent[3]).toMatch(/^🎅 Santa's pick: /);
+    expect(sent[4]).toContain("auspost.com.au");
 
     const turns = await lastTurns();
     expect(turns).toHaveLength(4);
@@ -138,9 +138,9 @@ describe("webhook end to end (no real sending)", () => {
 
     expect(first).toEqual({ status: 200, body: { received: true } });
     expect(retry.body).toMatchObject({ duplicate: true });
-    expect(sent).toHaveLength(2); // the verdict, then Santa's pick: each exactly once
-    expect(sent[0].match(/NAUGHTY/g)).toHaveLength(1);
-    expect(sent[1]).toMatch(/^🎅 Santa's pick: /);
+    expect(sent).toHaveLength(4); // the verdict, what to do, the clues, then Santa's pick: each exactly once
+    expect(sent.join("\n").match(/NAUGHTY/g)).toHaveLength(1);
+    expect(sent[3]).toMatch(/^🎅 Santa's pick: /);
   });
 
   it("never sends without LINQ_API_KEY: logs 'would send' and reports not sent", async () => {
@@ -195,8 +195,8 @@ describe("Linq rule: no links in the first message", () => {
     await handleInbound(parseInbound(event(SAMPLES[0], "a1"))!, send);
     await handleInbound(parseInbound(event("REAL", "a2"))!, send);
     expect(hasLink(sent[0])).toBe(false);
-    expect(sent[1]).toContain("Santa's pick");
-    expect(hasLink(sent[1])).toBe(false);
-    expect(sent[2]).toContain("auspost.com.au");
+    expect(sent[3]).toContain("Santa's pick");
+    for (const t of sent.slice(0, 4)) expect(hasLink(t)).toBe(false); // no link in any part of the first reply
+    expect(sent[4]).toContain("auspost.com.au");
   });
 });

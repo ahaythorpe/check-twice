@@ -9,7 +9,7 @@ import { Elf3D } from "./Elf3D";
 
 const AskElfPanel = dynamic(() => import("./AskElfPanel").then((m) => m.AskElfPanel), { ssr: false });
 // Never on top of these: START. the action under a verdict. a send button. the follow along shortcut.
-const KEEP_CLEAR = "[data-start],[data-start-number],[data-try-link],[data-do-now],[data-keep-clear],.btn-check,[data-elf-plan] button,[data-stop-actions] button,main summary,.gift-tag,.chip,.green-btn,.tour-way";
+const KEEP_CLEAR = ".phone-chip,[data-start],[data-start-number],[data-try-link],[data-do-now],[data-keep-clear],.btn-check,[data-elf-plan] button,[data-stop-actions] button,main summary,.gift-tag,.chip,.green-btn,.tour-way";
 const TAPPABLE = "a[href],button,summary,input,textarea,select";
 
 export function AskElf({ sms }: { sms?: string }) {

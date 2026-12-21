@@ -32,7 +32,7 @@ describe("reply 1: verdict and why, no links", () => {
     const r = checkMessageRules(s.text, { noLinks: true });
     expect(r.reply).toMatch(/^(🔴 NAUGHTY: reject it\.|🟡 NOT SURE: if in doubt, don't\.)/);
     expect(r.reply).toMatch(/\n\nWarning signs:\n\n1\) .+\n\n(2\) .+\n\n)?(3\) .+\n\n)?Do this now: .+$/);
-    expect(r.santa).toMatch(/^🎅 Santa's pick: reply [123] .+\n\nOr .+ BLOCK for how to block\.$/);
+    expect(r.santa).toMatch(/^🎅 Santa's pick: reply [123] .+\n\nOr reply:\n\n[\s\S]+\n\nBLOCK to stop them texting you\n\nSTOP IT to go through every step$/);
     expect(hasLink(r.santa!)).toBe(false);
     expect(hasLink(r.reply)).toBe(false);
     expect(r.reply.length).toBeLessThanOrEqual(480);
@@ -63,12 +63,14 @@ describe("reply 2: STOP IT sends the steps", () => {
     await handleInbound(inbound("FAMILY", "i3"), send);
 
     expect(hasLink(sent[0])).toBe(false);
-    expect(sent[1]).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\n\nOr 2 for the real number and what to say, 3 to warn family, BLOCK for how to block."));
-    expect(sent[2]).toBe(
+    expect(sent[1]).toMatch(/^Do this now: /);
+    expect(sent[2]).toMatch(/^Warning signs:/);
+    expect(sent[3]).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\n\nOr reply:\n\n2 for the real number and what to say\n\n3 to warn your family\n\nBLOCK to stop them texting you\n\nSTOP IT to go through every step"));
+    expect(sent[4]).toBe(
       "🛑 Stop it:\n1) Don't tap the link or reply.\n2) Block the sender.\n3) Report it: scamwatch.gov.au and cyber.gov.au\n4) Check with the real Australia Post: the AusPost app or auspost.com.au.\n5) Already paid or shared details? Reply PAID for your bank's number. IDCARE: 1800 595 160.\nNot in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.\n\nReply FAMILY and I'll write a warning for your group chat.",
     );
-    expect(sent[3]).toContain("📌 Family heads-up from the Elf: a fake parcel fee text is going around.");
-    expect(sent).toHaveLength(4);
+    expect(sent[5]).toContain("📌 Family heads-up from the Elf: a fake parcel fee text is going around.");
+    expect(sent).toHaveLength(6);
   });
 
   it("the public mirror never shows a phone number, not even the helpline in our own reply", async () => {
@@ -126,8 +128,8 @@ describe("Bella's seal art in the chat", () => {
     await handleInbound(imsg(PARCEL, "a2"), send, undefined, quiet);
     await handleInbound(imsg("STOP IT", "a3"), send, undefined, quiet);
     await handleInbound(imsg("Running late, see you soon", "a4"), send, undefined, quiet);
-    // START, the verdict (with its seal), Santa's pick, STOP IT, a NICE verdict (with its seal)
-    expect(art).toEqual([undefined, "https://example.test/art/chat/seal-naughty.png", undefined, undefined, "https://example.test/art/chat/seal-nice.png"]);
+    // START, the verdict (with its seal), what to do, the clues, Santa's pick, STOP IT, a NICE verdict (with its seal)
+    expect(art).toEqual([undefined, "https://example.test/art/chat/seal-naughty.png", undefined, undefined, undefined, undefined, "https://example.test/art/chat/seal-nice.png"]);
   });
 
   it("sends the words first, then the seal as a second message, over iMessage only", async () => {
@@ -157,7 +159,7 @@ describe("Bella's seal art in the chat", () => {
     await handleInbound(imsg(PARCEL, "s2"), send, withSticker, quiet);
     await handleInbound(imsg("Running late, see you soon", "s3"), send, withSticker, quiet);
     // START, the verdict (seal then sticker), Santa's pick, a NICE verdict (seal only: nobody was caught)
-    expect(art).toEqual([undefined, ["https://example.test/art/chat/seal-naughty.png", "https://example.test/art/sticker/bin-chicken-caught.png"], undefined, "https://example.test/art/chat/seal-nice.png"]);
+    expect(art).toEqual([undefined, ["https://example.test/art/chat/seal-naughty.png", "https://example.test/art/sticker/bin-chicken-caught.png"], undefined, undefined, undefined, "https://example.test/art/chat/seal-nice.png"]);
   });
 
   it("sends the seal and the sticker as two messages after the words, and stops at the first that fails", async () => {
