@@ -10,7 +10,7 @@ Text START to +1 650 531 9005
 
 Got a weird text about a parcel fee, a toll fine or "Hi Mum, new number"? Forward it to Check Twice in iMessage. An Elf checks it and stamps it **NAUGHTY**, **NOT SURE** or **NICE** with 3 plain reasons, then finishes the job: a warning for your family group, a ready-to-paste report, or the company's real contact details.
 
-No app. No login. It never opens your links, and it never calls a message "safe" (NICE means "No red flags found").
+No app. No sign in. It never opens your links, and it never calls a message "safe" (NICE means "No red flags found").
 
 Built for [Merry Shipmas 2026](https://merryshipmas.com), Linq "One Text Away" challenge. Solo entry by Bella ([@ahaythorpe](https://github.com/ahaythorpe)).
 
@@ -25,7 +25,7 @@ On Android or a laptop, the **Try it here** box on the page gives the same verdi
 
 ## For judges
 
-Live: **https://check-twice.vercel.app** · iMessage: tap **Text START** on that page. Nothing below is a mock-up; rows marked ⏳ are not done yet and say why.
+Live: **https://check-twice.vercel.app** · iMessage: text START to **+1 650 531 9005** (or tap **Text START** on that page). Nothing below is a mock-up; rows marked ⏳ are not done yet and say why.
 
 ### Test it in 30 seconds
 
@@ -64,7 +64,7 @@ No iPhone? Tap a sample on the home page, or use [/chat](https://check-twice.ver
 | **20 Real users** | Counts from real visits and real iMessage checks, hashed ids, nothing typed in by hand | [/api/counts](https://check-twice.vercel.app/api/counts) · [/wall](https://check-twice.vercel.app/wall) |
 | **20 Memorable** | The wax seal, a villain for each country, a 3D Elf, Santa's Mail room, a playable **Sleigh Run** that teaches the red flags | Tap a sample, then **Visit Santa's Mail room**. Or open **/sleigh** and dodge the scam traps |
 
-**How good is the checker?** `npm run eval` scores it on 127 labelled messages (78 scams, 49 genuine). Rule layer today: every scam gets a warning (NAUGHTY or NOT SURE), no genuine message is stamped NAUGHTY, and one genuine message is NOT SURE on purpose: it asks for money, and a money request is never waved through. The live number and its limits are on the `/trust` page.
+**How good is the checker?** `npm run eval` scores it on 134 labelled messages (83 scams, 51 genuine). Rule layer today: every scam gets a warning (NAUGHTY or NOT SURE), no genuine message is stamped NAUGHTY, and one genuine message is NOT SURE on purpose: it asks for money, and a money request is never waved through. The live number and its limits are on the `/trust` page.
 
 ```bash
 curl -s -X POST https://check-twice.vercel.app/api/brain \

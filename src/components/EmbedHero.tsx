@@ -8,7 +8,7 @@ import { isEmbedded } from "@/lib/embedded";
 export const HERO = {
   bubble: "Got a weird text? I check it twice.",
   title: "Scam text? Text the Elf.",
-  sub: "NAUGHTY or NICE in seconds. No app. No login.",
+  sub: "NAUGHTY or NICE in seconds. No app. No sign in.",
   start: "Text START to the Elf",
   try: "Watch it check a scam",
 };

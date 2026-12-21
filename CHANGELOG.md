@@ -2,6 +2,23 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.73.1 "Straight In" - 2026-12-21
+
+Driven by: an outside tester on WhatsApp on 19 Dec who opened the Merry Shipmas link and hit a Sign in and Send code wall, so never reached the app. (PRD v53 Fix 2.)
+
+- ▸ The line under the hero says No app. No sign in. Text START to try it. The page title, the preview text and the embedded hero say No sign in too.
+- ▸ The README judges line leads with the live link and the Linq number +1 650 531 9005. No page or share link in the app points at a Merry Shipmas sign in page, and a test now checks that.
+- ▸ /api/health shows the real version (it read 3.62.0 by mistake).
+- ▸ New smoke script: BASE=https://check-twice.vercel.app node scripts/smoke.mjs checks every page, the START button, /api/turns, the brain, STOP and a forged webhook.
+
+## v3.73.0 "No More Misses" - 2026-12-21
+
+Driven by: Shane's investor pitch and @dlong's gift card prize (PRD v53 Fix 1), plus the money asks that showed as NICE on /api/turns.
+
+- ▸ Every case on the PRD miss list now has a test with the verdict it must get. Seven of them are in the eval file too, so it is 134 messages (83 scams, 51 genuine).
+- ▸ A boss opener that stops at a colon, asking for nothing yet, is NOT SURE. A boss who goes on to ask for gift cards is still NAUGHTY.
+- ▸ Unknown. 1 after a NOT SURE is never re-scored to NICE (tested).
+
 ## v3.72.1 "Honest Unknowns" - 2026-12-21
 
 Driven by: @bimo on 20 Dec: three real bugs. A sink phone money ask was stamped LOOKS NICE. Yes to Do you know who sent this flipped an unreadable NOT SURE to NICE. The chat and the card counted different warning signs.

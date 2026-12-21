@@ -69,7 +69,7 @@ export default function Home() {
           <div aria-hidden data-globe-room className="globe-room" />
           <h1 className="display sticker text-center text-[1.75rem] leading-[1.05] font-bold sm:text-5xl">Scam text? Text the Elf.</h1>
           {/* iMessage first (a builder. 19 Dec: given Linq, the iMessage screen deserves the focus). The web phone below is for people without an iPhone. */}
-          <p data-imessage-first className="scene-note text-center text-[15px] font-bold text-fg">Forward any weird text to the Elf in iMessage. It replies in seconds. No app. No login.</p>
+          <p data-imessage-first className="scene-note text-center text-[15px] font-bold text-fg">Forward any weird text to the Elf in iMessage. No app. No sign in. Text START to try it.</p>
           <StartButton />
           <ol data-imessage-steps className="mt-1 flex flex-wrap justify-center gap-1.5">
             {["Text START", "Forward the weird text", "NAUGHTY or NICE in seconds"].map((t, i) => (

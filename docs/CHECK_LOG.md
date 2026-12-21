@@ -1375,3 +1375,13 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: a broken or borrowed phone plus a money ask is NAUGHTY with no Mum needed. Yes on a message the Elf cannot read stays NOT SURE. The chat and the card count the same signs. Indonesian is named correctly. A bare STOP is an opt out. A refresh keeps the web chat.
 - How to test: `npx vitest run tests/feedback-21dec.test.ts tests/chat-memory.test.ts`. POST /api/brain the sink phone message: NAUGHTY. Send STOP: an opt out reply, no seal.
 - Which note drove it: @bimo, 20 Dec 11:58 pm (inbox V51).
+
+## 🎯 No More Misses (v3.73.0)
+- What changed: the PRD v53 miss list is tested case by case and seven cases are in the eval file (134 messages). A boss opener that stops at a colon is NOT SURE instead of NAUGHTY.
+- How to test: `npx vitest run tests/prd-v53-miss-list.test.ts`, then `npm run eval` (127/134, no false NAUGHTY).
+- Which note drove it: Shane (investor pitch) and @dlong (gift card prize), PRD v53.
+
+## 🚪 Straight In (v3.73.1)
+- What changed: No app. No sign in. Text START to try it. under the hero. The README leads with the live link and the Linq number. /api/health shows the real version. A smoke script checks the live site.
+- How to test: `npx vitest run tests/prd-v53-straight-in.test.ts`, then `BASE=http://localhost:3000 node scripts/smoke.mjs`.
+- Which note drove it: an outside tester on WhatsApp (19 Dec) who hit the Merry Shipmas sign in wall.
