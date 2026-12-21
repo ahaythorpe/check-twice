@@ -1425,3 +1425,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: exits in data/jokes.json and the walk off in RascalSays.tsx picks one of five villains from the message.
 - How to test: paste Dinner at 7? then Happy birthday! then See you at the cafe. Three different villains walk off. `npx vitest run tests/jokes.test.ts`.
 - Which note drove it: My own idea (Bella, 21 Dec). Not tester feedback.
+
+## 📮 Santa's Mail Room (v3.76.0)
+- What changed: a fifth scene, mail, and MailRoomLife.tsx. The post box and the sack are cut from the painting and laid over the elves so they stand behind them.
+- How to test: tap Mail Room under Choose your Christmas theme. On a phone scroll to the open space under Calm view. `npx vitest run tests/mail-room-theme.test.ts`.
+- Which note drove it: My own idea (Bella, 21 Dec). Not tester feedback.
