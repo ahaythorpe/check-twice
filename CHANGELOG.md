@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.75.2 "Exit Lines" - 2026-12-21
+
+Driven by: My own idea. Bella on 21 Dec: add a joke when they walk off.
+
+- ▸ On a NICE result all five villains in your country take turns to walk off. It was always the parcel one.
+- ▸ Each of the twenty has its own exit line. Bin Chicken: Nothing for me here. I am off to find a chip.
+- ▸ The tip stays under every line: if it ever asks for money ring them first. No line claims a message can be trusted.
+
 ## v3.75.1 "Clear Words" - 2026-12-21
 
 Driven by: Bella on 21 Dec: make the faint text more clear.

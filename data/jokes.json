@@ -100,5 +100,27 @@
   },
   "warm": "This happens to smart people every day. Let's fix it together.",
   "bonus": "Five fast taps on me is fine. One fast tap on a strange link is not.",
-  "christmas": "Santa is off duty today. The Elf is not."
+  "christmas": "Santa is off duty today. The Elf is not.",
+  "exits": {
+    "bin-chicken": "Nothing for me here. I am off to find a chip.",
+    "cane-toad": "Nothing for me to catch. I will hop it.",
+    "dodgy-galah": "What a waste of a good moustache. I am flying home.",
+    "tax-croc": "No bite today. Back to the billabong.",
+    "drop-bear": "Nobody to drop in on. Back up my tree.",
+    "porch-pirate": "No treasure for me. I will go guard an empty porch.",
+    "card-shark": "Bad hand for me. I fold.",
+    "catfish": "Nobody took the bait. I am swimming off.",
+    "tax-weasel": "I will see myself out. Through the vent.",
+    "snake-oil-snake": "No oil sold today. I will slither along.",
+    "parcel-fox": "Right then. I am off to go through your bins.",
+    "thieving-magpie": "Not shiny enough for me. Ta ta.",
+    "dodgy-pigeon": "Coo. Back to Trafalgar Square for me.",
+    "tax-ferret": "Nothing up my trouser leg this time. Cheerio.",
+    "chip-thief-seagull": "No luck and no chips. Worst seaside ever.",
+    "parcel-gremlin": "Nothing to hide here. Back to the lost parcel pile.",
+    "captain-phish": "Empty net. Abandon ship.",
+    "wrong-number-imp": "Nobody to pester. I will hang up on myself.",
+    "refund-troll": "No toll today. Back under my bridge.",
+    "jackpot-jester": "Tough crowd. I am taking my jingle bells home."
+  }
 }

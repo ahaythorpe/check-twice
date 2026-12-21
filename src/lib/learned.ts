@@ -32,6 +32,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.75.2",
+    name: "Exit Lines",
+    date: "2026-12-21",
+    shipped: ["On a NICE result all five villains in your country take turns to walk off. It was always the parcel one", "Each of the twenty has its own exit line. Bin Chicken: Nothing for me here. I am off to find a chip", "The tip stays under every line, and no line claims a message can be trusted"],
+    drivenBy: "My own idea. Bella on 21 Dec: add a joke when they walk off.",
+    source: "own testing",
+    idea: true,
+  },
+  {
     tag: "v3.75.1",
     name: "Clear Words",
     date: "2026-12-21",
