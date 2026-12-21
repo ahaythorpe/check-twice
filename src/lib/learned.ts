@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.73.5",
+    name: "All 52 Notes",
+    date: "2026-12-21",
+    shipped: ["Two notes that were never recorded are in: @hanmilton asked for a sample case button and @lichunwei sent kind words", "Six notes listed as A tester have their real handles, and five of them have their exact words", "52 notes from 48 internal testers, the same as the Merry Shipmas inbox"],
+    drivenBy: "Bella on 21 Dec: find the missing inbox notes.",
+    source: "own testing",
+  },
+  {
     tag: "v3.73.4",
     name: "Every Note Has a Card",
     date: "2026-12-21",

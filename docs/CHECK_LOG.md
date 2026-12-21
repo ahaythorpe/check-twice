@@ -1400,3 +1400,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: src/lib/said-changed.ts builds the cards from the main notes list. 45 cards instead of 23.
 - How to test: open /learned and scroll to You said, we changed: @bimo is first. `npx vitest run tests/said-changed.test.ts`.
 - Which note drove it: Bella, 21 Dec.
+
+## 📬 All 52 Notes (v3.73.5)
+- What changed: the two missing inbox notes and the real handles for six that said A tester. Only @normanarchibald has no full quote on file, so that one keeps our summary.
+- How to test: open /learned: 52 notes at a glance. `npx vitest run tests/said-changed.test.ts tests/in-short.test.ts`.
+- Which note drove it: Bella, 21 Dec, with screenshots of the inbox.
