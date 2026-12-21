@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.73.4",
+    name: "Every Note Has a Card",
+    date: "2026-12-21",
+    shipped: ["You said and We changed shows every tester note we have words for, newest first. It had stopped at 18 Dec with 23 cards and has 45 now", "New notes get a card by themselves, from the one main list of notes", "The test of the live site no longer mistakes a date for a phone number"],
+    drivenBy: "Bella on 21 Dec: this should have all the feedback.",
+    source: "own testing",
+  },
+  {
     tag: "v3.73.3",
     name: "Learn to Spot It",
     date: "2026-12-21",

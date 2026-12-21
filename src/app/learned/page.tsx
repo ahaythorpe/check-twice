@@ -1,5 +1,6 @@
 // /learned: the version timeline. Each version shows what shipped and the note
 // that caused it. Static: the data lives in src/lib/learned.ts.
+import { saidChanged } from "@/lib/said-changed";
 import { FeedbackForm } from "@/components/FeedbackForm";
 import { FeedbackLog } from "@/components/FeedbackLog";
 import { Suspense } from "react";
@@ -7,7 +8,7 @@ import { Drawer } from "@/components/Drawer";
 import { TopTabs } from "@/components/ThemeSwitcher";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FEEDBACK, REPO_URL, VERSIONS, day } from "@/lib/learned";
+import { REPO_URL, VERSIONS, day } from "@/lib/learned";
 import { NOTES } from "@/lib/story";
 import { CameBack } from "@/components/CameBack";
 import { FeedbackSummary } from "@/components/FeedbackSummary";
@@ -23,6 +24,8 @@ export const metadata: Metadata = {
 };
 
 const FRIENDS = ["santa", "postie-elf", "bin-chicken", "nerd-elf", "porch-pirate", "sheriff-elf", "card-shark", "globe-elf"];
+
+const CARDS = saidChanged();
 
 export default function Learned() {
   return (
@@ -132,17 +135,17 @@ export default function Learned() {
             ✍️ Send your feedback
           </a>
         </div>
-        {FEEDBACK.length === 0 ? (
+        {CARDS.length === 0 ? (
           <p className="card text-[15px] text-muted">
             No tester notes yet. Version 1 is going to its first testers now. When someone tells us what confused them, their words and the
             fix land here.
           </p>
         ) : (
           <ul className="flex flex-col gap-4">
-            {FEEDBACK.map((f) => (
-              <li key={`${f.pr}-${f.words}`} data-said-changed className="card flex flex-col gap-3 text-[15px]">
+            {CARDS.map((f) => (
+              <li key={`${f.who}-${f.words}`} data-said-changed className="card flex flex-col gap-3 text-[15px]">
                 <p className="text-sm text-muted">
-                  <time dateTime={f.date}>{day(f.date)}</time> · {f.who} ({f.source === "peer builder" ? "internal tester" : f.source})
+                  <time dateTime={f.date}>{day(f.date)}</time> · {f.who} ({f.whose})
                 </p>
                 {/* Two columns (Bella. 18 Dec): their exact words in candy cane lettering, and what we changed. */}
                 <div className="grid gap-3 md:grid-cols-2">
@@ -161,8 +164,8 @@ export default function Learned() {
                     <p>
                       <span className="sr-only">We changed: </span>
                       {f.change}{" "}
-                      <a href={`${REPO_URL}/pull/${f.pr}`} className="font-semibold underline underline-offset-4">
-                        PR #{f.pr}
+                      <a href={f.pr ? `${REPO_URL}/pull/${f.pr}` : `${REPO_URL}/releases/tag/${f.tag}`} className="font-semibold underline underline-offset-4">
+                        {f.pr ? `PR #${f.pr}` : f.tag}
                       </a>
                     </p>
                   </div>

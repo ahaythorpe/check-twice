@@ -1395,3 +1395,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: ElfLesson.tsx and lesson.ts. One made up text, four clues, one rule. Large text. Shut by default on Home.
 - How to test: open Learn to spot a scam on Home and tap Next clue four times. `npx vitest run tests/elf-lesson.test.ts`.
 - Which note drove it: Jay on the feedback form, 21 Dec.
+
+## 🗂 Every Note Has a Card (v3.73.4)
+- What changed: src/lib/said-changed.ts builds the cards from the main notes list. 45 cards instead of 23.
+- How to test: open /learned and scroll to You said, we changed: @bimo is first. `npx vitest run tests/said-changed.test.ts`.
+- Which note drove it: Bella, 21 Dec.
