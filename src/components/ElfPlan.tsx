@@ -12,6 +12,7 @@ import { planAgent } from "@/lib/plan-agent";
 import { GUIDE_PURPOSE, GUIDE_QUESTIONS, guideSteps, regionVillain, type GuideAnswers } from "@/lib/elf-guide";
 import { CATCH } from "@/lib/anim";
 import { isTicked, usePlanProgress } from "@/lib/plan-progress";
+import { noteHurt } from "@/lib/joke-mood";
 import { stopSteps } from "@/lib/stopit";
 import { howTo } from "@/lib/step-how";
 import { ShowMeHow } from "./ShowMeHow";
@@ -70,6 +71,7 @@ export function ElfPlan({ result, id, autoStart = false }: { result: CheckResult
 
   const answer = (yes: boolean) => {
     const asked = GUIDE_QUESTIONS[q].id;
+    if (yes) noteHurt(); // they tapped or paid: no more jokes this visit
     setAnswers((a) => ({ ...a, [asked]: yes }));
     if (asked === "paid") set("paid", !yes); // not paid: that item needs nothing. paid: the bank comes first
     if (q + 1 < GUIDE_QUESTIONS.length) setQ(q + 1);

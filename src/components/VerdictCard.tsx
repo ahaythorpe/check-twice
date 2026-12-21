@@ -19,6 +19,7 @@ import { reasonRows, reasonsText } from "@/lib/reasons-inline";
 import { CopyReasons } from "@/components/CopyReasons";
 import { stopLine } from "@/lib/stop-line";
 import { riskSummary } from "@/lib/risk-summary";
+import { useMood } from "@/lib/joke-mood";
 import { PinnedVerdict } from "./PinnedVerdict";
 import { RascalSays } from "./RascalSays";
 import { StopIt } from "./StopIt";
@@ -79,6 +80,7 @@ export function VerdictCard({
   onAnswer?: (answer: "KNOWN" | "UNKNOWN") => void;
 }) {
   const [shrug, setShrug] = useState(false);
+  const mood = useMood();
   const cardId = useId();
   const s = VERDICT_STYLE[result.verdict];
   const stop = stopLine(result);
@@ -182,7 +184,7 @@ export function VerdictCard({
 
         {/* v3.12.0: the safest action comes before the flags. */}
         <DoNow key={`now-${result.reply}`} result={result} />
-        {result.villain && <RascalSays villain={result.villain} seed={result.reply} />}
+        <RascalSays key={`rascal-${result.reply}-${result.verdict}`} verdict={result.verdict} villain={result.villain} country={result.cast ?? "AU"} seed={result.reply} />
         <TranslateHelp key={`tr-${result.reply}`} message={message} />
         {onAnswer && <ElfWorkshop key={`shop-${result.reply}`} result={result} message={message} />}
 
@@ -353,7 +355,8 @@ export function VerdictCard({
           </section>
         )}
 
-        {result.villain && <VillainCaught villain={result.villain} calm={Boolean(calm)} country={result.cast ?? "AU"} />}
+        {/* The duel is a joke too: not in Calm view, not with Reduce Motion, and never after someone says they tapped or paid. */}
+        {result.villain && mood === "jokes" && <VillainCaught villain={result.villain} calm={Boolean(calm)} country={result.cast ?? "AU"} />}
 
         {result.verdict !== "NICE" && (
           <details data-more-help className="rounded-xl bg-white/70 px-3 py-2">

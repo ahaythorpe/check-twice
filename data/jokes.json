@@ -1,0 +1,104 @@
+{
+  "_rules": "Every joke pokes fun at the villain and never at the person. Each one carries a real tip. No commas. No dashes. Never the word that means free from danger. tests/jokes.test.ts checks this file.",
+  "characters": {
+    "bin-chicken": [
+      "Oi mate. I dig through bins for a living and even I would not tap that link.",
+      "A $1.99 parcel fee? I have found fresher rubbish at Bondi on Boxing Day.",
+      "I pinched your chips. I did not send that text. AusPost did not either.",
+      "She'll be right is not a plan. Ask the Elf before you pay.",
+      "I eat chips off the footpath and even I would not tap a link from a stranger."
+    ],
+    "porch-pirate": [
+      "I swipe parcels off porches and even I know USPS never texts you a fee.",
+      "That toll text? Phonier than my eye patch.",
+      "Free gift card? Friend the only free thing here is the ketchup.",
+      "Put down the eggnog. Ask the Elf before you tap.",
+      "Arr. Real couriers never text you for a $2 fee. That trick was mine and now it is yours to spot."
+    ],
+    "parcel-fox": [
+      "I go through bins for a living and that text is still the worst thing I have smelled.",
+      "Royal Mail texting you for £1.99? Pull the other one. It has sleigh bells on.",
+      "Put the kettle on first. Real post can wait for a cuppa.",
+      "Mind the gap between that link and the real website.",
+      "I asked for a redelivery fee. You checked the real Royal Mail app. Foiled by a cup of tea."
+    ],
+    "parcel-gremlin": [
+      "I live in the lost parcel pile. No real courier ever texted me for coins.",
+      "That link went round the world twice and nobody wanted it.",
+      "In every language hurry up and pay means slow down.",
+      "Lost in translation? Ask the Elf before you tap.",
+      "I hid your parcel inside a fake tracking link. You used the real app. Now I just have a very lonely link."
+    ],
+    "card-shark": [
+      "Your bank will never ask for your PIN. I ask for it all the time. That is how you tell us apart."
+    ],
+    "catfish": [
+      "New number who dis? Call the old number first. Mum always picks up. I never do."
+    ],
+    "tax-weasel": [
+      "The tax office never texts about a refund. I do. And that is the whole problem with me."
+    ],
+    "snake-oil-snake": [
+      "Earn $900 a day from your couch! I tried. I have no arms and earned nothing."
+    ],
+    "cane-toad": [
+      "Bank called you? Hang up and ring the number on your card. I hate that trick so much I went warty."
+    ],
+    "drop-bear": [
+      "You won a prize in a draw you never entered? I fall on people from trees and even I think that is a stretch."
+    ],
+    "thieving-magpie": [
+      "Shiny link. Very shiny. Do not tap it. Leave the shiny stuff to me."
+    ],
+    "captain-phish": [
+      "I cast a wide net. You read the sender address. Now I am a captain with no fish."
+    ],
+    "jackpot-jester": [
+      "Pay a small fee to claim a big prize? Real prizes have no cover charge. Trust me. I am a clown."
+    ],
+    "krampus": [
+      "I check the naughty list twice as well. You just beat me to it."
+    ],
+    "nerd-elf": [
+      "Fun fact. Scammers hate the word wait. Wait ten minutes and ask someone you trust."
+    ],
+    "dodgy-galah": [
+      "I said my phone broke. You rang the old number anyway. Now I am one cooked galah."
+    ],
+    "tax-croc": [
+      "The tax office never texts you a refund link. I do. Check the teeth."
+    ],
+    "dodgy-pigeon": [
+      "Hi Mum it is me. You are ringing the old number? Coo. I was hoping you would not."
+    ],
+    "tax-ferret": [
+      "HMRC never texts you a rebate link. I do. Look at this tweed and walk away."
+    ],
+    "chip-thief-seagull": [
+      "I nick chips. I do not hand out prizes. Nobody real charges you a fee to win."
+    ],
+    "wrong-number-imp": [
+      "Hello wrong number. Do not chat back. That is how I get in."
+    ],
+    "refund-troll": [
+      "A real refund never needs a fee first. That toll is just me under a bridge."
+    ]
+  },
+  "checking": [
+    "The Elf is checking twice. Once with glasses and once without.",
+    "Asking the reindeer for a second opinion.",
+    "Looking under the sender's fake moustache.",
+    "Counting the links. Then counting them again.",
+    "{rascal} is sniffing the URL. Please hold."
+  ],
+  "tips": {
+    "parcel": "A real courier never texts you for a fee.",
+    "bank": "A real bank never asks for your PIN or your password.",
+    "family": "Ring them on the number you already have.",
+    "tax": "The tax office never texts you a refund link.",
+    "prize": "You can not win a draw you never entered."
+  },
+  "warm": "This happens to smart people every day. Let's fix it together.",
+  "bonus": "Five fast taps on me is fine. One fast tap on a strange link is not.",
+  "christmas": "Santa is off duty today. The Elf is not."
+}

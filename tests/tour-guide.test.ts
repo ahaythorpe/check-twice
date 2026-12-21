@@ -9,17 +9,11 @@ describe("the tour guide", () => {
     expect(CASTS.AU.villains[0].key).toBe("bin-chicken");
     for (const c of Object.values(CASTS)) expect(c.villains[0].types).toContain("parcel_fee");
   });
-  it("has four short jokes for each country in plain words", () => {
-    for (const jokes of Object.values(GUIDE_JOKES)) {
-      expect(jokes).toHaveLength(4);
-      for (const j of jokes) {
-        expect(j).not.toMatch(/[,—–]|\bsafe/i);
-        expect(j.length).toBeLessThan(95);
-      }
-    }
+  it("has at least four short jokes for each country", () => {
+    for (const jokes of Object.values(GUIDE_JOKES)) expect(jokes.length).toBeGreaterThanOrEqual(4); // the words are checked in jokes.test.ts
   });
   it("leads to the check box, the lesson and the Elf agents", () => {
-    const g = readFileSync("src/components/TourGuide.tsx", "utf8");
+    const g = readFileSync("src/components/TourGuide.tsx", "utf8") + readFileSync("src/components/ElfAgentsButton.tsx", "utf8");
     expect(g).toContain('href="#scan-top"');
     expect(g).toContain('"#lesson"');
     expect(g).toContain("[data-ask-elf]");

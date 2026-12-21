@@ -294,7 +294,7 @@ function Ornament({ v, i, latest = false }: { v: Version; i: number; latest?: bo
           </time>
         </div>
         <p className="rounded-xl bg-white p-3 text-[15px] ring-1 ring-line">
-          <span className={`whose whose-${v.source.split(" ")[0]}`}>{WHOSE[v.source]}</span>
+          <span className={`whose whose-${v.source.split(" ")[0]}`}>{(v.idea ? "My own idea" : WHOSE[v.source])}</span>
               <strong>What drove it: </strong>
           {v.drivenBy}
           {v.noteAt && <span className="text-muted"> Note received {v.noteAt}.</span>}
