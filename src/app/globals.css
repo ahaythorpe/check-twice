@@ -708,7 +708,7 @@ ol[aria-label="How it works"] > li { counter-increment: how; }
 .card .sticker { color: inherit; text-shadow: none; }
 
 /* The chat you type in is a little bigger than the preview so the buttons are easy to tap. */
-.phone-silver-chat { max-width: min(22rem, calc((100dvh - 9rem) * 0.466)); min-width: 17.5rem; }
+.phone-silver-chat { max-width: min(22rem, calc((100dvh - 9rem) * 0.466)); min-width: min(20.5rem, 100%); }
 
 /* ===== The home page scene (one per theme). The full page background since 15 Dec ===== */
 /* Fixed behind the whole page. On a tall screen the drawing is as wide as the screen and stands on the bottom edge with its sky colour above it.
@@ -1876,7 +1876,12 @@ main .key-card, main .key-card span { font-size: 16px; }
 
 /* The two rows at the foot of the phone: what next, and examples to send. They wrap, so no button is ever hidden past the edge. */
 .phone-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 1px 10px 5px; }
-.phone-row-name { flex: none; font-size: 14px; font-weight: 800; color: #5a4a36; }
+.phone-row-name { font-size: 15px; font-weight: 800; color: #3d3122; }
+.phone-samples { padding: 2px 0 0; }
+.phone-samples .phone-row-name { padding: 0 10px 4px; }
+.phone-next { padding: 2px 10px 6px; border-bottom: 1px solid #e6d3a8; }
+.phone-step { display: flex; width: 100%; min-height: 54px; align-items: center; gap: 6px; border-radius: 14px; border: 2px solid #0e3a2a; background: #1c5a43; padding: 5px 12px; color: #ffffff; box-shadow: 0 3px 0 #0e3a2a; }
+.phone-step:active { transform: translateY(2px); box-shadow: 0 1px 0 #0e3a2a; }
+.phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 8px; }
 .phone-chip { min-height: 44px; display: inline-flex; align-items: center; border-radius: 9999px; border: 1.5px solid #1c5a43; background: #fffdf6; padding: 0 10px; font-size: 16px; font-weight: 700; color: #1b1b1b; }
-.phone-chip-main { background: #1c5a43; color: #ffffff; }
 .phone-chip:disabled { opacity: 0.5; }

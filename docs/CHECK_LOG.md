@@ -1451,3 +1451,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: a new d-photo clip in scripts/record-clips.mjs uploads public/examples/fake-mygov-email.jpg through the camera button on /chat. A new scene in the demo60 cut. d-paste filmed again.
 - How to test: play the demo on the home page. The upload scene is about 25 seconds in.
 - Which note drove it: Bella, 21 Dec.
+
+## 👣 Clear Steps (v3.79.1)
+- What changed: phone-step, phone-grid and phone-samples in ElfChat.tsx and globals.css.
+- How to test: open /chat and press Hi Mum. One green button, four next steps, then the samples.
+- Which note drove it: Bella, 21 Dec.
