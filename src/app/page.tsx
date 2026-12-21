@@ -27,6 +27,7 @@ import { WhyWeBuiltIt } from "@/components/WhyWeBuiltIt";
 import { EmbedHero } from "@/components/EmbedHero";
 import { SMS_LINK, StartButton } from "@/components/StartButton";
 import { ChristmasThemes, LookControls, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
+import { TourGuide } from "@/components/TourGuide";
 import { VillainRow } from "@/components/VillainRow";
 import { NaughtyCast } from "@/components/NaughtyCast";
 import { checkMessageRules } from "@/lib/brain";
@@ -98,8 +99,12 @@ export default function Home() {
           </div>
           {/* Room for the snow globe right after Calm view (Bella. 20 Dec). */}
           <div aria-hidden data-globe-room className="globe-room" />
-          <ElfLesson sms={SMS_LINK} />
-          <NaughtyCast />
+          {/* Spread out (Bella. 21 Dec): the guide, the lesson and the list each have air around them. */}
+          <div data-tour className="flex w-full flex-col items-center gap-9 pb-7">
+            <TourGuide />
+            <ElfLesson sms={SMS_LINK} />
+            <NaughtyCast />
+          </div>
           <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? The same Elf is here on the web:</p>
           {/* The phone replaces the paste box (Bella. 18 Dec): one place to type. and it looks like iMessage. */}
           <div id="scan-top" className="flex w-full scroll-mt-12 flex-col items-center gap-3 pt-3 pb-1">

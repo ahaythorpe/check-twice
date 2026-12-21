@@ -39,6 +39,7 @@ export function AskElf({ sms }: { sms?: string }) {
     // Any use of the page puts it away. It covers the desk until you do something.
     const away = (e: Event) => {
       if (e.type === "pointerdown" && ((e.target as Element | null)?.closest?.(".elf-popout") || !document.querySelector("[data-elf-hello]"))) return; // not seen yet: a scroll does not use it up
+      window.clearTimeout(show); // someone who has started a check is not interrupted with a hello over their answer
       setGreet(false);
       try {
         localStorage.setItem(MET_KEY, "1");
@@ -66,6 +67,7 @@ export function AskElf({ sms }: { sms?: string }) {
     }, 4000);
     const away = (e: Event) => {
       if (e.type === "pointerdown" && ((e.target as Element | null)?.closest?.("[data-elf-tip]") || !document.querySelector("[data-elf-tip]"))) return;
+      window.clearTimeout(show);
       setTip(false);
     };
     const events = ["elf:say", "elf:card", "elf:scan", "pointerdown", "keydown"];

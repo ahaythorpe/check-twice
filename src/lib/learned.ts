@@ -31,6 +31,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.74.0",
+    name: "Local Rascals",
+    date: "2026-12-21",
+    shipped: ["A tour guide on Home: Bin Chicken, Porch Pirate, Parcel Fox or Parcel Gremlin tells a joke with a true tip in it and points to a check, the lesson or the Elf agents", "On a scam result the villain who got caught cracks a joke after what to do, with a button to the Elf agents", "The green strips are frosted glass so the scene shows through, and the cards have space between them", "The Elf's hello no longer pops up over an answer"],
+    drivenBy: "Bella on 21 Dec: more character and country humour with an Aussie Bin Chicken, lead people to the agents, spread the cards out and make the green strips see-through.",
+    source: "own testing",
+  },
+  {
     tag: "v3.73.5",
     name: "All 52 Notes",
     date: "2026-12-21",
