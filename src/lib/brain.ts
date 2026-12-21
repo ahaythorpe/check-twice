@@ -304,7 +304,7 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   if (STREET.test(text) && NEW_PLACE.test(text)) add(2, "none", "It sends you to an address and I cannot tell who sent it. Check with the person on a number you already have before you go.", hit(STREET));
   // Cut off: it stops at a colon or dots. or it is only a company's name. The part that matters is missing.
   const CUT_OFF = /[:…]\s*$|\.\.\.\s*$/;
-  if (CUT_OFF.test(text.trim()) || (brand && text.trim().split(/\s+/).length <= 2)) add(2, "none", "The message looks cut off. Send me the whole thing. with any link in it. and I will check it again.", hit(/\S+\s*$/));
+  if (CUT_OFF.test(text.trim()) || (brand && text.trim().split(/\s+/).length <= 2)) add(signals.some((x) => x.type === "family_impersonation" && x.weight < 5) ? 1 : 2, "none", "The message looks cut off. Send me the whole thing. with any link in it. and I will check it again.", hit(/\S+\s*$/)); // a boss opener that stops at a colon asks for nothing yet: NOT SURE, not NAUGHTY (PRD v53)
 
   const URGENT = /\b(urgent|immediately|pay now|act now|to avoid (return|it being returned|cancellation)|asap|final (notice|warning)|overdue|suspend(ed)?|locked|expires?|within \d+ ?(h|hrs?|hours?|days?)|\d+ ?h\b|avoid (a|an)\b.*\b(fine|penalty|fee)|legal action|arrest)/i;
   if (URGENT.test(text)) add(2, "none", "It pushes you to act fast, a classic pressure tactic.", hit(URGENT));
