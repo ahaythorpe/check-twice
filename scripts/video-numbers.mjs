@@ -17,7 +17,7 @@ const people = (list) => new Set(list.map((r) => r.who));
 // and the website can never disagree: notes only (a kind word is not a round of testing) and a note
 // sent twice is not coming back (@aratagandesblood sent the same note two minutes apart).
 const byWho = new Map();
-for (const r of rows.filter((x) => x.part !== "own")) {
+for (const r of rows.filter((x) => x.part !== "own" && x.who !== "A tester")) {
   const x = byWho.get(r.who) ?? { internal: r.part === "builder", notes: 0, back: false };
   if (!r.dupe) x.notes += 1;
   x.back ||= r.back;

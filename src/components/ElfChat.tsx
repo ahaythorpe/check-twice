@@ -2,7 +2,7 @@
 // The Elf, as a chat inside an iPhone, for people without one. It talks to the
 // same brain as iMessage (POST /api/brain) and sends the same things in the same
 // order: the verdict, the seal, then Santa's pick. The conversation lives in
-// this tab only and is gone when it closes.
+// this tab only: a refresh keeps it, closing the tab or sending STOP wipes it.
 import { MESSAGE_MAX } from "@/lib/limits";
 import { shouldAutoCheck } from "@/lib/one-tap";
 import Link from "next/link";
@@ -21,6 +21,7 @@ import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
 import { AgentTrace } from "./AgentTrace";
 import { ElfScene3D } from "./ElfScene3D";
 import { reasoning } from "@/lib/reasoning";
+import { CHAT_KEY, packChat, unpackChat } from "@/lib/chat-memory";
 
 type Line = Bubble & { id: number; from: "me" | "elf"; checked?: CheckResult }; // checked: the last bubble of a verdict shows what each Elf agent did
 const FOGGED = "My magnifying glass fogged up. Send it again?";
@@ -63,10 +64,40 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
   const end = useRef<HTMLDivElement>(null);
   const photo = useRef<HTMLInputElement>(null);
   const calm = useRef(false);
+  const keep = useRef(false); // false until the saved chat is read back, and for good after STOP
 
   useEffect(() => {
     calm.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }, []);
+
+  // A refresh keeps the conversation (a tester, 21 Dec). It lives in this tab's sessionStorage and never leaves the browser.
+  useEffect(() => {
+    let saved: ReturnType<typeof unpackChat>;
+    try {
+      saved = unpackChat(sessionStorage.getItem(CHAT_KEY));
+    } catch {
+      saved = undefined; // storage blocked: the chat just starts fresh
+    }
+    if (!saved) {
+      keep.current = true;
+      return;
+    }
+    const back = saved;
+    queueMicrotask(() => {
+      nextId.current = Math.max(...back.lines.map((l) => l.id)) + 1;
+      setLines(back.lines);
+      setLast(back.last);
+      keep.current = true;
+    });
+  }, []);
+  useEffect(() => {
+    if (!keep.current) return;
+    try {
+      sessionStorage.setItem(CHAT_KEY, packChat(lines, last));
+    } catch {
+      // full or blocked: the chat still works, it just will not survive a refresh
+    }
+  }, [lines, last]);
 
   // Keep the newest bubble in view, inside the phone only (the page never jumps).
   useEffect(() => {
@@ -112,6 +143,13 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         wait(calm.current ? 0 : 900), // long enough to see the Elf typing
       ]);
       if (result.command === "COUNTRY" && result.country) saveCountry(result.country); // "US" typed in the chat is remembered
+      if (result.command === "OPTOUT") {
+        // STOP: nothing from this chat is kept for a refresh
+        keep.current = false;
+        try {
+          sessionStorage.removeItem(CHAT_KEY);
+        } catch {}
+      }
       bubbles = chatBubbles(result);
       // On Home the card under the phone carries the rest, so the phone says it once (a tester: the card repeats the bubble).
       if (home && isVerdict(result) && !result.command) bubbles = [...bubbles.slice(0, 2), { kind: "text", text: "The full answer is on the card" }];
@@ -260,7 +298,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         >
           {/* File and camera in one: a phone offers "Take Photo" and "Photo Library". */}
           <input ref={photo} id="chat-photo" type="file" accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => { void sendPhoto(e.target.files?.[0]); e.target.value = ""; }} />
-          <button type="button" data-upload disabled={busy} onClick={() => photo.current?.click()} aria-label="Upload a photo" title="Upload a photo" className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-[#1c5a43] bg-[#fffaf0] text-[#1c5a43] disabled:opacity-50">
+          <button type="button" data-upload disabled={busy} onClick={() => photo.current?.click()} aria-label="Upload a photo" title="Upload a photo" className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-[#1c5a43] bg-[#fffaf0] text-[#1c5a43] disabled:opacity-50">
             <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
               <circle cx="12" cy="13" r="3.5" />
@@ -290,9 +328,9 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
             rows={1}
             maxLength={MESSAGE_MAX}
             placeholder={home ? "Paste a message. It checks at once" : "Paste a weird message"}
-            className="no-bar max-h-24 min-h-10 min-w-0 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
+            className="no-bar max-h-24 min-h-11 min-w-0 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
           />
-          <button type="submit" data-keep-clear disabled={busy || !draft.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">
+          <button type="submit" data-keep-clear disabled={busy || !draft.trim()} aria-label="Send" className="grid size-11 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">
             <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor">
               <path d="M3.4 20.4 21 12 3.4 3.6l1.9 6.9L14 12l-8.7 1.5z" />
             </svg>

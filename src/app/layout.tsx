@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "Check Twice: Santa's Scam Desk", url: "/" },
   twitter: { card: "summary_large_image" },
   title: "Check Twice: Santa's Scam Desk. Scam text? Text the Elf",
-  description: "Forward any weird text to Santa's Scam Desk. An Elf checks it twice and stamps it NAUGHTY or NICE in seconds. No app. No login.",
+  description: "Forward any weird text to Santa's Scam Desk. An Elf checks it twice and stamps it NAUGHTY or NICE in seconds. No app. No sign in.",
 };
 
 export const viewport: Viewport = { themeColor: "#0b2a20", viewportFit: "cover" };

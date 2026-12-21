@@ -1,6 +1,20 @@
-# Platform feedback: 42 notes from 39 internal testers (as of 19 Dec)
+# Platform feedback: 50 notes from 41 internal testers (as of 21 Dec)
+
+The Merry Shipmas inbox shows 52. Two are not in this repo yet. Five from 20 Dec have no handle on file and are listed as A tester.
 
 Read from the Merry Shipmas inbox on 19 Dec (42 notes). Every note is linked to the release that answered it, or marked as kind words with no change asked. One ask is still open: a blank embedded preview that could not be reproduced (see below). Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
+
+## New on 20 Dec
+
+| Tester | Received | What they asked | What changed |
+| --- | --- | --- | --- |
+| @bimo | 11:58 pm | Three bugs: a sink phone money ask came back LOOKS NICE, Yes flipped an unreadable NOT SURE to NICE, and the chat counted 2 signs where the card said 1. Also STOP got a NICE verdict and a refresh cleared the chat | v3.72.1 Honest Unknowns: all five fixed |
+| @duc-34 | 20 Dec | Pin a one line verdict at the top of the long card for older users | v3.66.0 Pinned Verdict |
+| A tester | 20 Dec | One clear headline and a NICE example too | v3.72.1 |
+| A tester | 20 Dec | A big Likely scam badge first | v3.71.0 Big Badge and Cover |
+| A tester | 20 Dec | A one sentence risk level for older relatives | v3.68.0 Risk At A Glance |
+| A tester | 20 Dec | See the flagged phrases inside the message | v3.67.1 Marked Words Open |
+| A tester | 20 Dec | A progress hint while it checks | v3.63.0 No Blank Wait |
 
 ## New on 19 Dec
 

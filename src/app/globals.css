@@ -1591,10 +1591,10 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 :root[data-embedded="1"] [class*="text-[10px]"],
 :root[data-embedded="1"] [class*="text-[11px]"],
 :root[data-embedded="1"] [class*="text-[12px]"],
-:root[data-embedded="1"] [class*="text-[13px]"] { font-size: 15px; line-height: 1.35; }
+:root[data-embedded="1"] [class*="text-[13px]"] { font-size: 16px; line-height: 1.35; }
 :root[data-embedded="1"] [class*="text-[14px]"] { font-size: 16px; line-height: 1.35; }
 :root[data-embedded="1"] [data-sample] { font-size: 16px; }
-:root[data-embedded="1"] .text-xs { font-size: 14px; line-height: 1.35; }
+:root[data-embedded="1"] .text-xs { font-size: 16px; line-height: 1.35; }
 :root[data-embedded="1"] .text-sm { font-size: 16px; line-height: 1.35; }
 :root[data-embedded="1"] [data-do-now] .msg-bubble { font-size: 15px; }
 
@@ -1692,3 +1692,45 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 
 /* The Why Bella built it words in plain black, not candy cane stripes (Bella. 20 Dec). */
 .cane-letters.cane-black { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #111111; -webkit-text-stroke: 0; }
+
+/* PRD v53 polish: reading text is never under 16 px and every tap target is at least 44 px.
+   Left alone: numbers inside small round badges, art and game labels, and the phone's own status bar. */
+main :is([class*="text-[10px]"], [class*="text-[11px]"], [class*="text-[12px]"], [class*="text-[12.5px]"], [class*="text-[13px]"], [class*="text-[14px]"], [class*="text-[15px]"], .text-xs, .text-sm):not([aria-hidden="true"], [aria-hidden="true"] *, .size-5) { font-size: 16px; line-height: 1.35; }
+main [data-card-title], main .hero-kicker { letter-spacing: 0.1em; }
+.risk-line, .imsg-step, .view-switch, .top-panel .top-drop { font-size: 16px; }
+.candy-tab, .xmas-card > span { font-size: 16px; }
+.xmas-card > span { text-align: center; }
+@media (max-width: 380px) { .candy-tab { font-size: 16px; } }
+@media (min-width: 640px) { .candy-tab { font-size: 17px; } }
+main summary { min-height: 44px; }
+main details:not(.top-drop, .look-details) > summary:not([class*="flex"]) { padding-block: 10px; }
+main .chip[data-sample], main .back-home, main .cane-day, main .whose, main .note-back { font-size: 16px; }
+main .back-home { min-height: 44px; display: inline-flex; align-items: center; }
+main .pair figcaption { font-size: 16px; line-height: 1.2; }
+.top-panel .top-drop > summary { min-height: 44px; }
+/* Rows of links on Progress: each link is a full size target. Links inside a sentence stay as they are. */
+main p.flex > a.underline, main a.self-start.underline { display: inline-flex; min-height: 44px; align-items: center; }
+
+/* Start First (PRD v53): on Home the six tabs are one low row above the headline. On a phone it slides sideways, with the next tab peeking in. */
+.candy-bar[data-slim] { contain: inline-size; padding: 5px; border-radius: 20px; }
+.candy-bar[data-slim] .candy-tabs { display: flex; gap: 5px; padding: 4px; border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
+.candy-bar[data-slim] .candy-tabs::-webkit-scrollbar { display: none; }
+.candy-bar[data-slim] .candy-tab { flex: 1 0 auto; min-height: 44px; padding: 2px 11px; font-size: 16px; white-space: nowrap; }
+
+/* You said and We changed in solid letters (Bella. 21 Dec: the stripes made them too busy to read). The striped border stays. */
+.cane-letters.cane-plain { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #b10f2a; -webkit-text-stroke: 0; font-size: 28px; line-height: 1.1; }
+.cane-letters.cane-plain.cane-green { color: #14532d; }
+/* More tabs to the right on a phone: say so with an arrow, so none of the six looks missing. */
+@media (max-width: 639px) {
+  .candy-bar[data-slim] { padding-right: 24px; }
+  .candy-bar[data-slim] .candy-tabs { position: relative; }
+  .candy-bar[data-slim]::after { content: "\203A"; position: absolute; right: 5px; top: 50%; transform: translateY(-54%); width: 18px; height: 32px; border-radius: 9999px; background: #1b1b1b; color: #ffffff; font-size: 24px; line-height: 27px; font-weight: 900; text-align: center; pointer-events: none; }
+}
+@media (max-width: 639px) { [data-top] .candy-bar[data-slim] { position: relative; } }
+
+/* The scene is the hero (Bella. 21 Dec: remove the green background so the UI can be seen fully). No tinted panel over it.
+   Words that sat on the panel get their own small dark backing instead, so they still read over any part of the picture. */
+.scene-sheet { background: transparent; border-color: transparent; }
+:root[data-fun="1"] .scene-sheet > section > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > footer > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > section > div > p:not(.scene-note) { width: fit-content; border-radius: 16px; background: rgb(11 42 32 / 0.9); padding: 6px 14px; color: #ffffff; text-shadow: none; }
+.scene-sheet [data-chat-link] { color: #1b1b1b; text-shadow: none; font-weight: 800; }
+:root[data-fun="1"] .scene-sheet .drawer-body > section > div > p.text-muted, :root[data-fun="1"] .scene-sheet .drawer-body > section > div > details { width: fit-content; border-radius: 16px; background: rgb(11 42 32 / 0.9); padding: 6px 14px; color: #ffffff; text-shadow: none; }

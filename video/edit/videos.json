@@ -19,7 +19,7 @@
   },
   "music": {
     "_licence": "Jingle Bells. 1857. public domain. Every note is made by scripts/video-music.py",
-    "file": "video/audio/music.mp3",
+    "file": "video/audio/music-long.mp3",
     "in": 0,
     "volume": 0.15,
     "duckTo": 0.3,
@@ -2506,7 +2506,7 @@
     },
     "x-all1": {
       "layout": "wall",
-      "dur": 8,
+      "dur": 5.5,
       "bg": "night",
       "image": "public/progress/story/all-notes-1.jpg",
       "sfx": [
@@ -2522,16 +2522,23 @@
     },
     "x-all2": {
       "layout": "wall",
-      "dur": 8,
+      "dur": 5.5,
       "bg": "night",
       "image": "public/progress/story/all-notes-2.jpg",
       "sfx": []
     },
     "x-all3": {
       "layout": "wall",
-      "dur": 8,
+      "dur": 5.5,
       "bg": "night",
       "image": "public/progress/story/all-notes-3.jpg",
+      "sfx": []
+    },
+    "x-all4": {
+      "layout": "wall",
+      "dur": 5.5,
+      "bg": "night",
+      "image": "public/progress/story/all-notes-4.jpg",
       "sfx": []
     },
     "x-live": {
@@ -2612,6 +2619,7 @@
       "x-all1",
       "x-all2",
       "x-all3",
+      "x-all4",
       "x-live",
       "x-new",
       "x-paste",

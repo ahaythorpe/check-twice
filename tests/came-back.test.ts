@@ -6,7 +6,7 @@ describe("repeat testers", () => {
   it("counts who came back from the notes themselves", () => {
     const people = repeatUsers();
     expect(people.map((p) => p.who).sort()).toEqual(["@duc-34", "@elodie", "Delia", "Shane"]);
-    expect(people.find((p) => p.who === "@duc-34")).toMatchObject({ internal: true, notes: 3 });
+    expect(people.find((p) => p.who === "@duc-34")).toMatchObject({ internal: true, notes: 4 });
     expect(people.filter((p) => !p.internal)).toHaveLength(2);
   });
 });

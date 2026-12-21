@@ -3,7 +3,7 @@
 // to it. Until then it holds the space so the page does not jump (Bella. 19 Dec: the 3D should be seen on Home).
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export function InView({ children, minHeight = 270 }: { children: ReactNode; minHeight?: number }) {
+export function InView({ children, minHeight = 270, still }: { children: ReactNode; minHeight?: number; still?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -19,7 +19,7 @@ export function InView({ children, minHeight = 270 }: { children: ReactNode; min
     return () => watch.disconnect();
   }, []);
   return (
-    <div ref={box} style={{ minHeight }} className="w-full">
+    <div ref={box} style={{ minHeight, ...(still ? { background: `url(${still}) top center / 100% auto no-repeat`, borderRadius: 24 } : {}) }} className="w-full">
       {seen ? children : null}
     </div>
   );

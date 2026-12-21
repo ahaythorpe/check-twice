@@ -1,5 +1,5 @@
 {
-  "note": "Language Elf. The commonest scam words in ten languages so the Elf can spot the same tricks it knows in English: a parcel to pay for, a locked account to verify, a password or code to hand over, a prize, a rush. Lower case. Matched as parts of words. These find warning signs. They never clear a message.",
+  "note": "Language Elf. The commonest scam words in twelve languages so the Elf can spot the same tricks it knows in English: a parcel to pay for, a locked account to verify, a password or code to hand over, a prize, a rush. Lower case. Matched as parts of words. These find warning signs. They never clear a message.",
   "languages": {
     "Persian or Dari": {"parcel": ["بسته", "مرسوله"], "pay": ["پرداخت", "هزینه"], "account": ["حساب", "کارت بانکی"], "verify": ["تأیید", "تایید"], "secret": ["رمز عبور", "رمز کارت", "پسورد", "گذرواژه"], "prize": ["برنده شده", "برنده شدید", "جایزه"], "urgent": ["فوری", "همین حالا"]},
     "Japanese": { "parcel": ["荷物", "配達", "再配達", "不在", "配送", "宅配"], "pay": ["料金", "支払", "お支払い", "手数料", "入金"], "account": ["アカウント", "口座", "停止", "凍結", "ロック", "制限"], "verify": ["確認", "認証", "更新"], "secret": ["パスワード", "暗証番号", "認証コード", "確認コード"], "prize": ["当選", "賞金"], "urgent": ["至急", "緊急", "本日中", "24時間以内"] },
@@ -11,7 +11,8 @@
     "German": { "parcel": ["paket", "lieferung", "zustellung", "sendung"], "pay": ["zahlen", "zahlung", "gebühr", "gebuehr", "zoll"], "account": ["konto", "gesperrt", "eingeschränkt"], "verify": ["bestätigen", "bestaetigen", "verifizieren", "überprüfen"], "secret": ["passwort", "kennwort", "bestätigungscode", "tan"], "prize": ["gewonnen", "gewinn"], "urgent": ["dringend", "sofort", "umgehend"] },
     "Italian": { "parcel": ["pacco", "consegna", "spedizione"], "pay": ["pagare", "pagamento", "tariffa", "dogana"], "account": ["conto", "bloccato", "sospeso"], "verify": ["verifica", "verificare", "conferma", "confermare"], "secret": ["password", "codice di verifica", "codice segreto"], "prize": ["hai vinto", "ha vinto", "premio"], "urgent": ["urgente", "subito", "immediatamente"] },
     "Portuguese": { "parcel": ["encomenda", "pacote", "entrega"], "pay": ["pagar", "pagamento", "taxa", "alfândega", "alfandega"], "account": ["conta", "bloqueada", "bloqueado", "suspensa", "suspenso"], "verify": ["verifique", "verificar", "confirme", "confirmar"], "secret": ["senha", "palavra-passe", "código de verificação", "codigo de verificacao"], "prize": ["ganhou", "prêmio", "premio"], "urgent": ["urgente", "imediatamente"] },
-    "Dutch": { "parcel": ["pakket", "bezorging", "zending"], "pay": ["betalen", "betaling", "kosten", "invoerrechten"], "account": ["rekening", "account", "geblokkeerd", "opgeschort"], "verify": ["verifieer", "verifiëren", "bevestig", "bevestigen"], "secret": ["wachtwoord", "verificatiecode", "pincode"], "prize": ["gewonnen", "prijs"], "urgent": ["dringend", "onmiddellijk", "direct"] }
+    "Dutch": { "parcel": ["pakket", "bezorging", "zending"], "pay": ["betalen", "betaling", "kosten", "invoerrechten"], "account": ["rekening", "account", "geblokkeerd", "opgeschort"], "verify": ["verifieer", "verifiëren", "bevestig", "bevestigen"], "secret": ["wachtwoord", "verificatiecode", "pincode"], "prize": ["gewonnen", "prijs"], "urgent": ["dringend", "onmiddellijk", "direct"] },
+    "Indonesian": { "parcel": ["paket", "pengiriman", "kurir", "kiriman"], "pay": ["bayar", "pembayaran", "biaya", "denda", "tagihan"], "account": ["diblokir", "dibekukan", "ditangguhkan", "rekening anda", "akun anda"], "verify": ["verifikasi", "konfirmasi", "segera login"], "secret": ["kode otp", "kata sandi", "kode verifikasi", "password"], "prize": ["anda menang", "selamat anda", "pemenang", "hadiah anda"], "urgent": ["segera", "sekarang juga", "batas waktu", "24 jam"] }
   },
   "everyday": {
     "Spanish": ["que", "de", "el", "la", "los", "por", "para", "con", "una", "esta", "está", "su", "es", "no", "hola", "aquí", "tarde", "favor"],
@@ -19,6 +20,7 @@
     "German": ["der", "die", "das", "und", "ist", "nicht", "sie", "ihr", "ihre", "bitte", "für", "mit", "ein", "eine", "wurde", "ich", "hallo", "konnte"],
     "Italian": ["il", "che", "di", "non", "per", "una", "sono", "è", "suo", "ciao", "con", "della", "gli", "questo", "tuo", "grazie", "qui", "stato"],
     "Portuguese": ["que", "não", "nao", "uma", "para", "com", "seu", "sua", "você", "voce", "está", "olá", "obrigado", "aqui", "foi", "do", "da", "em"],
-    "Dutch": ["de", "het", "een", "en", "is", "niet", "uw", "je", "voor", "met", "van", "dat", "hier", "hallo", "wij", "kan", "worden", "op"]
+    "Dutch": ["de", "het", "een", "en", "is", "niet", "uw", "je", "voor", "met", "van", "dat", "hier", "hallo", "wij", "kan", "worden", "op"],
+    "Indonesian": ["yang", "dan", "untuk", "dengan", "anda", "ini", "tidak", "akan", "dari", "halo", "terima", "kasih", "kami", "sudah", "besok", "kita", "nanti", "kalau", "ya", "aku"]
   }
 }
