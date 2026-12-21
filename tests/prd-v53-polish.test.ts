@@ -35,6 +35,10 @@ describe("PRD v53 polish", () => {
     expect(css.lastIndexOf(".scene-sheet { background: transparent;")).toBeGreaterThan(css.lastIndexOf(".scene-sheet { background: color-mix"));
     expect(css).toContain(".scene-sheet [data-chat-link] { color: #1b1b1b;");
   });
+  it("the notes over the scene are frosted glass with dark words, not green strips", () => {
+    expect(css).toMatch(/main \.scene-note,[\s\S]{0,700}backdrop-filter: blur\(9px\)/);
+    expect(css).toMatch(/rgb\(255 255 255 \/ 0\.84\)[^}]*color: #10233f/);
+  });
   it("keeps the 16 px floor and the 44 px summaries", () => {
     expect(css).toMatch(/\.text-xs, \.text-sm\):not\([^{]*\{ font-size: 16px;/);
     expect(css).toContain("main summary { min-height: 44px; }");

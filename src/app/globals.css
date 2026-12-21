@@ -1734,3 +1734,16 @@ main p.flex > a.underline, main a.self-start.underline { display: inline-flex; m
 :root[data-fun="1"] .scene-sheet > section > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > footer > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > section > div > p:not(.scene-note) { width: fit-content; border-radius: 16px; background: rgb(11 42 32 / 0.9); padding: 6px 14px; color: #ffffff; text-shadow: none; }
 .scene-sheet [data-chat-link] { color: #1b1b1b; text-shadow: none; font-weight: 800; }
 :root[data-fun="1"] .scene-sheet .drawer-body > section > div > p.text-muted, :root[data-fun="1"] .scene-sheet .drawer-body > section > div > details { width: fit-content; border-radius: 16px; background: rgb(11 42 32 / 0.9); padding: 6px 14px; color: #ffffff; text-shadow: none; }
+
+/* Frosted glass (Bella. 21 Dec: the green strips should be styled and see-through). The scene shows through a pane of ice.
+   Dark words on it. The white tint is strong enough to read over night sky, snow and beach alike. */
+:root[data-fun="1"] main .scene-note,
+:root[data-fun="1"] .scene-sheet > section > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > footer > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > section > div > p:not(.scene-note),
+:root[data-fun="1"] .scene-sheet .drawer-body > section > div > p.text-muted, :root[data-fun="1"] .scene-sheet .drawer-body > section > div > details {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.84), rgb(236 246 255 / 0.68)); color: #10233f; text-shadow: none;
+  border: 1.5px solid rgb(255 255 255 / 0.9); border-radius: 18px; padding: 7px 16px;
+  backdrop-filter: blur(9px) saturate(1.35); -webkit-backdrop-filter: blur(9px) saturate(1.35);
+  box-shadow: 0 4px 14px rgb(16 35 63 / 0.22), inset 0 1px 0 #ffffff;
+}
+:root[data-fun="1"] main .scene-note :is(a, b, strong, span) { color: inherit; text-shadow: none; }
+main .key-card, main .key-card span { font-size: 16px; }
