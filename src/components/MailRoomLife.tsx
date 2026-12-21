@@ -4,9 +4,8 @@
 // can be seen: at once on a wide screen, and on a phone when the open window onto the scene scrolls into view.
 // The post box and the sack are cut out of the painting itself and laid over the elves, so the elves really stand behind them.
 // Nothing here is in the page until this theme is picked. Reduce Motion: the elves are simply there.
-import { useEffect, useState } from "react";
 import { characterArt, gifOnce, gifStill } from "@/lib/art";
-import { useScene } from "./CountryPill";
+import { useSceneShow } from "@/lib/scene-show";
 
 type Point = [number, number];
 interface Room {
@@ -45,25 +44,7 @@ const cut = (r: Room, outline: Point[]) => ({ clipPath: `polygon(${outline.map((
 const at = (r: Room, [x, y, size]: [number, number, number], ratio = 1) => ({ left: `${(x / r.w) * 100}%`, top: `${(y / r.h) * 100}%`, width: `${(size / r.w) * 100}%`, aspectRatio: String(ratio) });
 
 export function MailRoomLife() {
-  const on = useScene() === "mail";
-  const [play, setPlay] = useState(false);
-  useEffect(() => {
-    if (!on) return;
-    const start = () => setPlay(true);
-    const gap = document.querySelector("[data-globe-room]");
-    let timer = 0;
-    let watch: IntersectionObserver | undefined;
-    if (!gap || window.innerWidth >= 900) timer = window.setTimeout(start, 700);
-    else {
-      watch = new IntersectionObserver(([e]) => e.isIntersecting && (start(), watch?.disconnect()), { threshold: 0.75 });
-      watch.observe(gap);
-    }
-    return () => {
-      window.clearTimeout(timer);
-      watch?.disconnect();
-      setPlay(false); // picked again later: it plays again
-    };
-  }, [on]);
+  const { on, play } = useSceneShow("mail");
   if (!on) return null;
   return (
     <>

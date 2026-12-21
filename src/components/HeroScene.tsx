@@ -8,6 +8,7 @@
 // v3.7.0 Elf Alive: the sky (plx-far). the middle (plx-mid) and the front
 // (plx-near) of each scene are tagged so ParallaxDriver can give them depth.
 
+import { BinNightLife } from "./BinNightLife";
 import { Floaters } from "./Floaters";
 import { MailRoomLife } from "./MailRoomLife";
 import { ParallaxDriver } from "./ParallaxDriver";
@@ -83,6 +84,10 @@ export function HeroScene() {
       {/* Santa's Mail Room, Bella's fifth theme. */}
       <div className="scene-img scene-img-mail">
         <MailRoomLife />
+      </div>
+      {/* Bin Night, Bella's sixth theme. The Bin Chicken's own street. */}
+      <div className="scene-img scene-img-bins">
+        <BinNightLife />
       </div>
       {/* Snow falls in front of the scene and behind the page. CSS hides it for the World theme and for Reduce Motion. */}
       {/* USA: snow and a lit tree at dusk */}
