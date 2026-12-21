@@ -1420,3 +1420,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: darker heavier words and more solid glass on Home. One duplicate heading id fixed.
 - How to test: open Home in Snow Globe and read the three buttons under the Bin Chicken.
 - Which note drove it: Bella, 21 Dec.
+
+## 👋 Exit Lines (v3.75.2)
+- What changed: exits in data/jokes.json and the walk off in RascalSays.tsx picks one of five villains from the message.
+- How to test: paste Dinner at 7? then Happy birthday! then See you at the cafe. Three different villains walk off. `npx vitest run tests/jokes.test.ts`.
+- Which note drove it: My own idea (Bella, 21 Dec). Not tester feedback.

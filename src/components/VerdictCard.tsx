@@ -184,7 +184,7 @@ export function VerdictCard({
 
         {/* v3.12.0: the safest action comes before the flags. */}
         <DoNow key={`now-${result.reply}`} result={result} />
-        <RascalSays key={`rascal-${result.reply}-${result.verdict}`} verdict={result.verdict} villain={result.villain} country={result.cast ?? "AU"} seed={result.reply} />
+        <RascalSays key={`rascal-${result.reply}-${result.verdict}`} verdict={result.verdict} villain={result.villain} country={result.cast ?? "AU"} seed={result.reply} message={message} />
         <TranslateHelp key={`tr-${result.reply}`} message={message} />
         {onAnswer && <ElfWorkshop key={`shop-${result.reply}`} result={result} message={message} />}
 

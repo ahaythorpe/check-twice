@@ -10,6 +10,8 @@ const TIPS = bank.tips as Record<string, string>;
 export const { warm: WARM, bonus: BONUS, christmas: CHRISTMAS, checking: CHECKING } = bank;
 
 export const jokesFor = (key: string): string[] => JOKES[villainSlug(key)] ?? [];
+// What a villain says as it walks off a NICE result. It never claims what is or is not in the message: NICE is not a promise.
+export const exitFor = (key: string): string => (bank.exits as Record<string, string>)[villainSlug(key)] ?? "";
 const forCountry = (c: CastCountry) => jokesFor(CASTS[c].villains[0].key);
 export const GUIDE_JOKES: Record<CastCountry, string[]> = { AU: forCountry("AU"), US: forCountry("US"), UK: forCountry("UK"), OTHER: forCountry("OTHER") };
 
