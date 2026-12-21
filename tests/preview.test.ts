@@ -27,7 +27,7 @@ const words = (b: { kind: string; text?: string; src?: string }) => (b.kind === 
   // Bella, 15 Dec: the phone on the home page must be the real chat you can type in. not a recording.
   it("the home page phone is the live chat. opened with the real START reply", () => {
     const page = readFileSync("src/app/page.tsx", "utf8");
-    expect(page).toContain('<ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />');
+    expect(page).toContain('<ElfChat home sms={SMS_LINK} welcome={checkMessageRules("START", { noLinks: true }).reply} />');
     expect(page).not.toContain("ChatPreview");
     const chat = readFileSync("src/components/ElfChat.tsx", "utf8");
     expect(chat).toContain('askBrain(');

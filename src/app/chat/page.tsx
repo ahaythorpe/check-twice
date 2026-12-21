@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ElfChat } from "@/components/ElfChat";
-import { StartButton } from "@/components/StartButton";
+import { SMS_LINK, StartButton } from "@/components/StartButton";
 import { checkMessageRules } from "@/lib/brain";
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function Chat() {
           No iPhone needed. Paste a weird message. <span className="text-gold">Same Elf. Same answers.</span>
         </p>
       </header>
-      <ElfChat welcome={welcome} />
+      <ElfChat welcome={welcome} sms={SMS_LINK} />
       <p className="text-center text-[13px] text-muted">Free. No sign-up. The Elf never opens your links.</p>
       <StartButton />
     </main>

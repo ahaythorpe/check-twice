@@ -114,6 +114,8 @@ Going live with Linq and Vercel: [docs/SETUP.md](docs/SETUP.md). Keys go in `.en
 
 ## Built with (disclosure)
 
+Made by **Arabell Haythorpe** ([@ahaythorpe](https://github.com/ahaythorpe) on GitHub, @arabella on Merry Shipmas).
+
 Built during Merry Shipmas: the first commit is 13 Dec 2026 and every change since is in the git history.
 
 - **AI tools used to build it:** Claude Code (most code, tests and docs, with the prompts in `docs/BUILD_PROMPT.md` and `docs/prompts/`), Claude Design (the look, `docs/design/`), ChatGPT for the art (each image and its prompt is listed in `public/art/README.md`), Kokoro TTS for the draft video voice.

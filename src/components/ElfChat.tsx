@@ -44,7 +44,7 @@ const NOT_A_PICTURE = "That file is not a picture so my magnifying glass is no h
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 // `home` is the same live chat in the phone on the home page: no back arrow and the home page phone size.
-export function ElfChat({ welcome, home = false }: { welcome: string; home?: boolean }) {
+export function ElfChat({ welcome, home = false, sms }: { welcome: string; home?: boolean; sms?: string }) {
   const [lines, setLines] = useState<Line[]>([{ id: 0, from: "elf", kind: "text", text: welcome }]);
   const [typing, setTyping] = useState(false);
   // Santa's Mail Room is the thinking sign inside the phone chat (Bella. 20 Dec). It starts a moment in, so a quick check never loads it.
@@ -62,6 +62,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
   const face = characterArt(elf.slug) ?? "/art/web/elf-detective.webp"; // shown zoomed in on the Elf's face
   const still = Boolean(useReducedMotion()); // seals show as stills for people who prefer reduced motion
   const [draft, setDraft] = useState("");
+  const [panel, setPanel] = useState<"next" | "samples" | undefined>(); // after a warning both lists stay folded so the whole chat shows
   const [more, setMore] = useState(false); // all the example messages, or just the first two
   const [last, setLast] = useState<CheckContext["last"]>();
   const nextId = useRef(1);
@@ -220,7 +221,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
   const all = samplesFor(country);
   const examples = [...all.filter((x) => /mum|mom/i.test(x.label)), ...all.filter((x) => !/mum|mom/i.test(x.label))]; // Hi Mum leads
   const chip = (x: { label: string; text: string }) => (
-    <button key={x.label} type="button" disabled={busy} onClick={() => (setMore(false), void send(x.text))} className="phone-chip">
+    <button key={x.label} type="button" disabled={busy} onClick={() => (setMore(false), setPanel(undefined), void send(x.text))} className="phone-chip">
       {x.label}
     </button>
   );
@@ -310,39 +311,63 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         {/* After a warning: what to do next, and the Elf agent to walk through it. Always: example messages to send (Bella. 21 Dec). */}
         <div className="border-t border-[#e6d3a8] bg-[#fbf3e1] pt-1.5">
           {flagged && (
-            <div role="group" aria-label="What next" className="phone-next">
-              <button type="button" data-step-through onClick={openAgents} className="phone-step">
+            <div className="phone-next">
+              <button type="button" data-next aria-expanded={panel === "next"} aria-controls="phone-next-list" onClick={() => setPanel(panel === "next" ? undefined : "next")} className="phone-step">
                 <ElfFace />
                 <span className="min-w-0 flex-1 text-left">
-                  <b className="block text-[18px] leading-tight">Step me through it</b>
-                  <span className="block text-[14px] leading-tight font-semibold">See what to do next</span>
+                  <b className="block text-[18px] leading-tight">Next: what to do</b>
+                  <span className="block text-[14px] leading-tight font-semibold">{panel === "next" ? "Tap to fold away" : `Tap to see ${sms ? 6 : 5} choices`}</span>
                 </span>
-                <span aria-hidden className="text-[22px] leading-none font-black">›</span>
+                <span aria-hidden className={`text-[18px] leading-none font-black ${panel === "next" ? "rotate-180" : ""}`}>▼</span>
               </button>
-              <div className="phone-grid">
-                {QUICK_REPLIES.filter((f) => f.send !== "DEMO").map((f) => (
-                  <button key={f.send} type="button" disabled={busy} onClick={() => send(f.send)} className="phone-chip justify-center">
-                    {f.label}
+              {panel === "next" && (
+                <div id="phone-next-list" role="group" aria-label="What next">
+                  {/* iMessage first: that is where the Elf lives, with nothing to open or paste (Bella. 21 Dec: highlight Linq). */}
+                  {sms && (
+                    <a href={sms} data-next-imessage className="phone-imessage">
+                      <span aria-hidden className="text-[22px]">💬</span>
+                      <span className="min-w-0 flex-1">
+                        <b className="block text-[17px] leading-tight">Do this in iMessage</b>
+                        <span className="block text-[14px] leading-tight font-semibold">Real texts. Powered by Linq</span>
+                      </span>
+                    </a>
+                  )}
+                  <button type="button" data-step-through onClick={() => (setPanel(undefined), openAgents())} className="phone-chip mt-1.5 w-full justify-center">
+                    Step me through it
                   </button>
-                ))}
-              </div>
+                  <div className="phone-grid">
+                    {QUICK_REPLIES.filter((f) => f.send !== "DEMO").map((f) => (
+                      <button key={f.send} type="button" disabled={busy} onClick={() => (setPanel(undefined), void send(f.send))} className="phone-chip justify-center">
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
           {/* Sample texts to send, always at the foot of the phone (Bella. 21 Dec). They wrap and never run off the edge (a tester. 16 Dec). */}
           <div role="group" aria-label="Sample texts to send" className="phone-samples">
-            <p className="phone-row-name">Tap a fake scam text to send it</p>
-            <div className="phone-row">
-              {/* After a warning the chat needs the room: one line of samples and the rest under More. */}
-              {examples.slice(0, flagged ? 1 : 3).map(chip)}
-              <button type="button" data-example-photo disabled={busy} onClick={() => void sendExample()} className="phone-chip" aria-label="Send a photo of a fake myGov email">
-                📷 {flagged ? "myGov" : "myGov email"}
+            {flagged ? (
+              <button type="button" data-samples-toggle aria-expanded={panel === "samples"} onClick={() => setPanel(panel === "samples" ? undefined : "samples")} className="phone-fold">
+                Try another fake scam text <span aria-hidden className={`inline-block ${panel === "samples" ? "rotate-180" : ""}`}>▼</span>
               </button>
-              {more && examples.slice(flagged ? 1 : 3).map(chip)}
-              {more && chip({ label: "DEMO", text: "DEMO" })}
-              <button type="button" data-more-examples aria-expanded={more} onClick={() => setMore(!more)} className="phone-chip">
-                {more ? "Less" : "More"}
-              </button>
-            </div>
+            ) : (
+              <p className="phone-row-name">Tap a fake scam text to send it</p>
+            )}
+            {(!flagged || panel === "samples") && (
+              <div className="phone-row">
+                {examples.slice(0, 3).map(chip)}
+                <button type="button" data-example-photo disabled={busy} onClick={() => (setPanel(undefined), void sendExample())} className="phone-chip" aria-label="Send a photo of a fake myGov email">
+                  📷 myGov email
+                </button>
+                {more && examples.slice(3).map(chip)}
+                {more && chip({ label: "DEMO", text: "DEMO" })}
+                <button type="button" data-more-examples aria-expanded={more} onClick={() => setMore(!more)} className="phone-chip">
+                  {more ? "Less" : "More"}
+                </button>
+              </div>
+            )}
           </div>
         </div>
         <form

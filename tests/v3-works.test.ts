@@ -135,6 +135,10 @@ describe("3. the web chat has the same options as iMessage", () => {
     expect(src).toContain("QUICK_REPLIES");
     expect(src).toContain('aria-label="Upload a photo"');
     expect(src).toContain('type="file" accept="image/*"');
+    // Bella. 21 Dec: fold the choices away so the whole chat shows, and put iMessage by Linq first inside.
+    expect(src).toContain("Next: what to do");
+    expect(src.indexOf("data-next-imessage")).toBeGreaterThan(0);
+    expect(src.indexOf("data-next-imessage")).toBeLessThan(src.indexOf("data-step-through"));
     expect(src).toContain("Sample texts to send");
     expect(src).toContain("fake myGov email");
     expect(src).toContain("Step me through it");

@@ -2,6 +2,17 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.80.0 "Next Please" - 2026-12-21
+
+Driven by: Bella on 21 Dec: make the demo video show a real upload of the fake myGov scam photo and slow it down enough for people to see. Show the next button and make clear there are further options but collapse it to see the full phone. Highlight how useful Linq is.
+
+- ▸ After a warning the whole chat shows. One green button says Next: what to do and how many choices are inside. Tap to open and tap to fold away.
+- ▸ The first choice is Do this in iMessage. Real texts powered by Linq.
+- ▸ The sample scam texts fold away too and open with one tap.
+- ▸ The demo video shows a photo going in through the camera button. The Elf reads it and stamps it NAUGHTY. The email is made up and says so.
+- ▸ The clips and the characters move slower. The paste scene is filmed again on the new phone.
+- ▸ The README says who made it.
+
 ## v3.79.1 "Clear Steps" - 2026-12-21
 
 Driven by: Bella on 21 Dec: make the step me through it buttons clearer and have the sample text messages at the bottom of the phone.
