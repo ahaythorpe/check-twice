@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.77.0 "Bin Night" - 2026-12-21
+
+Driven by: My own idea. Bella on 21 Dec painted an Aussie street on bin night for the Bin Chicken.
+
+- ▸ A sixth Christmas theme: Bin Night. Bella's painting of an Aussie street with two bins in fairy lights and a gum tree with baubles.
+- ▸ The Bin Chicken pops up behind the red bin, tosses three hot chips into the yellow bin and ducks until only his beanie and eyes show. Someone blinks in the bush. It plays once in under 1.5 s.
+- ▸ The tabs and cards get a green and gold council stripe on this theme only.
+- ▸ The six theme cards sit in two rows of three on a phone, so each one is bigger.
+- ▸ A new Bin Chicken line: Into the red bin it goes. The scammer can sort through the rubbish.
+
 ## v3.76.0 "Santa's Mail Room" - 2026-12-21
 
 Driven by: My own idea. Bella on 21 Dec painted a fifth Christmas theme and asked for elves in it.

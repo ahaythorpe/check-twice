@@ -7,13 +7,13 @@ const read = (p: string) => readFileSync(p, "utf8");
 const css = read("src/app/globals.css");
 
 describe("the Mail Room theme", () => {
-  it("is the fifth theme and the first four are still there", () => {
-    expect([...SCENES]).toEqual(["snow", "globe", "beach", "world", "mail"]);
+  it("is a theme and the first four are still there", () => {
+    expect([...SCENES]).toEqual(["snow", "globe", "beach", "world", "mail", "bins"]);
     for (const l of ["Snow", "Snow Globe", "Beach Santa", "World Santa", "Mail Room"]) expect(read("src/components/ThemeSwitcher.tsx")).toContain(`label: "${l}"`);
   });
   it("has a tall and a wide painting and a card, and survives a reload", () => {
     for (const f of ["mail-room", "mail-room-wide", "mail-room-thumb"]) expect(existsSync(`public/art/scenes/${f}.webp`)).toBe(true);
-    expect(read("src/app/layout.tsx")).toContain("(snow|globe|beach|world|mail)");
+    expect(read("src/app/layout.tsx")).toContain("(snow|globe|beach|world|mail");
   });
   it("costs nothing until it is picked", () => {
     expect(read("src/components/MailRoomLife.tsx")).toContain("if (!on) return null;");

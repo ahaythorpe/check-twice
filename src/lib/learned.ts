@@ -32,6 +32,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.77.0",
+    name: "Bin Night",
+    date: "2026-12-21",
+    shipped: ["A sixth Christmas theme: Bin Night, Bella's painting of an Aussie street with two bins in fairy lights", "The Bin Chicken pops up behind the red bin, tosses three hot chips into the yellow bin and ducks until only his beanie and eyes show", "Green and gold council stripes on this theme only, and the six theme cards sit in two rows of three on a phone"],
+    drivenBy: "My own idea. Bella on 21 Dec painted an Aussie street on bin night for the Bin Chicken.",
+    source: "own testing",
+    idea: true,
+  },
+  {
     tag: "v3.76.0",
     name: "Santa's Mail Room",
     date: "2026-12-21",
