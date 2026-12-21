@@ -5,6 +5,7 @@ import { CalmTop } from "@/components/CalmTop";
 import { CheckShortcut } from "@/components/CheckShortcut";
 import { DemoGallery } from "@/components/DemoGallery";
 import { ElfChat } from "@/components/ElfChat";
+import { ElfLesson } from "@/components/ElfLesson";
 import { GitHubMark } from "@/components/GitHubMark";
 import { GuideBar } from "@/components/GuideBar";
 import { PhoneStage, SealArt } from "@/components/HeroArt";
@@ -97,6 +98,7 @@ export default function Home() {
           </div>
           {/* Room for the snow globe right after Calm view (Bella. 20 Dec). */}
           <div aria-hidden data-globe-room className="globe-room" />
+          <ElfLesson sms={SMS_LINK} />
           <NaughtyCast />
           <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? The same Elf is here on the web:</p>
           {/* The phone replaces the paste box (Bella. 18 Dec): one place to type. and it looks like iMessage. */}

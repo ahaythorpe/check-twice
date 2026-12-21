@@ -1390,3 +1390,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: START is on the first phone screen. The tabs are one slim row on Home. Themes, country and Calm view moved under the three steps. The last six eval scams are NAUGHTY. The games fit a phone. The feedback form is on the Feedback page.
 - How to test: open Home at 375 x 667: START shows with no scroll. `npx vitest run tests/prd-v53-polish.test.ts tests/prd-v53-last-six.test.ts`, then `npm run eval` (133/134). Before and after pictures: docs/screens/v53-before and v53-after.
 - Which note drove it: Shane, @talos-ii and Delia (a busy top). The eval file (six rules). Bella, 21 Dec (feedback form and counts).
+
+## 🎓 Learn to Spot It (v3.73.3)
+- What changed: ElfLesson.tsx and lesson.ts. One made up text, four clues, one rule. Large text. Shut by default on Home.
+- How to test: open Learn to spot a scam on Home and tap Next clue four times. `npx vitest run tests/elf-lesson.test.ts`.
+- Which note drove it: Jay on the feedback form, 21 Dec.

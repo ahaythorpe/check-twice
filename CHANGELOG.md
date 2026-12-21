@@ -2,6 +2,13 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.73.3 "Learn to Spot It" - 2026-12-21
+
+Driven by: a note from Jay on the feedback form on 21 Dec: an educational method to help elderly people understand.
+
+- ▸ Learn to spot a scam on Home. The Elf goes through one Hi Mum text and shows four clues one at a time in big letters with what to do for each. It ends with one rule: ring them on the number you already have. It stays shut until you open it.
+- ▸ You said and We changed on the Feedback page are in solid letters. The tabs are one slim row on every page.
+
 ## v3.73.2 "Start First" - 2026-12-21
 
 Driven by: Shane (8 buttons at the very top was daunting), @talos-ii (a little over decorated, the iMessage screen might deserve the focus) and Delia (too much in the tabs). The six brain rules came from the eval file. The feedback links and the counts came from Bella on 21 Dec.
