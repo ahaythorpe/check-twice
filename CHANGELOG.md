@@ -2,6 +2,12 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.73.4 "Every Note Has a Card" - 2026-12-21
+
+Driven by: Bella on 21 Dec: this should have all the feedback.
+
+- ▸ You said and We changed shows every tester note we have words for, newest first. It had stopped at 18 Dec with 23 cards. It has 45 now and new notes get a card by themselves.
+
 ## v3.73.3 "Learn to Spot It" - 2026-12-21
 
 Driven by: a note from Jay on the feedback form on 21 Dec: an educational method to help elderly people understand.

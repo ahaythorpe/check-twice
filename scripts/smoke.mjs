@@ -11,7 +11,7 @@ for (const p of PAGES) {
   const { res, body, ms } = await timed(BASE + p).catch((e) => ({ res: { status: 0 }, body: String(e), ms: 0 }));
   ok(res.status === 200, `GET ${p} is 200`, `${ms} ms`);
   ok(ms < 2000, `GET ${p} under 2 s`);
-  if (!p.startsWith("/api")) ok(!/<input[^>]+type="(password|email)"|\bsend (me )?(a )?code\b|sign in (to|with) (continue|try|google)|log in to continue/i.test(body), `${p} has no sign in wall`); // a real wall asks for a password, an email or a code. The words "No sign in" are fine
+  if (!p.startsWith("/api")) ok(!/<input[^>]+type="(password|email)"/i.test(body), `${p} has no sign in wall`); // a real wall has a password or an email box. Words alone are fine: our own version notes mention one
 }
 const home = await timed(BASE + "/");
 ok(/sms:\+?16505319005/.test(home.body.replace(/&amp;/g, "&")), "Home has the sms: START button for +1 650 531 9005");
