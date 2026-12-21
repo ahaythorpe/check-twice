@@ -17,7 +17,7 @@ export interface SavedChat {
 
 export function packChat(lines: (StoredLine & { checked?: unknown })[], last?: CheckContext["last"]): string {
   const keep = lines
-    .filter((l) => l.kind === "text" || l.src.startsWith("/art/")) // the Elf's seals and stickers stay. The person's own photo goes
+    .filter((l) => l.kind === "text" || /^\/(art|examples)\//.test(l.src)) // the Elf's seals and stickers stay. The person's own photo goes
     .slice(-MAX_LINES)
     .map((l) => (l.kind === "text" ? { id: l.id, from: l.from, kind: "text", text: l.text.slice(0, MAX_TEXT) } : { id: l.id, from: l.from, kind: "image", src: l.src, alt: l.alt }));
   return JSON.stringify({ lines: keep, ...(last ? { last } : {}) });
@@ -40,7 +40,7 @@ export function unpackChat(raw: string | null | undefined): SavedChat | undefine
     const { id, from, kind, text, src, alt } = l as Record<string, unknown>;
     if (!Number.isInteger(id) || (from !== "me" && from !== "elf")) return undefined;
     if (kind === "text" && typeof text === "string" && text.length <= MAX_TEXT) out.push({ id: id as number, from, kind, text });
-    else if (kind === "image" && typeof src === "string" && /^\/art\/[\w./-]+$/.test(src) && typeof alt === "string" && alt.length <= 200) out.push({ id: id as number, from, kind, src, alt });
+    else if (kind === "image" && typeof src === "string" && /^\/(art|examples)\/[\w./-]+$/.test(src) && typeof alt === "string" && alt.length <= 200) out.push({ id: id as number, from, kind, src, alt });
     else return undefined;
   }
   const parsed = last === undefined ? undefined : parseLast(last);

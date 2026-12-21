@@ -1440,3 +1440,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: a candy cane edge and not stripes behind words on Bin Night. AskElf.tsx measures for an empty spot before it shows a bubble.
 - How to test: pick Bin Night and open Tell the Elf what to fix. Scroll any page on a phone: no bubble sits on a button.
 - Which note drove it: Bella, 21 Dec.
+
+## 📬 Bit by Bit (v3.78.0)
+- What changed: sections() in src/lib/elf-replies.ts splits a warning into short messages for iMessage and the web chat. The full reply on /api/brain and /api/turns is unchanged. Example messages and a fake myGov photo at the foot of the phone.
+- How to test: open /chat and press Hi Mum. then Fake myGov email. In iMessage text START then the Hi Mum sample.
+- Which note drove it: Bella, 21 Dec.

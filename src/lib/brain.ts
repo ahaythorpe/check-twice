@@ -627,16 +627,17 @@ export const contactFor = (brand?: string): Contact | undefined => (brand ? CONT
 // every flagged verdict (result.santa), so the verdict bubble stays short.
 // 1 = Report Elf, 2 = Phone Book Elf, 3 = Messenger Elf, BLOCK = how to block.
 const OPTIONS = {
-  1: { pick: "reply 1 and I'll write your Scamwatch report", other: "1 for your Scamwatch report" },
+  1: { pick: "reply 1 and I'll write your Scamwatch report", other: "1 to write your Scamwatch report" },
   2: { pick: "reply 2 for the real number and what to say", other: "2 for the real number and what to say" },
-  3: { pick: "reply 3 and I'll write a warning for your family", other: "3 to warn family" },
+  3: { pick: "reply 3 and I'll write a warning for your family", other: "3 to warn your family" },
 } as const;
 
+// One option on each line (Bella. 21 Dec: BLOCK was tacked on the end of a sentence and nobody knew what it did).
 export function santasPick(scamType: ScamType, brand?: string, country: Country = "AU"): string {
   const best: 1 | 2 | 3 = scamType === "family_impersonation" ? 3 : contactFor(brand)?.bank || scamType === "code_theft" ? 2 : 1;
   const others = ([1, 2, 3] as const).filter((n) => n !== best).map((n) => OPTIONS[n].other);
   // "your Scamwatch report" becomes "your FTC report" or "your fraud report" outside Australia.
-  return `🎅 Santa's pick: ${OPTIONS[best].pick}.\n\nOr ${others.join(", ")}, BLOCK for how to block.`.replace("Scamwatch report", REPORT_PLACE[country].report);
+  return [`🎅 Santa's pick: ${OPTIONS[best].pick}.`, "Or reply:", ...others, "BLOCK to stop them texting you", "STOP IT to go through every step"].join("\n\n").replace("Scamwatch report", REPORT_PLACE[country].report);
 }
 // The report links are Australian. One line for everyone else (tester note from @lyx, 13 Dec).
 export const ABROAD = "Not in Australia? US: reportfraud.ftc.gov. UK: forward the text to 7726 and report at reportfraud.police.uk.";
@@ -1026,7 +1027,9 @@ function oneCommand(cmd: Command, text: string, ctx: CheckContext): CheckResult 
   } else if (cmd === "REPORT") {
     reply = `📝 Report Elf wrote your report. Copy it into the form at scamwatch.gov.au (Report a scam):\n"${reportText(last)}"\nChange the last sentence if you clicked or paid. Lost money? Call your bank first, then report at cyber.gov.au. ${ABROAD}`;
   } else if (cmd === "BLOCK") {
-    reply = `🚫 Block them:\niPhone: ${scripts.block.iphone.steps}\nAndroid: ${scripts.block.android.steps}\nThen delete the message.`;
+    // The official steps, one on each line so they can be followed with the phone in your hand.
+    const steps = (t: string) => t.replace(/\.$/, "").split(/, (?:then )?/).map((x, i) => `${i + 1}) ${/^(open|tap|touch|scroll)/i.test(x) ? x[0].toUpperCase() + x.slice(1) : `Tap ${x}`}`).join("\n");
+    reply = `🚫 Stop them texting you. Go back to the scam message first.\n\nOn an iPhone:\n${steps(scripts.block.iphone.steps)}\n\nOn an Android phone:\n${steps(scripts.block.android.steps)}\n\nThen delete the message. They can not text you from that number again.`;
   } else {
     reply = ctx.last
       ? "Forward or paste any weird text and I'll check it twice. After a check, reply STOP IT for the steps or FAMILY for a warning to forward."

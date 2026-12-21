@@ -52,9 +52,10 @@ describe("DEMO in a chat", () => {
     await handleInbound(msg("DEMO", "d2"), send, undefined, async () => undefined);
     await handleInbound(msg("1", "d3"), send, undefined, async () => undefined);
     expect(sent[1]).toMatch(/^🎬 Demo\./);
-    expect(sent[2]).toMatch(/^🎅 Santa's pick/);
-    expect(sent[2]).not.toContain("/r/");
-    expect(sent[3]).toMatch(/^📝 Report Elf/);
+    // the sample, the verdict, what to do, the clues, then the menu: each its own short message (21 Dec)
+    expect(sent.slice(1, 6).map((t) => t.slice(0, 9))).toEqual(["🎬 Demo. ", expect.stringMatching(/^(🔴|🟡)/), "Do this n", "Warning s", expect.stringMatching(/^🎅/)]);
+    expect(sent[5]).not.toContain("/r/");
+    expect(sent[6]).toMatch(/^📝 Report Elf/);
     expect((await wallData()).caughtThisWeek).toBe(0);
     delete process.env.HASH_SECRET;
     delete process.env.VERCEL_PROJECT_PRODUCTION_URL;

@@ -19,6 +19,8 @@ import { samplesFor } from "@/lib/samples";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { noteHurt } from "@/lib/joke-mood";
 import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
+import { EXAMPLE_PHOTO } from "@/lib/example-photo";
+import { ElfFace, openAgents } from "./ElfAgentsButton";
 import { AgentTrace } from "./AgentTrace";
 import { ElfScene3D } from "./ElfScene3D";
 import { reasoning } from "@/lib/reasoning";
@@ -60,6 +62,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
   const face = characterArt(elf.slug) ?? "/art/web/elf-detective.webp"; // shown zoomed in on the Elf's face
   const still = Boolean(useReducedMotion()); // seals show as stills for people who prefer reduced motion
   const [draft, setDraft] = useState("");
+  const [more, setMore] = useState(false); // all the example messages, or just the first two
   const [last, setLast] = useState<CheckContext["last"]>();
   const nextId = useRef(1);
   const end = useRef<HTMLDivElement>(null);
@@ -128,7 +131,20 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
     return ask({ image }, { kind: "image", src: image, alt: "The photo you sent" });
   }
 
-  async function ask(body: { text: string } | { image: string }, mine: Bubble) {
+  // A made up photo of a fake myGov email, sent down the same path as a real photo so people can see how it works.
+  async function sendExample() {
+    if (busy) return;
+    const mine: Bubble = { kind: "image", src: EXAMPLE_PHOTO.src, alt: "Example photo of a fake myGov email" };
+    try {
+      const file = await (await fetch(EXAMPLE_PHOTO.src)).blob();
+      return ask({ image: await shrink(new File([file], "example.jpg", { type: "image/jpeg" })) }, mine, EXAMPLE_PHOTO.words);
+    } catch {
+      return ask({ text: EXAMPLE_PHOTO.words }, mine);
+    }
+  }
+
+  // `words`: what a known example photo says, used only if the photo reader is slow or down.
+  async function ask(body: { text: string } | { image: string }, mine: Bubble, words?: string) {
     setBusy(true);
     setReading("image" in body);
     // On Home the answer's place shows a first look at once, so nobody waits at a blank spot (a tester. 20 Dec).
@@ -140,7 +156,10 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
     let checked: CheckResult | undefined;
     try {
       const [result] = await Promise.all([
-        askBrain({ ...body, ...(last ? { last } : {}), country: effectiveCountry(), hint: browserCountry() }),
+        askBrain({ ...body, ...(last ? { last } : {}), country: effectiveCountry(), hint: browserCountry() }).catch((e) => {
+          if (!words) throw e;
+          return askBrain({ text: words, country: effectiveCountry(), hint: browserCountry() });
+        }),
         wait(calm.current ? 0 : 900), // long enough to see the Elf typing
       ]);
       if (result.command === "COUNTRY" && result.country) saveCountry(result.country); // "US" typed in the chat is remembered
@@ -176,7 +195,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
     for (const [i, bubble] of bubbles.entries()) {
       if (i > 0 && !calm.current) {
         setTyping(true);
-        await wait(700);
+        await wait(bubble.kind === "image" ? 500 : 1300); // time to read one before the next (Bella. 21 Dec)
       }
       setTyping(false);
       add("elf", bubble, i === bubbles.length - 1 ? checked : undefined);
@@ -197,6 +216,13 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
   }, [home]);
 
   const flagged = last && last.verdict !== "NICE";
+  const all = samplesFor(country);
+  const examples = [...all.filter((x) => /mum|mom/i.test(x.label)), ...all.filter((x) => !/mum|mom/i.test(x.label))]; // Hi Mum leads
+  const chip = (x: { label: string; text: string }) => (
+    <button key={x.label} type="button" disabled={busy} onClick={() => (setMore(false), void send(x.text))} className="phone-chip">
+      {x.label}
+    </button>
+  );
 
   return (
     <div data-elf-phone className={`phone-silver text-left ${home ? "" : "phone-silver-chat"}`}>
@@ -280,17 +306,37 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
           <div ref={end} />
         </div>
 
-        {/* One tap instead of typing. The same options as iMessage: 1 2 3 BLOCK DEMO after a warning. Sample scams and DEMO before one. */}
-        {(!home || flagged) && <>
-        <p className="border-t border-[#e6d3a8] bg-[#fbf3e1] px-2.5 pt-1.5 text-[11px] font-semibold text-black/50">{flagged ? "Quick replies" : "Try a fake scam text"}</p>
-        <div role="group" aria-label={flagged ? "Quick replies" : "Try a fake scam text"} className="flex flex-wrap gap-x-1 gap-y-1.5 bg-[#fbf3e1] px-2.5 pt-1">
-          {(flagged ? QUICK_REPLIES.map((f) => ({ label: f.label, send: f.send })) : [...samplesFor(country).map((s) => ({ label: s.label, send: s.text })), { label: "DEMO", send: "DEMO" }]).map((chip, i) => (
-            <button key={chip.label} type="button" disabled={busy} onClick={() => send(chip.send)} className={`gift-tag border-[1.5px] border-[#1c5a43] py-1.5 pr-2 pl-1.5 text-[12.5px] font-semibold disabled:opacity-50 ${i === 0 ? "bg-[#1c5a43] text-white" : "bg-[#fffaf0] text-[#1c5a43]"}`}>
-              {chip.label}
+        {/* After a warning: what to do next, and the Elf agent to walk through it. Always: example messages to send (Bella. 21 Dec). */}
+        <div className="border-t border-[#e6d3a8] bg-[#fbf3e1] pt-1.5">
+          {flagged && (
+            <div role="group" aria-label="What next" className="phone-row">
+              <span className="phone-row-name">Next</span>
+              <button type="button" data-step-through onClick={openAgents} className="phone-chip phone-chip-main">
+                <ElfFace />
+                Step me through it
+              </button>
+              {QUICK_REPLIES.filter((f) => f.send !== "DEMO").map((f) => (
+                <button key={f.send} type="button" disabled={busy} onClick={() => send(f.send)} className="phone-chip">
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <div role="group" aria-label="Example messages to send" className="phone-row">
+            <span className="phone-row-name">Try</span>
+            {/* Hi Mum and the photo first. The rest are one tap away, and nothing runs off the edge (a tester. 16 Dec). */}
+            {/* After a warning the chat needs the room, so Hi Mum waits under More and this stays on one line. */}
+            {!flagged && examples.slice(0, 1).map(chip)}
+            <button type="button" data-example-photo disabled={busy} onClick={() => void sendExample()} className="phone-chip">
+              📷 Fake myGov email
             </button>
-          ))}
+            {more && examples.slice(flagged ? 0 : 1).map(chip)}
+            {more && chip({ label: "DEMO", text: "DEMO" })}
+            <button type="button" data-more-examples aria-expanded={more} onClick={() => setMore(!more)} className="phone-chip">
+              {more ? "Less" : "More"}
+            </button>
+          </div>
         </div>
-        </>}
         <form
           onSubmit={(e) => {
             e.preventDefault();

@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.78.0 "Bit by Bit" - 2026-12-21
+
+Driven by: Bella on 21 Dec: the whole workflow comes at once. It needs to come bit by bit in sections so it is easier to read. Offer the Elf agent to step them through it. Improve the block button. Put example messages at the bottom of the phone. Show a fake myGov photo.
+
+- ▸ The Elf answers in short messages: the verdict, what to do now, the clues, then the choices. The same in iMessage and on the web.
+- ▸ Santa's pick is now a menu with one choice on each line.
+- ▸ BLOCK gives numbered steps for iPhone and for Android.
+- ▸ The foot of the phone has example messages to send: Hi Mum, a fake myGov email photo and more.
+- ▸ Step me through it opens the Elf agent after a warning.
+
 ## v3.77.1 "Clear Cards" - 2026-12-21
 
 Driven by: Bella on 21 Dec: no stripes behind writing. A green and red candy cane border. Make sure no buttons or tabs overlap.

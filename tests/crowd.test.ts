@@ -79,9 +79,11 @@ describe("the crowd line in a reply", () => {
     const msg = (sender: string, eventId: string) => ({ eventId, chatId: `c-${sender}`, sender, text: PARCEL, isGroup: false });
     await handleInbound(msg("+61400000001", "e1"), send, undefined, async () => undefined);
     await handleInbound(msg("+61400000002", "e2"), send, undefined, async () => undefined);
-    expect(sent[0]).not.toContain("👥");
-    expect(sent[2]).toContain("👥 2 people sent me this same fake link today.");
-    expect(sent[2]).not.toContain("auspost-redeliver.help");
+    const first = sent.findIndex((t) => t.startsWith("🎅")); // everything before the first menu went to the first person
+    expect(sent.slice(0, first).join("\n")).not.toContain("👥");
+    const second = sent.slice(first + 1).join("\n");
+    expect(second).toContain("👥 2 people sent me this same fake link today.");
+    expect(second).not.toContain("auspost-redeliver.help");
     expect(hashSender("+61400000001")).toMatch(/^u_/);
     delete process.env.HASH_SECRET;
   });

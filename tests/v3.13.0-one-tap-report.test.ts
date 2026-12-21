@@ -32,7 +32,8 @@ describe("v3.13.0 One Tap Report", () => {
 
   it("wraps the quick replies instead of hiding them past the edge", () => {
     const chat = read("src/components/ElfChat.tsx");
-    expect(chat).toMatch(/className="flex flex-wrap gap-x-1 gap-y-1\.5/);
+    expect(read("src/app/globals.css")).toMatch(/\.phone-row \{ display: flex; flex-wrap: wrap;/);
+    expect(chat).toContain('className="phone-row"');
     expect(chat).not.toMatch(/overflow-x-auto/);
   });
 });

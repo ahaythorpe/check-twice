@@ -7,7 +7,7 @@ const nice = checkMessageRules("Running 10 min late, see you at the cafe");
 
 describe("follow-ups", () => {
   it("flagged verdicts come with Santa's pick, and the verdict bubble stays short", () => {
-    expect(scam.santa).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\n\nOr 2 for the real number and what to say, 3 to warn family, BLOCK for how to block."));
+    expect(scam.santa).toBe(pw("🎅 Santa's pick: reply 1 and I'll write your Scamwatch report.\n\nOr reply:\n\n2 for the real number and what to say\n\n3 to warn your family\n\nBLOCK to stop them texting you\n\nSTOP IT to go through every step"));
     expect(scam.reply.length).toBeLessThanOrEqual(480);
   });
 
@@ -73,8 +73,8 @@ describe("follow-ups", () => {
 
   it("BLOCK gives the steps for iPhone and Android, from the makers' own help pages", () => {
     const r = checkMessageRules("BLOCK", { last: scam });
-    expect(r.reply).toContain(pw("iPhone: Open the conversation, tap the contact at the top, scroll down, then tap Block Caller."));
-    expect(r.reply).toContain(pw("Android: Touch and hold the conversation, tap Block, then Report spam, then OK."));
+    expect(r.reply).toContain("On an iPhone:\n1) Open the conversation\n2) Tap the contact at the top\n3) Scroll down\n4) Tap Block Caller");
+    expect(r.reply).toContain("On an Android phone:\n1) Touch and hold the conversation\n2) Tap Block\n3) Tap Report spam\n4) Tap OK");
   });
 
   it("numbers and YES mean nothing special without a flagged check", () => {
