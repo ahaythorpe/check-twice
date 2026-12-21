@@ -18,7 +18,7 @@ ok(/sms:\+?16505319005/.test(home.body.replace(/&amp;/g, "&")), "Home has the sm
 ok(!/app\.merryshipmas\.com\/try/.test(home.body), "Home never links to the Merry Shipmas sign in page");
 
 const turns = await timed(BASE + "/api/turns");
-ok(!/\+?\d[\d\s().-]{8,}\d|[\w.+-]+@[\w-]+\.\w+/.test(turns.body), "/api/turns shows no phone numbers or emails");
+ok(!/\+?\d[\d\s().-]{8,}\d|[\w.+-]+@[\w-]+\.\w+/.test(turns.body.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, "")), "/api/turns shows no phone numbers or emails");
 ok(!/"verdict":"NICE"[^}]*"text":"[^"]*(gift card|bitcoin|zelle|wire)/i.test(turns.body), "/api/turns shows no money scam marked NICE");
 
 const ask = (text, last) => timed(BASE + "/api/brain", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, ...(last ? { last } : {}) }) }).then((r) => ({ ...r, json: JSON.parse(r.body) }));
