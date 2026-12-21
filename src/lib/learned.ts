@@ -31,6 +31,46 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.73.3",
+    name: "Learn to Spot It",
+    date: "2026-12-21",
+    shipped: ["Learn to spot a scam on Home. The Elf goes through one Hi Mum text and shows four clues one at a time in big letters with what to do for each. It ends with one rule: ring them on the number you already have. It stays shut until you open it", "You said and We changed on the Feedback page are in solid letters. The tabs are one slim row on every page", "The green panel over the scene on Home is gone, so the snow globes show fully. Loose words have their own small backing. Open the chat on its own page is dark on cream (it was white and hard to read)", "The demo video is filmed again on the new first screen and has a new cover picture"],
+    drivenBy: "a note from Jay on the feedback form on 21 Dec: an educational method to help elderly people understand.",
+    source: "peer builder",
+  },
+  {
+    tag: "v3.73.2",
+    name: "Start First",
+    date: "2026-12-21",
+    shipped: ["Home opens with a slim tab row, the headline, No app. No sign in. the Text START button and the three steps. START was at 801 px on a 667 px phone. It is now on the first screen at every size", "The theme cards, the country picker and Calm view moved to just under the steps. All are still there and open. The snow globe gap follows them. The Elf's welcome waits until START has scrolled away", "The last six NOT SURE scams in the eval are NAUGHTY: a refund by gift card, a daily pay job, a pending payment with a number to call, a wrong number who trades crypto, a prize that wants bank details and a landlord with a new account. Eval 133 of 134. No genuine message is NAUGHTY", "Fixed on real phones: the Sleigh Run and Mail Room boxes were 606 px wide on a 390 px screen, so the right side was cut off. Both show a still picture until they load", "Reading text is 16 px or more and tap targets are 44 px on Home and on the result card", "The feedback form is on the Feedback page too, with a clear Send your feedback button and a link under every result", "Five tester notes from 20 Dec that were fixed but never listed are now counted. 50 inbox notes in all"],
+    drivenBy: "Shane (8 buttons at the very top was daunting), @talos-ii (a little over decorated, the iMessage screen might deserve the focus) and Delia (too much in the tabs). The six brain rules came from the eval file. The feedback links and the counts came from Bella on 21 Dec.",
+    source: "outside user",
+  },
+  {
+    tag: "v3.73.1",
+    name: "Straight In",
+    date: "2026-12-21",
+    shipped: ["The line under the hero says No app. No sign in. Text START to try it. The page title, the preview text and the embedded hero say No sign in too", "The README judges line leads with the live link and the Linq number. No page or share link in the app points at a Merry Shipmas sign in page, and a test now checks that", "/api/health shows the real version (it read 3.62.0 by mistake)", "New smoke script: BASE=https://check-twice.vercel.app node scripts/smoke.mjs checks every page, the START button, /api/turns, the brain, STOP and a forged webhook"],
+    drivenBy: "an outside tester on WhatsApp on 19 Dec who opened the Merry Shipmas link and hit a Sign in and Send code wall, so never reached the app. (PRD v53 Fix 2.)",
+    source: "outside user",
+  },
+  {
+    tag: "v3.73.0",
+    name: "No More Misses",
+    date: "2026-12-21",
+    shipped: ["Every case on the PRD miss list now has a test with the verdict it must get. Seven of them are in the eval file too, so it is 134 messages (83 scams, 51 genuine)", "A boss opener that stops at a colon, asking for nothing yet, is NOT SURE. A boss who goes on to ask for gift cards is still NAUGHTY", "Unknown. 1 after a NOT SURE is never re-scored to NICE (tested)"],
+    drivenBy: "Shane's investor pitch and @dlong's gift card prize (PRD v53 Fix 1), plus the money asks that showed as NICE on /api/turns.",
+    source: "outside user",
+  },
+  {
+    tag: "v3.72.1",
+    name: "Honest Unknowns",
+    date: "2026-12-21",
+    shipped: ["A broken or borrowed phone plus a money ask is NAUGHTY with no Mum or new number needed. Don't ring my old number is a warning sign. Move now counts as a money verb", "Yes on a message the Elf could not read stays NOT SURE. Knowing the sender does not help the Elf read it. This also matches the learned page: unreadable language is never NICE", "The chat and the card count the same signs. The language is never counted as one. Indonesian is named as Indonesian (it was called Italian) and Indonesian parcel scams are caught in their own words", "A bare STOP (or UNSUBSCRIBE, CANCEL, QUIT) is an opt out and gets no verdict. STOP IT is still the checklist", "A refresh keeps the web chat in that tab. Closing the tab or sending STOP clears it. A person's own photo is never kept"],
+    drivenBy: "@bimo on 20 Dec: three real bugs. A sink phone money ask was stamped LOOKS NICE. Yes to Do you know who sent this flipped an unreadable NOT SURE to NICE. The chat and the card counted different warning signs.",
+    source: "peer builder",
+  },
+  {
     tag: "v3.72.0",
     name: "Themes Back",
     date: "2026-12-20",
