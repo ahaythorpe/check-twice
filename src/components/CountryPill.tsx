@@ -64,7 +64,7 @@ export function saveCountry(c: Country | undefined) {
 // v3.11.0 Christmas Themes: the backdrop can be picked by itself. Snow. a snow
 // globe. a beach or the night globe. No pick: the backdrop follows the country.
 export const SCENE_KEY = "nn-scene";
-export const SCENES = ["snow", "globe", "beach", "world"] as const;
+export const SCENES = ["snow", "globe", "beach", "world", "mail"] as const;
 export type Scene = (typeof SCENES)[number];
 const isScene = (v: unknown): v is Scene => (SCENES as readonly unknown[]).includes(v);
 export function savedScene(): Scene | undefined {

@@ -9,6 +9,7 @@
 // (plx-near) of each scene are tagged so ParallaxDriver can give them depth.
 
 import { Floaters } from "./Floaters";
+import { MailRoomLife } from "./MailRoomLife";
 import { ParallaxDriver } from "./ParallaxDriver";
 import { SceneLife } from "./SceneLife";
 
@@ -78,6 +79,10 @@ export function HeroScene() {
       </div>
       <div className="scene-img scene-img-beach">
         <SceneLife kind="beach" />
+      </div>
+      {/* Santa's Mail Room, Bella's fifth theme. */}
+      <div className="scene-img scene-img-mail">
+        <MailRoomLife />
       </div>
       {/* Snow falls in front of the scene and behind the page. CSS hides it for the World theme and for Reduce Motion. */}
       {/* USA: snow and a lit tree at dusk */}

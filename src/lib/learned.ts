@@ -32,6 +32,15 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.76.0",
+    name: "Santa's Mail Room",
+    date: "2026-12-21",
+    shipped: ["A fifth Christmas theme: Mail Room, with two new paintings by Bella for a phone and a laptop", "The Nerd Elf tosses three letters from behind the mail sack, the Postie Elf hops behind the post box as they land and the Detective Elf stamps on the desk", "It plays once in under 1.5 s and waits on a phone until you can see the desk. Reduce Motion shows the elves standing still"],
+    drivenBy: "My own idea. Bella on 21 Dec painted a fifth Christmas theme and asked for elves in it.",
+    source: "own testing",
+    idea: true,
+  },
+  {
     tag: "v3.75.2",
     name: "Exit Lines",
     date: "2026-12-21",

@@ -85,6 +85,7 @@ const SCENE_CARDS: { s: Scene; label: string }[] = [
   { s: "globe", label: "Snow Globe" },
   { s: "beach", label: "Beach Santa" },
   { s: "world", label: "World Santa" },
+  { s: "mail", label: "Mail Room" },
 ];
 
 export function ChristmasThemes() {
@@ -94,7 +95,7 @@ export function ChristmasThemes() {
       <p id="xmas-q" className="scene-note mx-auto w-fit text-center text-[14px] font-extrabold">
         Choose your Christmas theme
       </p>
-      <div className="grid w-full grid-cols-4 gap-1.5">
+      <div className="grid w-full grid-cols-5 gap-1.5">
         {SCENE_CARDS.map((c) => (
           <button key={c.s} type="button" data-scene-card={c.s} className={`xmas-card xmas-card-${c.s}`} aria-pressed={scene === c.s} onClick={() => saveScene(scene === c.s ? undefined : c.s)}>
             {/* The night globe has no painting. so its card shows the World Santa himself. */}
