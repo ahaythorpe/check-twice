@@ -1767,3 +1767,14 @@ main .key-card, main .key-card span { font-size: 16px; }
 @keyframes tour-spin { 0% { transform: none; } 50% { transform: translateY(-22px) rotate(200deg); } 100% { transform: rotate(360deg); } }
 .gag-line { animation: gag-in 0.2s ease; }
 @keyframes gag-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Clearer words on the glass (Bella. 21 Dec: make the faint text more clear). Still see-through at the edges, but the picture
+   no longer fights the words, and the small lines are darker and heavier. */
+.tour-way { background: linear-gradient(180deg, rgb(255 255 255 / 0.96), rgb(240 247 255 / 0.9)); color: #0b1a30; font-weight: 700; }
+.tour-way b { font-weight: 900; }
+:root[data-fun="1"] main .scene-note,
+:root[data-fun="1"] .scene-sheet > section > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > footer > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > section > div > p:not(.scene-note),
+:root[data-fun="1"] .scene-sheet .drawer-body > section > div > p.text-muted, :root[data-fun="1"] .scene-sheet .drawer-body > section > div > details {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(240 247 255 / 0.88)); color: #0b1a30; font-weight: 700;
+}
+[data-elf-lesson] .text-muted, [data-game-nudge] .text-muted { color: #3f3526; }

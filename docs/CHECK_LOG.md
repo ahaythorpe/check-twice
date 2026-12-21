@@ -1415,3 +1415,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: data/jokes.json, verdict reactions in RascalSays.tsx, a line while checking, a five tap surprise, a Santa hat on 24 and 25 Dec, and no jokes after I tapped or I paid (src/lib/joke-mood.ts).
 - How to test: tap Parcel fee then Real text. Open Step by step help, answer Yes: the joke turns into the warm line. Turn on Calm view: tips only. `npx vitest run tests/jokes.test.ts`.
 - Which note drove it: My own idea (Bella, 21 Dec). Not tester feedback.
+
+## 🔍 Clear Words (v3.75.1)
+- What changed: darker heavier words and more solid glass on Home. One duplicate heading id fixed.
+- How to test: open Home in Snow Globe and read the three buttons under the Bin Chicken.
+- Which note drove it: Bella, 21 Dec.
