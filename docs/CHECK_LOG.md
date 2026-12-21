@@ -1370,3 +1370,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: the five notes missing from the lists are in with their exact words (@ilgassq, a second @aratagandesblood, @joy, @w1281683192) and @tcx is named on the kind comment. PLATFORM-NOTES opens with New on 19 Dec, inbox links now match the inbox, and the README says 42 notes from 39 internal testers. A note sent twice two minutes apart counts as a note, not as coming back.
 - How to test: open /learned and /progress: the counts say 42 notes. `npx vitest run tests/in-short.test.ts tests/came-back.test.ts`.
 - Which note drove it: Bella, 19 Dec: integrate all the feedback, she has 42.
+
+## 🐛 Honest Unknowns (v3.72.1)
+- What changed: a broken or borrowed phone plus a money ask is NAUGHTY with no Mum needed. Yes on a message the Elf cannot read stays NOT SURE. The chat and the card count the same signs. Indonesian is named correctly. A bare STOP is an opt out. A refresh keeps the web chat.
+- How to test: `npx vitest run tests/feedback-21dec.test.ts tests/chat-memory.test.ts`. POST /api/brain the sink phone message: NAUGHTY. Send STOP: an opt out reply, no seal.
+- Which note drove it: @bimo, 20 Dec 11:58 pm (inbox V51).

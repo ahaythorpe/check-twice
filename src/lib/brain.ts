@@ -33,7 +33,7 @@ export type ScamType =
   | "suspicious_link"
   | "none";
 
-export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY" | "KNOWN" | "UNKNOWN" | "PAID" | "BANK" | "UNCLEAR";
+export type Command = "STOP" | "WARN" | "REAL" | "REPORT" | "BLOCK" | "HELP" | "DEMO" | "COUNTRY" | "KNOWN" | "UNKNOWN" | "PAID" | "BANK" | "UNCLEAR" | "OPTOUT";
 
 export interface CheckResult {
   risk?: string; // how sure the Elf is and why. in one line (v3.5.8. after a tester could not tell how far to trust a NOT SURE)
@@ -56,6 +56,7 @@ export interface CheckResult {
   change?: string; // what would change the verdict, in one line (NOT SURE only)
   santa?: string; // Santa's pick: the recommended next step and the numbered options (flagged verdicts only)
   signs?: string[]; // the official warning signs found, in plain words, for the report
+  unread?: boolean; // NOT SURE only because the Elf cannot read the language. Knowing the sender cannot change that
   source: "rules" | "rules+llm";
   country?: Country; // whose reporting steps these are (AU unless the message or the person says otherwise)
   ask_country?: boolean; // true when we had nothing to go on and fell back to Australia
@@ -84,7 +85,7 @@ export interface CheckContext {
   noLinks?: boolean; // first reply in a chat: Linq allows no links or domains
   demoTurn?: number; // which demo scam to show (tests); otherwise it changes each minute
   mode?: Mode;
-  last?: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "country">; // previous check in this chat
+  last?: Pick<CheckResult, "verdict" | "scam_type" | "brand" | "signs" | "country" | "unread">; // previous check in this chat
   country?: Country; // the person told us where they are
   hint?: Country; // a soft guess: phone prefix or browser language
   assumeReadable?: boolean; // the AI layer has read a message the rules could not
@@ -349,7 +350,7 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   // Any ask for money: with an amount or a payment app ("can you PayID me $200"). a bare order ("Send money to me asap").
   // or a polite one with no amount ("can you send me the money for the excursion"). Bella's audit rule of 16 Dec: no money
   // request may ever be NICE. From the words alone a real child and a "Hi Mum" scammer read the same. so the Elf asks who sent it.
-  const MONEY_ASK = /(^|[.!?]\s+|\b(can|could|will|would) (you|u)\b[^.!?\n]{0,24}|\b(please|pls)\b[^.!?\n]{0,12}|\bneed you to\b[^.!?\n]{0,12}|\bmate\b[^.!?\n]{0,12})\b(send|transfer|wire|lend|loan|pay ?id|zelle|venmo|cash ?app)\b[^.!?\n]{0,30}([$£€]\s?\d|\b\d+ ?(dollars|bucks|quid|pounds|euros)\b)|(^|[.!?]\s+)(send|transfer|wire)\b[^.!?\n]{0,12}\b(money|cash|funds)\b|\b(can|could|will|would) (you|u)\b[^.!?\n]{0,24}\b(send|transfer|wire|lend|loan|give|spot)\b[^.!?\n]{0,20}\b(money|cash|funds)\b/im;
+  const MONEY_ASK = /(^|[.!?]\s+|\b(can|could|will|would) (you|u)\b[^.!?\n]{0,24}|\b(please|pls)\b[^.!?\n]{0,12}|\bneed you to\b[^.!?\n]{0,12}|\bmate\b[^.!?\n]{0,12})\b(send|transfer|wire|move|lend|loan|pay ?id|zelle|venmo|cash ?app)\b[^.!?\n]{0,30}([$£€]\s?\d|\b\d+ ?(dollars|bucks|quid|pounds|euros)\b)|(^|[.!?]\s+)(send|transfer|wire)\b[^.!?\n]{0,12}\b(money|cash|funds)\b|\b(can|could|will|would) (you|u)\b[^.!?\n]{0,24}\b(send|transfer|wire|lend|loan|give|spot)\b[^.!?\n]{0,20}\b(money|cash|funds)\b/im;
   const NEEDS = /\b(need|needs|short of|out of)\b[^.!?\n]{0,16}\b(bail )?money\b|\bi'?m broke\b|\bbail money\b/i;
   const moneyAsk = hit(MONEY_ASK) ?? hit(NEEDS);
   if (moneyAsk && !signals.some((x) => /asks you for money|gift card, crypto or wire/.test(x.reason))) add(2, "family_impersonation", "It asks you for money. Check with the person on a number you already have before you send anything.", moneyAsk.trim());
@@ -403,6 +404,19 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
     const excuse = hit(/\b(dropped|broke|lost|smashed) my phone\b|\bphone (is )?(broken|smashed|died)\b/i);
     if (excuse) add(0, "family_impersonation", "It gives a reason why you can't call their usual number.", excuse);
   }
+
+  // The same story with no "Mum" and no "new number": "Hi love, my phone fell in the sink so I am using a friend handset, could you
+  // move 450 pounds to this sort code". A tester sent exactly this (21 Dec) and it was stamped NICE.
+  const NEW_NUMBER_REASON = "\"New number\" messages asking for help paying something are a common impersonation scam.";
+  const PHONE_EXCUSE = /\bmy phone (fell|dropped|went|got|was|is|has)\b[^.!?\n]{0,30}\b(sink|toilet|bath|water|pool|river|sea|broke\w*|broken|dead|died|stolen|lost|smashed|cracked)\b|\b(dropped|broke|lost|smashed|cracked) my phone\b|\busing (a|my|an?other) (friend|mate|colleague|neighbour|neighbor)'?s?\b[^.!?\n]{0,20}\b(phone|handset|mobile)\b|\b(friend|mate|neighbour|neighbor)'?s? (phone|handset)\b|\bborrow(ed|ing) (a|my|his|her) (phone|handset)\b/i;
+  const NO_CALL = /\b(don'?t|do not|please don'?t|please do not|no need to|can'?t|cannot|won'?t be able to)\b[^.!?\n]{0,12}\b(ring|call|phone|text|contact)\b[^.!?\n]{0,15}\b(my )?(old|usual|normal|other|previous) (number|phone|mobile)\b/i;
+  const MOVE_MONEY = /\b(move|transfer|send|wire|pay|put|lend|loan)\b[^.!?\n]{0,30}([$£€]\s?\d|\b\d[\d,.]*\s?(dollars|bucks|quid|pounds|euros|aud|usd|gbp|eur)\b)/i;
+  const BANK_BITS = /\b(sort code|account (number|no\.?)|bsb|iban|routing number)\b/i;
+  const phoneExcuse = hit(PHONE_EXCUSE);
+  const noCall = hit(NO_CALL);
+  const paying = MOVE_MONEY.test(text) || BANK_BITS.test(text) || Boolean(moneyAsk);
+  if (phoneExcuse && paying && !signals.some((x) => x.reason === NEW_NUMBER_REASON)) add(5, "family_impersonation", NEW_NUMBER_REASON, phoneExcuse);
+  if (noCall && (paying || phoneExcuse)) add(3, "family_impersonation", "It tells you not to ring their old number. That means you can't call their usual number to check it is really them.", noCall);
 
   const CODE = /\b(verification|security|one[- ]time|otp|login|sms|\d[- ]digit) code\b|\b(card |bank(ing)? )?(password|pin|passcode)\b|\b(cvv|cvc|otp)\b|\b(card|credit card|debit card) (number|details)\b|\bexpiry( date)?\b/i;
   const warnsYou = /\b(never|don't|do not) (ask (you )?for|share)\b/i.test(text); // a real "never share this code" notice
@@ -730,7 +744,8 @@ export function elfLine(verdict: Verdict, country: Country | undefined, seed: st
 // How sure the Elf is. and why. A tester (15 Dec) saw NOT SURE on a message with several warning signs and
 // "was unsure how much to trust it". The count is of real warning signs only. never the general advice rows.
 export function riskLine(verdict: Verdict, flags: Pick<Flag, "reason">[], found?: number): string {
-  const n = found ?? flags.filter((f) => !FILLERS.includes(f.reason)).length;
+  // "I can not read this language" is about the Elf, so it is never counted as a warning sign (a tester, 21 Dec: 2 signs in chat, 1 on the card).
+  const n = found ?? flags.filter((f) => !FILLERS.includes(f.reason) && !UNREAD.test(f.reason)).length;
   const signs = `${n} warning ${n === 1 ? "sign" : "signs"}`;
   const top = n > 3 ? " The top 3 are listed." : ""; // the card lists three (@li-ning. 17 Dec)
   if (verdict === "NAUGHTY") return n ? `High risk: ${signs} found.${top} Treat it as a scam.` : "High risk. Treat it as a scam.";
@@ -744,7 +759,7 @@ export function riskLine(verdict: Verdict, flags: Pick<Flag, "reason">[], found?
 export const UNASKED_CODE = "If you did not ask for this code someone may be trying to log in. Do not share it. Check the account in the official app.";
 export const sentACode = (text: string) => /\b(verification|security|one[- ]time|log[- ]?in|sign[- ]in|authentication) (code|passcode|password|pin)\b|\bOTP\b/i.test(text) && /\b\d{4,8}\b/.test(text);
 
-export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) })), other?: string, quip?: string, code = false): { reply: string; next_step: string; actions: string[] } {
+export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string[], brand?: string, noLinks = false, villain?: Villain, flags: Pick<Flag, "reason" | "quote" | "source">[] = reasons.map((reason) => ({ reason, ...ruleFor(reason) })), other?: string, quip?: string, code = false, found?: number): { reply: string; next_step: string; actions: string[] } {
   const say = quip ? `${quip}\n\n` : "";
   if (verdict === "NAUGHTY") {
     const next_step = DO_NOW[scamType] ?? `Don't tap the link or pay. ${checkLine(brand, noLinks, other)}`;
@@ -753,7 +768,7 @@ export function buildReply(verdict: Verdict, scamType: ScamType, reasons: string
   }
   if (verdict === "NOT_SURE") {
     const next_step = DO_NOW[scamType] ?? `Don't tap links or send details yet. ${checkLine(brand, noLinks, other)}`;
-    const reply = `🟡 NOT SURE: if in doubt, don't.\n\n${riskLine(verdict, flags)}\n\n${say}${signsBlock(flags, noLinks)}Do this now: ${next_step}\n\n${ASK_SENDER_CHAT}`;
+    const reply = `🟡 NOT SURE: if in doubt, don't.\n\n${riskLine(verdict, flags, found)}\n\n${say}${signsBlock(flags, noLinks)}Do this now: ${next_step}\n\n${ASK_SENDER_CHAT}`;
     return { reply: NO_SAFE(reply), next_step, actions: ["REPORT", "REAL", "WARN", "BLOCK", "STOP"] };
   }
   const next_step = code ? UNASKED_CODE : "If it asks for money or details, check with the sender another way first.";
@@ -807,8 +822,8 @@ function toFlags(reasons: string[], signals: Signal[], text: string, country: Co
 }
 
 // Follow-ups: 1 / REPORT, 2 / REAL, 3 / FAMILY / WARN, BLOCK, STOP IT (or YES)
-// for all the steps, and START / HELP. A bare "STOP" is left alone: it is the word people
-// use to opt out, not a request for the checklist.
+// for all the steps, and START / HELP. A bare "STOP" is the word people use to opt out, not a
+// request for the checklist: it gets OPTOUT, and STOP IT is the checklist.
 // iMessage has no buttons. so the samples the web chat shows as chips are reply words there:
 // PARCEL. MUM. TOLL and so on (Bella. 15 Dec). The word is the main word of the chip's label.
 const FILLER = new Set(["HI", "FEE", "FINE", "ALERT", "REFUND", "DREAM"]);
@@ -828,6 +843,8 @@ export function parseCommand(text: string, ctx: CheckContext = {}): Command | un
   const word = t.replace(/[^A-Z0-9]/g, "");
   const flagged = ctx.last && ctx.last.verdict !== "NICE";
   if (word === "STOPIT") return flagged ? "STOP" : "HELP";
+  // A bare STOP is the word people use to opt out. It is never a message to check (a tester, 21 Dec: STOP got a NICE verdict).
+  if (/^(STOP|STOPALL|UNSUBSCRIBE|CANCEL|QUIT|OPTOUT)$/.test(word)) return "OPTOUT";
   if (word === "WARN" || word === "FAMILY") return "WARN";
   if (word === "REPORT") return "REPORT";
   if (word === "REAL") return "REAL";
@@ -904,7 +921,7 @@ export function parseCommands(text: string, ctx: CheckContext = {}): Command[] {
   for (const w of words) {
     if (REPLY_FILLER.has(w)) continue;
     const cmd = parseCommand(w, ctx);
-    if (!cmd || cmd === "DEMO" || cmd === "HELP" || cmd === "COUNTRY") return []; // a word we do not know: not a list of replies
+    if (!cmd || cmd === "DEMO" || cmd === "HELP" || cmd === "COUNTRY" || cmd === "OPTOUT") return []; // a word we do not know: not a list of replies
     if (!found.includes(cmd)) found.push(cmd);
   }
   return found.length ? found : ["UNCLEAR"];
@@ -939,6 +956,8 @@ function oneCommand(cmd: Command, text: string, ctx: CheckContext): CheckResult 
   let restamp: Verdict | undefined;
   if (cmd === "UNCLEAR") {
     reply = DID_NOT_CATCH;
+  } else if (cmd === "OPTOUT") {
+    reply = "Okay. I have stopped. I only ever answer when you message me so you will hear nothing more from me. Send START any time to begin again.";
   } else if (cmd === "PAID") {
     reply = whichBankReply(country);
   } else if (cmd === "BANK") {
@@ -953,6 +972,11 @@ function oneCommand(cmd: Command, text: string, ctx: CheckContext): CheckResult 
     } else if (last!.verdict === "NAUGHTY") {
       restamp = "NAUGHTY";
       reply = "🔴 Still NAUGHTY: the message itself is a scam. Someone you know can have their account taken over. Call them on a number you already have.";
+    } else if (last!.unread) {
+      // The doubt was that the Elf cannot read it. Who sent it does not change that (a tester, 21 Dec: Yes flipped it to NICE
+      // while the card still said wait before you tap). Only the AI layer reading it, or a person pasting it in English, can.
+      restamp = "NOT_SURE";
+      reply = "🟡 Still NOT SURE: knowing who sent it does not help me read it. I read English best so I cannot clear it. Wait before you tap anything in it. Paste it in English and I will check it properly.";
     } else if (personal) {
       restamp = "NICE";
       reply = "NICE: you know the sender and I found nothing else. One habit worth keeping: if they ever ask for money from a new number, call their old one first.";
@@ -997,9 +1021,10 @@ function oneCommand(cmd: Command, text: string, ctx: CheckContext): CheckResult 
     flags: [],
     next_step: reply,
     reply,
-    actions: cmd === "HELP" ? [] : ["REPORT", "REAL", "WARN", "BLOCK", "STOP"].filter((a) => a !== cmd),
+    actions: cmd === "HELP" || cmd === "OPTOUT" ? [] : ["REPORT", "REAL", "WARN", "BLOCK", "STOP"].filter((a) => a !== cmd),
     brand,
     command: cmd,
+    ...(last?.unread && restamp === "NOT_SURE" ? { unread: true } : {}),
     source: "rules",
     country: picked ?? country,
   };
@@ -1052,10 +1077,10 @@ export function checkMessageRules(text: string, ctx: CheckContext = {}): CheckRe
   const flags = toFlags(reasons, signals, text, where.about, other).map((f) => (foreign ? { n: f.n, reason: f.reason, ...(f.quote ? { quote: f.quote } : {}) } : f));
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const quip = elfLine(verdict, where.known ? where.country : undefined, text);
-  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other, quip, sentACode(text));
-  const score = verdict === "NICE" ? undefined : scoreOf(signals);
+  const score = verdict === "NICE" ? undefined : scoreOf(signals); // the card counts from this, so the chat does too
+  const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, brand, ctx.noLinks, villain, flags, other, quip, sentACode(text), score?.signals.length);
   const onlyUnread = unread && !score?.signals.length && verdict === "NOT_SURE";
-  return withLinkRule({ quip, risk: onlyUnread ? UNREAD_RISK : riskLine(verdict, flags, score?.signals.length), verdict, scam_type, reasons, flags, ...(score && !onlyUnread ? { score } : {}), villain, next_step, reply: onlyUnread ? reply.replace(/Medium risk:[^\n]*/, UNREAD_RISK) : reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country), ...(onlyUnread ? { change: UNREAD_CHANGES } : {}) }, ctx);
+  return withLinkRule({ quip, risk: onlyUnread ? UNREAD_RISK : riskLine(verdict, flags, score?.signals.length), verdict, scam_type, reasons, flags, ...(score && !onlyUnread ? { score } : {}), villain, next_step, reply: onlyUnread ? reply.replace(/Medium risk:[^\n]*/, UNREAD_RISK) : reply, actions, brand, source: "rules", country: where.country, cast: where.about, ...(where.known ? {} : { ask_country: true }), ...extras(verdict, scam_type, brand, flags, where.country), ...(onlyUnread ? { change: UNREAD_CHANGES, unread: true } : {}) }, ctx);
 }
 
 const SEVERITY: Record<Verdict, number> = { NICE: 0, NOT_SURE: 1, NAUGHTY: 2 };
@@ -1096,7 +1121,7 @@ export async function checkMessage(text: string, ctx: CheckContext = {}): Promis
   const villain = verdict === "NAUGHTY" ? villainFor(scam_type, where.about) : undefined;
   const quip = elfLine(verdict, where.known ? where.country : undefined, text);
   const { reply, next_step, actions } = buildReply(verdict, scam_type, reasons, rules.brand, ctx.noLinks, villain, flags, rules.brand ? undefined : brandOf(text)?.name, quip, sentACode(text));
-  return withLinkRule({ quip, risk: riskLine(verdict, flags), verdict, scam_type, reasons, flags, ...(rules.score && !llmWins ? { score: rules.score } : {}), villain, next_step, reply, actions, brand: rules.brand, source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
+  return withLinkRule({ quip, risk: riskLine(verdict, flags), verdict, scam_type, reasons, flags, ...(rules.score && !llmWins ? { score: rules.score } : {}), villain, next_step, reply, actions, brand: rules.brand, ...(rules.unread && verdict === "NOT_SURE" ? { unread: true } : {}), source: "rules+llm", country: rules.country, ask_country: rules.ask_country, ...extras(verdict, scam_type, rules.brand, flags, where.country) }, ctx);
 }
 
 // Linq go-live rule: no links or domains in the first message of a conversation.

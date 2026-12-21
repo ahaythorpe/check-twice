@@ -31,9 +31,9 @@ describe("a wrong NICE is the costly mistake", () => {
       expect(r.ask).toBe("Do you know who sent this?"); // one question settles it
     }
   });
-  it("and if you say you know the sender it is stamped NICE", () => {
+  it("and if you say you know the sender it stays NOT SURE, because knowing them does not help the Elf read it", () => {
     const unsure = checkMessageRules("お疲れ様です。今夜の夕食は7時でいいですか？");
-    expect(checkMessageRules("KNOWN", { last: unsure }).verdict).toBe("NICE");
+    expect(checkMessageRules("KNOWN", { last: unsure }).verdict).toBe("NOT_SURE"); // 21 Dec: it used to flip to NICE
   });
 });
 
@@ -112,15 +112,20 @@ describe("Language Elf: names the language and spots the same tricks in it", () 
     ["Spanish", "Hola mamá, llego tarde a cenar esta noche, guárdame un plato por favor"],
     ["French", "Coucou maman, je suis en retard pour le dîner ce soir, garde-moi une assiette"],
     ["Arabic", "مرحبا أمي، سأتأخر على العشاء الليلة"],
+    ["Indonesian", "Halo Budi, besok kita makan siang jam 12 ya. Nanti aku kabari lagi kalau ada perubahan."],
   ])("%s: a harmless message is NOT SURE, named, and asks one question. Never NICE", (language, text) => {
     const r = checkMessageRules(text);
     expect(r.verdict).toBe("NOT_SURE");
     expect(r.reasons[0]).toBe(`This looks like ${language}. I read English best so I cannot clear it.`);
     expect(r.ask).toBe("Do you know who sent this?");
-    expect(checkMessageRules("KNOWN", { last: r }).verdict).toBe("NICE");
+    // Knowing the sender does not help the Elf read it: still NOT SURE (21 Dec: Yes flipped an unreadable message to NICE).
+    const known = checkMessageRules("KNOWN", { last: r });
+    expect(r.unread).toBe(true);
+    expect(known.verdict).toBe("NOT_SURE");
+    expect(known.reply).toMatch(/Still NOT SURE/);
   });
-  it("reads ten languages and never clears any other on its own", () => {
-    expect(LANGUAGES_READ).toHaveLength(11); // ten proven in the test set. plus Persian or Dari (@rafatsayed180)
+  it("reads twelve languages and never clears any other on its own", () => {
+    expect(LANGUAGES_READ).toHaveLength(12); // ten proven in the test set. plus Persian or Dari (@rafatsayed180) and Indonesian (21 Dec: it was called Italian)
     const unknown = checkMessageRules("สวัสดีครับ วันนี้กินข้าวเย็นกี่โมงดี"); // Thai: named but not one of the ten
     expect(unknown.verdict).toBe("NOT_SURE");
     expect(unknown.reasons[0]).toContain("Thai");

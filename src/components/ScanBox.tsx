@@ -122,6 +122,13 @@ export function ScanBox({
     const show = new Promise((done) => setTimeout(done, calm ? 0 : 1400));
     try {
       const data = await askBrain({ ...body, country: effectiveCountry(), hint: browserCountry() });
+      // STOP is an opt out, not a message to stamp (a tester, 21 Dec: it got a NICE verdict).
+      if (data.command === "OPTOUT") {
+        setResult(null);
+        setText("");
+        setError(data.reply);
+        return;
+      }
       // The working. one finding at a time (a tester. 18 Dec). No waiting for people who ask for less motion.
       if (!calm) {
         let skipped = false;

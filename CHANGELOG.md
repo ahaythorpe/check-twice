@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.72.1 "Honest Unknowns" - 2026-12-21
+
+Driven by: @bimo on 20 Dec: three real bugs. A sink phone money ask was stamped LOOKS NICE. Yes to Do you know who sent this flipped an unreadable NOT SURE to NICE. The chat and the card counted different warning signs.
+
+- ▸ A broken or borrowed phone plus a money ask is NAUGHTY with no Mum or new number needed. Don't ring my old number is a warning sign. Move now counts as a money verb.
+- ▸ Yes on a message the Elf could not read stays NOT SURE. Knowing the sender does not help the Elf read it. This also matches the learned page: unreadable language is never NICE.
+- ▸ The chat and the card count the same signs. The language is never counted as one. Indonesian is named as Indonesian (it was called Italian) and Indonesian parcel scams are caught in their own words.
+- ▸ A bare STOP (or UNSUBSCRIBE, CANCEL, QUIT) is an opt out and gets no verdict. STOP IT is still the checklist.
+- ▸ A refresh keeps the web chat in that tab. Closing the tab or sending STOP clears it. A person's own photo is never kept.
+
 ## v3.72.0 "Themes Back" - 2026-12-20
 
 Driven by: Bella on 20 Dec: put the theme buttons back. A bigger gap for the snow globe. Remove the blue text. A message at the end of the game.

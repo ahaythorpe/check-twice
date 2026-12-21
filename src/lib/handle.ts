@@ -143,7 +143,7 @@ async function inspect(msg: Inbound, send: Sender, check: Check, signal: Signal,
   // KNOWN / UNKNOWN answer "Do you know who sent this?": the verdict is stamped again, with its seal.
   const verdict = isVerdict(result);
   const plan = elfPlan(result);
-  if (verdict) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs, country: result.country });
+  if (verdict) await setLast(who, { verdict: result.verdict, scam_type: result.scam_type, brand: result.brand, signs: result.signs, country: result.country, unread: result.unread });
 
   // Crowd signal: if other people sent this same scam today, say so. Counting
   // must never cost the reply, so any problem just means no extra line.

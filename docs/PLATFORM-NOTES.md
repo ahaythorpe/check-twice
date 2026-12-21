@@ -2,6 +2,13 @@
 
 Read from the Merry Shipmas inbox on 19 Dec (42 notes). Every note is linked to the release that answered it, or marked as kind words with no change asked. One ask is still open: a blank embedded preview that could not be reproduced (see below). Testers outside the hackathon are counted separately. The words of each note are in FEEDBACK.md or on the site's Feedback tab.
 
+## New on 20 Dec
+
+| Tester | Received | What they asked | What changed |
+| --- | --- | --- | --- |
+| @bimo | 11:58 pm | Three bugs: a sink phone money ask came back LOOKS NICE, Yes flipped an unreadable NOT SURE to NICE, and the chat counted 2 signs where the card said 1. Also STOP got a NICE verdict and a refresh cleared the chat | v3.72.1 Honest Unknowns: all five fixed |
+| @duc-34 | 20 Dec | Pin a one line verdict at the top of the long card for older users | v3.66.0 Pinned Verdict |
+
 ## New on 19 Dec
 
 The latest loop, newest first. Times are Sydney time, as the inbox shows them.

@@ -76,7 +76,7 @@ export async function getLast(sender: string): Promise<Last | undefined> {
 
 export async function setLast(sender: string, last: Last) {
   mem.chats.set(sender, last); // memory too, so a Redis blip mid-chat still finds it
-  await tryKv((r) => r.set(`last:${sender}`, { verdict: last.verdict, scam_type: last.scam_type, brand: last.brand, signs: last.signs, country: last.country }, { ex: LAST_TTL_S }));
+  await tryKv((r) => r.set(`last:${sender}`, { verdict: last.verdict, scam_type: last.scam_type, brand: last.brand, signs: last.signs, country: last.country, unread: last.unread }, { ex: LAST_TTL_S }));
 }
 
 export async function addTurn(turn: Turn) {
