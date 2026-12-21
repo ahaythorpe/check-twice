@@ -2,6 +2,16 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.74.0 "Local Rascals" - 2026-12-21
+
+Driven by: Bella on 21 Dec: more character and country humour with an Aussie Bin Chicken, lead people to the agents, spread the cards out and make the green strips see-through.
+
+- ▸ A tour guide on Home. The local rascal waddles, pecks and tells a joke with a true tip in it: Bin Chicken in Australia, Porch Pirate in the US, Parcel Fox in the UK and Parcel Gremlin everywhere else. Tap it for another joke.
+- ▸ It points three ways: check a message, learn the four clues or ask the Elf agents.
+- ▸ On a scam result the villain who got caught cracks a joke after what to do, with a button to the Elf agents.
+- ▸ The green strips are frosted glass, so the scene shows through. The guide, the lesson and the Naughty List have space between them.
+- ▸ The Elf's hello no longer pops up over an answer. The words in the message box are not cut off.
+
 ## v3.73.5 "All 52 Notes" - 2026-12-21
 
 Driven by: Bella on 21 Dec: find the missing inbox notes.

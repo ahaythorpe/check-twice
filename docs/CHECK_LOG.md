@@ -1405,3 +1405,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: the two missing inbox notes and the real handles for six that said A tester. Only @normanarchibald has no full quote on file, so that one keeps our summary.
 - How to test: open /learned: 52 notes at a glance. `npx vitest run tests/said-changed.test.ts tests/in-short.test.ts`.
 - Which note drove it: Bella, 21 Dec, with screenshots of the inbox.
+
+## 🐦 Local Rascals (v3.74.0)
+- What changed: TourGuide.tsx on Home, RascalSays.tsx on a scam result, frosted glass notes, more space. The plan for more teaching is in docs/TOUR-GUIDE-PLAN.md.
+- How to test: Home, tap the Bin Chicken for a new joke, then each of the three buttons. Tap Parcel fee and scroll past Do this now. `npx vitest run tests/tour-guide.test.ts`.
+- Which note drove it: Bella, 21 Dec.
