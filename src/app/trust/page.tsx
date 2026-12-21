@@ -89,9 +89,11 @@ export default function Trust() {
         <h3 className="text-[15px] font-bold">Where it falls short</h3>
         <ul className="list-disc space-y-1 pl-5 text-[15px]">
           <li>
-            It is cautious. {unsure} of the {s.scams} scams got NOT SURE rather than NAUGHTY: mostly fake bank alerts with a phone number to call, and investment or job offers with no link.
+            {unsure
+              ? `It is cautious. ${unsure} of the ${s.scams} scams got NOT SURE rather than NAUGHTY: mostly fake bank alerts with a phone number to call, and investment or job offers with no link.`
+              : `All ${s.scams} scams on this list now get NAUGHTY. The last six were fixed on 21 December using this same list, so a perfect score here does not mean it catches every scam.`}
           </li>
-          <li>The Elf reads English best. Its Language Elf names the language and knows the commonest scam words in ten more (Japanese, Chinese, Korean, Russian, Spanish, French, German, Italian, Portuguese and Dutch), so those scams can still be stamped NAUGHTY. A message it cannot fully read is never stamped NICE: it gets NOT SURE and one question. No message is sent to a translation service.</li>
+          <li>The Elf reads English best. Its Language Elf names the language and knows the commonest scam words in eleven more (Japanese, Chinese, Korean, Russian, Spanish, French, German, Italian, Portuguese, Dutch and Indonesian), so those scams can still be stamped NAUGHTY. A message it cannot fully read is never stamped NICE: it gets NOT SURE and one question. No message is sent to a translation service.</li>
           <li>The Elf was improved using these same messages, so this score shows it handles what we have seen. A brand new kind of scam can still get past it.</li>
           <li>NICE means no red flags were found. It is not a guarantee. If money has already moved, call your bank first.</li>
         </ul>

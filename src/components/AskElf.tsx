@@ -14,6 +14,7 @@ const KEEP_CLEAR = "[data-start],[data-start-number],[data-try-link],[data-do-no
 export function AskElf({ sms }: { sms?: string }) {
   const [open, setOpen] = useState(false);
   const [aside, setAside] = useState(false);
+  const [startShowing, setStartShowing] = useState(true); // on a phone the bubbles wait until START has scrolled away (PRD v53: the welcome sat on top of it)
   const button = useRef<HTMLButtonElement>(null);
   const [greet, setGreet] = useState(false); // the hello bubble. once per browser
   const [tip, setTip] = useState(false); // the short offer of help. once per visit
@@ -35,10 +36,9 @@ export function AskElf({ sms }: { sms?: string }) {
     // Not inside another page (the Merry Shipmas preview). A tester said it covered the desk (18 Dec).
     if (window.self !== window.top) return;
     const show = window.setTimeout(() => setGreet(true), 7000) // not on the first screen: START stays clear (a builder. 19 Dec);
-    const hide = window.setTimeout(() => setGreet(false), 12000); // it never hangs around
     // Any use of the page puts it away. It covers the desk until you do something.
     const away = (e: Event) => {
-      if (e.type === "pointerdown" && (e.target as Element | null)?.closest?.(".elf-popout")) return;
+      if (e.type === "pointerdown" && ((e.target as Element | null)?.closest?.(".elf-popout") || !document.querySelector("[data-elf-hello]"))) return; // not seen yet: a scroll does not use it up
       setGreet(false);
       try {
         localStorage.setItem(MET_KEY, "1");
@@ -48,7 +48,6 @@ export function AskElf({ sms }: { sms?: string }) {
     for (const e of events) window.addEventListener(e, away, { passive: true });
     return () => {
       window.clearTimeout(show);
-      window.clearTimeout(hide);
       for (const e of events) window.removeEventListener(e, away);
     };
   }, []);
@@ -65,19 +64,31 @@ export function AskElf({ sms }: { sms?: string }) {
         sessionStorage.setItem(TIP_KEY, "1");
       } catch {}
     }, 4000);
-    const hide = window.setTimeout(() => setTip(false), 14000);
     const away = (e: Event) => {
-      if (e.type === "pointerdown" && (e.target as Element | null)?.closest?.("[data-elf-tip]")) return;
+      if (e.type === "pointerdown" && ((e.target as Element | null)?.closest?.("[data-elf-tip]") || !document.querySelector("[data-elf-tip]"))) return;
       setTip(false);
     };
     const events = ["elf:say", "elf:card", "elf:scan", "pointerdown", "keydown"];
     for (const e of events) window.addEventListener(e, away, { passive: true });
     return () => {
       window.clearTimeout(show);
-      window.clearTimeout(hide);
       for (const e of events) window.removeEventListener(e, away);
     };
   }, []);
+
+  // Neither hangs around. The clock runs only while it can be seen.
+  const greetSeen = greet && !open && !startShowing;
+  const tipSeen = tip && !greet && !open && !aside && !startShowing;
+  useEffect(() => {
+    if (!greetSeen) return;
+    const hide = window.setTimeout(() => setGreet(false), 6000);
+    return () => window.clearTimeout(hide);
+  }, [greetSeen]);
+  useEffect(() => {
+    if (!tipSeen) return;
+    const hide = window.setTimeout(() => setTip(false), 10000);
+    return () => window.clearTimeout(hide);
+  }, [tipSeen]);
 
   useEffect(() => {
     let frame = 0;
@@ -91,6 +102,13 @@ export function AskElf({ sms }: { sms?: string }) {
         return r.width > 0 && r.left < me.right && r.right > me.left && r.top < me.bottom && r.bottom > me.top;
       });
       setAside(typing || covers);
+      setStartShowing(
+        window.innerWidth < 640 &&
+          [...document.querySelectorAll("[data-start]")].some((el) => {
+            const r = el.getBoundingClientRect();
+            return r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+          }),
+      );
     };
     const soon = () => {
       if (!frame) frame = requestAnimationFrame(look);
@@ -108,7 +126,7 @@ export function AskElf({ sms }: { sms?: string }) {
 
   return (
     <>
-      {greet && !open && (
+      {greetSeen && (
         <div data-elf-hello role="status" className="elf-popout">
           <button type="button" aria-label="Close hello" className="elf-popout-x" onClick={meet}>
             ×
@@ -131,7 +149,7 @@ export function AskElf({ sms }: { sms?: string }) {
           </div>
         </div>
       )}
-      {tip && !greet && !open && !aside && (
+      {tipSeen && (
         <button type="button" data-elf-tip className="elf-tip" onClick={() => (meet(), setTip(false), setOpen(true))}>
           <b className="display text-[17px]">{ELF_TIP.title}</b>
           <span className="text-[14px] leading-snug">{ELF_TIP.body}</span>

@@ -29,7 +29,7 @@ describe("Santa's Mail room on Home", () => {
   const home = readFileSync("src/app/page.tsx", "utf8");
   it("is a live 3D scene below the sleigh that loads only when scrolled to", () => {
     expect(home).toContain("data-mail-teaser");
-    expect(home).toMatch(/<InView>\s*<ElfScene3D scene="mail"/);
+    expect(home).toMatch(/<InView[^>]*>\s*<ElfScene3D scene="mail"/);
     expect(home.indexOf("data-mail-teaser")).toBeGreaterThan(home.indexOf("data-sleigh-teaser"));
     expect(home.indexOf("data-mail-teaser")).toBeGreaterThan(home.indexOf("<StartButton />"));
     expect(readFileSync("src/components/InView.tsx", "utf8")).toContain("IntersectionObserver");

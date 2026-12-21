@@ -6,8 +6,8 @@ import { describe, expect, it } from "vitest";
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 
 describe("Straight In", () => {
-  it("the home page says No app. No sign in. Text START to try it.", () => {
-    expect(readFileSync("src/app/page.tsx", "utf8")).toContain("No app. No sign in. Text START to try it.");
+  it("the home page says No app. No sign in.", () => {
+    expect(readFileSync("src/app/page.tsx", "utf8")).toContain("No app. No sign in.");
   });
   it("no page or share link in the app points to the Merry Shipmas sign in page", () => {
     for (const f of walk("src").filter((p) => /\.(tsx?|json)$/.test(p))) expect([f, /merryshipmas\.com\/(try|login|signin)/i.test(readFileSync(f, "utf8"))]).toEqual([f, false]);
@@ -20,6 +20,6 @@ describe("Straight In", () => {
     expect(top).toContain("+1 650 531 9005");
   });
   it("the copy rule holds on the new line: no commas and no em dashes", () => {
-    expect("No app. No sign in. Text START to try it.").not.toMatch(/[,—]/);
+    expect("No app. No sign in.").not.toMatch(/[,—]/);
   });
 });

@@ -25,7 +25,7 @@ import { SleighRun3D } from "@/components/SleighRun3D";
 import { WhyWeBuiltIt } from "@/components/WhyWeBuiltIt";
 import { EmbedHero } from "@/components/EmbedHero";
 import { SMS_LINK, StartButton } from "@/components/StartButton";
-import { ChristmasThemes, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
+import { ChristmasThemes, LookControls, ThemeSwitcher, ThemeTip, TopTabs } from "@/components/ThemeSwitcher";
 import { VillainRow } from "@/components/VillainRow";
 import { NaughtyCast } from "@/components/NaughtyCast";
 import { checkMessageRules } from "@/lib/brain";
@@ -50,26 +50,16 @@ export default function Home() {
           {/* The candy cane bar is the main menu (Bella. 17 Dec). Calm view is a small link at the foot of the page. */}
           <CalmTop />
           <div className="fun-top">
-            <TopTabs
-              above={
-                // The theme cards and the country, open under the tabs as before (Bella. 20 Dec: put the theme buttons back).
-                <>
-                  <ChristmasThemes />
-                  <ThemeSwitcher />
-                </>
-              }
-            />
+            <TopTabs slim />
             <CheckShortcut />
           </div>
         </div>
 
         {/* Check first (two testers. 16 Dec): the paste box and START are on the first phone screen. under the tabs and themes. */}
         <div data-check-first className="relative z-[2] flex w-full max-w-xl flex-col items-center gap-1">
-          {/* Room for the snow globe right after Calm view (Bella. 20 Dec). */}
-          <div aria-hidden data-globe-room className="globe-room" />
           <h1 className="display sticker text-center text-[1.75rem] leading-[1.05] font-bold sm:text-5xl">Scam text? Text the Elf.</h1>
           {/* iMessage first (a builder. 19 Dec: given Linq, the iMessage screen deserves the focus). The web phone below is for people without an iPhone. */}
-          <p data-imessage-first className="scene-note text-center text-[15px] font-bold text-fg">Forward any weird text to the Elf in iMessage. No app. No sign in. Text START to try it.</p>
+          <p data-imessage-first className="scene-note text-center text-[15px] font-bold text-fg">No app. No sign in.</p>
           <StartButton />
           <ol data-imessage-steps className="mt-1 flex flex-wrap justify-center gap-1.5">
             {["Text START", "Forward the weird text", "NAUGHTY or NICE in seconds"].map((t, i) => (
@@ -79,6 +69,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <p data-imessage-how className="scene-note text-center text-[15px] font-bold text-fg">Forward any weird text to the Elf in iMessage. It replies in seconds.</p>
           <p data-linq-line className="scene-note text-center text-[13px] font-bold text-fg">
             Real iMessage, powered by{" "}
             <a href="https://linqapp.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
@@ -88,7 +79,24 @@ export default function Home() {
             <Link href="/wall" className="underline underline-offset-2">
               Watch real iMessage checks
             </Link>
+            .{" "}
+            <Link href="/learned#feedback" data-feedback-link className="underline underline-offset-2">
+              Send feedback
+            </Link>
           </p>
+          {/* The theme cards, the country and Calm view, open as before and now just under the steps (PRD v53 Start First). */}
+          <div data-look className="fun-top top-panel mt-3 max-w-xl">
+            <LookControls
+              above={
+                <>
+                  <ChristmasThemes />
+                  <ThemeSwitcher />
+                </>
+              }
+            />
+          </div>
+          {/* Room for the snow globe right after Calm view (Bella. 20 Dec). */}
+          <div aria-hidden data-globe-room className="globe-room" />
           <NaughtyCast />
           <p data-no-iphone className="scene-note mt-2 text-center text-[15px] font-bold text-fg">No iPhone? The same Elf is here on the web:</p>
           {/* The phone replaces the paste box (Bella. 18 Dec): one place to type. and it looks like iMessage. */}
@@ -98,7 +106,7 @@ export default function Home() {
             </PhoneStage>
             <HomeCheck gallery={<DemoGallery />} />
             {/* The 3D sleigh flies by itself here so it can be seen (Bella. 19 Dec). Below the result and never above START. */}
-            <div data-explore className="grid w-full max-w-2xl gap-5 pt-4 sm:grid-cols-2">
+            <div data-explore className="grid grid-cols-1 w-full max-w-2xl gap-5 pt-4 sm:grid-cols-2">
             <section id="sleigh" data-sleigh-teaser aria-label="Santa's Sleigh Run" className="flex w-full scroll-mt-4 flex-col items-center gap-2">
               <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Sleigh Run</h2>
               <SleighRun3D attract />
@@ -110,7 +118,7 @@ export default function Home() {
             {/* Santa's Mail room, live on Home too. It loads only when scrolled to (Bella. 19 Dec). */}
             <section id="mail" data-mail-teaser aria-label="Santa's Mail room" className="flex w-full scroll-mt-4 flex-col items-center gap-2">
               <h2 className="display sticker text-center text-[1.5rem] leading-[1.05] font-bold sm:text-3xl">Santa&apos;s Mail Room</h2>
-              <InView>
+              <InView still="/art/web/still-mail.jpg">
                 <ElfScene3D scene="mail" caption="Your message is in the post." />
               </InView>
               <a href="#scan-top" data-mail-link className="green-btn no-underline">

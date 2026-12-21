@@ -15,7 +15,7 @@ export function FeedbackSummary() {
               <span className="shrink-0 rounded-full bg-nice/15 px-2 py-0.5 text-[13px] text-nice-ink">✓ {t.notes.length} done</span>
             </p>
             <p className="text-[14px]">{t.line}</p>
-            <p className="mt-1 text-[12px] text-muted">{t.notes.map((n) => n.replace(" ", " in ")).join(" · ")}</p>
+            <p className="mt-1 text-[12px] text-muted">{t.notes.map((n) => n.replace(/ (v[\d.]+)$/, " in $1")).join(" · ")}</p>
           </li>
         ))}
       </ul>

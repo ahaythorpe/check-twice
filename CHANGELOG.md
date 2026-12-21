@@ -2,6 +2,18 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.73.2 "Start First" - 2026-12-21
+
+Driven by: Shane (8 buttons at the very top was daunting), @talos-ii (a little over decorated, the iMessage screen might deserve the focus) and Delia (too much in the tabs). The six brain rules came from the eval file. The feedback links and the counts came from Bella on 21 Dec.
+
+- ▸ Home opens with a slim tab row, the headline, No app. No sign in. the Text START button and the three steps. START was at 801 px on a 667 px phone. It is now on the first screen at every size.
+- ▸ The theme cards, the country picker and Calm view moved to just under the steps. All are still there and open. The snow globe gap follows them. The Elf's welcome waits until START has scrolled away.
+- ▸ The last six NOT SURE scams in the eval are NAUGHTY: a refund by gift card, a daily pay job, a pending payment with a number to call, a wrong number who trades crypto, a prize that wants bank details and a landlord with a new account. Eval 133 of 134. No genuine message is NAUGHTY.
+- ▸ Fixed on real phones: the Sleigh Run and Mail Room boxes were 606 px wide on a 390 px screen, so the right side was cut off. Both show a still picture until they load.
+- ▸ Reading text is 16 px or more and tap targets are 44 px on Home and on the result card.
+- ▸ The feedback form is on the Feedback page too, with a clear Send your feedback button and a link under every result.
+- ▸ Five tester notes from 20 Dec that were fixed but never listed are now counted. 50 inbox notes in all.
+
 ## v3.73.1 "Straight In" - 2026-12-21
 
 Driven by: an outside tester on WhatsApp on 19 Dec who opened the Merry Shipmas link and hit a Sign in and Send code wall, so never reached the app. (PRD v53 Fix 2.)

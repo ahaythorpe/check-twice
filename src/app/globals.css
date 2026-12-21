@@ -1591,10 +1591,10 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 :root[data-embedded="1"] [class*="text-[10px]"],
 :root[data-embedded="1"] [class*="text-[11px]"],
 :root[data-embedded="1"] [class*="text-[12px]"],
-:root[data-embedded="1"] [class*="text-[13px]"] { font-size: 15px; line-height: 1.35; }
+:root[data-embedded="1"] [class*="text-[13px]"] { font-size: 16px; line-height: 1.35; }
 :root[data-embedded="1"] [class*="text-[14px]"] { font-size: 16px; line-height: 1.35; }
 :root[data-embedded="1"] [data-sample] { font-size: 16px; }
-:root[data-embedded="1"] .text-xs { font-size: 14px; line-height: 1.35; }
+:root[data-embedded="1"] .text-xs { font-size: 16px; line-height: 1.35; }
 :root[data-embedded="1"] .text-sm { font-size: 16px; line-height: 1.35; }
 :root[data-embedded="1"] [data-do-now] .msg-bubble { font-size: 15px; }
 
@@ -1692,3 +1692,27 @@ main > .candy-bar { position: sticky; top: 4px; z-index: 30; }
 
 /* The Why Bella built it words in plain black, not candy cane stripes (Bella. 20 Dec). */
 .cane-letters.cane-black { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #111111; -webkit-text-stroke: 0; }
+
+/* PRD v53 polish: reading text is never under 16 px and every tap target is at least 44 px.
+   Left alone: numbers inside small round badges, art and game labels, and the phone's own status bar. */
+main :is([class*="text-[10px]"], [class*="text-[11px]"], [class*="text-[12px]"], [class*="text-[12.5px]"], [class*="text-[13px]"], [class*="text-[14px]"], [class*="text-[15px]"], .text-xs, .text-sm):not([aria-hidden="true"], [aria-hidden="true"] *, .size-5) { font-size: 16px; line-height: 1.35; }
+main [data-card-title], main .hero-kicker { letter-spacing: 0.1em; }
+.risk-line, .imsg-step, .view-switch, .top-panel .top-drop { font-size: 16px; }
+.candy-tab, .xmas-card > span { font-size: 16px; }
+.xmas-card > span { text-align: center; }
+@media (max-width: 380px) { .candy-tab { font-size: 16px; } }
+@media (min-width: 640px) { .candy-tab { font-size: 17px; } }
+main summary { min-height: 44px; }
+main details:not(.top-drop, .look-details) > summary:not([class*="flex"]) { padding-block: 10px; }
+main .chip[data-sample], main .back-home, main .cane-day, main .whose, main .note-back { font-size: 16px; }
+main .back-home { min-height: 44px; display: inline-flex; align-items: center; }
+main .pair figcaption { font-size: 16px; line-height: 1.2; }
+.top-panel .top-drop > summary { min-height: 44px; }
+/* Rows of links on Progress: each link is a full size target. Links inside a sentence stay as they are. */
+main p.flex > a.underline, main a.self-start.underline, main a[href*="/releases/tag/"], main a[href*="/pull/"] { display: inline-flex; min-height: 44px; align-items: center; }
+
+/* Start First (PRD v53): on Home the six tabs are one low row above the headline. On a phone it slides sideways, with the next tab peeking in. */
+.candy-bar[data-slim] { contain: inline-size; padding: 5px; border-radius: 20px; }
+.candy-bar[data-slim] .candy-tabs { display: flex; gap: 5px; padding: 4px; border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
+.candy-bar[data-slim] .candy-tabs::-webkit-scrollbar { display: none; }
+.candy-bar[data-slim] .candy-tab { flex: 1 0 auto; min-height: 44px; padding: 2px 11px; font-size: 16px; white-space: nowrap; }

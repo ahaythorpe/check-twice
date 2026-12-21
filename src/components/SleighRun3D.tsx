@@ -343,7 +343,8 @@ export function SleighRun3D({ attract = false, sms }: { attract?: boolean; sms?:
   if (attract) {
     return (
       <div aria-hidden className="relative w-full">
-        <div ref={box} data-sleigh-attract className={`pointer-events-none h-[190px] w-full overflow-hidden rounded-3xl bg-[#15264a] ring-4 ring-white sm:h-[230px] ${mode === "still" ? "hidden" : ""}`} />
+        {/* A still of the game until it loads, so there is never a big empty box (PRD v53). */}
+        <div ref={box} data-sleigh-attract style={mode === "loading" ? { background: "#15264a url(/art/web/still-sleigh.jpg) center / cover" } : undefined} className={`pointer-events-none h-[190px] w-full overflow-hidden rounded-3xl bg-[#15264a] ring-4 ring-white sm:h-[230px] ${mode === "still" ? "hidden" : ""}`} />
         {mode === "still" && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src="/art/chatgpt/father-christmas.png" alt="" width={160} height={160} className="mx-auto h-40 w-auto" />

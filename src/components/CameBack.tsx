@@ -6,7 +6,7 @@ import { NOTES } from "@/lib/story";
 export function repeatUsers() {
   const by = new Map<string, { who: string; internal: boolean; notes: number; back: boolean }>();
   for (const n of NOTES) {
-    if (n.part === "own") continue;
+    if (n.part === "own" || n.who === "A tester") continue; // no handle on file: five of these are not one person coming back
     const x = by.get(n.who) ?? { who: n.who, internal: n.part === "builder", notes: 0, back: false };
     if (!n.dupe) x.notes += 1;
     x.back ||= Boolean(n.back);

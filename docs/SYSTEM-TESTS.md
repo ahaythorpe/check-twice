@@ -26,7 +26,7 @@ Written 21 Dec 2026 after the v3.72.1 to v3.73.1 work. Everything under "What ex
 
 ## Add next: ways to improve the app
 
-**Catch more real scams (biggest gap).** The six scams still only NOT SURE in the eval are the most common real ones: a fake order confirmation (#15), a fake recruiter (#35), a pending bank payment (#36), a wrong number romance opener (#38), a giveaway prize (#40) and a landlord who changed banks (#43). Fix those first. They are the texts a parent will actually get.
+**Grow the eval with messages the rules have never seen.** The last six misses were fixed in v3.73.2, so 133 of 134 now mostly shows the rules fit this list. Add 50 fresh real texts, score them once before touching a rule, and publish that number.
 
 **Make an unreadable message more useful.** The Elf says it cannot read a language and stops. Offer a one tap "paste the English" path, and let the AI layer read it when a key exists, still with the rule that the AI can only make a verdict stricter.
 

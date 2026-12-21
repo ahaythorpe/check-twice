@@ -298,7 +298,7 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         >
           {/* File and camera in one: a phone offers "Take Photo" and "Photo Library". */}
           <input ref={photo} id="chat-photo" type="file" accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => { void sendPhoto(e.target.files?.[0]); e.target.value = ""; }} />
-          <button type="button" data-upload disabled={busy} onClick={() => photo.current?.click()} aria-label="Upload a photo" title="Upload a photo" className="grid size-10 shrink-0 place-items-center rounded-full border-[1.5px] border-[#1c5a43] bg-[#fffaf0] text-[#1c5a43] disabled:opacity-50">
+          <button type="button" data-upload disabled={busy} onClick={() => photo.current?.click()} aria-label="Upload a photo" title="Upload a photo" className="grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] border-[#1c5a43] bg-[#fffaf0] text-[#1c5a43] disabled:opacity-50">
             <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
               <circle cx="12" cy="13" r="3.5" />
@@ -328,9 +328,9 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
             rows={1}
             maxLength={MESSAGE_MAX}
             placeholder={home ? "Paste a message. It checks at once" : "Paste a weird message"}
-            className="no-bar max-h-24 min-h-10 min-w-0 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
+            className="no-bar max-h-24 min-h-11 min-w-0 flex-1 resize-none rounded-[20px] border border-[#d8c9a6] bg-white px-3.5 py-2 text-[16px] placeholder:text-black/40"
           />
-          <button type="submit" data-keep-clear disabled={busy || !draft.trim()} aria-label="Send" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">
+          <button type="submit" data-keep-clear disabled={busy || !draft.trim()} aria-label="Send" className="grid size-11 shrink-0 place-items-center rounded-full bg-[#1c5a43] text-white disabled:bg-black/20">
             <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="currentColor">
               <path d="M3.4 20.4 21 12 3.4 3.6l1.9 6.9L14 12l-8.7 1.5z" />
             </svg>

@@ -382,7 +382,7 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   if (DELIVERY.test(text) && unknownHost && !signals.some((x) => x.quote === unknownHost || x.type === "parcel_fee" || x.type === "suspicious_link")) add(2, "parcel_fee", "It is about a delivery but the link is not a courier I know. Track it in the courier's own app.", unknownHost);
   // A wrong number that keeps chatting is how romance and investment scams begin.
   const WRONG = /\bwrong number\b[^\n]{0,80}\b(lovely|nice|pleasure|great) to (meet|chat|talk)|\bwrong number\b[^\n]{0,80}\b(anyway|you seem|what is your name|where are you from)\b/i;
-  if (WRONG.test(text) && !signals.length) add(2, "none", "A wrong number that keeps chatting is how romance and investment scams begin. Do not carry on the chat.", hit(WRONG));
+  if (WRONG.test(text) && (!signals.length || /\b(crypto|bitcoin|invest\w*|trading)\b/i.test(text))) add(2, "none", "A wrong number that keeps chatting is how romance and investment scams begin. Do not carry on the chat.", hit(WRONG));
 
   if (/\b(hi|hey|hello)\s+(mum|mom|mam|dad|mummy|daddy)\b/i.test(text) || /\bnew (phone )?number\b/i.test(text)) {
     const asksMoney = /\b(pay|bill|money|transfer|send|help|bank|urgent|zelle|venmo|cash ?app|wire|lend|rent)\b/i.test(text);
@@ -417,6 +417,19 @@ function collectSignals(text: string, assumeReadable = false): { signals: Signal
   const paying = MOVE_MONEY.test(text) || BANK_BITS.test(text) || Boolean(moneyAsk);
   if (phoneExcuse && paying && !signals.some((x) => x.reason === NEW_NUMBER_REASON)) add(5, "family_impersonation", NEW_NUMBER_REASON, phoneExcuse);
   if (noCall && (paying || phoneExcuse)) add(3, "family_impersonation", "It tells you not to ring their old number. That means you can't call their usual number to check it is really them.", noCall);
+
+  // The last six scams in the eval that were only NOT SURE (PRD v53). Each needs two things together, so an ordinary message is left alone.
+  const GIFT_REFUND = /\brefund\w*\b[^.!?\n]{0,40}\bgift ?cards?\b/i;
+  if (GIFT_REFUND.test(text)) add(3, "gift_card_or_crypto", "It says your refund comes by gift card. Real shops pay back the card you used.", hit(GIFT_REFUND));
+  const PENDING = /\b(payment|transaction|transfer|purchase|charge)\b[^!?\n]{0,60}\b(pending|on hold|processing)\b/i;
+  const CALL_NUMBER = /\bnot (you|authori[sz]ed)\b[^\n]{0,40}\b(call|ring|phone)\b[^\n]{0,25}\d[\d ]{6,}\d/i;
+  if (PENDING.test(text) && CALL_NUMBER.test(text)) add(5, "account_phishing", "It says a payment is pending and gives you a number to call. Ring the number on the back of your card instead.", hit(CALL_NUMBER));
+  const DAILY_PAY = /\b(earn|make|paid|pay)\b[^.!?\n]{0,15}[$£€]\s?\d[\d,]*(\s?(-|to)\s?[$£€]?\d[\d,]*)?\s?(daily|a day|per day|every day)\b/i;
+  if (DAILY_PAY.test(text) && /\b(hr|recruit\w*|resume|cv|job|hiring|looking for work|flexible hours)\b/i.test(text)) add(3, "job_scam", "Job offers with big daily pay out of the blue are a known scam.", hit(DAILY_PAY));
+  const PRIZE_BANK = /\b(send|give|provide|confirm|reply with)\b[^.!?\n]{0,40}\b(bank|card|account) (details|number)\b/i;
+  if (/\b(won|winner|prize|giveaway|lottery)\b/i.test(text) && PRIZE_BANK.test(text)) add(3, "prize", "It wants your bank details to claim a prize. A real prize never needs them.", hit(PRIZE_BANK));
+  const ACCOUNT_GIVEN = /\b(bsb|sort code|acc(ount)?( number| no\.?)?|iban)\b[:\s]{0,3}\d[\d -]{4,}/i;
+  if (/\b(changed|new|updated|different) (bank(s)?|bank account|account|bank details|payment details)\b/i.test(text) && ACCOUNT_GIVEN.test(text)) add(2, "account_phishing", "It puts the new account number right in the message. Ring them on a number you already have before you pay.", hit(ACCOUNT_GIVEN));
 
   const CODE = /\b(verification|security|one[- ]time|otp|login|sms|\d[- ]digit) code\b|\b(card |bank(ing)? )?(password|pin|passcode)\b|\b(cvv|cvc|otp)\b|\b(card|credit card|debit card) (number|details)\b|\bexpiry( date)?\b/i;
   const warnsYou = /\b(never|don't|do not) (ask (you )?for|share)\b/i.test(text); // a real "never share this code" notice
@@ -652,6 +665,11 @@ const SHORT: [RegExp, string | ((m: RegExpMatchArray) => string)][] = [
   [/open an attachment/, "wants you to open an attachment"],
   [/New number/, "an unknown number claiming to be family"],
   [/asks you for money/, "asks you for money"],
+  [/refund comes by gift card/, "offers a refund by gift card"],
+  [/payment is pending and gives/, "a pending payment and a number to call"],
+  [/big daily pay/, "big daily pay for an unasked job"],
+  [/bank details to claim a prize/, "wants bank details for a prize"],
+  [/account number right in the message/, "gives you a new account number"],
   [/owe money and tells you to pay by an app/, "says you owe money and wants an app payment"],
   [/says you owe money/, "says you owe money"],
   [/keep it secret/, "asks you to keep it secret"],

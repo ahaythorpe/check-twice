@@ -26,6 +26,7 @@ export function TesterBrag() {
   return (
     <div data-tester-brag className="card flex flex-col gap-2 ring-4 ring-gold">
       <p className="display text-xl font-semibold">{c.total} people tested it. {c.notes} notes. Every one answered.</p>
+      <p data-people-notes className="text-[14px] leading-snug">These boxes count people. Some people sent more than one note so there are more notes than people.</p>
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {stat.map(([n, label, note]) => (
           <li key={label} className="rounded-xl bg-white p-2.5 text-center ring-1 ring-line">

@@ -40,7 +40,7 @@ describe("v3.13.0 One Tap Report", () => {
 // Another tester on 16 Dec: "the scan box sits far down a long page. so a sticky Check a message shortcut near the top would help".
 describe("v3.13.0 Check a message shortcut", () => {
   it("sits under the theme cards and moves with the page. It is never pinned (Bella. 18 Dec)", () => {
-    expect(read("src/app/page.tsx")).toMatch(/<TopTabs\s[\s\S]*?\}\s*\/>\s*<CheckShortcut \/>/);
+    expect(read("src/app/page.tsx")).toMatch(/<TopTabs slim \/>\s*<CheckShortcut \/>/);
     const s = read("src/components/CheckShortcut.tsx");
     expect(s.match(/href="#scan-top"/g)).toHaveLength(1);
     expect(s).not.toMatch(/position: ?fixed|data-check-follow|IntersectionObserver/);

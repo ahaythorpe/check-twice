@@ -120,10 +120,12 @@ export const TABS = [
   { href: "/trust", label: "Trust" },
 ] as const;
 
-export function TopTabs({ current = "/", above }: { current?: string; above?: React.ReactNode }) {
+// `slim` is Home (PRD v53 Start First. Shane: "8 buttons at the very top ... daunting"): all six tabs in one low row,
+// and the look controls move to just under the three steps.
+export function TopTabs({ current = "/", above, slim = false }: { current?: string; above?: React.ReactNode; slim?: boolean }) {
   return (
     <>
-    <nav aria-label="Pages" data-top-tabs className="candy-bar w-full">
+    <nav aria-label="Pages" data-top-tabs data-slim={slim || undefined} className="candy-bar w-full">
       <div className="candy-tabs">
         {TABS.map((t) => (
           <Link key={t.href} href={t.href} aria-current={t.href === current ? "page" : undefined} className="candy-tab">
@@ -132,6 +134,14 @@ export function TopTabs({ current = "/", above }: { current?: string; above?: Re
         ))}
       </div>
     </nav>
+    {!slim && <LookControls above={above} />}
+    </>
+  );
+}
+
+export function LookControls({ above }: { above?: React.ReactNode }) {
+  return (
+    <>
     {/* Themes and the country sit above Calm view (Bella. 18 Dec). */}
     {above}
     {/* The one Calm view switch on the page (a tester: it repeated five times). */}

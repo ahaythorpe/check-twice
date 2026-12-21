@@ -1385,3 +1385,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: No app. No sign in. Text START to try it. under the hero. The README leads with the live link and the Linq number. /api/health shows the real version. A smoke script checks the live site.
 - How to test: `npx vitest run tests/prd-v53-straight-in.test.ts`, then `BASE=http://localhost:3000 node scripts/smoke.mjs`.
 - Which note drove it: an outside tester on WhatsApp (19 Dec) who hit the Merry Shipmas sign in wall.
+
+## 🚦 Start First (v3.73.2)
+- What changed: START is on the first phone screen. The tabs are one slim row on Home. Themes, country and Calm view moved under the three steps. The last six eval scams are NAUGHTY. The games fit a phone. The feedback form is on the Feedback page.
+- How to test: open Home at 375 x 667: START shows with no scroll. `npx vitest run tests/prd-v53-polish.test.ts tests/prd-v53-last-six.test.ts`, then `npm run eval` (133/134). Before and after pictures: docs/screens/v53-before and v53-after.
+- Which note drove it: Shane, @talos-ii and Delia (a busy top). The eval file (six rules). Bella, 21 Dec (feedback form and counts).

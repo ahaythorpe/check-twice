@@ -1,5 +1,8 @@
 // /learned: the version timeline. Each version shows what shipped and the note
 // that caused it. Static: the data lives in src/lib/learned.ts.
+import { FeedbackForm } from "@/components/FeedbackForm";
+import { FeedbackLog } from "@/components/FeedbackLog";
+import { Suspense } from "react";
 import { Drawer } from "@/components/Drawer";
 import { TopTabs } from "@/components/ThemeSwitcher";
 import type { Metadata } from "next";
@@ -35,6 +38,14 @@ export default function Learned() {
           What people told us and what we learned. Each version ships because of something a real person said, and their words go here.
         </p>
       </header>
+
+      {/* The same form as on Home, here too: people look for it under Feedback (Bella. 21 Dec). */}
+      <div data-learned-form className="flex flex-col items-center gap-3">
+        <FeedbackForm />
+        <Suspense fallback={null}>
+          <FeedbackLog />
+        </Suspense>
+      </div>
 
       <CameBack />
 
@@ -112,11 +123,15 @@ export default function Learned() {
           You said, we changed
         </h2>
         <p className="text-[15px] text-muted">
-          Notes come from testers and from the feedback form on the home page.{" "}
-          <Link href="/#feedback" className="font-semibold underline underline-offset-4">
-            Send yours
-          </Link>
+          Notes come from testers and from the feedback form.
         </p>
+        {/* A clear ask, not a small link (Bella. 21 Dec). It goes to the form at the top of this page. */}
+        <div data-give-feedback className="card flex flex-col items-center gap-3 text-center">
+          <p className="text-[17px] font-bold">We want your feedback too. What was confusing? What should the Elf fix?</p>
+          <a href="#feedback" className="green-btn no-underline">
+            ✍️ Send your feedback
+          </a>
+        </div>
         {FEEDBACK.length === 0 ? (
           <p className="card text-[15px] text-muted">
             No tester notes yet. Version 1 is going to its first testers now. When someone tells us what confused them, their words and the
