@@ -267,7 +267,7 @@
     },
     "d-photo": {
       "layout": "phone",
-      "dur": 8,
+      "dur": 10.5,
       "caption": "Got an email? Upload a photo.",
       "sub": "A made up myGov email. The Elf reads the picture and stamps it.",
       "media": {

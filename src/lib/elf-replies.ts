@@ -49,8 +49,11 @@ export function sections(reply: string): string[] {
   const see = parts.findIndex((p) => p.startsWith("See for yourself:"));
   const clues = parts.findIndex((p) => p.startsWith("Warning signs:"));
   if (see > clues && clues >= 0) parts[clues] += `\n\n${parts.splice(see, 1)[0]}`;
-  return parts;
+  // Each message opens with its own heading on its own line, so it is clear what it is at a glance.
+  return parts.map((p) => p.replace(/^Do this now: ?/, "👉 Do this now:\n\n").replace(/^Warning signs:/, "🔎 Warning signs:"));
 }
+// Time to read one message before the next lands (Bella. 21 Dec: too fast). Longer message, longer wait.
+export const readMs = (text: string, most = 4500): number => Math.min(most, Math.max(2500, 1500 + text.length * 16));
 export const isVerdictPart = (part: string) => /^(🔴|🟡) /.test(part);
 
 // The same plan as chat bubbles in the order they are sent.

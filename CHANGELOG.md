@@ -4,12 +4,11 @@ The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0
 
 ## v3.79.0 "The Last Word" - 2026-12-21
 
-Driven by: Bella on 21 Dec: make the demo video show a real upload of the fake myGov scam photo. When it is NICE show the character actually walking off, with better animation and funnier sayings.
+Driven by: Bella on 21 Dec: the messages come too fast and need to be slower and more clear. When it is NICE show the character actually walking off, with better animation and funnier sayings.
 
 - ▸ On a NICE result the villain crosses the whole card. It stops, looks back for a last word and leaves in its own way. Birds fly, the toad hops, the snake slithers. It waits until you can see it and you can watch it again.
+- ▸ Chat messages wait until you have had time to read the one before: about 3 to 4 seconds and longer for a long one. Each opens with its own clear heading.
 - ▸ Twenty new parting jokes. None of the old ones were removed.
-- ▸ The demo video now shows a photo going in through the camera button. The Elf reads it and stamps it NAUGHTY. The email is made up and says so.
-- ▸ The paste scene is filmed again on the new phone with its example messages.
 
 ## v3.78.0 "Bit by Bit" - 2026-12-21
 

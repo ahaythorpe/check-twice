@@ -35,8 +35,8 @@ export const VERSIONS: Version[] = [
     tag: "v3.79.0",
     name: "The Last Word",
     date: "2026-12-21",
-    shipped: ["On a NICE result the villain crosses the whole card, looks back for a last word and leaves in its own way. You can watch it again", "Twenty new parting jokes", "The demo video shows a photo of a fake myGov email going in through the camera button", "The Elf reads the photo and stamps it NAUGHTY on screen. The email is made up and says so", "The paste scene is filmed again on the new phone with its example messages"],
-    drivenBy: "Bella on 21 Dec: show the character actually walking off with better animation and funnier sayings, and make the demo video show a real upload of the fake myGov scam photo.",
+    shipped: ["On a NICE result the villain crosses the whole card, looks back for a last word and leaves in its own way. You can watch it again", "Chat messages wait until there has been time to read the one before, and each opens with a clear heading", "Twenty new parting jokes"],
+    drivenBy: "Bella on 21 Dec: show the character actually walking off with better animation and funnier sayings. The messages come too fast and need to be slower and more clear.",
     source: "own testing",
   },
   {

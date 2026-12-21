@@ -171,7 +171,7 @@ const clips = {
       await send("DOM.setFileInputFiles", { nodeId, files: [resolve("public/examples/fake-mygov-email.jpg")] });
       await until(`[...document.querySelectorAll("[role=log] p")].some((e)=>e.innerText.includes("NAUGHTY: reject"))`, 20000);
       console.log(`        NAUGHTY ${((Date.now() - t) / 1000).toFixed(1)} s after the upload`);
-      await sleep(5000);
+      await sleep(9000);
     });
     await send("Page.setInterceptFileChooserDialog", { enabled: false });
   },

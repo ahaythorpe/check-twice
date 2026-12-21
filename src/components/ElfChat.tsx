@@ -18,7 +18,7 @@ import type { CheckContext, CheckResult } from "@/lib/brain";
 import { samplesFor } from "@/lib/samples";
 import { chatBubbles, nextLast, type Bubble } from "@/lib/webchat";
 import { noteHurt } from "@/lib/joke-mood";
-import { isVerdict, QUICK_REPLIES } from "@/lib/elf-replies";
+import { isVerdict, QUICK_REPLIES, readMs } from "@/lib/elf-replies";
 import { EXAMPLE_PHOTO } from "@/lib/example-photo";
 import { ElfFace, openAgents } from "./ElfAgentsButton";
 import { AgentTrace } from "./AgentTrace";
@@ -195,7 +195,8 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
     for (const [i, bubble] of bubbles.entries()) {
       if (i > 0 && !calm.current) {
         setTyping(true);
-        await wait(bubble.kind === "image" ? 500 : 1300); // time to read one before the next (Bella. 21 Dec)
+        const before = bubbles.slice(0, i).findLast((b) => b.kind === "text");
+        await wait(bubble.kind === "image" ? 700 : before?.kind === "text" ? readMs(before.text) : 2500); // time to read one before the next (Bella. 21 Dec)
       }
       setTyping(false);
       add("elf", bubble, i === bubbles.length - 1 ? checked : undefined);
