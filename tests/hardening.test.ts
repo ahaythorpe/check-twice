@@ -49,7 +49,7 @@ describe("asking the Elf from the web", () => {
 describe("health and counts", () => {
   it("/api/health reports the latest release, not an old one", () => {
     const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
-    expect(pkg.version).toBe("3.79.1");
+    expect(pkg.version).toBe("3.80.0");
   });
   it("/api/counts never answers with an error status", () => {
     expect(readFileSync("src/app/api/counts/route.ts", "utf8")).not.toMatch(/503/);

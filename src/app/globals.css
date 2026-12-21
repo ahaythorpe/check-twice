@@ -1882,6 +1882,8 @@ main .key-card, main .key-card span { font-size: 16px; }
 .phone-next { padding: 2px 10px 6px; border-bottom: 1px solid #e6d3a8; }
 .phone-step { display: flex; width: 100%; min-height: 54px; align-items: center; gap: 6px; border-radius: 14px; border: 2px solid #0e3a2a; background: #1c5a43; padding: 5px 12px; color: #ffffff; box-shadow: 0 3px 0 #0e3a2a; }
 .phone-step:active { transform: translateY(2px); box-shadow: 0 1px 0 #0e3a2a; }
-.phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 8px; }
+.phone-imessage { display: flex; min-height: 54px; align-items: center; gap: 8px; margin-top: 8px; border-radius: 14px; background: #0b62d6; padding: 5px 12px; color: #ffffff; text-decoration: none; }
+.phone-fold { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 800; color: #1c5a43; }
+.phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 5px; }
 .phone-chip { min-height: 44px; display: inline-flex; align-items: center; border-radius: 9999px; border: 1.5px solid #1c5a43; background: #fffdf6; padding: 0 10px; font-size: 16px; font-weight: 700; color: #1b1b1b; }
 .phone-chip:disabled { opacity: 0.5; }

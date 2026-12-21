@@ -109,7 +109,7 @@ export default function Home() {
           {/* The phone replaces the paste box (Bella. 18 Dec): one place to type. and it looks like iMessage. */}
           <div id="scan-top" className="flex w-full scroll-mt-12 flex-col items-center gap-3 pt-3 pb-1">
             <PhoneStage>
-              <ElfChat home welcome={checkMessageRules("START", { noLinks: true }).reply} />
+              <ElfChat home sms={SMS_LINK} welcome={checkMessageRules("START", { noLinks: true }).reply} />
             </PhoneStage>
             <HomeCheck gallery={<DemoGallery />} />
             {/* The 3D sleigh flies by itself here so it can be seen (Bella. 19 Dec). Below the result and never above START. */}
@@ -179,7 +179,7 @@ export default function Home() {
           See it in action
         </h2>
         {/* Made from real clips of this site (video/edit/videos.json). The words are burnt into the picture. */}
-        <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black shadow-[0_10px_30px_rgb(0_0_0/0.4)]" aria-label="A demo with music and captions. A parcel scam is stamped NAUGHTY with its reasons and what to do next. Real texts stay NICE. Each country has its own villain.">
+        <video controls preload="none" playsInline poster="/progress/demo-home-poster.jpg" className="aspect-video w-full rounded-2xl border-[3px] border-white bg-black shadow-[0_10px_30px_rgb(0_0_0/0.4)]" aria-label="A demo with music and captions. A parcel scam is stamped NAUGHTY with its reasons and what to do next. A photo of a made up myGov email is uploaded and stamped NAUGHTY. Real texts stay NICE.">
           <source src="/progress/demo-home.mp4" type="video/mp4" />
         </video>
         <FullScreenButton />

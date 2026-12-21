@@ -1456,3 +1456,8 @@ Which note drove it: @rexchen1126 (18 Dec. AI-assisted test).
 - What changed: phone-step, phone-grid and phone-samples in ElfChat.tsx and globals.css.
 - How to test: open /chat and press Hi Mum. One green button, four next steps, then the samples.
 - Which note drove it: Bella, 21 Dec.
+
+## 👉 Next Please (v3.80.0)
+- What changed: the next steps and the samples in ElfChat.tsx fold away after a warning. iMessage by Linq is the first choice. demo-home.mp4 is the new 100 second cut with a real photo upload.
+- How to test: open /chat. press Hi Mum. The whole answer shows with one Next button under it.
+- Which note drove it: Bella, 21 Dec.

@@ -32,6 +32,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.80.0",
+    name: "Next Please",
+    date: "2026-12-21",
+    shipped: ["After a warning the whole chat shows. One green Next button says how many choices are inside and folds away", "The first choice is Do this in iMessage. Real texts powered by Linq", "The demo video shows a photo of a fake myGov email going in through the camera button and stamped NAUGHTY. The email is made up and says so", "The clips and the characters in the demo move slower", "The paste scene is filmed again on the new phone"],
+    drivenBy: "Bella on 21 Dec: make the demo video show a real upload of the fake myGov scam photo and slow it down enough for people to see. Collapse the next options to show the full phone, and highlight how useful Linq is.",
+    source: "own testing",
+  },
+  {
     tag: "v3.79.1",
     name: "Clear Steps",
     date: "2026-12-21",
