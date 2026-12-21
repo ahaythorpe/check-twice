@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.79.1 "Clear Steps" - 2026-12-21
+
+Driven by: Bella on 21 Dec: make the step me through it buttons clearer and have the sample text messages at the bottom of the phone.
+
+- ▸ Step me through it is one big green button that says what it does. The four next steps sit under it in a tidy grid.
+- ▸ Sample scam texts are always at the foot of the phone under their own heading: Hi Mum, Parcel fee, Toll fine and a myGov email photo. More shows the rest.
+- ▸ Small phones get more room for the chat.
+
 ## v3.79.0 "The Last Word" - 2026-12-21
 
 Driven by: Bella on 21 Dec: the messages come too fast and need to be slower and more clear. When it is NICE show the character actually walking off, with better animation and funnier sayings.

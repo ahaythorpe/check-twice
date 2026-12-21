@@ -32,6 +32,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.79.1",
+    name: "Clear Steps",
+    date: "2026-12-21",
+    shipped: ["Step me through it is one big green button that says what it does, with the four next steps in a grid under it", "Sample scam texts are always at the foot of the phone under their own heading", "Small phones get more room for the chat"],
+    drivenBy: "Bella on 21 Dec: make the step me through it buttons clearer and have the sample text messages at the bottom of the phone.",
+    source: "own testing",
+  },
+  {
     tag: "v3.79.0",
     name: "The Last Word",
     date: "2026-12-21",

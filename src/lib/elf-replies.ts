@@ -75,9 +75,9 @@ export function elfMessages(result: Checked): Bubble[] {
 // The numbered options both chats offer after a warning. In iMessage you type
 // them. On the web they are buttons that send the same word.
 export const QUICK_REPLIES = [
-  { send: "1", label: "Write my report" },
+  { send: "1", label: "My report" },
   { send: "2", label: "Real number" },
-  { send: "3", label: "Warn my family" },
+  { send: "3", label: "Warn family" },
   { send: "BLOCK", label: "Block them" },
   { send: "DEMO", label: "DEMO" },
 ] as const;

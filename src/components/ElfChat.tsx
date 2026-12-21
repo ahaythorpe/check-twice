@@ -310,32 +310,39 @@ export function ElfChat({ welcome, home = false }: { welcome: string; home?: boo
         {/* After a warning: what to do next, and the Elf agent to walk through it. Always: example messages to send (Bella. 21 Dec). */}
         <div className="border-t border-[#e6d3a8] bg-[#fbf3e1] pt-1.5">
           {flagged && (
-            <div role="group" aria-label="What next" className="phone-row">
-              <span className="phone-row-name">Next</span>
-              <button type="button" data-step-through onClick={openAgents} className="phone-chip phone-chip-main">
+            <div role="group" aria-label="What next" className="phone-next">
+              <button type="button" data-step-through onClick={openAgents} className="phone-step">
                 <ElfFace />
-                Step me through it
+                <span className="min-w-0 flex-1 text-left">
+                  <b className="block text-[18px] leading-tight">Step me through it</b>
+                  <span className="block text-[14px] leading-tight font-semibold">See what to do next</span>
+                </span>
+                <span aria-hidden className="text-[22px] leading-none font-black">›</span>
               </button>
-              {QUICK_REPLIES.filter((f) => f.send !== "DEMO").map((f) => (
-                <button key={f.send} type="button" disabled={busy} onClick={() => send(f.send)} className="phone-chip">
-                  {f.label}
-                </button>
-              ))}
+              <div className="phone-grid">
+                {QUICK_REPLIES.filter((f) => f.send !== "DEMO").map((f) => (
+                  <button key={f.send} type="button" disabled={busy} onClick={() => send(f.send)} className="phone-chip justify-center">
+                    {f.label}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
-          <div role="group" aria-label="Example messages to send" className="phone-row">
-            <span className="phone-row-name">Try</span>
-            {/* Hi Mum and the photo first. The rest are one tap away, and nothing runs off the edge (a tester. 16 Dec). */}
-            {/* After a warning the chat needs the room, so Hi Mum waits under More and this stays on one line. */}
-            {!flagged && examples.slice(0, 1).map(chip)}
-            <button type="button" data-example-photo disabled={busy} onClick={() => void sendExample()} className="phone-chip">
-              📷 Fake myGov email
-            </button>
-            {more && examples.slice(flagged ? 0 : 1).map(chip)}
-            {more && chip({ label: "DEMO", text: "DEMO" })}
-            <button type="button" data-more-examples aria-expanded={more} onClick={() => setMore(!more)} className="phone-chip">
-              {more ? "Less" : "More"}
-            </button>
+          {/* Sample texts to send, always at the foot of the phone (Bella. 21 Dec). They wrap and never run off the edge (a tester. 16 Dec). */}
+          <div role="group" aria-label="Sample texts to send" className="phone-samples">
+            <p className="phone-row-name">Tap a fake scam text to send it</p>
+            <div className="phone-row">
+              {/* After a warning the chat needs the room: one line of samples and the rest under More. */}
+              {examples.slice(0, flagged ? 1 : 3).map(chip)}
+              <button type="button" data-example-photo disabled={busy} onClick={() => void sendExample()} className="phone-chip" aria-label="Send a photo of a fake myGov email">
+                📷 {flagged ? "myGov" : "myGov email"}
+              </button>
+              {more && examples.slice(flagged ? 1 : 3).map(chip)}
+              {more && chip({ label: "DEMO", text: "DEMO" })}
+              <button type="button" data-more-examples aria-expanded={more} onClick={() => setMore(!more)} className="phone-chip">
+                {more ? "Less" : "More"}
+              </button>
+            </div>
           </div>
         </div>
         <form

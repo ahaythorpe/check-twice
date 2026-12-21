@@ -135,8 +135,8 @@ describe("3. the web chat has the same options as iMessage", () => {
     expect(src).toContain("QUICK_REPLIES");
     expect(src).toContain('aria-label="Upload a photo"');
     expect(src).toContain('type="file" accept="image/*"');
-    expect(src).toContain("Example messages to send");
-    expect(src).toContain("Fake myGov email");
+    expect(src).toContain("Sample texts to send");
+    expect(src).toContain("fake myGov email");
     expect(src).toContain("Step me through it");
     expect(src).toContain("samplesFor(country)");
   });
