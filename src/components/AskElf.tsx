@@ -9,12 +9,13 @@ import { Elf3D } from "./Elf3D";
 
 const AskElfPanel = dynamic(() => import("./AskElfPanel").then((m) => m.AskElfPanel), { ssr: false });
 // Never on top of these: START. the action under a verdict. a send button. the follow along shortcut.
-const KEEP_CLEAR = "[data-start],[data-start-number],[data-try-link],[data-do-now],[data-keep-clear],.btn-check,[data-elf-plan] button,[data-stop-actions] button";
+const KEEP_CLEAR = "[data-start],[data-start-number],[data-try-link],[data-do-now],[data-keep-clear],.btn-check,[data-elf-plan] button,[data-stop-actions] button,main summary,.gift-tag,.chip,.green-btn,.tour-way";
+const TAPPABLE = "a[href],button,summary,input,textarea,select";
 
 export function AskElf({ sms }: { sms?: string }) {
   const [open, setOpen] = useState(false);
   const [aside, setAside] = useState(false);
-  const [startShowing, setStartShowing] = useState(true); // on a phone the bubbles wait until START has scrolled away (PRD v53: the welcome sat on top of it)
+  const [room, setRoom] = useState({ tip: false, hello: false }); // is there an empty spot for each bubble right now
   const button = useRef<HTMLButtonElement>(null);
   const [greet, setGreet] = useState(false); // the hello bubble. once per browser
   const [tip, setTip] = useState(false); // the short offer of help. once per visit
@@ -79,8 +80,8 @@ export function AskElf({ sms }: { sms?: string }) {
   }, []);
 
   // Neither hangs around. The clock runs only while it can be seen.
-  const greetSeen = greet && !open && !startShowing;
-  const tipSeen = tip && !greet && !open && !aside && !startShowing;
+  const greetSeen = greet && !open && room.hello;
+  const tipSeen = tip && !greet && !open && !aside && room.tip;
   useEffect(() => {
     if (!greetSeen) return;
     const hide = window.setTimeout(() => setGreet(false), 6000);
@@ -104,13 +105,15 @@ export function AskElf({ sms }: { sms?: string }) {
         return r.width > 0 && r.left < me.right && r.right > me.left && r.top < me.bottom && r.bottom > me.top;
       });
       setAside(typing || covers);
-      setStartShowing(
-        window.innerWidth < 640 &&
-          [...document.querySelectorAll("[data-start]")].some((el) => {
-            const r = el.getBoundingClientRect();
-            return r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
-          }),
-      );
+      // The two bubbles only show where they cover no button, link or box at all (Bella. 21 Dec: make sure nothing overlaps).
+      const taps = [...document.querySelectorAll<HTMLElement>(TAPPABLE)].filter((el) => !el.closest(".elf-popout,[data-elf-tip],[data-ask-elf],dialog")).map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0 && r.bottom > 0 && r.top < window.innerHeight);
+      const free = (w: number, h: number, up: number) => {
+        const right = document.documentElement.clientWidth - 8;
+        const bottom = window.innerHeight - up;
+        return !taps.some((r) => r.right > right - w && r.left < right && r.bottom > bottom - h && r.top < bottom);
+      };
+      const next = { tip: free(Math.min(270, window.innerWidth - 16), 250, 96), hello: free(Math.min(330, window.innerWidth - 16), 480, 86) };
+      setRoom((was) => (was.tip === next.tip && was.hello === next.hello ? was : next));
     };
     const soon = () => {
       if (!frame) frame = requestAnimationFrame(look);
