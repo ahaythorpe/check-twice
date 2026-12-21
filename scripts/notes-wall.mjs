@@ -37,6 +37,8 @@ for (let n = 1; n <= PAGES; n++) {
   const from = (n - 1) * PER;
   const slice = all.slice(from, from + PER);
   await p.setContent(page(slice.map((x, i) => card(x, from + i)).join(""), n, from + 1, from + slice.length));
+  const cut = await p.evaluate(() => [...document.querySelectorAll("li")].filter((l) => l.firstElementChild.nextElementSibling.scrollHeight > l.clientHeight).map((l) => l.innerText.slice(0, 60)));
+  if (cut.length) console.error("CUT OFF. shorten the fix text:", cut);
   await p.screenshot({ path: out.replace(/\.jpg$/, `-${n}.jpg`), type: "jpeg", quality: 90 });
 }
 console.log("notes", all.length, "pages", PAGES);
