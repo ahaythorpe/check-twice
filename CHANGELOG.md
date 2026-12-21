@@ -8,6 +8,8 @@ Driven by: a note from Jay on the feedback form on 21 Dec: an educational method
 
 - ▸ Learn to spot a scam on Home. The Elf goes through one Hi Mum text and shows four clues one at a time in big letters with what to do for each. It ends with one rule: ring them on the number you already have. It stays shut until you open it.
 - ▸ You said and We changed on the Feedback page are in solid letters. The tabs are one slim row on every page.
+- ▸ The green panel over the scene on Home is gone, so the snow globes show fully. Loose words have their own small backing. Open the chat on its own page is dark on cream (it was white and hard to read).
+- ▸ The demo video is filmed again on the new first screen and has a new cover picture.
 
 ## v3.73.2 "Start First" - 2026-12-21
 

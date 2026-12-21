@@ -31,6 +31,10 @@ describe("PRD v53 polish", () => {
     expect(readFileSync("src/app/learned/page.tsx", "utf8").match(/cane-letters cane-plain/g)).toHaveLength(2);
     expect(css).toMatch(/\.cane-letters\.cane-plain \{ background: none;/);
   });
+  it("lets the scene show: no tinted panel over it, and the chat link is dark on cream", () => {
+    expect(css.lastIndexOf(".scene-sheet { background: transparent;")).toBeGreaterThan(css.lastIndexOf(".scene-sheet { background: color-mix"));
+    expect(css).toContain(".scene-sheet [data-chat-link] { color: #1b1b1b;");
+  });
   it("keeps the 16 px floor and the 44 px summaries", () => {
     expect(css).toMatch(/\.text-xs, \.text-sm\):not\([^{]*\{ font-size: 16px;/);
     expect(css).toContain("main summary { min-height: 44px; }");

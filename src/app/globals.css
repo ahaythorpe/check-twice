@@ -1727,3 +1727,10 @@ main p.flex > a.underline, main a.self-start.underline { display: inline-flex; m
   .candy-bar[data-slim]::after { content: "\203A"; position: absolute; right: 5px; top: 50%; transform: translateY(-54%); width: 18px; height: 32px; border-radius: 9999px; background: #1b1b1b; color: #ffffff; font-size: 24px; line-height: 27px; font-weight: 900; text-align: center; pointer-events: none; }
 }
 @media (max-width: 639px) { [data-top] .candy-bar[data-slim] { position: relative; } }
+
+/* The scene is the hero (Bella. 21 Dec: remove the green background so the UI can be seen fully). No tinted panel over it.
+   Words that sat on the panel get their own small dark backing instead, so they still read over any part of the picture. */
+.scene-sheet { background: transparent; border-color: transparent; }
+:root[data-fun="1"] .scene-sheet > section > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > footer > p:not(.scene-note), :root[data-fun="1"] .scene-sheet > section > div > p:not(.scene-note) { width: fit-content; border-radius: 16px; background: rgb(11 42 32 / 0.9); padding: 6px 14px; color: #ffffff; text-shadow: none; }
+.scene-sheet [data-chat-link] { color: #1b1b1b; text-shadow: none; font-weight: 800; }
+:root[data-fun="1"] .scene-sheet .drawer-body > section > div > p.text-muted, :root[data-fun="1"] .scene-sheet .drawer-body > section > div > details { width: fit-content; border-radius: 16px; background: rgb(11 42 32 / 0.9); padding: 6px 14px; color: #ffffff; text-shadow: none; }
