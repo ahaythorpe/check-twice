@@ -52,10 +52,10 @@ function Card({ d }: { d: DemoItem }) {
 // is very long"). They now sit in a drop down under their heading.
 export function DemoGallery() {
   return (
-    <section aria-labelledby="demo-heading" className="mt-4 flex w-full max-w-xl flex-col items-center gap-3 lg:max-w-none">
+    <section aria-labelledby="samples-heading" className="mt-4 flex w-full max-w-xl flex-col items-center gap-3 lg:max-w-none">
       <details data-demo-drop className="page-drop w-full">
         <summary>
-          <h2 id="demo-heading" className="display text-[1.35rem] leading-tight font-bold">
+          <h2 id="samples-heading" className="display text-[1.35rem] leading-tight font-bold">
             Try a fake scam text
           </h2>
           <span className="text-[13px] font-semibold opacity-80">Twelve sample messages. Two are genuine. Tap to open</span>

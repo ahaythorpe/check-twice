@@ -32,6 +32,14 @@ export const REPO_URL = "https://github.com/ahaythorpe/check-twice";
 // Newest first.
 export const VERSIONS: Version[] = [
   {
+    tag: "v3.75.1",
+    name: "Clear Words",
+    date: "2026-12-21",
+    shipped: ["The words on the frosted glass are darker and heavier and the glass is more solid, so the picture no longer fights them", "The small line on the lesson card is darker", "Two headings on Home shared one hidden name, which confuses screen readers. Each has its own now"],
+    drivenBy: "Bella on 21 Dec: make the faint text more clear.",
+    source: "own testing",
+  },
+  {
     tag: "v3.75.0",
     name: "Rascal Reactions",
     date: "2026-12-21",

@@ -39,6 +39,10 @@ describe("PRD v53 polish", () => {
     expect(css).toMatch(/main \.scene-note,[\s\S]{0,700}backdrop-filter: blur\(9px\)/);
     expect(css).toMatch(/rgb\(255 255 255 \/ 0\.84\)[^}]*color: #10233f/);
   });
+  it("keeps the words on the glass clear: nearly solid with dark heavy text", () => {
+    const last = css.slice(css.lastIndexOf("Clearer words on the glass"));
+    expect(last).toMatch(/\.tour-way \{[^}]*0\.96\)[^}]*color: #0b1a30; font-weight: 700/);
+  });
   it("keeps the 16 px floor and the 44 px summaries", () => {
     expect(css).toMatch(/\.text-xs, \.text-sm\):not\([^{]*\{ font-size: 16px;/);
     expect(css).toContain("main summary { min-height: 44px; }");

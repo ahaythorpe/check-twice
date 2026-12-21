@@ -2,6 +2,14 @@
 
 The story in one line: v1.0.0 first page → v1.1.0 Show your working → v2.0.0 Santa's Scam Desk → v2.1.0 Seal Slam → v2.1.1 Lockdown (@lyx) → v2.2.0 Right Country (@elodie) → v2.3.0 Fewer Shrugs (@conrs). All on 13 Dec 2026.
 
+## v3.75.1 "Clear Words" - 2026-12-21
+
+Driven by: Bella on 21 Dec: make the faint text more clear.
+
+- ▸ The words on the frosted glass are darker and heavier and the glass is more solid, so the picture no longer fights them.
+- ▸ The small line on the lesson card is darker.
+- ▸ Two headings on Home shared one hidden name, which confuses screen readers. Each has its own now.
+
 ## v3.75.0 "Rascal Reactions" - 2026-12-21
 
 Driven by: My own idea. Bella on 21 Dec (a short character PRD). Not tester feedback.
